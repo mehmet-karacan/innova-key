@@ -1,0 +1,9 @@
+
+ RUN  v5.0.3 C:/innova/projeler/innova-key
+
+
+ Test Files  9 passed (9)
+      Tests  107 passed (107)
+   Start at  15:51:13
+   Duration  2.40s (tests 49%, import 29%, transform 20%, worker 2%)
+

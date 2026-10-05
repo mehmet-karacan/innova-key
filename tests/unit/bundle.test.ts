@@ -13,8 +13,11 @@ describe.skipIf(!built)('bundle ayrimi (A007, kismi)', () => {
     expect(c).not.toMatch(/argon2|hash-?wasm|WebAssembly|storage\.session/i);
   });
 
-  it('core WASM veya KDF kutuphanesi icermez', () => {
-    expect(read('core.js')).not.toMatch(/argon2|WebAssembly/i);
+  it('core WASM/KDF kutuphanesi icermez (profil adi sabiti serbest); kucuk kalir', () => {
+    const c = read('core.js');
+    expect(c).not.toMatch(/WebAssembly|hash-wasm/i);
+    expect(c.length).toBeLessThan(120_000); // hash-wasm bundle'i yaklasik 40 KB+; core'a girerse esik asilir
+    expect(read('kdf.js')).toMatch(/WebAssembly/); // KDF yalniz kdf worker'inda
   });
 
   it('paket icinde fixture, HMR, test koku veya uzak URL yok', () => {

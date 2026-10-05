@@ -85,6 +85,16 @@ export async function openVault(bytes: Uint8Array, master: string, kdf: Kdf): Pr
   const parsed = parseEnvelope(bytes); // KDF'den once sabit profil eslesmesi
   const masterNfc = normalizeMaster(master, 'unlock');
   const kek = await deriveKek(kdf, masterNfc, parsed.salt);
+  return openParsedWithKek(parsed, kek);
+}
+
+/** Core tarafi: ana parola core'a gelmez; UI worker'inda turetilen KEK ile acilir. */
+export async function openVaultWithKek(bytes: Uint8Array, kek: Uint8Array): Promise<Unlocked> {
+  if (kek.length !== KDF_PROFILE.outputBytes) throw new VaultError('AUTH_FAILED');
+  return openParsedWithKek(parseEnvelope(bytes), kek);
+}
+
+async function openParsedWithKek(parsed: ParsedEnvelope, kek: Uint8Array): Promise<Unlocked> {
   const dek = await open(kek, parsed.wrapIv, parsed.wrappedKey, aadWrap(parsed.headerBytes));
   if (dek.length !== SIZES.dek) throw new VaultError('AUTH_FAILED');
   return { dek, payload: await decryptPayload(parsed, dek), parsed };

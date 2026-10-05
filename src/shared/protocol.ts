@@ -1,11 +1,17 @@
 export const PROTOCOL_VERSION = 1;
 
-/** Mesaj turu -> izinli gonderen sinifi ve payload bayt siniri. */
+/** Mesaj turu -> izinli gonderen sinifi ve payload bayt siniri. Content script yalniz CS_* turlerini gonderebilir. */
 export const MESSAGE_SPECS = {
   CS_HELLO: { from: 'content', maxBytes: 256 },
   CS_FILL_RESULT: { from: 'content', maxBytes: 1024 },
   UI_PING: { from: 'ui', maxBytes: 256 },
   UI_SESSION_PROBE: { from: 'ui', maxBytes: 256 },
+  UI_STATUS: { from: 'ui', maxBytes: 256 },
+  UI_UNLOCK_BEGIN: { from: 'ui', maxBytes: 256 },
+  UI_UNLOCK_COMPLETE: { from: 'ui', maxBytes: 512 },
+  UI_LOCK: { from: 'ui', maxBytes: 256 },
+  UI_TOUCH: { from: 'ui', maxBytes: 256 },
+  UI_GUARD_PROBE: { from: 'ui', maxBytes: 256 },
 } as const;
 
 export type MessageType = keyof typeof MESSAGE_SPECS;
