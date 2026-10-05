@@ -1184,8 +1184,8 @@ product:
   suggested_repository: innova-anahtar
   name_approval: NOT_VERIFIED
 research_date: '2026-10-05'
-checkpoint_sequence: 1
-checkpoint_updated_at_utc: '2026-10-05T11:48:05Z'
+checkpoint_sequence: 2
+checkpoint_updated_at_utc: '2026-10-05T11:51:46Z'
 overall_state: IN_PROGRESS
 current_work_package: W01
 current_action: >-
@@ -1212,7 +1212,7 @@ capabilities:
   publisher_access: NOT_PROVISIONED
 work_packages:
   W00: IMPLEMENTED_UNVERIFIED
-  W01: NOT_STARTED
+  W01: IN_PROGRESS
   W02: NOT_STARTED
   W03: NOT_STARTED
   W04: NOT_STARTED
@@ -1248,7 +1248,7 @@ preparation:
   reference_generation: SYNTHETIC_INDEPENDENT_LIBRARY_OUTPUTS_PREPARED
   extension_implementation_tested: false
   product_code_created_in_research_session: false
-completed_checkpoint_ids: [CP-W00-1]
+completed_checkpoint_ids: [CP-W00-1, CP-W01-1]
 completed_implementation_actions: []
 unverified_changes: []
 failed_commands: []

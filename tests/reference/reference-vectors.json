@@ -1,0 +1,67 @@
+{
+  "provenance": {
+    "purpose": "SYNTHETIC_REFERENCE_ONLY_NOT_PRODUCT_TEST_RESULTS",
+    "generatedOn": "2026-10-05",
+    "argon2-cffi": "25.1.0",
+    "cryptography": "46.0.4",
+    "encoding": "hex unless marked base64 or UTF-8",
+    "warning": "Fixed keys, salts and IVs in this file are test fixtures only."
+  },
+  "argon2id": [
+    {
+      "id": "REF-KDF-01",
+      "passwordUtf8": "Innova Anahtar - SENTETIK TEST - 2026!",
+      "passwordBytesHex": "496e6e6f766120416e6168746172202d2053454e544554494b2054455354202d203230323621",
+      "saltHex": "000102030405060708090a0b0c0d0e0f",
+      "version": 19,
+      "memoryKiB": 65536,
+      "iterations": 3,
+      "parallelism": 4,
+      "outputBytes": 32,
+      "expectedHex": "52a0f53e933f562e76e8c17ea43935d466cb31a150b26a245355ae62c8c0f210"
+    },
+    {
+      "id": "REF-KDF-02",
+      "inputEscaped": "I\\u0307nnova - yaln\\u0131zca test - gu\\u0308venlik",
+      "normalization": "NFC",
+      "normalizedUtf8": "İnnova - yalnızca test - güvenlik",
+      "normalizedBytesHex": "c4b06e6e6f7661202d2079616c6ec4b17a63612074657374202d2067c3bc76656e6c696b",
+      "saltHex": "101112131415161718191a1b1c1d1e1f",
+      "version": 19,
+      "memoryKiB": 65536,
+      "iterations": 3,
+      "parallelism": 4,
+      "outputBytes": 32,
+      "expectedHex": "910097e3480e90a2efe0bd5fae4e81e78e8fd982e918b4ff78ec60189db0f044"
+    }
+  ],
+  "aesGcm": {
+    "id": "REF-AEAD-01",
+    "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "ivHex": "000102030405060708090a0b",
+    "aadHex": "494e4e564c5430313a5245464552454e4345",
+    "plaintextHex": "53796e7468657469632063726564656e7469616c3b206e657665722061207265616c2070617373776f72642e",
+    "tagBits": 128,
+    "ciphertextWithTagHex": "147bb86fad80b672ee61f4f9d48d1d03f7bfe658cb5b31194e0297a57c4972d7607c8e8cceb261ef1bd61bc3d7fd715653e0a292aaed4d0ce56cf368"
+  },
+  "envelope": {
+    "id": "REF-FORMAT-01",
+    "masterUtf8": "Innova Anahtar - SENTETIK TEST - 2026!",
+    "dekHex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "headerUtf8": "{\"magic\":\"INNVLT01\",\"formatVersion\":1,\"vaultId\":\"00000000-0000-4000-8000-000000000001\",\"keyEpoch\":1,\"masterEncoding\":\"utf8-nfc-v1\",\"kdf\":{\"name\":\"argon2id\",\"version\":19,\"memoryKiB\":65536,\"iterations\":3,\"parallelism\":4,\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"outputBytes\":32},\"cipher\":{\"name\":\"AES-256-GCM\",\"tagBits\":128},\"wrapIv\":\"oKGio6Slpqeoqaqr\"}",
+    "headerByteLength": 344,
+    "wrapAadHex": "494e4e564c5430313a5752415000000001587b226d61676963223a22494e4e564c543031222c22666f726d617456657273696f6e223a312c227661756c744964223a2230303030303030302d303030302d343030302d383030302d303030303030303030303031222c226b657945706f6368223a312c226d6173746572456e636f64696e67223a22757466382d6e66632d7631222c226b6466223a7b226e616d65223a226172676f6e326964222c2276657273696f6e223a31392c226d656d6f72794b6942223a36353533362c22697465726174696f6e73223a332c22706172616c6c656c69736d223a342c2273616c74223a2241414543417751464267634943516f4c4441304f44773d3d222c226f75747075744279746573223a33327d2c22636970686572223a7b226e616d65223a224145532d3235362d47434d222c2274616742697473223a3132387d2c22777261704976223a226f4b47696f36536c7071656f71617172227d",
+    "wrappedKeyHex": "870c4c96ec93513d9e7f2809f42e8d05147199b3003794b8317d880e62bc2bbf534d1c3b0587a5cc526cd9d60e0aaea8",
+    "dataAadSha256": "55dbc5adcb35fb39140c9736199429c9f2bbbef0b7619ea5cd4da71c78b0d5ae",
+    "payloadUtf8": "{\"schemaVersion\":1,\"entries\":[],\"preferences\":{\"autoFillEnabled\":true}}",
+    "payloadIvHex": "b0b1b2b3b4b5b6b7b8b9babb",
+    "envelope": {
+      "protected": "eyJtYWdpYyI6IklOTlZMVDAxIiwiZm9ybWF0VmVyc2lvbiI6MSwidmF1bHRJZCI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMSIsImtleUVwb2NoIjoxLCJtYXN0ZXJFbmNvZGluZyI6InV0ZjgtbmZjLXYxIiwia2RmIjp7Im5hbWUiOiJhcmdvbjJpZCIsInZlcnNpb24iOjE5LCJtZW1vcnlLaUIiOjY1NTM2LCJpdGVyYXRpb25zIjozLCJwYXJhbGxlbGlzbSI6NCwic2FsdCI6IkFBRUNBd1FGQmdjSUNRb0xEQTBPRHc9PSIsIm91dHB1dEJ5dGVzIjozMn0sImNpcGhlciI6eyJuYW1lIjoiQUVTLTI1Ni1HQ00iLCJ0YWdCaXRzIjoxMjh9LCJ3cmFwSXYiOiJvS0dpbzZTbHBxZW9xYXFyIn0=",
+      "wrappedKey": "hwxMluyTUT2efygJ9C6NBRRxmbMAN5S4MX2IDmK8K79TTRw7BYelzFJs2dYOCq6o",
+      "revision": 1,
+      "payloadIv": "sLGys7S1tre4ubq7",
+      "ciphertext": "TdhZJPpGpW9kaG+JalLzFKwCjrnvJuBDiSHceu98UPM2vSORs5hkQ68Hfn7+m+cCtoySEG1kZnQdcgSzPd47Siit0rgpqbg5shSE5RKl/kiadb7Affno"
+    },
+    "envelopeUtf8Sha256": "7a31ae874b3d1391e95ead0f6c7879aa082987ab6a3354f97554e9d6357c5a20"
+  }
+}
