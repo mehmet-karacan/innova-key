@@ -1,0 +1,12 @@
+
+ RUN  v5.0.3 C:/innova/projeler/innova-key
+
+
+ Test Files  6 passed (6)
+      Tests  65 passed (65)
+   Start at  15:16:53
+   Duration  1.58s (tests 62%, import 18%, transform 18%, worker 2%)
+
+close timed out after 10000ms
+Tests closed successfully but something prevents 2 Vite servers from exiting
+You can try to identify the cause by enabling "hanging-process" reporter. See https://vitest.dev/guide/reporters.html#hanging-process-reporter

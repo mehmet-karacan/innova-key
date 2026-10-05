@@ -7,7 +7,7 @@ function send(type: 'UI_PING' | 'UI_SESSION_PROBE') {
   return chrome.runtime.sendMessage({ protocolVersion: PROTOCOL_VERSION, requestId: newRequestId(), type });
 }
 
-function derive(password: string, salt: Uint8Array, memoryKiB = 65536) {
+function derive(password: string, salt: Uint8Array) {
   const attemptId = newRequestId();
   return new Promise<Uint8Array>((resolve, reject) => {
     worker.onmessage = (e: MessageEvent) => {
@@ -15,7 +15,7 @@ function derive(password: string, salt: Uint8Array, memoryKiB = 65536) {
       if (e.data.type === 'done') resolve(e.data.key as Uint8Array);
       else reject(new Error(String(e.data.code)));
     };
-    worker.postMessage({ type: 'derive', attemptId, password, salt, memoryKiB, iterations: 3, parallelism: 4, outputBytes: 32 });
+    worker.postMessage({ type: 'derive', attemptId, password, salt });
   });
 }
 

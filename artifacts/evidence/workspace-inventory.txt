@@ -1,15 +1,26 @@
-?? artifacts/evidence/npm-audit.json
-?? artifacts/evidence/npm-ls.txt
-?? artifacts/evidence/typecheck.txt
-?? artifacts/evidence/vitest-w01.txt
-?? artifacts/evidence/w01-chrome-154.json
-?? artifacts/evidence/w01-edge-154.json
-?? artifacts/evidence/workspace-inventory.txt
-?? scripts/record-evidence.mjs
-?? tests/e2e/
-?? tests/unit/bundle.test.ts
+ M artifacts/evidence/index.json
+ M artifacts/evidence/npm-audit.json
+ M artifacts/evidence/npm-ls.txt
+ M artifacts/evidence/w01-chrome-154.json
+ M artifacts/evidence/w01-edge-154.json
+ M artifacts/evidence/workspace-inventory.txt
+ M package-lock.json
+ M package.json
+ M src/ui/vault.ts
+ M src/workers/kdf.ts
+?? artifacts/evidence/vitest-w02.txt
+?? artifacts/evidence/w02-chrome-154.json
+?? artifacts/evidence/w02-edge-154.json
+?? docs/THREAT-MODEL.md
+?? docs/VAULT-FORMAT.md
+?? src/vault/
+?? tests/e2e/w02-probe.ts
+?? tests/e2e/w02-spike.mjs
+?? tests/helpers.ts
+?? tests/unit/vault-crypto.test.ts
+?? tests/unit/vault-repo.test.ts
 ---HEAD---
-2e97a535536a4ca4b5176a64d9feba8c0c96dda9
+efcebcd0adb55bfabae794da7e2802e30683ab34
 ---node---
 v24.14.1
 11.11.0
