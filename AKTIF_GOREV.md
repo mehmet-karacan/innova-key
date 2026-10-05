@@ -1184,10 +1184,10 @@ product:
   suggested_repository: innova-anahtar
   name_approval: NOT_VERIFIED
 research_date: '2026-10-05'
-checkpoint_sequence: 2
-checkpoint_updated_at_utc: '2026-10-05T11:51:46Z'
+checkpoint_sequence: 3
+checkpoint_updated_at_utc: '2026-10-05T12:06:36Z'
 overall_state: IN_PROGRESS
-current_work_package: W01
+current_work_package: W02
 current_action: >-
   Gerçek çalışma dizinini ve varsa AGENTS.md/Git durumunu oku;
   kullanıcı dosyalarını koruyarak proje kökünü ve baseline'ı belirle.
@@ -1212,7 +1212,7 @@ capabilities:
   publisher_access: NOT_PROVISIONED
 work_packages:
   W00: IMPLEMENTED_UNVERIFIED
-  W01: IN_PROGRESS
+  W01: IMPLEMENTED_UNVERIFIED
   W02: NOT_STARTED
   W03: NOT_STARTED
   W04: NOT_STARTED
@@ -1231,13 +1231,13 @@ gates:
   G-DELIVERY: NOT_RUN
 acceptance:
   required_total: 160
-  passed: 0
+  passed: 5
   failed: 0
   error: 0
-  not_run: 160
+  not_run: 155
   stale: 0
   blocked_external: 0
-  evidence_index_path: null
+  evidence_index_path: artifacts/evidence/index.json
   planned_acceptance_path: artifacts/acceptance.json
 preparation:
   embedded_reference_cases:
@@ -1248,7 +1248,7 @@ preparation:
   reference_generation: SYNTHETIC_INDEPENDENT_LIBRARY_OUTPUTS_PREPARED
   extension_implementation_tested: false
   product_code_created_in_research_session: false
-completed_checkpoint_ids: [CP-W00-1, CP-W01-1]
+completed_checkpoint_ids: [CP-W00-1, CP-W01-1, CP-W01-2]
 completed_implementation_actions: []
 unverified_changes: []
 failed_commands: []

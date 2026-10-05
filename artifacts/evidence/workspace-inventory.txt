@@ -1,0 +1,15 @@
+?? artifacts/evidence/npm-audit.json
+?? artifacts/evidence/npm-ls.txt
+?? artifacts/evidence/typecheck.txt
+?? artifacts/evidence/vitest-w01.txt
+?? artifacts/evidence/w01-chrome-154.json
+?? artifacts/evidence/w01-edge-154.json
+?? artifacts/evidence/workspace-inventory.txt
+?? scripts/record-evidence.mjs
+?? tests/e2e/
+?? tests/unit/bundle.test.ts
+---HEAD---
+2e97a535536a4ca4b5176a64d9feba8c0c96dda9
+---node---
+v24.14.1
+11.11.0

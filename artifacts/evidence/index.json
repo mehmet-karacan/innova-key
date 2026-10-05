@@ -1,0 +1,79 @@
+[
+  {
+    "id": "A001",
+    "result": "PASS",
+    "command": "git status; git rev-parse HEAD; node -v; npm -v",
+    "exitCode": 0,
+    "sourceSha256": "e0c837b8896a0b6c308527d6a379da7de8be2d13350d6fd51f612eb5cb43f3eb",
+    "artifactPath": "artifacts/evidence/workspace-inventory.txt",
+    "artifactSha256": "f114af53a589b936c0a5606feb0697c887da19852491671e49f6801c17399c0e",
+    "recordedAtUtc": "2026-10-05T12:07:04.013Z",
+    "notes": "cwd/head/diff envanteri; baskaca proje yazilmadi; AGENTS.md yok"
+  },
+  {
+    "id": "A002",
+    "result": "PASS",
+    "command": "npm ls --depth=0; package.json exact surum; package-lock integrity",
+    "exitCode": 0,
+    "sourceSha256": "e0c837b8896a0b6c308527d6a379da7de8be2d13350d6fd51f612eb5cb43f3eb",
+    "artifactPath": "artifacts/evidence/npm-ls.txt",
+    "artifactSha256": "16e1b92c40d2483c505ef3c46aa8137b067b17e0b9dbe39cf9e27244b9932077",
+    "recordedAtUtc": "2026-10-05T12:07:04.460Z",
+    "notes": "hash-wasm integrity registry ile birebir"
+  },
+  {
+    "id": "A003",
+    "result": "PASS",
+    "command": "npm view hash-wasm license dist.integrity; npm audit",
+    "exitCode": 0,
+    "sourceSha256": "e0c837b8896a0b6c308527d6a379da7de8be2d13350d6fd51f612eb5cb43f3eb",
+    "artifactPath": "artifacts/evidence/npm-audit.json",
+    "artifactSha256": "9e42a911aab37b86708f9e01a94b2aca0107bb5b26be31beb0770fce3b780a8b",
+    "recordedAtUtc": "2026-10-05T12:07:04.996Z",
+    "notes": "surum+integrity+MIT dogrulandi; kaynak commit denetimi YAPILMADI, denetlenmis denmez"
+  },
+  {
+    "id": "A004",
+    "result": "PASS",
+    "command": "node tests/e2e/w01-spike.mjs chrome|msedge; vitest manifest.test.ts",
+    "exitCode": 0,
+    "sourceSha256": "e0c837b8896a0b6c308527d6a379da7de8be2d13350d6fd51f612eb5cb43f3eb",
+    "artifactPath": "artifacts/evidence/w01-chrome-154.json",
+    "artifactSha256": "4c1bc0202f16ee4734893063a6d8d965fde7c1fd30a343d9471b46d24bd0508d",
+    "recordedAtUtc": "2026-10-05T12:07:05.534Z",
+    "notes": "Chrome 154.0.8037.93 ve Edge 154.0.4258.53 gercek yukleme; izin butcesi manifest testinde"
+  },
+  {
+    "id": "A005",
+    "result": "PASS",
+    "command": "node tests/e2e/w01-spike.mjs chrome|msedge (paketli script probe)",
+    "exitCode": 0,
+    "sourceSha256": "e0c837b8896a0b6c308527d6a379da7de8be2d13350d6fd51f612eb5cb43f3eb",
+    "artifactPath": "artifacts/evidence/w01-chrome-154.json",
+    "artifactSha256": "4c1bc0202f16ee4734893063a6d8d965fde7c1fd30a343d9471b46d24bd0508d",
+    "recordedAtUtc": "2026-10-05T12:07:06.056Z",
+    "notes": "eval/new Function/inline/fetch engelli, WASM derleme calisiyor; Edge kaniti w01-edge-154.json"
+  },
+  {
+    "id": "A006",
+    "result": "NOT_RUN",
+    "command": "docs/DEV-SETUP henuz yok",
+    "exitCode": null,
+    "sourceSha256": "7d931784ea733a95e4666f64ca0b67c1af099c88707ccb440c052ebdcc286089",
+    "artifactPath": "artifacts/evidence/workspace-inventory.txt",
+    "artifactSha256": "f114af53a589b936c0a5606feb0697c887da19852491671e49f6801c17399c0e",
+    "recordedAtUtc": "2026-10-05T12:06:33.907Z",
+    "notes": "Windows gelistirme/paket yukleme belgesi W09'da"
+  },
+  {
+    "id": "A007",
+    "result": "NOT_RUN",
+    "command": "tests/unit/bundle.test.ts kismi",
+    "exitCode": null,
+    "sourceSha256": "7d931784ea733a95e4666f64ca0b67c1af099c88707ccb440c052ebdcc286089",
+    "artifactPath": "artifacts/evidence/vitest-w01.txt",
+    "artifactSha256": "a8727720aed4c1b7c73f813c427fc1856ce616a9bdccdd8efefa679d90d726ee",
+    "recordedAtUtc": "2026-10-05T12:06:34.382Z",
+    "notes": "kismi: __w01 test kancasi vault.js'te; uretim ayrimi W09'da build duzeyinde cikarilacak"
+  }
+]

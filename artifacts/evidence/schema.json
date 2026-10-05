@@ -4,7 +4,7 @@
   "type": "object",
   "required": ["id", "result", "command", "exitCode", "sourceSha256", "artifactPath", "artifactSha256", "recordedAtUtc"],
   "properties": {
-    "id": { "type": "string", "pattern": "^A\d{3}$" },
+    "id": { "type": "string", "pattern": "^A\\d{3}$" },
     "result": { "enum": ["PASS", "FAIL", "ERROR", "NOT_RUN", "STALE", "BLOCKED_EXTERNAL"] },
     "command": { "type": "string" },
     "exitCode": { "type": ["integer", "null"] },
