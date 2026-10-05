@@ -44,5 +44,4 @@ Bu belge dışarıdan alınmış bir güvenlik sertifikası değildir.
 
 Gerçek OS kilit olayı ve gerçek sistem uykusu/uyanma gerçek cihazda denenmedi (W10); yalnız simüle edildi.
 Gerçek eklenti güncellemesi (sürüm yükseltme) ve devre dışı bırakma denenmedi; kaldır + yeniden yükle ve `runtime.reload`
-davranışı gözlendi. Reveal/kopyalama/export/rekey işlemleri henüz yok; taze doğrulama kapısı `guard({fresh:true})` ile
-hazırdır ve bu işlemler eklendiğinde uygulanması gerekir.
+davranışı gözlendi. Reveal/kopyalama ve W08'in export, import-replace ve rekey işlemleri `guard({fresh:true})` kapısından geçer (kapı davranışı W03'te gerçek tarayıcıda 124 sn ile doğrulandı; W08 akışları taze oturumla koşuldu, bu işlemler için ayrı 120 sn bekleme testi yapılmadı).

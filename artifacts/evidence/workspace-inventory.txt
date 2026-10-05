@@ -1,9 +1,15 @@
  M artifacts/evidence/build.txt
+ M artifacts/evidence/npm-ls.txt
+ M artifacts/evidence/screens/chrome-01-kurulum.png
+ M artifacts/evidence/screens/chrome-02-bos-kasa.png
  M artifacts/evidence/screens/chrome-03-kayit-formu.png
  M artifacts/evidence/screens/chrome-04-detay.png
+ M artifacts/evidence/screens/chrome-05-silme-dialogu.png
+ M artifacts/evidence/screens/chrome-06-ayarlar.png
  M artifacts/evidence/screens/chrome-07-hakkinda.png
  M artifacts/evidence/screens/chrome-09-telefon.png
  M artifacts/evidence/screens/chrome-09-zoom200.png
+ M artifacts/evidence/screens/chrome-10-popup.png
  M artifacts/evidence/screens/edge-01-kurulum.png
  M artifacts/evidence/screens/edge-02-bos-kasa.png
  M artifacts/evidence/screens/edge-03-kayit-formu.png
@@ -21,32 +27,29 @@
  M artifacts/evidence/w04-chrome-154.json
  M artifacts/evidence/w04-edge-154.json
  M artifacts/evidence/workspace-inventory.txt
- M src/content/content.ts
- M src/content/scan.ts
- M src/core/entries.ts
- M src/core/fill.ts
+ M docs/SECURITY.md
+ M docs/THREAT-MODEL.md
+ M docs/UI.md
  M src/core/worker.ts
  M src/shared/protocol.ts
+ M src/ui/api.ts
  M src/ui/app.ts
- M src/ui/popup.html
- M src/ui/popup.ts
- M tests/unit/bundle.test.ts
+ M src/vault/crypto.ts
+ M src/vault/repository.ts
+ M tests/e2e/w05-spike.mjs
  M tests/unit/protocol.test.ts
-?? artifacts/evidence/vitest-w07.txt
-?? artifacts/evidence/w07-chrome-154.json
-?? artifacts/evidence/w07-edge-154.json
-?? docs/CAPTURE.md
-?? src/content/capture-dom.ts
-?? src/core/candidates.ts
-?? src/core/capture.ts
-?? src/domain/capture-rules.ts
-?? tests/e2e/w07-probe.ts
-?? tests/e2e/w07-spike.mjs
-?? tests/unit/candidates.test.ts
-?? tests/unit/capture-rules.test.ts
-?? tests/unit/capture.test.ts
+?? artifacts/evidence/vitest-w08.txt
+?? artifacts/evidence/w08-chrome-154.json
+?? artifacts/evidence/w08-edge-154.json
+?? docs/BACKUP-RECOVERY.md
+?? src/core/transfer.ts
+?? src/ui/master.ts
+?? src/ui/transfer-ui.ts
+?? tests/e2e/w08-probe.ts
+?? tests/e2e/w08-spike.mjs
+?? tests/unit/transfer.test.ts
 ---HEAD---
-84a51b267fbf44a76c98a2fec054be6bbe3024fb
+b2748cd1d96371c11ebdf2db78a04da888ff527d
 ---node---
 v24.14.1
 11.11.0

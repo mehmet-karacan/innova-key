@@ -84,7 +84,7 @@ try {
   await page.getByRole('button', { name: 'Kasayı oluştur' }).click();
   await page.getByRole('button', { name: 'Kilitle' }).waitFor({ timeout: 30000 });
   check('kurulum_tamam_kasa_acik', true);
-  check('kurulum_bilgi_notu_yedek_dürüst', /yedek.*henüz yok/i.test(await text()));
+  check('kurulum_bilgi_notu_yedek_dürüst', /Yedek ve taşıma/.test(await text()) && /yalnızca bu cihazdadır/.test(await text()));
   check('kurulum_sonrasi_ana_parola_alanda_kalmaz', !(await page.content()).includes(MASTER));
 
   // ---------- Bos durum ----------

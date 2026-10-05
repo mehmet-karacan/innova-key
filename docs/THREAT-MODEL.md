@@ -39,7 +39,7 @@ Bu belge dışarıdan alınmış bir güvenlik sertifikası değildir.
 | T06 uzantı XSS | `innerHTML`/satır içi stil/olay yok (statik test); yalnız `textContent`; sıkı CSP; HTML içeren başlık/not/etiket düz metin görünür | `static.test.ts`, W05 gerçek (`window.__xss` tanımsız) | Çalışan JS'nin tüm uzantı bağlamını ele geçirmesi kapsam dışı |
 | T11 sızıntı | Parola liste/ayrıntı yanıtlarında yok; reveal/copy yalnız taze doğrulama sonrası; değer aria-live/bildirimde yok; teşhis redakte | `entries.test.ts`, W05 gerçek | OS pano geçmişi ve ekran görüntüsü kontrolümüz dışında |
 | T10 cihaz açık | Kilitte UI bellek/DOM temizliği; 30 sn sonra otomatik maskeleme; pencere gizlenince maske | W05 gerçek (A028 UI) | Etkin kötü amaçlı yazılım/keylogger |
-| T14 parola unutma | Kurulumda açık "kurtarma yok" onayı; yedek özelliğinin henüz olmadığı dürüstçe yazılır | W05 gerçek | Yedek/kurtarma W08'de |
+| T14 parola unutma | Kurulumda açık "kurtarma yok" onayı; şifreli dış yedek (dosya ana parolası ayrı), yedek doğrulama ve önceki anlık görüntüden kurtarma | W05+W08 gerçek | Ana parola ve yedek dosyası parolası birlikte kaybedilirse veri kurtarılamaz |
 
 ## W06 ile eklenen doldurma kontrolleri
 

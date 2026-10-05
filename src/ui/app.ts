@@ -7,6 +7,8 @@ import { api, FIELD_MESSAGES, msg, type PolicyInfo, type SettingsInfo, type Trus
 import { $, announce, clear, field, h, openDialog } from './dom';
 import { generatorPanel } from './generator-ui';
 import { KdfCancelled, KdfRunner, type KdfWorkerLike } from './kdf-runner';
+import { masterProblem, MASTER_MIN } from './master';
+import { backupCard, invalidView, recoveryView, setupRestoreLink, type TransferCtx } from './transfer-ui';
 import { onCoreLocked, unlockFlow } from './unlock';
 
 type View = 'loading' | 'setup' | 'unlock' | 'vault' | 'blocked' | 'recovery' | 'invalid' | 'bootfail';
@@ -33,7 +35,6 @@ const S = {
 
 const runner = new KdfRunner(() => new Worker(new URL('kdf.js', import.meta.url), { type: 'module' }) as unknown as KdfWorkerLike);
 const root = () => $('#view');
-const MASTER_MIN = 15;
 
 // ---------- kabuk ----------
 function logo(compact = false): HTMLElement {
@@ -115,11 +116,24 @@ function render(): void {
     case 'unlock': r.append(viewUnlock()); break;
     case 'vault': r.append(viewVaultShell()); break;
     case 'blocked': r.append(viewBlocked()); break;
-    case 'recovery': r.append(card('Kasa kurtarma gerekiyor', 'Güncel kasa dosyası doğrulanamadı, ancak önceki anlık görüntü sağlam görünüyor. Hiçbir şey silinmedi veya geri alınmadı. Kurtarma akışı sonraki sürümde eklenecek; o zamana kadar bu cihazdaki veriyi silmeyin.')); break;
-    case 'invalid': r.append(card('Kasa okunamıyor', 'Kasa verisi doğrulanamadı ve otomatik boş kasa oluşturulmadı. Hiçbir şey silinmedi. Şifreli yedeğiniz varsa onu kullanmanız gerekecek (yedekten geri yükleme sonraki sürümde eklenecek).')); break;
+    case 'recovery': r.append(recoveryView(transferCtx())); break;
+    case 'invalid': r.append(invalidView(transferCtx())); break;
     case 'bootfail': r.append(card('Kasa kapalı tutuluyor', msg('BOOTSTRAP_FAILED'))); break;
   }
   if (activeId) document.getElementById(activeId)?.focus(); // yeniden cizimde klavye odagi kaybolmaz
+}
+
+/** Kasa degisti (geri yukleme, rekey, kurtarma, sifirlama): oturum verisi temizlenir, arayuz durumu yeniden okunur. */
+async function afterVaultChanged(text: string): Promise<void> {
+  runner.cancel();
+  wipeSession();
+  await boot();
+  S.notice = { kind: 'info', text };
+  render();
+}
+
+function transferCtx(): TransferCtx {
+  return { runner, withFresh, afterVaultChanged, exportAllowed: S.policy?.policy.allowEncryptedExport !== false };
 }
 
 function card(title: string, text: string): HTMLElement {
@@ -160,15 +174,6 @@ function viewBlocked(): HTMLElement {
   if (b?.errors?.length) lines.push(`Yapılandırma hata kodları: ${b.errors.join(', ')}`);
   lines.push('Yöneticinizle iletişime geçin.');
   return h('section', { class: 'card stack' }, h('h1', {}, 'Politika nedeniyle kapalı'), ...lines.map((l) => h('p', {}, l)));
-}
-
-// ---------- ana parola kuralları ----------
-function masterProblem(master: string): string | null {
-  const n = master.normalize('NFC');
-  if (/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(n)) return 'Parolada geçersiz karakter var.';
-  if ([...n].length < MASTER_MIN) return `Ana parola en az ${MASTER_MIN} karakter olmalı (şu an ${[...n].length}).`;
-  if (new TextEncoder().encode(n).length > 1024) return 'Ana parola çok uzun (en fazla 1024 bayt).';
-  return null;
 }
 
 // ---------- kurulum ----------
@@ -212,7 +217,7 @@ function viewSetup(): HTMLElement {
       pw.value = pw2.value = '';
       S.epochId = done.epochId;
       S.view = 'vault';
-      S.notice = { kind: 'info', text: 'Kasa oluşturuldu. İlk kaydınızı "Yeni kayıt" ile ekleyebilirsiniz. Şifreli yedek (dışa aktarma) özelliği henüz yok; bu cihazın verisini kaybederseniz kasa da kaybolur.' };
+      S.notice = { kind: 'info', text: 'Kasa oluşturuldu. İlk kaydınızı "Yeni kayıt" ile ekleyebilirsiniz. Veriler yalnızca bu cihazdadır: Güvenlik ve ayarlar > Yedek ve taşıma bölümünden şifreli yedek almanız önerilir; cihazı veya profili kaybederseniz kasa da kaybolur.' };
       render();
       await enterVault();
     } catch (e2) {
@@ -228,7 +233,8 @@ function viewSetup(): HTMLElement {
       h('li', {}, 'Ana parolanızı kimse sıfırlayamaz ve kurtaramaz; unutursanız veriye erişemezsiniz.'),
       h('li', {}, 'Otomatik doldurma, her site ve hesap için ayrıca verdiğiniz onayla çalışır. Başlangıçta hiçbir site onaylı değildir.'),
       h('li', {}, 'Kurumunuz bazı seçenekleri politikayla kısıtlamış olabilir; bu durumda ilgili ayarın yanında nedeni yazar.')),
-    form);
+    form,
+    setupRestoreLink(transferCtx()));
 }
 
 // ---------- kilit açma ----------
@@ -762,6 +768,7 @@ async function fillSettings(wrap: HTMLElement): Promise<void> {
   }));
   trustBox.append(reset);
   blocks.push(trustBox);
+  blocks.push(backupCard(transferCtx()));
   wrap.replaceChildren(...blocks);
 }
 

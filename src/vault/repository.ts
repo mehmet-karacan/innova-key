@@ -25,6 +25,19 @@ interface DeviceRecord {
 }
 
 export type CommitStatus = 'COMMITTED' | 'ALREADY_APPLIED';
+
+/** Kasa degisimi ile AYNI transaction'da cihaz durumuna uygulanacak islem (yari uygulanmis hal olmaz). */
+export type DeviceStateOp =
+  | { kind: 'clear' }
+  | { kind: 'write'; expectedRevision: number | null; bytes: Uint8Array; stateRevision: number };
+
+export interface CommitExtras {
+  /** Eski current 'previous' yerine 'corrupt' slotuna tasinir; mevcut previous korunur (current bozukken kurtarma yolunu bozmamak icin). */
+  quarantineCurrent?: boolean;
+  /** Rekey: eski ana parolayla acilabilen onceki anlik goruntu kalmaz. */
+  dropPrevious?: boolean;
+  deviceState?: DeviceStateOp;
+}
 export type InspectState = 'EMPTY' | 'OK' | 'RECOVERY_AVAILABLE' | 'BOTH_INVALID';
 
 function mapError(e: unknown): VaultError {
@@ -108,6 +121,26 @@ export class VaultRepository {
     return out;
   }
 
+  /** Ham current kaydinin ust verisi (bozuk olsa da CAS icin revizyon). */
+  async currentMeta(): Promise<{ revision: number } | null> {
+    const r = await this.get('current');
+    return r ? { revision: r.revision } : null;
+  }
+
+  /**
+   * Yikici sifirlama: tum anlik goruntuler ve cihaz durumu tek transaction'da silinir; sema kaydi korunur.
+   * Cagiran iki asamali kullanici onayindan sorumludur.
+   */
+  async wipeAll(): Promise<void> {
+    await new Promise<void>((resolve, reject) => {
+      const tx = this.db.transaction(['snapshots', 'deviceState'], 'readwrite');
+      tx.objectStore('snapshots').clear();
+      tx.objectStore('deviceState').clear();
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(mapError(tx.error));
+    });
+  }
+
   /** Salt-okunur durum degerlendirmesi. Otomatik bos kasa yaratmaz, hicbir sey yazmaz. */
   async inspect(): Promise<{ state: InspectState }> {
     const cur = await this.get('current');
@@ -121,7 +154,7 @@ export class VaultRepository {
    * Compare-and-swap yazim. Tek readwrite transaction; sifreleme transaction disinda bitmis olmali.
    * expectedRevision null => ilk kasa (current yok). Uyusmazlik => CONFLICT (kor son-yazan-kazan yok).
    */
-  commit(p: { expectedRevision: number | null; newBytes: Uint8Array; opId: string; allowReplace?: boolean }): Promise<CommitStatus> {
+  commit(p: { expectedRevision: number | null; newBytes: Uint8Array; opId: string; allowReplace?: boolean } & CommitExtras): Promise<CommitStatus> {
     if (p.newBytes.length > LIMITS.fileBytes) return Promise.reject(new VaultError('TOO_LARGE'));
     let parsed: ReturnType<typeof parseEnvelope>;
     try {
@@ -133,8 +166,9 @@ export class VaultRepository {
     if (!monotonic && !p.allowReplace) return Promise.reject(new VaultError('INVALID_INPUT'));
 
     return new Promise<CommitStatus>((resolve, reject) => {
-      const tx = this.db.transaction(['snapshots'], 'readwrite');
+      const tx = this.db.transaction(['snapshots', 'deviceState'], 'readwrite');
       const store = tx.objectStore('snapshots');
+      const dev = tx.objectStore('deviceState');
       let outcome: CommitStatus | VaultError = 'COMMITTED';
       const fail = (e: unknown) => {
         outcome = mapError(e);
@@ -157,7 +191,31 @@ export class VaultRepository {
             if (cur && !p.allowReplace && (cur.vaultId !== parsed.header.vaultId || parsed.header.keyEpoch < cur.keyEpoch)) {
               return fail(new VaultError('CONFLICT'));
             }
-            if (cur) store.put({ ...cur, slot: 'previous' } satisfies SnapshotRecord);
+            const applyDevice = () => {
+              if (!p.deviceState) return;
+              if (p.deviceState.kind === 'clear') {
+                dev.delete('state');
+                return;
+              }
+              const op = p.deviceState;
+              const dr = dev.get('state');
+              dr.onsuccess = () => {
+                try {
+                  const d = dr.result as DeviceRecord | undefined;
+                  if ((d?.stateRevision ?? null) !== op.expectedRevision) return fail(new VaultError('CONFLICT'));
+                  dev.put({ key: 'state', bytes: op.bytes, stateRevision: op.stateRevision } satisfies DeviceRecord);
+                } catch (e) {
+                  fail(e);
+                }
+              };
+              dr.onerror = () => fail(dr.error);
+            };
+            if (p.dropPrevious) store.delete('previous');
+            if (cur) {
+              if (p.quarantineCurrent) store.put({ ...cur, slot: 'corrupt' } satisfies SnapshotRecord);
+              else if (!p.dropPrevious) store.put({ ...cur, slot: 'previous' } satisfies SnapshotRecord);
+            }
+            applyDevice();
             store.put({
               slot: 'current', bytes: p.newBytes, revision: parsed.revision, keyEpoch: parsed.header.keyEpoch,
               vaultId: parsed.header.vaultId, opId: p.opId,

@@ -38,6 +38,16 @@ export const MESSAGE_SPECS = {
   UI_CANDIDATE_LIST: { from: 'ui', maxBytes: 256 },
   UI_CANDIDATE_CONFIRM: { from: 'ui', maxBytes: 1024 },
   UI_CANDIDATE_DISMISS: { from: 'ui', maxBytes: 256 },
+  UI_EXPORT_BEGIN: { from: 'ui', maxBytes: 256 },
+  UI_EXPORT_COMPLETE: { from: 'ui', maxBytes: 512 },
+  UI_IMPORT_BEGIN: { from: 'ui', maxBytes: 12_000_000 },
+  UI_IMPORT_COMPLETE: { from: 'ui', maxBytes: 1024 },
+  UI_REKEY_BEGIN: { from: 'ui', maxBytes: 256 },
+  UI_REKEY_COMPLETE: { from: 'ui', maxBytes: 512 },
+  UI_RECOVER_BEGIN: { from: 'ui', maxBytes: 256 },
+  UI_RECOVER_COMPLETE: { from: 'ui', maxBytes: 512 },
+  UI_RESET_BEGIN: { from: 'ui', maxBytes: 256 },
+  UI_RESET_CONFIRM: { from: 'ui', maxBytes: 512 },
 } as const;
 
 export type MessageType = keyof typeof MESSAGE_SPECS;

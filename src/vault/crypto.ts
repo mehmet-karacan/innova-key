@@ -156,6 +156,33 @@ export async function rekeyVault(p: {
   return { bytes: serializeEnvelope({ headerBytes, wrappedKey, revision, payloadIv, ciphertext }), dek };
 }
 
+/**
+ * Core tarafi rekey: yeni ana parola core'a gelmez; UI worker'i yeni salt ile KEK uretir. Yeni salt + yeni DEK + yeni IV'ler,
+ * keyEpoch+1, payload'in tam yeniden sifrelenmesi (yalniz wrappedKey degistirilip eski DEK birakilmaz).
+ */
+export async function rekeyVaultWithKek(p: {
+  bytes: Uint8Array; dek: Uint8Array; kek: Uint8Array; salt: Uint8Array; rng?: Rng;
+}): Promise<{ bytes: Uint8Array; dek: Uint8Array; keyEpoch: number; vaultId: string }> {
+  const rng = p.rng ?? randomBytes;
+  if (p.kek.length !== KDF_PROFILE.outputBytes || p.salt.length !== SIZES.salt) throw new VaultError('INVALID_INPUT');
+  const { payload, parsed } = await openWithDek(p.bytes, p.dek);
+  if (parsed.revision >= UINT32_MAX || parsed.header.keyEpoch >= UINT32_MAX) throw new VaultError('LIMIT');
+  if (equalBytesLocal(p.salt, parsed.salt)) throw new VaultError('INVALID_INPUT'); // salt yeniden kullanilamaz
+  const payloadBytes = encodePayload(payload);
+  const dek = rng(SIZES.dek);
+  const wrapIv = rng(SIZES.iv);
+  const payloadIv = rng(SIZES.iv);
+  const keyEpoch = parsed.header.keyEpoch + 1;
+  const header = buildHeader({ vaultId: parsed.header.vaultId, keyEpoch, salt: p.salt, wrapIv });
+  const headerBytes = serializeHeader(header);
+  const wrappedKey = await seal(p.kek, wrapIv, dek, aadWrap(headerBytes));
+  const revision = parsed.revision + 1;
+  const ciphertext = await seal(dek, payloadIv, payloadBytes, aadData(headerBytes, wrappedKey, revision));
+  return { bytes: serializeEnvelope({ headerBytes, wrappedKey, revision, payloadIv, ciphertext }), dek, keyEpoch, vaultId: parsed.header.vaultId };
+}
+
+const equalBytesLocal = (a: Uint8Array, b: Uint8Array): boolean => a.length === b.length && a.every((x, i) => x === b[i]);
+
 /** Sabit baglamli genel AEAD (device state / aday icin). */
 export const aeadSeal = seal;
 export const aeadOpen = open;

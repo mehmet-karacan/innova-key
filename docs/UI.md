@@ -6,7 +6,7 @@ Bağlayıcı kaynak: `AKTIF_GOREV.md` §11 ve §14. Dil Türkçedir. Kod: `src/u
 
 | Ekran | Durum |
 |---|---|
-| Kurulum | Yerellik/kurtarma sınırı, ana parola + tekrar, NFC açıklaması, "unutursam kurtarma yok" onayı, yedek durumu dürüstçe (yedek henüz yok) |
+| Kurulum | Yerellik/kurtarma sınırı, ana parola + tekrar, NFC açıklaması, "unutursam kurtarma yok" onayı, "Yedek dosyasından geri yükle" bağlantısı (başka profilden taşıma) |
 | Kilit açma | Paketli tam sekme; maskeli ana parola, Caps Lock uyarısı, yapıştırma serbest, iptal, belirsiz hata ("Ana parola yanlış veya dosya bozuk") |
 | Popup | Gerçek hedef origin, IDN Unicode+ASCII, izin ve güven durumu, neden doldurulmadı (W04) |
 | Kasa | Arama, etiket süzgeci, CRUD, maskeli ayrıntı, boş/yükleniyor/hata durumları, silme onayı |
@@ -14,7 +14,7 @@ Bağlayıcı kaynak: `AKTIF_GOREV.md` §11 ve §14. Dil Türkçedir. Kod: `src/u
 | Güvenlik ve ayarlar | Politika görünürlüğü, otomatik doldurma, kilit süreleri (yalnız kısaltma), güvenilen siteler, güvenleri sıfırlama |
 | Hakkında/teşhis | Tam kurum adı, sürüm, gizlilik, lisanslar, redakte teşhis; sertifika iddiası yok |
 
-Henüz yok (sonraki iş paketleri): yedek/dışa aktarma/içe aktarma, ana parola değişimi (rekey), kasa sıfırlama, kurtarma akışı (W08); kaydetme/güncelleme önerisi (W07); sayfada doldurma (W06).
+W08: Güvenlik ve ayarlar > Yedek ve taşıma (şifreli yedek al, yedeği doğrula, yedekten geri yükle, ana parolayı değiştir, kasayı sıfırla), kurtarma ve "kasa okunamıyor" ekranları. Ayrıntı: docs/BACKUP-RECOVERY.md.
 Bu ekranlar boş yer tutucu olarak eklenmedi; ilgili durumlar kullanıcıya açıkça söylenir.
 
 ## Güvenlik kararları

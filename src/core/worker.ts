@@ -19,6 +19,7 @@ import { chromeFillPlatform } from './fill-chrome';
 import { CaptureCoordinator, type Analysis } from './capture';
 import { CandidateStore, CANDIDATE_TTL_MS } from './candidates';
 import { planCapture } from '../domain/capture-rules';
+import { TransferService } from './transfer';
 
 // Her kilit olayinda artar: uzun suren isler (sifreleme) commit oncesi kilit olup olmadigini bununla anlar
 let lockGen = 0;
@@ -31,6 +32,7 @@ const sessions = new SessionManager(chromePlatform, {
     lockGen++;
     fillCoordinator.cancelAll(); // kilit: bekleyen tum doldurma islemleri gecersiz (A052)
     void captureCoordinator.clearAll(); // kilit: tum kaydetme adaylari silinir (A106)
+    transferRef?.clear(); // kilit: bekleyen export/import/rekey/sifirlama akislari gecersiz (A122)
     // Acik UI'lari kilit ekranina cekmek icin yayin; alici yoksa hata normaldir. Sir tasimaz.
     await chrome.runtime
       .sendMessage({ protocolVersion: PROTOCOL_VERSION, requestId: newRequestId(), type: 'CORE_LOCKED', payload: { reason } })
@@ -57,6 +59,15 @@ async function withOpenSession<T>(fn: (s: import('./session').OpenSession) => Pr
     release(g.session);
   }
 }
+
+// ---- Tasima / yedek / rekey / kurtarma / sifirlama (W08) ----
+let transferRef: TransferService | null = null;
+let transferPromise: Promise<TransferService> | null = null;
+const getTransfer = (): Promise<TransferService> =>
+  (transferPromise ??= getRepo().then((repo) => {
+    transferRef = new TransferService({ repo, now: () => Date.now(), exportAllowed: async () => (await readPolicy()).policy.allowEncryptedExport });
+    return transferRef;
+  }));
 
 const deny = (code: import('./fill').DenyCode): SiteDecision => ({ kind: 'DENY', code });
 
@@ -454,6 +465,106 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
           return { ok: true };
         }),
       );
+    }
+    case 'UI_EXPORT_BEGIN':
+      return respond(withSession(true, async (s) => (await getTransfer()).exportBegin(s)));
+    case 'UI_EXPORT_COMPLETE': {
+      const id = str(payload['exportId'], 64);
+      const kek = str(payload['kek']);
+      if (!id || !kek) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond(withSession(true, async (s) => {
+        const guard = lockedCheck();
+        const d = await deps();
+        return (await getTransfer()).exportComplete(s, id, kek, async () => (await d.svc.read(s, guard)).payload, guard);
+      }));
+    }
+    case 'UI_IMPORT_BEGIN': {
+      const file = typeof payload['file'] === 'string' ? (payload['file'] as string) : '';
+      const intent = payload['intent'];
+      if (!file || (intent !== 'verify' && intent !== 'replace')) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond((async () => {
+        await ready;
+        if (secretOpsBlocked(await readPolicy())) return { ok: false, code: 'POLICY_BLOCKED' };
+        const t = await getTransfer();
+        // Saglam bir kasanin yerine gecilecekse acik oturum + taze dogrulama; bos/bozuk durumda oturum olamaz
+        if (intent === 'replace' && (await (await getRepo()).inspect()).state === 'OK') {
+          return withSession(true, (s) => t.importBegin(file, intent, s));
+        }
+        return t.importBegin(file, intent, null);
+      })());
+    }
+    case 'UI_IMPORT_COMPLETE': {
+      const importId = str(payload['importId'], 64);
+      const kekFile = str(payload['kekFile']);
+      const kekNew = payload['kekNew'] === undefined ? undefined : str(payload['kekNew']);
+      const confirm = payload['confirmReplace'];
+      if (!importId || !kekFile || (payload['kekNew'] !== undefined && !kekNew) || (confirm !== undefined && typeof confirm !== 'boolean')) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond((async () => {
+        await ready;
+        if (secretOpsBlocked(await readPolicy())) return { ok: false, code: 'POLICY_BLOCKED' };
+        const t = await getTransfer();
+        const run = (s: import('./session').OpenSession | null) =>
+          t.importComplete({ importId, kekFile, ...(kekNew ? { kekNew } : {}), ...(confirm === true ? { confirmReplace: true } : {}) }, s, crypto.randomUUID());
+        const r = (t.importNeedsSession(importId) ? await withSession(true, run) : await run(null)) as { ok: boolean };
+        // Kasa degisti (replace basarili): eski oturum ve anahtarlar iptal; yeni ana parolayla yeniden acilir
+        if (r.ok && kekNew !== undefined) await sessions.lock('REKEY');
+        return r;
+      })());
+    }
+    case 'UI_REKEY_BEGIN':
+      return respond(withSession(true, async (s) => (await getTransfer()).rekeyBegin(s)));
+    case 'UI_REKEY_COMPLETE': {
+      const id = str(payload['rekeyId'], 64);
+      const kek = str(payload['kek']);
+      if (!id || !kek) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond((async () => {
+        const r = (await withSession(true, async (s) => (await getTransfer()).rekeyComplete(s, id, kek, crypto.randomUUID()))) as { ok: boolean };
+        if (r.ok) await sessions.lock('REKEY'); // eski anahtarla acik oturum kalmaz; yeni ana parolayla tekrar kilit acilir
+        return r;
+      })());
+    }
+    case 'UI_RECOVER_BEGIN':
+      return respond(ready.then(async () => (secretOpsBlocked(await readPolicy()) ? { ok: false, code: 'POLICY_BLOCKED' } : (await getTransfer()).recoverBegin())));
+    case 'UI_RECOVER_COMPLETE': {
+      const id = str(payload['recoverId'], 64);
+      const kek = str(payload['kek']);
+      if (!id || !kek) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond(ready.then(async () => (secretOpsBlocked(await readPolicy()) ? { ok: false, code: 'POLICY_BLOCKED' } : (await getTransfer()).recoverComplete(id, kek))));
+    }
+    case 'UI_RESET_BEGIN':
+      return respond(ready.then(async () => (secretOpsBlocked(await readPolicy()) ? { ok: false, code: 'POLICY_BLOCKED' } : (await getTransfer()).resetBegin())));
+    case 'UI_RESET_CONFIRM': {
+      const id = str(payload['resetId'], 64);
+      const phrase = typeof payload['phrase'] === 'string' ? (payload['phrase'] as string).slice(0, 32) : '';
+      if (!id) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond((async () => {
+        await ready;
+        if (secretOpsBlocked(await readPolicy())) return { ok: false, code: 'POLICY_BLOCKED' };
+        const r = (await (await getTransfer()).resetConfirm(id, phrase)) as { ok: boolean };
+        if (r.ok) {
+          await sessions.lock('MANUAL');
+          await candidateStore.clear().catch(() => undefined);
+        }
+        return r;
+      })());
     }
     case 'UI_RESET_TRUST':
       // Acik kullanici islemi; taze dogrulama ister

@@ -44,6 +44,16 @@ export const api = {
   removeTrust: (origin: string, entryId: string) => call('UI_TRUST_REMOVE', { origin, entryId }),
   resetTrust: () => call('UI_RESET_TRUST'),
   setupBegin: () => call<{ attemptId: string; salt: string }>('UI_SETUP_BEGIN'),
+  exportBegin: () => call<{ exportId: string; salt: string }>('UI_EXPORT_BEGIN'),
+  exportComplete: (exportId: string, kek: string) => call<{ bytes: string; entries: number }>('UI_EXPORT_COMPLETE', { exportId, kek }),
+  importBegin: (file: string, intent: 'verify' | 'replace') => call<{ importId: string; fileSalt: string; newSalt?: string; replacesExisting: boolean }>('UI_IMPORT_BEGIN', { file, intent }),
+  importComplete: (p: { importId: string; kekFile: string; kekNew?: string; confirmReplace?: boolean }) => call<{ entries: number; replaced: boolean }>('UI_IMPORT_COMPLETE', p),
+  rekeyBegin: () => call<{ rekeyId: string; salt: string }>('UI_REKEY_BEGIN'),
+  rekeyComplete: (rekeyId: string, kek: string) => call<{ keyEpoch: number }>('UI_REKEY_COMPLETE', { rekeyId, kek }),
+  recoverBegin: () => call<{ recoverId: string; salt: string }>('UI_RECOVER_BEGIN'),
+  recoverComplete: (recoverId: string, kek: string) => call('UI_RECOVER_COMPLETE', { recoverId, kek }),
+  resetBegin: () => call<{ resetId: string; phrase: string; ttlSeconds: number }>('UI_RESET_BEGIN'),
+  resetConfirm: (resetId: string, phrase: string) => call('UI_RESET_CONFIRM', { resetId, phrase }),
   setupComplete: (attemptId: string, kek: string) => call<{ epochId: string }>('UI_SETUP_COMPLETE', { attemptId, kek }),
 };
 
@@ -65,6 +75,13 @@ export const MESSAGES: Record<string, string> = {
   NO_VAULT: 'Henüz kasa oluşturulmamış.',
   BOOTSTRAP_FAILED: 'Tarayıcı güvenlik ayarı uygulanamadı; kasa kapalı tutuluyor.',
   INVALID_MESSAGE: 'İstek doğrulanamadı.',
+  STALE: 'İşlemin süresi doldu veya oturum değişti. Baştan başlayın; hiçbir şey değiştirilmedi.',
+  CONFIRM_REQUIRED: 'Devam etmek için gerekli onay verilmedi.',
+  UNSUPPORTED_FORMAT: 'Bu dosya biçimi veya sürümü desteklenmiyor. Hiçbir şey değiştirilmedi.',
+  WRITE_FAILED: 'Kasaya yazılamadı; mevcut kasa değiştirilmedi.',
+  NOT_AVAILABLE: 'Bu işlem şu anda uygun değil.',
+  KDF_FAILED: 'Anahtar türetilemedi; hiçbir şey değiştirilmedi. Tarayıcıyı yeniden başlatıp tekrar deneyin.',
+  INVALID_INPUT: 'Girilen değer geçersiz.',
   INTERNAL: 'Beklenmeyen bir hata oluştu. Hiçbir şey değiştirilmedi.',
 };
 export const msg = (code: string | undefined): string => MESSAGES[code ?? 'INTERNAL'] ?? MESSAGES['INTERNAL']!;
