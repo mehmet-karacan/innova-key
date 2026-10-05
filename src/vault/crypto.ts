@@ -66,15 +66,29 @@ export async function createVault(p: {
 }): Promise<{ bytes: Uint8Array; dek: Uint8Array }> {
   const rng = p.rng ?? randomBytes;
   const master = normalizeMaster(p.master, 'create');
-  const payloadBytes = encodePayload(p.payload);
+  encodePayload(p.payload); // KDF'den once dogrula
   const salt = rng(SIZES.salt);
+  const kek = await deriveKek(p.kdf, master, salt);
+  // Sira (referans vektor uyumu): salt, dek, wrapIv, payloadIv
+  return createVaultWithKek({ kek, salt, payload: p.payload, rng, ...(p.vaultId ? { vaultId: p.vaultId } : {}) });
+}
+
+/**
+ * Core tarafi: ana parola core'a gelmez. UI worker'i yeni salt ile KEK uretir; core DEK'i uretir ve sarar.
+ * salt, KEK'i turetmek icin kullanilan salt ile ayni olmali (cagiran sorumlu; header'a yazilir).
+ */
+export async function createVaultWithKek(p: {
+  kek: Uint8Array; salt: Uint8Array; payload: unknown; rng?: Rng; vaultId?: string;
+}): Promise<{ bytes: Uint8Array; dek: Uint8Array }> {
+  const rng = p.rng ?? randomBytes;
+  if (p.kek.length !== KDF_PROFILE.outputBytes || p.salt.length !== SIZES.salt) throw new VaultError('INVALID_INPUT');
+  const payloadBytes = encodePayload(p.payload);
   const dek = rng(SIZES.dek);
   const wrapIv = rng(SIZES.iv);
   const payloadIv = rng(SIZES.iv);
-  const header = buildHeader({ vaultId: p.vaultId ?? crypto.randomUUID(), keyEpoch: 1, salt, wrapIv });
+  const header = buildHeader({ vaultId: p.vaultId ?? crypto.randomUUID(), keyEpoch: 1, salt: p.salt, wrapIv });
   const headerBytes = serializeHeader(header);
-  const kek = await deriveKek(p.kdf, master, salt);
-  const wrappedKey = await seal(kek, wrapIv, dek, aadWrap(headerBytes));
+  const wrappedKey = await seal(p.kek, wrapIv, dek, aadWrap(headerBytes));
   const revision = 1;
   const ciphertext = await seal(dek, payloadIv, payloadBytes, aadData(headerBytes, wrappedKey, revision));
   return { bytes: serializeEnvelope({ headerBytes, wrappedKey, revision, payloadIv, ciphertext }), dek };

@@ -17,6 +17,20 @@ export const MESSAGE_SPECS = {
   UI_TRUST_ORIGIN: { from: 'ui', maxBytes: 512 },
   UI_SET_DEFAULT: { from: 'ui', maxBytes: 512 },
   UI_RESET_TRUST: { from: 'ui', maxBytes: 256 },
+  UI_VAULT_STATE: { from: 'ui', maxBytes: 256 },
+  UI_SETUP_BEGIN: { from: 'ui', maxBytes: 256 },
+  UI_SETUP_COMPLETE: { from: 'ui', maxBytes: 512 },
+  UI_ENTRY_LIST: { from: 'ui', maxBytes: 256 },
+  UI_ENTRY_GET: { from: 'ui', maxBytes: 512 },
+  UI_ENTRY_SAVE: { from: 'ui', maxBytes: 131072 },
+  UI_ENTRY_DELETE: { from: 'ui', maxBytes: 512 },
+  UI_ENTRY_REVEAL: { from: 'ui', maxBytes: 512 },
+  UI_ENTRY_COPY: { from: 'ui', maxBytes: 512 },
+  UI_SETTINGS_GET: { from: 'ui', maxBytes: 256 },
+  UI_SETTINGS_SET: { from: 'ui', maxBytes: 512 },
+  UI_TRUST_LIST: { from: 'ui', maxBytes: 256 },
+  UI_TRUST_REMOVE: { from: 'ui', maxBytes: 1024 },
+  UI_POLICY_INFO: { from: 'ui', maxBytes: 256 },
 } as const;
 
 export type MessageType = keyof typeof MESSAGE_SPECS;

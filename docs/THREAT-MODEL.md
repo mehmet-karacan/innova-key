@@ -32,6 +32,15 @@ Bu belge dışarıdan alınmış bir güvenlik sertifikası değildir.
 | T03/T05 izin sınırı | Her CS mesajı güncel host iznine karşı; izin kalkınca dinamik kayıt kalkar (idempotent), eski betik mesajı `PERMISSION_DENIED`; izin kalkınca cihaz güveni silinir | `site.test.ts`, W04 gerçek | Zaten doldurulmuş değer geri alınamaz |
 | T11 sızıntı | Cihaz güveni şifreli (origin ve entryId kalıcı plaintext değil); `UI_SITE_STATUS` parola/not dönmez | W04 gerçek IDB dökümü | RAM'deki çözülmüş veri |
 
+## W05 ile eklenen arayüz kontrolleri
+
+| Tehdit | Uygulanan kontrol | Kanıt | Kalan sınır |
+|---|---|---|---|
+| T06 uzantı XSS | `innerHTML`/satır içi stil/olay yok (statik test); yalnız `textContent`; sıkı CSP; HTML içeren başlık/not/etiket düz metin görünür | `static.test.ts`, W05 gerçek (`window.__xss` tanımsız) | Çalışan JS'nin tüm uzantı bağlamını ele geçirmesi kapsam dışı |
+| T11 sızıntı | Parola liste/ayrıntı yanıtlarında yok; reveal/copy yalnız taze doğrulama sonrası; değer aria-live/bildirimde yok; teşhis redakte | `entries.test.ts`, W05 gerçek | OS pano geçmişi ve ekran görüntüsü kontrolümüz dışında |
+| T10 cihaz açık | Kilitte UI bellek/DOM temizliği; 30 sn sonra otomatik maskeleme; pencere gizlenince maske | W05 gerçek (A028 UI) | Etkin kötü amaçlı yazılım/keylogger |
+| T14 parola unutma | Kurulumda açık "kurtarma yok" onayı; yedek özelliğinin henüz olmadığı dürüstçe yazılır | W05 gerçek | Yedek/kurtarma W08'de |
+
 ## RAM sınırı
 
 Çözülmüş DEK ve payload işlem süresince bellekte tutulur. JavaScript'te fiziksel zeroization garanti edilmez;

@@ -48,3 +48,19 @@ export async function loadLimits(): Promise<Limits> {
   }
   return resolveLimits(user, policyLimits(await readPolicy())); // kullanici ve kurum yalniz kisaltir
 }
+
+/** Kullanici oturum suresi tercihleri (hassas degil). Yalniz kisaltma kabul edilir: degerler dogrulanir. */
+export async function saveUserLimits(p: Partial<Limits>): Promise<void> {
+  const cur = ((await chrome.storage.local.get(PREFS_KEY))[PREFS_KEY] ?? {}) as Partial<Limits>;
+  await chrome.storage.local.set({ [PREFS_KEY]: { ...cur, ...p } });
+}
+
+export async function loadUserLimits(): Promise<Partial<Limits>> {
+  const raw = (await chrome.storage.local.get(PREFS_KEY))[PREFS_KEY] as Partial<Limits> | undefined;
+  const out: Partial<Limits> = {};
+  if (raw && typeof raw === 'object') {
+    if (typeof raw.idleSeconds === 'number') out.idleSeconds = raw.idleSeconds;
+    if (typeof raw.absoluteSeconds === 'number') out.absoluteSeconds = raw.absoluteSeconds;
+  }
+  return out;
+}

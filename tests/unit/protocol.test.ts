@@ -32,4 +32,22 @@ describe('protokol dogrulayici', () => {
       expect(validateMessage({ ...ok, type: t }, 'ui').ok).toBe(false);
     }
   });
+
+  it('mesaj sinifi: CS_* yalniz content, UI_* yalniz ui; content hicbir UI_* turunu gonderemez', async () => {
+    const { MESSAGE_SPECS } = await import('../../src/shared/protocol');
+    for (const [t, spec] of Object.entries(MESSAGE_SPECS)) {
+      if (t.startsWith('CS_')) expect(spec.from, t).toBe('content');
+      else expect(spec.from, t).toBe('ui');
+      const msg = { protocolVersion: PROTOCOL_VERSION, requestId: 'abcdef12-3456', type: t };
+      if (t.startsWith('UI_')) expect(validateMessage(msg, 'content'), t).toEqual({ ok: false, code: 'SENDER_NOT_ALLOWED' });
+    }
+  });
+
+  it('buyuk yukler yalniz kayit kaydetme mesajinda serbest; digerleri 1 KiB alti', async () => {
+    const { MESSAGE_SPECS } = await import('../../src/shared/protocol');
+    for (const [t, spec] of Object.entries(MESSAGE_SPECS)) {
+      if (t === 'UI_ENTRY_SAVE') expect(spec.maxBytes).toBeGreaterThan(100_000);
+      else expect(spec.maxBytes, t).toBeLessThanOrEqual(1024);
+    }
+  });
 });

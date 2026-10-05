@@ -30,7 +30,9 @@ describe.skipIf(!built)('bundle ayrimi (A007, kismi)', () => {
       const t = read(f);
       // 'localhost' kelimesi URL dogrulayicinin reddetme kontrolunde gecer; gercek bir yerel adres/uc nokta aranir
       expect(t, f).not.toMatch(/fixture\.innova|hot-update|sourceMappingURL|(?:https?|wss?):\/\/(?:localhost|127\.0\.0\.1|\[::1\])/);
-      if (f.endsWith('.js')) expect(t, f).not.toMatch(/https?:\/\/(?!www\.w3\.org)[a-z0-9.-]+\.[a-z]{2,}/i);
+      // Uzak adres yok. Tek istisna: form yer tutucusu ve kurumsal desen sabitleri (ornek.com.tr = alan adi orneg, innova.com.tr = kurumsal kok);
+      // bunlar hicbir ag cagrisinda kullanilmaz (CSP connect-src 'none').
+      if (f.endsWith('.js')) expect(t, f).not.toMatch(/https?:\/\/(?!www\.w3\.org|[a-z0-9.-]*\.?ornek\.com\.tr|\*\.innova\.com\.tr)[a-z0-9.-]+\.[a-z]{2,}/i);
     }
   });
 });

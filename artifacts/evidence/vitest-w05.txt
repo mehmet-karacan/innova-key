@@ -1,0 +1,16 @@
+
+ RUN  v5.0.3 C:/innova/projeler/innova-key
+
+
+ Test Files  17 passed (17)
+      Tests  296 passed (296)
+   Start at  19:44:45
+   Duration  3.98s (tests 44%, transform 29%, import 26%, worker 2%)
+
+  Transform  transforming modules took 4.71s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+close timed out after 10000ms
+Tests closed successfully but something prevents 2 Vite servers from exiting
+You can try to identify the cause by enabling "hanging-process" reporter. See https://vitest.dev/guide/reporters.html#hanging-process-reporter

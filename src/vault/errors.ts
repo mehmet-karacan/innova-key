@@ -10,6 +10,7 @@ export type VaultErrorCode =
   | 'INVALID_INPUT'
   | 'LOCKED'
   | 'NO_VAULT'
+  | 'NOT_FOUND'
   | 'KDF_FAILED';
 
 /** Mesaj yalniz sabit kod; parola, kayit veya anahtar icermez. */

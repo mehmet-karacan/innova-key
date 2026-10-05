@@ -1,5 +1,7 @@
 import { b64decStrict, b64enc, equalBytes } from '../vault/bytes';
-import { openVaultWithKek } from '../vault/crypto';
+import { createVaultWithKek, openVaultWithKek } from '../vault/crypto';
+import { emptyPayload } from '../vault/schema';
+import { randomBytes } from '../vault/bytes';
 import { VaultError } from '../vault/errors';
 import { parseEnvelope } from '../vault/format';
 import type { VaultRepository } from '../vault/repository';
@@ -18,6 +20,8 @@ export type CompleteResult =
  * denemeyle gelir. Basarisiz/eski/iptal edilmis denemeler oturumu acamaz (A050/A051).
  */
 export class UnlockService {
+  private static pendingSetup: { attemptId: string; salt: Uint8Array; vaultId: string } | null = null;
+
   constructor(
     private readonly repo: VaultRepository,
     private readonly sessions: SessionManager,
@@ -63,6 +67,42 @@ export class UnlockService {
       return 'epochId' in r ? { ok: true, epochId: r.epochId } : { ok: false, code: r.code };
     } catch (e) {
       if (e instanceof VaultError && e.code === 'AUTH_FAILED') return { ok: false, code: 'AUTH_FAILED' }; // yazim yok, reset yok
+      return { ok: false, code: 'INVALID_VAULT' };
+    } finally {
+      kek?.fill(0);
+    }
+  }
+
+  /** Ilk kurulum: yalniz depo tamamen bossa. Salt ve vaultId core'da uretilir; ana parola core'a hic gelmez. */
+  async beginSetup(uiId: string): Promise<{ ok: true; attemptId: string; salt: string } | { ok: false; code: string }> {
+    if ((await this.repo.inspect()).state !== 'EMPTY') return { ok: false, code: 'CONFLICT' };
+    const salt = randomBytes(16);
+    const vaultId = crypto.randomUUID();
+    const r = this.sessions.beginUnlock(uiId, 'unlock', { vaultId, keyEpoch: 1 });
+    if ('code' in r) return { ok: false, code: r.code };
+    UnlockService.pendingSetup = { attemptId: r.attemptId, salt, vaultId };
+    return { ok: true, attemptId: r.attemptId, salt: b64enc(salt) };
+  }
+
+  async completeSetup(attemptId: string, kekB64: string): Promise<CompleteResult> {
+    const meta = this.sessions.attemptMeta(attemptId);
+    const pending = UnlockService.pendingSetup;
+    if (!meta || !pending || pending.attemptId !== attemptId) return { ok: false, code: 'STALE_ATTEMPT' };
+    UnlockService.pendingSetup = null;
+    let kek: Uint8Array | null = null;
+    try {
+      kek = b64decStrict(kekB64);
+      const { bytes, dek } = await createVaultWithKek({ kek, salt: pending.salt, payload: emptyPayload(), vaultId: pending.vaultId });
+      try {
+        await this.repo.commit({ expectedRevision: null, newBytes: bytes, opId: crypto.randomUUID() });
+      } catch (e) {
+        dek.fill(0);
+        return { ok: false, code: e instanceof VaultError && e.code === 'CONFLICT' ? 'CONFLICT' : 'INVALID_VAULT' };
+      }
+      const r = await this.sessions.completeUnlock(attemptId, { dek, vaultId: pending.vaultId, keyEpoch: 1 });
+      dek.fill(0);
+      return 'epochId' in r ? { ok: true, epochId: r.epochId } : { ok: false, code: r.code };
+    } catch {
       return { ok: false, code: 'INVALID_VAULT' };
     } finally {
       kek?.fill(0);

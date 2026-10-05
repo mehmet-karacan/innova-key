@@ -27,6 +27,11 @@ describe('manifest sozlesmesi (AKTIF_GOREV §5.1-§5.2)', () => {
     }
   });
 
+  it('opsiyonel izinler: yalniz clipboardWrite (clipboardRead yok); host opsiyoneli topluca istenmez', () => {
+    expect(manifest.optional_permissions).toEqual(['clipboardWrite']);
+    expect(manifest.optional_permissions).not.toContain('clipboardRead');
+  });
+
   it('host izinleri: yalniz innova.com.tr; genis kume yalniz opsiyonel', () => {
     expect(manifest.host_permissions).toEqual(['https://*.innova.com.tr/*']);
     expect(manifest.optional_host_permissions).toEqual(['https://*/*']);

@@ -2,6 +2,7 @@
 // Sure beklemeli senaryolar icerir (~2-3 dk). Gercek siteye istek yok; HTTPS fixture playwright route ile yerel.
 import { chromium } from '@playwright/test';
 import { build } from 'esbuild';
+import { stubOsIdle } from './idle-stub.mjs';
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -11,6 +12,7 @@ const MASTER = 'Sentetik W03 Tarayici Ana Parola 2026';
 const profile = mkdtempSync(join(tmpdir(), 'innova-w03-'));
 const ext = join(profile, 'ext');
 cpSync(resolve('dist/extension'), ext, { recursive: true });
+await stubOsIdle(ext); // bkz. idle-stub.mjs (gercek OS idle bu testte denenmez)
 await build({ entryPoints: { probe3: 'tests/e2e/w03-probe.ts' }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120', platform: 'browser', logLevel: 'silent' });
 writeFileSync(join(ext, 'probe3.html'), '<!doctype html><meta charset="utf-8"><title>probe3</title><script type="module" src="probe3.js"></script>');
 
@@ -27,6 +29,9 @@ async function launch() {
   });
   cdp = await ctx.browser().newBrowserCDPSession();
   ({ id } = await cdp.send('Extensions.loadUnpacked', { path: ext }));
+  // Kurulum olaylari (onInstalled -> STARTUP kilidi) tamamlansin; gercek kullanimda bu kurulum aninda olur
+  if (!ctx.serviceWorkers().some((w) => w.url().includes(id))) await ctx.waitForEvent('serviceworker', { timeout: 15000 }).catch(() => undefined);
+  await sleep(1500);
   await ctx.route('https://fixture.innova.com.tr/**', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>f</title><p>fixture</p>' }));
 }
 async function sw() {

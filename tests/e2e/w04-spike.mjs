@@ -2,6 +2,7 @@
 // Gercek siteye istek yok: HTTPS sayfalari playwright route ile yerel olarak sunulur.
 import { chromium } from '@playwright/test';
 import { build } from 'esbuild';
+import { stubOsIdle } from './idle-stub.mjs';
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -11,6 +12,7 @@ const MASTER = 'Sentetik W04 Tarayici Ana Parola 2026';
 const profile = mkdtempSync(join(tmpdir(), 'innova-w04-'));
 const ext = join(profile, 'ext');
 cpSync(resolve('dist/extension'), ext, { recursive: true });
+await stubOsIdle(ext); // bkz. idle-stub.mjs (gercek OS idle bu testte denenmez)
 await build({ entryPoints: { probe4: 'tests/e2e/w04-probe.ts' }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120', platform: 'browser', logLevel: 'silent' });
 writeFileSync(join(ext, 'probe4.html'), '<!doctype html><meta charset="utf-8"><title>probe4</title><script type="module" src="probe4.js"></script>');
 
@@ -27,6 +29,9 @@ try {
   cdp = await ctx.browser().newBrowserCDPSession();
   ({ id } = await cdp.send('Extensions.loadUnpacked', { path: ext }));
   R.info.browserVersion = ctx.browser().version();
+  // Kurulum olaylari (onInstalled -> STARTUP kilidi) tamamlansin; gercek kullanimda bu kurulum aninda olur
+  if (!ctx.serviceWorkers().some((w) => w.url().includes(id))) await ctx.waitForEvent('serviceworker', { timeout: 15000 }).catch(() => undefined);
+  await new Promise((r) => setTimeout(r, 1500));
   const pages = {
     'https://jenkins.innova.com.tr/': 'jenkins', 'https://jira.innova.com.tr/': 'jira', 'https://dis-ornek.example.com/': 'dis',
     'http://jenkins.innova.com.tr/': 'http', 'https://jenkins.innova.com.tr:8443/': 'port',

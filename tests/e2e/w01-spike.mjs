@@ -1,6 +1,7 @@
 // W01 gercek tarayici spike: yuklu Chrome'a CDP Extensions.loadUnpacked ile paketli uzantiyi yukler.
 // Calistirma: node tests/e2e/w01-spike.mjs  (once npm run build)
 import { chromium } from '@playwright/test';
+import { build } from 'esbuild';
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -10,6 +11,8 @@ const profile = mkdtempSync(join(tmpdir(), 'innova-w01-'));
 // Paket kopyalanir; yalniz probe.html/probe.js eklenir (manifest ve diger dosyalar degismez).
 const ext = join(profile, 'ext');
 cpSync(resolve('dist/extension'), ext, { recursive: true });
+await build({ entryPoints: { probe1: 'tests/e2e/w01-probe.ts' }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120', platform: 'browser', logLevel: 'silent' });
+writeFileSync(join(ext, 'probe1.html'), '<!doctype html><meta charset="utf-8"><title>probe1</title><script type="module" src="probe1.js"></script>');
 writeFileSync(join(ext, 'probe.html'), '<!doctype html><meta charset="utf-8"><title>probe</title><script type="module" src="probe.js"></script>');
 writeFileSync(join(ext, 'probe.js'), `
 const o = {};
@@ -36,7 +39,8 @@ try {
 
   // UI sayfasi: ping, session probe, KDF (strict CSP altinda WASM)
   const page = await ctx.newPage();
-  await page.goto(`chrome-extension://${id}/vault.html`);
+  await page.goto(`chrome-extension://${id}/probe1.html`);
+  await page.waitForFunction(() => document.body.dataset.ready === '1');
   results.ping = await page.evaluate(() => globalThis.__w01.ping());
   results.sessionProbe = await page.evaluate(() => globalThis.__w01.sessionProbe());
   results.kdfHex = await page.evaluate(async () => {

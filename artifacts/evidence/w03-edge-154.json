@@ -46,7 +46,7 @@
   "info": {
     "browserVersion": "154.0.4258.53",
     "vaultCreated": "OK",
-    "unlockMs": 385,
+    "unlockMs": 389,
     "contentScript": {
       "UI_GUARD_PROBE": "SENDER_NOT_ALLOWED",
       "UI_LOCK": "SENDER_NOT_ALLOWED",
@@ -66,30 +66,30 @@
     "touchesOkBeforeDeadline": 4,
     "touchLog": [
       {
-        "at": 6030,
+        "at": 6015,
         "ok": true
       },
       {
-        "at": 12039,
+        "at": 12031,
         "ok": true
       },
       {
-        "at": 18050,
+        "at": 18055,
         "ok": true
       },
       {
-        "at": 24060,
+        "at": 24063,
         "ok": true
       },
       {
-        "at": 30084,
+        "at": 30081,
         "ok": false,
         "code": "LOCKED"
       }
     ],
     "unlockU3": {
       "ok": true,
-      "at": -30085
+      "at": -30081
     },
     "uninstall": "OK",
     "staleUiAfterReload": "UI_SAYFASI_KAPATILDI",

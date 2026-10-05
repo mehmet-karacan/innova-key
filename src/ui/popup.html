@@ -1,7 +1,18 @@
 <!doctype html>
 <html lang="tr">
-<head><meta charset="utf-8"><title>İnnova Anahtar</title><link rel="stylesheet" href="ui.css"></head>
-<body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İnnova Anahtar</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+<header class="topbar">
+  <div class="brand brand-compact">
+    <img class="logo logo-light" src="assets/innova-logo.svg" alt="İnnova">
+    <img class="logo logo-dark" src="assets/innova-logo-beyaz.svg" alt="" aria-hidden="true">
+  </div>
+</header>
 <main>
   <h1>İnnova Anahtar</h1>
   <section aria-labelledby="site-b">
@@ -17,7 +28,7 @@
     <p id="durum" role="status">Yükleniyor…</p>
     <ul id="liste" class="liste"></ul>
   </section>
-  <p><button id="ac" type="button">Kasayı aç (tam sekme)</button></p>
+  <p><button id="ac" type="button" class="primary">Kasayı aç (tam sekme)</button></p>
 </main>
 <script type="module" src="popup.js"></script>
 </body>

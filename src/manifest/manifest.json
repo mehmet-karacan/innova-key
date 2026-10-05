@@ -33,5 +33,8 @@
   },
   "storage": {
     "managed_schema": "managed-schema.json"
-  }
+  },
+  "optional_permissions": [
+    "clipboardWrite"
+  ]
 }

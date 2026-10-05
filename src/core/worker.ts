@@ -1,4 +1,7 @@
-import { secretOpsBlocked } from '../domain/policy';
+import { policyLimits, secretOpsBlocked } from '../domain/policy';
+import { DEFAULT_LIMITS, MIN_LIMITS, resolveLimits } from './session';
+import { deleteEntry, EntryValidationError, getEntry, listEntries, parseEntryInput, revealPassword, saveEntry, setAutoFillPreference } from './entries';
+import { loadUserLimits, saveUserLimits } from './platform-chrome';
 import { displayHost, isCorporateHost, normalizeUrl } from '../domain/url';
 import { newRequestId, PROTOCOL_VERSION, type SenderClass, validateMessage } from '../shared/protocol';
 import { VaultError } from '../vault/errors';
@@ -12,12 +15,15 @@ import { release, SessionManager } from './session';
 import { pruneUnpermitted, resolveSite, setDefaultAccount, trustOrigin } from './site';
 import { UnlockService } from './unlock';
 
+// Her kilit olayinda artar: uzun suren isler (sifreleme) commit oncesi kilit olup olmadigini bununla anlar
+let lockGen = 0;
 // Baslatma bitmeden sir istekleri kabul edilmez (A056): her isleyici `ready`yi bekler, bootstrap basarisizsa fail-closed.
 const sessions = new SessionManager(chromePlatform, {
   limits: loadLimits,
   // Kill switch veya bozuk/okunamayan politika: yeni sir islemleri kesilir, oturum kilitlenir (veri silinmez)
   policyBlocked: async () => secretOpsBlocked(await readPolicy()),
   onLock: async (reason) => {
+    lockGen++;
     // Acik UI'lari kilit ekranina cekmek icin yayin; alici yoksa hata normaldir. Sir tasimaz.
     await chrome.runtime
       .sendMessage({ protocolVersion: PROTOCOL_VERSION, requestId: newRequestId(), type: 'CORE_LOCKED', payload: { reason } })
@@ -131,6 +137,12 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
     );
   }
 
+  /** Istek basladigindan beri kilit olduysa false doner (commit oncesi kontrol). */
+  const lockedCheck = () => {
+    const g0 = lockGen;
+    return () => lockGen === g0;
+  };
+
   /** Acik oturum + (isteniyorsa) taze dogrulama; UI etkinligi sayilir. */
   const withSession = async <T>(fresh: boolean, fn: (s: import('./session').OpenSession) => Promise<T>) => {
     await ready;
@@ -236,6 +248,194 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
         await (await deps()).trust.reset(session);
         return { ok: true };
       }));
+    // ---- W05: kasa durumu, kurulum, kayitlar, ayarlar ----
+    case 'UI_VAULT_STATE':
+      return respond(
+        (async () => {
+          await ready;
+          if (sessions.state === 'FAILED') return { ok: true, state: 'BOOTSTRAP_FAILED' };
+          const policy = await readPolicy();
+          if (secretOpsBlocked(policy)) return { ok: true, state: 'POLICY_BLOCKED', policyStatus: policy.status, disabled: policy.policy.disabled, errors: policy.errors };
+          const insp = await (await getRepo()).inspect();
+          if (insp.state === 'EMPTY') return { ok: true, state: 'NO_VAULT' };
+          if (insp.state === 'RECOVERY_AVAILABLE') return { ok: true, state: 'RECOVERY_REQUIRED' };
+          if (insp.state === 'BOTH_INVALID') return { ok: true, state: 'INVALID' };
+          const st = await sessions.status();
+          return { ok: true, state: st.state === 'UNLOCKED' ? 'UNLOCKED' : 'LOCKED', ...(st.epochId ? { epochId: st.epochId } : {}) };
+        })(),
+      );
+    case 'UI_SETUP_BEGIN':
+      return respond(
+        ready.then(async () => {
+          if (secretOpsBlocked(await readPolicy())) return { ok: false, code: 'POLICY_BLOCKED' };
+          return unlockService().then((u) => u.beginSetup(uiId));
+        }),
+      );
+    case 'UI_SETUP_COMPLETE': {
+      const attemptId = str(payload['attemptId']);
+      const kek = str(payload['kek']);
+      if (!attemptId || !kek) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond(ready.then(() => unlockService()).then((u) => u.completeSetup(attemptId, kek)));
+    }
+    case 'UI_ENTRY_LIST':
+      return respond(withSession(false, async (s) => ({ ok: true, ...(await listEntries((await deps()).svc, s, lockedCheck())) })));
+    case 'UI_ENTRY_GET': {
+      const id = str(payload['id'], 64);
+      if (!id) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond(withSession(false, async (s) => {
+        const e = await getEntry((await deps()).svc, s, id, lockedCheck());
+        return e ? { ok: true, entry: e } : { ok: false, code: 'NOT_FOUND' };
+      }));
+    }
+    case 'UI_ENTRY_SAVE': {
+      const input = parseEntryInput(payload['entry']);
+      const opId = str(payload['opId'], 64);
+      if (!input || !opId) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond(withSession(false, async (s) => {
+        try {
+          const r = await saveEntry((await deps()).svc, s, input, { opId, guard: lockedCheck() });
+          return { ok: true, ...r };
+        } catch (e) {
+          if (e instanceof EntryValidationError) return { ok: false, code: 'INVALID_ENTRY', errors: e.errors };
+          throw e;
+        }
+      }));
+    }
+    case 'UI_ENTRY_DELETE': {
+      const id = str(payload['id'], 64);
+      const opId = str(payload['opId'], 64);
+      if (!id || !opId) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond(withSession(false, async (s) => {
+        const d = await deps();
+        await deleteEntry(d.svc, s, id, { opId, guard: lockedCheck() });
+        // Silinen hesabin cihaz guvenleri de temizlenir (best-effort; kapsam degisimi zaten revizyonla gecersiz)
+        const dev = await d.trust.load(s);
+        if (dev.status === 'OK') {
+          await d.trust.update(s, (st) => ({ trusts: st.trusts.filter((t) => t.entryId !== id), preferred: st.preferred.filter((p) => p.entryId !== id) })).catch(() => undefined);
+        }
+        return { ok: true };
+      }));
+    }
+    case 'UI_ENTRY_REVEAL':
+    case 'UI_ENTRY_COPY': {
+      const id = str(payload['id'], 64);
+      if (!id) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      const copy = msg.type === 'UI_ENTRY_COPY';
+      return respond((async () => {
+        await ready;
+        if (copy) {
+          // A113: politika + opsiyonel izin + taze dogrulama core'da; UI disindan RPC bunlari atlayamaz
+          if (!(await readPolicy()).policy.allowClipboardCopy) return { ok: false, code: 'POLICY_BLOCKED' };
+          if (!(await chrome.permissions.contains({ permissions: ['clipboardWrite'] }))) return { ok: false, code: 'NO_CLIPBOARD_PERMISSION' };
+        }
+        // Reveal ve kopyalama son 120 sn icinde ana parola dogrulamasi ister (FRESH_AUTH_MS)
+        return withSession(true, async (s) => {
+          const pw = await revealPassword((await deps()).svc, s, id, lockedCheck());
+          return pw === null ? { ok: false, code: 'NOT_FOUND' } : { ok: true, password: pw };
+        });
+      })());
+    }
+    case 'UI_SETTINGS_GET':
+      return respond((async () => {
+        await ready;
+        const user = await loadUserLimits();
+        const policy = await readPolicy();
+        const out: Record<string, unknown> = {
+          ok: true, user, effective: resolveLimits(user, policyLimits(policy)), defaults: DEFAULT_LIMITS, minimums: MIN_LIMITS,
+          policyLimits: policyLimits(policy),
+        };
+        const g = await sessions.guard();
+        if (g.ok) {
+          try {
+            out['autoFillEnabled'] = (await (await deps()).svc.read(g.session)).payload.preferences.autoFillEnabled;
+          } finally {
+            release(g.session);
+          }
+        }
+        return out;
+      })());
+    case 'UI_SETTINGS_SET': {
+      const idle = payload['idleSeconds'];
+      const abs = payload['absoluteSeconds'];
+      const af = payload['autoFillEnabled'];
+      const okInt = (v: unknown, lo: number, hi: number) => typeof v === 'number' && Number.isInteger(v) && v >= lo && v <= hi;
+      // Kullanici yalniz kisaltabilir: varsayilanin ustu ve alt sinirin alti reddedilir
+      if ((idle !== undefined && !okInt(idle, MIN_LIMITS.idleSeconds, DEFAULT_LIMITS.idleSeconds)) ||
+        (abs !== undefined && !okInt(abs, MIN_LIMITS.absoluteSeconds, DEFAULT_LIMITS.absoluteSeconds)) ||
+        (af !== undefined && typeof af !== 'boolean')) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond((async () => {
+        await ready;
+        if (af !== undefined) {
+          const r = await withSession(false, async (s) => {
+            await setAutoFillPreference((await deps()).svc, s, af as boolean, { opId: msg.requestId, guard: lockedCheck() });
+            return { ok: true };
+          });
+          if (!(r as { ok: boolean }).ok) return r;
+        }
+        if (idle !== undefined || abs !== undefined) {
+          await saveUserLimits({ ...(idle !== undefined ? { idleSeconds: idle as number } : {}), ...(abs !== undefined ? { absoluteSeconds: abs as number } : {}) });
+        }
+        return { ok: true };
+      })());
+    }
+    case 'UI_TRUST_LIST':
+      return respond(withSession(false, async (s) => {
+        const d = await deps();
+        const [dev, list] = await Promise.all([d.trust.load(s), listEntries(d.svc, s, lockedCheck())]);
+        const titles = new Map(list.entries.map((e) => [e.id, e] as const));
+        return {
+          ok: true, deviceStatus: dev.status,
+          trusts: dev.state.trusts.map((t) => {
+            const e = titles.get(t.entryId);
+            return { origin: t.origin, entryId: t.entryId, title: e?.title ?? null, source: t.source, stale: !e || e.scopeRevision !== t.scopeRevision };
+          }),
+        };
+      }));
+    case 'UI_TRUST_REMOVE': {
+      const origin = str(payload['origin'], 300);
+      const entryId = str(payload['entryId'], 64);
+      if (!origin || !entryId) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond(withSession(false, async (s) => {
+        await (await deps()).trust.update(s, (st) => ({
+          trusts: st.trusts.filter((t) => !(t.origin === origin && t.entryId === entryId)),
+          preferred: st.preferred.filter((p) => !(p.origin === origin && p.entryId === entryId)),
+        }));
+        return { ok: true };
+      }));
+    }
+    case 'UI_POLICY_INFO':
+      return respond((async () => {
+        const p = await readPolicy();
+        return {
+          ok: true, status: p.status, errors: p.errors, blocked: secretOpsBlocked(p),
+          policy: { disabled: p.policy.disabled, allowAutoFill: p.policy.allowAutoFill, allowExternalSites: p.policy.allowExternalSites,
+            allowEncryptedExport: p.policy.allowEncryptedExport, allowClipboardCopy: p.policy.allowClipboardCopy,
+            maxUnlockedSeconds: p.policy.maxUnlockedSeconds, idleLockSeconds: p.policy.idleLockSeconds,
+            blockedOriginCount: p.policy.blockedOrigins.length, approvedOriginCount: p.policy.approvedAutoFillOrigins.length },
+          clipboardPermission: await chrome.permissions.contains({ permissions: ['clipboardWrite'] }),
+        };
+      })());
     default:
       sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
       return false;
