@@ -1,15 +1,17 @@
  M artifacts/evidence/build.txt
- M artifacts/evidence/index.json
- M artifacts/evidence/npm-audit.json
- M artifacts/evidence/npm-ls.txt
  M artifacts/evidence/screens/chrome-03-kayit-formu.png
  M artifacts/evidence/screens/chrome-04-detay.png
  M artifacts/evidence/screens/chrome-07-hakkinda.png
  M artifacts/evidence/screens/chrome-09-telefon.png
  M artifacts/evidence/screens/chrome-09-zoom200.png
+ M artifacts/evidence/screens/edge-01-kurulum.png
+ M artifacts/evidence/screens/edge-02-bos-kasa.png
  M artifacts/evidence/screens/edge-03-kayit-formu.png
  M artifacts/evidence/screens/edge-04-detay.png
+ M artifacts/evidence/screens/edge-05-silme-dialogu.png
+ M artifacts/evidence/screens/edge-06-ayarlar.png
  M artifacts/evidence/screens/edge-07-hakkinda.png
+ M artifacts/evidence/screens/edge-08-kilitli.png
  M artifacts/evidence/screens/edge-09-telefon.png
  M artifacts/evidence/screens/edge-09-zoom200.png
  M artifacts/evidence/w01-chrome-154.json
@@ -19,35 +21,32 @@
  M artifacts/evidence/w04-chrome-154.json
  M artifacts/evidence/w04-edge-154.json
  M artifacts/evidence/workspace-inventory.txt
- M docs/PERMISSIONS.md
- M docs/THREAT-MODEL.md
- M package-lock.json
- M package.json
  M src/content/content.ts
+ M src/content/scan.ts
+ M src/core/entries.ts
+ M src/core/fill.ts
  M src/core/worker.ts
- M src/domain/permissions.ts
  M src/shared/protocol.ts
+ M src/ui/app.ts
+ M src/ui/popup.html
  M src/ui/popup.ts
- M tests/e2e/w04-spike.mjs
  M tests/unit/bundle.test.ts
  M tests/unit/protocol.test.ts
- M tests/unit/site.test.ts
- M tests/unit/static.test.ts
-?? artifacts/evidence/vitest-w06.txt
-?? artifacts/evidence/w06-chrome-154.json
-?? artifacts/evidence/w06-edge-154.json
-?? docs/FILL.md
-?? src/content/fill-dom.ts
-?? src/content/scan.ts
-?? src/core/fill-chrome.ts
-?? src/core/fill.ts
-?? src/domain/field-rules.ts
-?? src/domain/fill-rules.ts
-?? tests/e2e/w06-probe.ts
-?? tests/e2e/w06-spike.mjs
-?? tests/unit/fill.test.ts
+?? artifacts/evidence/vitest-w07.txt
+?? artifacts/evidence/w07-chrome-154.json
+?? artifacts/evidence/w07-edge-154.json
+?? docs/CAPTURE.md
+?? src/content/capture-dom.ts
+?? src/core/candidates.ts
+?? src/core/capture.ts
+?? src/domain/capture-rules.ts
+?? tests/e2e/w07-probe.ts
+?? tests/e2e/w07-spike.mjs
+?? tests/unit/candidates.test.ts
+?? tests/unit/capture-rules.test.ts
+?? tests/unit/capture.test.ts
 ---HEAD---
-b8b84f10df94201cbfc5124183598ccaf0a50a27
+84a51b267fbf44a76c98a2fec054be6bbe3024fb
 ---node---
 v24.14.1
 11.11.0

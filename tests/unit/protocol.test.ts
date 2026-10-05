@@ -47,6 +47,7 @@ describe('protokol dogrulayici', () => {
     const { MESSAGE_SPECS } = await import('../../src/shared/protocol');
     for (const [t, spec] of Object.entries(MESSAGE_SPECS)) {
       if (t === 'UI_ENTRY_SAVE') expect(spec.maxBytes).toBeGreaterThan(100_000);
+      else if (t === 'CS_CAPTURE') expect(spec.maxBytes, t).toBeLessThanOrEqual(40_000); // parola 8 KiB + kullanici adi 1 KiB (JSON kacislari dahil)
       else if (t === 'CS_FILL_REQUEST' || t === 'CS_FILL_REDEEM') expect(spec.maxBytes, t).toBeLessThanOrEqual(4096); // en cok 4 action x 2048
       else expect(spec.maxBytes, t).toBeLessThanOrEqual(1024);
     }

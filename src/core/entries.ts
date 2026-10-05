@@ -162,3 +162,28 @@ export function parseEntryInput(raw: unknown): EntryInput | null {
     ...(id !== undefined ? { id } : {}), ...(expectedUpdatedAt !== undefined ? { expectedUpdatedAt } : {}),
   };
 }
+
+/** Onaylanan yakalama: kaynak origin'e EXACT_ORIGIN kapsamli yeni kayit. */
+export async function addCapturedEntry(
+  svc: VaultService, s: Session, a: { origin: string; username: string; password: string; title: string }, opts: { opId: string; guard?: () => boolean; now?: () => Date },
+): Promise<{ id: string }> {
+  const r = await saveEntry(svc, s, {
+    title: a.title, username: a.username, notes: '', tags: [], autoFillEnabled: true,
+    scopes: [{ type: 'EXACT_ORIGIN', origin: a.origin }], password: { mode: 'set', value: a.password },
+  }, opts);
+  return { id: r.id };
+}
+
+/** Onaylanan guncelleme: yalniz parola ve updatedAt degisir; kapsam/kullanici adi/scopeRevision ayni kalir. */
+export async function setEntryPassword(
+  svc: VaultService, s: Session, entryId: string, password: string, opts: { opId: string; guard?: () => boolean; now?: () => Date },
+): Promise<void> {
+  const errs = validateEntryFields({ title: 'x', username: '', password, notes: '', tags: [], scopes: [{ type: 'CORPORATE_INNOVA' }] }, false);
+  if (errs.some((x) => x.field === 'password')) throw new EntryValidationError(errs);
+  const now = (opts.now?.() ?? new Date()).toISOString();
+  await svc.mutate(s, (p) => {
+    const cur = p.entries.find((x) => x.id === entryId);
+    if (!cur) throw new VaultError('NOT_FOUND');
+    return { ...p, entries: p.entries.map((x) => (x.id === entryId ? { ...x, password, updatedAt: now } : x)) };
+  }, { opId: opts.opId, ...(opts.guard ? { guard: opts.guard } : {}) });
+}

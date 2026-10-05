@@ -1,6 +1,6 @@
 import type { EntryDetail, EntryInput, EntrySummary } from '../core/entries';
 import { scopeFromUrlText, validateEntryFields } from '../domain/entry-form';
-import { displayHost } from '../domain/url';
+import { displayHost, normalizeUrl } from '../domain/url';
 import { b64enc } from '../vault/bytes';
 import type { Scope } from '../vault/schema';
 import { api, FIELD_MESSAGES, msg, type PolicyInfo, type SettingsInfo, type TrustRow } from './api';
@@ -28,6 +28,7 @@ const S = {
   epochId: null as string | null,
   revealed: null as { id: string; value: string; timer: number } | null,
   blockedInfo: null as { disabled?: boolean; status?: string; errors?: string[] } | null,
+  prefill: null as { origin: string; title: string } | null, // popup'tan elle hesap ekleme (yalniz origin tasinir)
 };
 
 const runner = new KdfRunner(() => new Worker(new URL('kdf.js', import.meta.url), { type: 'module' }) as unknown as KdfWorkerLike);
@@ -278,6 +279,18 @@ function viewUnlock(): HTMLElement {
 async function enterVault(): Promise<void> {
   S.policy = (await api.policy()) as unknown as PolicyInfo;
   await loadList();
+  // Popup "elle hesap ekle": #yeni=<origin> (yalniz site adresi; parola/aday tasimaz)
+  if (location.hash.startsWith('#yeni=')) {
+    const n = normalizeUrl(decodeURIComponent(location.hash.slice(6)));
+    history.replaceState(null, '', location.pathname);
+    if (n.ok) {
+      S.prefill = { origin: n.url.origin, title: n.url.host };
+      S.tab = 'vault';
+      S.editing = 'new';
+      render();
+      $<HTMLElement>('#view input')?.focus();
+    }
+  }
 }
 
 async function loadList(): Promise<void> {
@@ -526,7 +539,8 @@ function viewEditor(): HTMLElement {
   const editing = S.editing;
   const isNew = editing === 'new';
   const cur = isNew ? null : (editing as EntryDetail);
-  const title = h('input', { type: 'text', value: cur?.title ?? '', autocomplete: 'off' });
+  const pre = isNew ? S.prefill : null;
+  const title = h('input', { type: 'text', value: cur?.title ?? pre?.title ?? '', autocomplete: 'off' });
   const username = h('input', { type: 'text', value: cur?.username ?? '', autocomplete: 'off', spellcheck: 'false' });
   const password = h('input', { type: 'password', autocomplete: 'new-password', spellcheck: 'false' });
   const notes = h('textarea', {}, cur?.notes ?? '');
@@ -551,7 +565,7 @@ function viewEditor(): HTMLElement {
   syncPw();
 
   // kapsamlar
-  let rows: ScopeRow[] = cur ? rowsFrom(cur.scopes) : [{ kind: 'EXACT_ORIGIN', url: '', override: '' }];
+  let rows: ScopeRow[] = cur ? rowsFrom(cur.scopes) : [{ kind: 'EXACT_ORIGIN', url: pre?.origin ?? '', override: '' }];
   const scopeBox = h('div', { class: 'stack', id: 'scope-box' });
   const scopeErr = h('div', { class: 'error', role: 'alert', hidden: true });
   const scopeErrors: Map<number, string> = new Map();
@@ -580,7 +594,7 @@ function viewEditor(): HTMLElement {
   const err = h('div', { class: 'error', role: 'alert', hidden: true });
   const save = h('button', { type: 'submit', class: 'primary' }, 'Kaydet');
   const cancel = h('button', { type: 'button' }, 'Vazgeç');
-  cancel.addEventListener('click', () => { gen.clear(); S.editing = null; render(); });
+  cancel.addEventListener('click', () => { gen.clear(); S.editing = null; S.prefill = null; render(); });
 
   const form = h('form', { novalidate: true, class: 'stack' },
     h('h2', {}, isNew ? 'Yeni kayıt' : 'Kaydı düzenle'),
@@ -635,6 +649,7 @@ function viewEditor(): HTMLElement {
     password.value = '';
     gen.clear();
     S.editing = null;
+    S.prefill = null;
     S.selectedId = r.id;
     announce('Kayıt kaydedildi.');
     await loadList();

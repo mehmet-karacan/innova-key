@@ -1,6 +1,6 @@
 import { policyLimits, secretOpsBlocked } from '../domain/policy';
 import { DEFAULT_LIMITS, MIN_LIMITS, resolveLimits } from './session';
-import { deleteEntry, EntryValidationError, getEntry, listEntries, parseEntryInput, revealPassword, saveEntry, setAutoFillPreference } from './entries';
+import { addCapturedEntry, setEntryPassword, deleteEntry, EntryValidationError, getEntry, listEntries, parseEntryInput, revealPassword, saveEntry, setAutoFillPreference } from './entries';
 import { loadUserLimits, saveUserLimits } from './platform-chrome';
 import { displayHost, isCorporateHost, normalizeUrl } from '../domain/url';
 import { newRequestId, PROTOCOL_VERSION, type SenderClass, validateMessage } from '../shared/protocol';
@@ -16,6 +16,9 @@ import { pruneUnpermitted, resolveSite, setDefaultAccount, trustOrigin } from '.
 import { UnlockService } from './unlock';
 import { FillCoordinator, type SenderInfo, type SiteDecision } from './fill';
 import { chromeFillPlatform } from './fill-chrome';
+import { CaptureCoordinator, type Analysis } from './capture';
+import { CandidateStore, CANDIDATE_TTL_MS } from './candidates';
+import { planCapture } from '../domain/capture-rules';
 
 // Her kilit olayinda artar: uzun suren isler (sifreleme) commit oncesi kilit olup olmadigini bununla anlar
 let lockGen = 0;
@@ -27,6 +30,7 @@ const sessions = new SessionManager(chromePlatform, {
   onLock: async (reason) => {
     lockGen++;
     fillCoordinator.cancelAll(); // kilit: bekleyen tum doldurma islemleri gecersiz (A052)
+    void captureCoordinator.clearAll(); // kilit: tum kaydetme adaylari silinir (A106)
     // Acik UI'lari kilit ekranina cekmek icin yayin; alici yoksa hata normaldir. Sir tasimaz.
     await chrome.runtime
       .sendMessage({ protocolVersion: PROTOCOL_VERSION, requestId: newRequestId(), type: 'CORE_LOCKED', payload: { reason } })
@@ -94,6 +98,53 @@ const fillCoordinator: FillCoordinator = new FillCoordinator({
     }),
 });
 
+// ---- Kaydetme adaylari (W07): storage.session'da DEK ile sifreli, 120 sn, 5 aday / 128 KiB ----
+const CAND_KEY = 'innova.candidates.v1';
+const CAND_ALARM = 'innova.candidates.sweep';
+const candidateStore = new CandidateStore({
+  read: async () => (await chrome.storage.session.get(CAND_KEY))[CAND_KEY],
+  write: (list) => chrome.storage.session.set({ [CAND_KEY]: list }),
+  clear: () => chrome.storage.session.remove(CAND_KEY),
+});
+
+/** Aday varsa sekmenin rozeti (yalniz sayi; parola/hesap icermez). Gezinme rozeti sifirlayabildiginden olay sonrasi yeniden uygulanir. */
+async function refreshBadge(tabId: number): Promise<void> {
+  try {
+    const n = (await candidateStore.list()).filter((m) => m.tabId === tabId).length;
+    await chrome.action.setBadgeText({ tabId, text: n > 0 ? String(n) : '' });
+    if (n > 0) await chrome.action.setBadgeBackgroundColor({ tabId, color: '#182C55' });
+  } catch {
+    /* sekme kapanmis olabilir */
+  }
+}
+
+const captureCoordinator: CaptureCoordinator = new CaptureCoordinator({
+  platform: chromeFillPlatform,
+  store: candidateStore,
+  now: () => Date.now(),
+  withSession: (fn) => withOpenSession(fn),
+  hasPermission: hasHostPermission,
+  analyze: async (url, captured): Promise<Analysis> =>
+    (await withOpenSession(async (session): Promise<Analysis> => {
+      const d = await deps();
+      const view = await resolveSite({ ...d, policy: await readPolicy(), session }, url);
+      const r = view.result;
+      if (r.kind === 'UNSUPPORTED') return { ok: false, code: 'UNSUPPORTED' };
+      if (r.kind === 'POLICY_BLOCKED') return { ok: false, code: 'POLICY_BLOCKED' };
+      if (r.kind === 'DENIED_ORIGIN') return { ok: false, code: 'DENIED_ORIGIN' };
+      const n = normalizeUrl(url);
+      if (!n.ok) return { ok: false, code: 'UNSUPPORTED' };
+      const { payload } = await d.svc.read(session);
+      return { ok: true, origin: n.url.origin, plan: planCapture(payload.entries, r.kind === 'MATCH' ? r.manualCandidates : [], captured) };
+    })) ?? { ok: false, code: 'LOCKED' },
+  createEntry: async (s, a) => addCapturedEntry((await deps()).svc, s, a, { opId: crypto.randomUUID() }),
+  updatePassword: async (s, entryId, password) => setEntryPassword((await deps()).svc, s, entryId, password, { opId: crypto.randomUUID() }),
+  onChange: (tabId) => {
+    void refreshBadge(tabId);
+    void chrome.alarms.create(CAND_ALARM, { when: Date.now() + CANDIDATE_TTL_MS + 1000 }); // TTL sonrasi rozet/depo temizligi
+  },
+});
+
 function classifySender(s: chrome.runtime.MessageSender): SenderClass | null {
   if (s.id !== chrome.runtime.id) return null;
   const base = chrome.runtime.getURL('');
@@ -106,13 +157,17 @@ function classifySender(s: chrome.runtime.MessageSender): SenderClass | null {
 chrome.idle.onStateChanged.addListener((state) => void ready.then(() => sessions.onOsIdle(state)));
 chrome.alarms.onAlarm.addListener((a) => {
   if (a.name === ALARM_NAME) void ready.then(() => sessions.enforce());
+  if (a.name === CAND_ALARM) {
+    // suresi dolan adaylar list() ile depodan silinir; rozetler yeniden hesaplanir
+    void candidateStore.list().then(() => chrome.tabs.query({})).then((tabs) => Promise.all(tabs.map((t) => (t.id !== undefined ? refreshBadge(t.id) : undefined))));
+  }
 });
 // Tarayici acilisi, guncelleme ve reload: oturum zaten silinir; ayrica acikca temizle ve izin/script kayitlarini uzlastir.
-chrome.runtime.onStartup.addListener(() => void ready.then(() => sessions.lock('STARTUP')).then(reconcileContentScripts));
-chrome.runtime.onInstalled.addListener(() => void ready.then(() => sessions.lock('STARTUP')).then(reconcileContentScripts));
+chrome.runtime.onStartup.addListener(() => void ready.then(() => sessions.lock('STARTUP')).then(() => captureCoordinator.clearAll()).then(reconcileContentScripts));
+chrome.runtime.onInstalled.addListener(() => void ready.then(() => sessions.lock('STARTUP')).then(() => captureCoordinator.clearAll()).then(reconcileContentScripts));
 // A073: izin degisince dinamik kayitlar uzlastirilir; acikken izni kalkan origin'lerin guveni silinir (A074)
 const onPermissionChange = () =>
-  void Promise.resolve(fillCoordinator.cancelAll()).then(reconcileContentScripts)
+  void Promise.resolve(fillCoordinator.cancelAll()).then(() => captureCoordinator.clearAll()).then(reconcileContentScripts)
     .then(() => ready)
     .then(async () => {
       const g = await sessions.guard();
@@ -136,7 +191,16 @@ chrome.tabs.onActivated.addListener(({ tabId }) => {
   // Etkinlesen sekmedeki icerik betiklerine yeniden degerlendirme bildirimi (sir/hesap tasimaz)
   void chrome.tabs.sendMessage(tabId, { protocolVersion: PROTOCOL_VERSION, requestId: newRequestId(), type: 'CORE_REEVALUATE' }).catch(() => undefined);
 });
-chrome.tabs.onRemoved.addListener((tabId) => fillCoordinator.cancelTab(tabId));
+chrome.tabs.onRemoved.addListener((tabId) => {
+  fillCoordinator.cancelTab(tabId);
+  void captureCoordinator.clearTab(tabId);
+});
+chrome.webNavigation.onCommitted.addListener((d) => {
+  if (d.frameId === 0) void refreshBadge(d.tabId);
+});
+chrome.webNavigation.onCompleted.addListener((d) => {
+  if (d.frameId === 0) void refreshBadge(d.tabId);
+});
 chrome.windows.onFocusChanged.addListener(() => fillCoordinator.cancelAll());
 chrome.permissions.onRemoved.addListener(onPermissionChange);
 // A138: daha siki politika oturumu aninda kapatir (yeniden baslatmaya birakilmaz)
@@ -204,6 +268,8 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
             return fillCoordinator.request(info, { step: payload['step'] as 'both' | 'username' | 'password', actions: acts });
           case 'CS_FILL_REDEEM':
             return fillCoordinator.redeem(info, String(payload['opId']), acts);
+          case 'CS_CAPTURE':
+            return captureCoordinator.capture(info, { kind: payload['kind'] as 'LOGIN' | 'NEW', username: String(payload['username']), password: String(payload['password']) });
           case 'CS_FILL_RESULT':
             return { ok: true };
           default:
@@ -347,6 +413,47 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
         }
         return { ok: true };
       })());
+    }
+    case 'UI_CANDIDATE_LIST': {
+      const tabId = payload['tabId'];
+      if (typeof tabId !== 'number' || !Number.isInteger(tabId) || tabId < 0) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond(
+        ready.then(async () => {
+          const l = await captureCoordinator.list(tabId);
+          return l === null ? { ok: false, code: 'LOCKED' } : { ok: true, candidates: l };
+        }),
+      );
+    }
+    case 'UI_CANDIDATE_CONFIRM': {
+      const id = str(payload['id'], 64);
+      const action = payload['action'];
+      const target = str(payload['targetEntryId'], 64);
+      const title = typeof payload['title'] === 'string' ? (payload['title'] as string).slice(0, 256) : undefined;
+      if (!id || (action !== 'CREATE' && action !== 'UPDATE') || (action === 'UPDATE' && !target)) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond(
+        ready.then(() =>
+          captureCoordinator.confirm(id, action === 'CREATE' ? { action: 'CREATE', ...(title !== undefined ? { title } : {}) } : { action: 'UPDATE', targetEntryId: target! }),
+        ),
+      );
+    }
+    case 'UI_CANDIDATE_DISMISS': {
+      const id = str(payload['id'], 64);
+      if (!id) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond(
+        ready.then(async () => {
+          await captureCoordinator.dismiss(id);
+          return { ok: true };
+        }),
+      );
     }
     case 'UI_RESET_TRUST':
       // Acik kullanici islemi; taze dogrulama ister

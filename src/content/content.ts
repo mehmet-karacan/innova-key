@@ -1,5 +1,6 @@
 import { newRequestId, PROTOCOL_VERSION } from '../shared/protocol';
 import { applyFill, watchUserEdits, type Secrets } from './fill-dom';
+import { readCapture } from './capture-dom';
 import { findLoginCandidate, type Candidate } from './scan';
 
 /**
@@ -72,6 +73,39 @@ async function run(manualOpId?: string): Promise<void> {
   }
 }
 
+// ---- Kaydetme adayi (§11.1): yalniz kullanicinin gonderme eylemi aninda; tus kaydi / surekli izleme yok ----
+let lastSent: { u: string; p: string; at: number } | null = null;
+async function captureNow(): Promise<void> {
+  try {
+    const c = readCapture(document);
+    if (!c) return;
+    // Ayni gonderme icin cift sinyal (click + submit) tek adaya iner
+    if (lastSent && lastSent.u === c.username && lastSent.p === c.password && Date.now() - lastSent.at < 5000) return;
+    lastSent = { u: c.username, p: c.password, at: Date.now() };
+    await send('CS_CAPTURE', { kind: c.kind, username: c.username, password: c.password });
+    lastSent.p = ''; // bellekte gereksiz tutma
+  } catch {
+    /* uzanti yeniden yuklenmis olabilir */
+  }
+}
+const userGesture = () => (navigator as Navigator & { userActivation?: { isActive: boolean } }).userActivation?.isActive !== false;
+const SUBMITTISH = /^(submit|image)$/i;
+
+function watchCapture(): void {
+  // isTrusted ve kullanici etkinlestirmesi yalniz YARDIMCI sinyaldir; karar core ve kullanicidadir
+  document.addEventListener('submit', (e) => { if (e.isTrusted && userGesture()) void captureNow(); }, true);
+  document.addEventListener('click', (e) => {
+    if (!e.isTrusted || !(e.target instanceof Element)) return;
+    const b = e.target.closest('button, input[type="submit"], input[type="image"], [role="button"]');
+    if (!b) return;
+    const type = b.getAttribute('type');
+    if ((b instanceof HTMLButtonElement && (!type || SUBMITTISH.test(type))) || (b instanceof HTMLInputElement && SUBMITTISH.test(b.type)) || b.getAttribute('role') === 'button') void captureNow();
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.isTrusted && e.key === 'Enter' && e.target instanceof HTMLInputElement && e.target.type === 'password') void captureNow();
+  }, true);
+}
+
 let timer: number | undefined;
 function schedule(delay = MUTATION_DEBOUNCE_MS): void {
   window.clearTimeout(timer);
@@ -80,6 +114,7 @@ function schedule(delay = MUTATION_DEBOUNCE_MS): void {
 
 function start(): void {
   watchUserEdits(document);
+  watchCapture();
   // Sinirli ilk tarama yeniden denemesi (form henuz olusmamis olabilir)
   for (let i = 0; i < INITIAL_RETRIES; i++) window.setTimeout(() => void run(), 100 + i * INITIAL_RETRY_MS);
   // SPA: yalniz eklenen/degisen alt aglar icin debounced MutationObserver

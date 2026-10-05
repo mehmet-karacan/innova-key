@@ -54,7 +54,7 @@ export function* allInputs(root: ParentNode, depth = 0): Generator<HTMLInputElem
   }
 }
 
-function isUsernameField(el: HTMLInputElement): boolean {
+export function isUsernameField(el: HTMLInputElement): boolean {
   if (!['text', 'email', 'tel', ''].includes(el.type) && el.type !== 'text') return false;
   const ac = autocompleteKind(el.getAttribute('autocomplete'));
   if (ac === 'username') return true;

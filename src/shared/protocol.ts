@@ -6,6 +6,7 @@ export const MESSAGE_SPECS = {
   CS_FILL_REQUEST: { from: 'content', maxBytes: 4096 },
   CS_FILL_REDEEM: { from: 'content', maxBytes: 4096 },
   CS_FILL_RESULT: { from: 'content', maxBytes: 1024 },
+  CS_CAPTURE: { from: 'content', maxBytes: 40000 },
   UI_PING: { from: 'ui', maxBytes: 256 },
   UI_SESSION_PROBE: { from: 'ui', maxBytes: 256 },
   UI_STATUS: { from: 'ui', maxBytes: 256 },
@@ -34,6 +35,9 @@ export const MESSAGE_SPECS = {
   UI_TRUST_REMOVE: { from: 'ui', maxBytes: 1024 },
   UI_POLICY_INFO: { from: 'ui', maxBytes: 256 },
   UI_FILL_SELECTED: { from: 'ui', maxBytes: 512 },
+  UI_CANDIDATE_LIST: { from: 'ui', maxBytes: 256 },
+  UI_CANDIDATE_CONFIRM: { from: 'ui', maxBytes: 1024 },
+  UI_CANDIDATE_DISMISS: { from: 'ui', maxBytes: 256 },
 } as const;
 
 export type MessageType = keyof typeof MESSAGE_SPECS;
@@ -88,6 +92,7 @@ export function validateCsPayload(type: string, payload: Record<string, unknown>
     case 'CS_HELLO': return Object.keys(pl).length === 0;
     case 'CS_FILL_REQUEST': return exact(pl, ['step', 'actions']) && typeof pl['step'] === 'string' && STEPS.has(pl['step']) && actionsOk(pl['actions']);
     case 'CS_FILL_REDEEM': return exact(pl, ['opId', 'actions']) && typeof pl['opId'] === 'string' && /^[0-9a-f]{32}$/.test(pl['opId']) && actionsOk(pl['actions']);
+    case 'CS_CAPTURE': return exact(pl, ['kind', 'username', 'password']) && (pl['kind'] === 'LOGIN' || pl['kind'] === 'NEW') && typeof pl['username'] === 'string' && pl['username'].length <= 4096 && typeof pl['password'] === 'string' && pl['password'].length >= 1 && pl['password'].length <= 16384;
     case 'CS_FILL_RESULT': return exact(pl, ['opId', 'filled', 'code']) && typeof pl['opId'] === 'string' && /^[0-9a-f]{32}$/.test(pl['opId']) && Number.isInteger(pl['filled']) && (pl['filled'] as number) >= 0 && (pl['filled'] as number) <= 2 && typeof pl['code'] === 'string' && pl['code'].length <= 32;
     default: return true;
   }

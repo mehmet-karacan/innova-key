@@ -41,6 +41,91 @@ const FILL_DENIALS: Record<string, string> = {
   STALE_ENTRY: 'Doldurulmadı: hesap veya kapsamı değişti.',
 };
 
+const CAND_ERR: Record<string, string> = {
+  NO_PERMISSION: 'Bu siteye tarayıcı izni yok; kayıt yapılmadı.',
+  POLICY_BLOCKED: 'Kurum politikası bu kayda izin vermiyor; kayıt yapılmadı.',
+  DENIED_ORIGIN: 'Bu site kurum politikasıyla engelli; kayıt yapılmadı.',
+  EXISTS: 'Bu kullanıcı adıyla kayıt zaten var; güncellemeyi seçin.',
+  NOT_FOUND: 'Öneri süresi doldu veya silindi.',
+  NOT_ELIGIBLE: 'Seçilen kayıt bu site için uygun değil.',
+  LOCKED: 'Kasa kilitli. Önce kilidi açın.',
+  WRITE_FAILED: 'Kasaya yazılamadı; hiçbir şey değiştirilmedi.',
+  UNSUPPORTED: 'Bu adres türü desteklenmiyor.',
+};
+
+interface CandView {
+  id: string; mode: string; origin: string; username: string; reason: string; expiresInSec: number; preselect?: string;
+  targets: Array<{ entryId: string; title: string; username: string; shared: boolean }>;
+}
+
+function candidateCard(c: CandView, onDone: () => Promise<void>): HTMLElement {
+  const heading = c.mode === 'UPDATE' ? 'Bu kaydın parolasını güncelle?' : c.mode === 'CHANGE' ? 'Yeni parola formu algılandı: hangi kaydın parolası güncellenecek?' : 'Bu hesap bilgisini kaydet?';
+  const origin = document.createElement('strong');
+  origin.className = 'hedef';
+  origin.textContent = c.origin;
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  const group = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = 'Hangi kayıt?';
+  group.append(legend);
+  const name = `aday-${c.id}`;
+  const radio = (value: string, label: string, checked: boolean) => {
+    const l = document.createElement('label');
+    l.className = 'check';
+    const r = document.createElement('input');
+    r.type = 'radio';
+    r.name = name;
+    r.value = value;
+    r.checked = checked;
+    l.append(r, label);
+    return l;
+  };
+  for (const t of c.targets) group.append(radio(t.entryId, `${t.title} — ${t.username || 'kullanıcı adı yok'}${t.shared ? ' (ortak kayıt: parola tüm bağlı sitelerde değişir)' : ''}`, c.preselect === t.entryId));
+  const canCreate = c.mode === 'CREATE' || c.mode === 'CHANGE';
+  if (canCreate) group.append(radio('NEW', 'Yeni kayıt olarak ekle', c.mode === 'CREATE' && !c.preselect));
+  const title = document.createElement('input');
+  title.type = 'text';
+  title.value = new URL(c.origin).hostname;
+  title.setAttribute('aria-label', 'Yeni kaydın başlığı');
+  const note = document.createElement('p');
+  note.className = 'notice warn';
+  note.textContent = 'Bu bilgilerle gerçekten giriş yapılıp yapılmadığını bilmiyoruz; yanlış veya geçici bir parola olabilir. Yalnızca doğru olduğundan eminseniz kaydedin.';
+  const save = document.createElement('button');
+  save.type = 'button';
+  save.className = 'primary';
+  save.textContent = c.mode === 'UPDATE' ? 'Parolayı güncelle' : 'Kaydet';
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.textContent = 'Vazgeç';
+  save.onclick = async () => {
+    const sel = group.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+    if (!sel) { status.textContent = 'Önce bir seçenek belirleyin.'; return; }
+    save.disabled = true;
+    const r = sel.value === 'NEW' ? await send('UI_CANDIDATE_CONFIRM', { id: c.id, action: 'CREATE', title: title.value }) : await send('UI_CANDIDATE_CONFIRM', { id: c.id, action: 'UPDATE', targetEntryId: sel.value });
+    save.disabled = false;
+    if (r.ok) { await onDone(); return; }
+    status.textContent = CAND_ERR[String(r.code)] ?? 'İşlem tamamlanamadı; hiçbir şey değiştirilmedi.';
+    if (r.code === 'NO_PERMISSION' || r.code === 'POLICY_BLOCKED' || r.code === 'DENIED_ORIGIN' || r.code === 'NOT_FOUND') await onDone();
+  };
+  cancel.onclick = async () => { await send('UI_CANDIDATE_DISMISS', { id: c.id }); await onDone(); };
+  const wrap = document.createElement('div');
+  wrap.className = 'card';
+  const h = document.createElement('h3');
+  h.textContent = heading;
+  const src = document.createElement('p');
+  src.append('Kaynak site: ', origin);
+  const who = document.createElement('p');
+  who.textContent = `Kullanıcı adı: ${c.username || '(yok)'} · Parola: gizli (değer gösterilmez)`;
+  const ttl = document.createElement('p');
+  ttl.className = 'hint';
+  ttl.textContent = `Öneri yaklaşık ${c.expiresInSec} sn içinde silinir.`;
+  wrap.append(h, src, who, note, group);
+  if (canCreate) wrap.append(title);
+  wrap.append(ttl, status, save, cancel);
+  return wrap;
+}
+
 async function activeTabId(): Promise<number | null> {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   return typeof tab?.id === 'number' ? tab.id : null;
@@ -87,6 +172,10 @@ async function render(): Promise<void> {
   const lastFill = typeof info['lastFill'] === 'string' ? (FILL_DENIALS[info['lastFill'] as string] ?? null) : null;
   const granted = info['browserPermission'] === true;
   show($('izin'), (granted ? 'Tarayıcı izni: var.' : 'Tarayıcı izni: yok. Bu sitede gözlem ve doldurma yapılmaz.') + (lastFill ? ` ${lastFill}` : ''));
+  // Elle hesap ekleme yolu her zaman vardir (form algilanamazsa veya izin yoksa)
+  const elle = $<HTMLButtonElement>('elle');
+  elle.hidden = false;
+  elle.onclick = () => void chrome.tabs.create({ url: `${chrome.runtime.getURL('vault.html')}#yeni=${encodeURIComponent(String(info['origin']))}` });
   const btn = $<HTMLButtonElement>('izin-ver');
   btn.hidden = granted;
   btn.onclick = async () => {
@@ -96,6 +185,27 @@ async function render(): Promise<void> {
     $('izin').textContent = ok ? 'İzin verildi.' : 'İzin verilmedi. Kasa verileriniz etkilenmedi.';
     await render();
   };
+
+  // Kaydetme onerileri (W07): kilitliyken toplanmaz, izinsiz sitede izlenmez
+  const adayBolum = $('aday-bolum');
+  const adaylar = $('adaylar');
+  adaylar.replaceChildren();
+  const cl = await send('UI_CANDIDATE_LIST', { tabId });
+  const list = (cl['candidates'] as CandView[] | undefined) ?? [];
+  adayBolum.hidden = false;
+  if (!cl.ok) {
+    const p = document.createElement('p');
+    p.textContent = cl.code === 'LOCKED' ? 'Kasa kilitliyken kayıt önerisi toplanmaz. Kasayı açın.' : 'Öneriler alınamadı.';
+    adaylar.append(p);
+  } else if (list.length === 0) {
+    const p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = granted
+      ? 'Bekleyen kayıt önerisi yok. Giriş formunu gönderdiğinizde (yeni veya değişen bir parola varsa) burada görünür. Form algılanmazsa "elle hesap ekle"yi kullanın.'
+      : 'Bu siteye izin vermeden parola yakalanmaz. İzin verin ya da hesabı elle ekleyin.';
+    adaylar.append(p);
+  }
+  for (const c of list) adaylar.append(candidateCard(c, render));
 
   if (!granted) {
     hesapDurum.textContent = 'Hesapları görmek için önce bu siteye izin verin.';

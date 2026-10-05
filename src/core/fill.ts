@@ -89,6 +89,28 @@ interface Flow {
   expires: number;
 }
 
+/** Sekme, pencere, belge yasami, ata zinciri ve host izni: istek/teslim/yakalama icin ortak canli kapilar. */
+export async function liveChecks(
+  d: { platform: FillPlatform; norm?: NormalizeOptions | undefined; hasPermission(url: string): Promise<boolean> },
+  s: SenderInfo,
+  opts: { requireFocus?: boolean } = {},
+): Promise<{ ok: true; origin: string } | { ok: false; code: DenyCode }> {
+  const p = d.platform;
+  if (!(await d.hasPermission(s.url))) return { ok: false, code: 'NO_PERMISSION' };
+  const tab = await p.getTab(s.tabId);
+  if (!tab) return { ok: false, code: 'TAB_UNKNOWN' };
+  if (!tab.active) return { ok: false, code: 'INACTIVE_TAB' };
+  if (opts.requireFocus !== false) {
+    const focused = await p.isWindowFocused(tab.windowId);
+    if (focused === false) return { ok: false, code: 'UNFOCUSED_WINDOW' };
+  }
+  if (s.documentLifecycle !== undefined && s.documentLifecycle !== 'active') return { ok: false, code: 'INACTIVE' };
+  const frames = await p.getAllFrames(s.tabId);
+  if (!frames) return { ok: false, code: 'FRAME_UNKNOWN' };
+  const chain = validateFrameChain(frames, s.frameId, s.documentId, d.norm);
+  return chain.ok ? { ok: true, origin: chain.origin } : { ok: false, code: chain.code };
+}
+
 export const OP_TTL_MS = 30_000;
 export const FLOW_TTL_MS = 120_000;
 
@@ -117,19 +139,8 @@ export class FillCoordinator {
   }
 
   /** Ortak canli kapilar: sekme, pencere, frame zinciri, izin. Hem istek hem teslimde calisir. */
-  private async liveChecks(s: SenderInfo): Promise<{ ok: true; origin: string } | { ok: false; code: DenyCode }> {
-    const p = this.d.platform;
-    if (!(await this.d.hasPermission(s.url))) return { ok: false, code: 'NO_PERMISSION' };
-    const tab = await p.getTab(s.tabId);
-    if (!tab) return { ok: false, code: 'TAB_UNKNOWN' };
-    if (!tab.active) return { ok: false, code: 'INACTIVE_TAB' };
-    const focused = await p.isWindowFocused(tab.windowId);
-    if (focused === false) return { ok: false, code: 'UNFOCUSED_WINDOW' };
-    if (s.documentLifecycle !== undefined && s.documentLifecycle !== 'active') return { ok: false, code: 'INACTIVE' };
-    const frames = await p.getAllFrames(s.tabId);
-    if (!frames) return { ok: false, code: 'FRAME_UNKNOWN' };
-    const chain = validateFrameChain(frames, s.frameId, s.documentId, this.d.norm);
-    return chain.ok ? { ok: true, origin: chain.origin } : { ok: false, code: chain.code };
+  private liveChecks(s: SenderInfo): Promise<{ ok: true; origin: string } | { ok: false; code: DenyCode }> {
+    return liveChecks(this.d, s);
   }
 
   async request(s: SenderInfo, req: FillRequest, mode: Mode = 'auto', preferredEntryId?: string): Promise<Requested> {
