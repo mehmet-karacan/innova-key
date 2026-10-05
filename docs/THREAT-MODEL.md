@@ -22,6 +22,16 @@ Bu belge dışarıdan alınmış bir güvenlik sertifikası değildir.
 | T10 saat oynatma | Geri sıçrama > 60 sn → kilit; deadline tutarsızlığı → kilit | `session.test.ts` | ≤ 60 sn geri sapma mutlak süreyi en çok o kadar uzatabilir |
 | T11 sızıntı | Statik: `console`, `storage.onChanged`, kalıcı master/KEK yazımı yok | `static.test.ts` | Dinamik log taraması W09 |
 
+## W04 ile eklenen origin ve politika kontrolleri
+
+| Tehdit | Uygulanan kontrol | Kanıt | Kalan sınır |
+|---|---|---|---|
+| T02 sahte domain / IDN / alt alan | WHATWG URL; yalnız HTTPS; userinfo, sondaki nokta, IP/localhost reddi; LDH host karakter kümesi (joker host kapalı); kurumsal keşif `host === innova.com.tr` veya `.innova.com.tr` + port 443; registrable-domain tahmini yok | `url.test.ts`, `matcher.test.ts` (saldırgan URL kataloğu); mutasyon kontrolleri | Onaylı ve meşru sitenin ele geçirilmesi parola doldurulduğunda risk taşır |
+| T02 lookalike | Punycode ASCII karşılığı esas; arayüzde Unicode ve ASCII birlikte, karışık betik uyarısı | `url.test.ts` | Tam genişlikli karakterler tarayıcıda ASCII hosta indirgenir (aynı hedef) |
+| T13 yetkisiz politika gevşetme | Yalnız kısıtlayıcı birleşim; bozuk/okunamayan politika fail-closed; şema tip-only (tarayıcı sessiz düşürmesin); daha sıkı değişimde oturum kapanır | `policy.test.ts`, `policy-schema.test.ts` | Yerel OS sahibi/yöneticiye karşı koruma değil; gerçek GPO/MDM testi yapılmadı (ED01) |
+| T03/T05 izin sınırı | Her CS mesajı güncel host iznine karşı; izin kalkınca dinamik kayıt kalkar (idempotent), eski betik mesajı `PERMISSION_DENIED`; izin kalkınca cihaz güveni silinir | `site.test.ts`, W04 gerçek | Zaten doldurulmuş değer geri alınamaz |
+| T11 sızıntı | Cihaz güveni şifreli (origin ve entryId kalıcı plaintext değil); `UI_SITE_STATUS` parola/not dönmez | W04 gerçek IDB dökümü | RAM'deki çözülmüş veri |
+
 ## RAM sınırı
 
 Çözülmüş DEK ve payload işlem süresince bellekte tutulur. JavaScript'te fiziksel zeroization garanti edilmez;

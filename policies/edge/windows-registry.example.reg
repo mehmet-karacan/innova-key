@@ -1,0 +1,22 @@
+Windows Registry Editor Version 5.00
+
+; ORNEK SABLON - gercek kuruma/makineye uygulanmadi. Uygulamadan once:
+;   1) __EXTENSION_ID__ degerini gercek uzanti kimligiyle degistirin (tum satirlarda).
+;   2) Kapsami secin: HKEY_LOCAL_MACHINE (makine geneli) veya HKEY_CURRENT_USER.
+;   3) Gercek yonetilen cihazda test edin; docs/POLICY.md adimlarini izleyin.
+; DWORD: 0 = false, 1 = true. 900 sn = 0x384, 300 sn = 0x12c.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\3rdparty\extensions\__EXTENSION_ID__\policy]
+"disabled"=dword:00000000
+"allowAutoFill"=dword:00000001
+"allowExternalSites"=dword:00000001
+"maxUnlockedSeconds"=dword:00000384
+"idleLockSeconds"=dword:0000012c
+"allowEncryptedExport"=dword:00000001
+"allowClipboardCopy"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\3rdparty\extensions\__EXTENSION_ID__\policy\approvedAutoFillOrigins]
+"1"="https://uygulama.ornek.com.tr"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\3rdparty\extensions\__EXTENSION_ID__\policy\blockedOrigins]
+"1"="https://engelli.ornek.com.tr"

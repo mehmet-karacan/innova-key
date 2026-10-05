@@ -1,27 +1,43 @@
  M artifacts/evidence/w01-chrome-154.json
  M artifacts/evidence/w01-edge-154.json
+ M artifacts/evidence/w03-chrome-154.json
+ M artifacts/evidence/w03-edge-154.json
  M artifacts/evidence/workspace-inventory.txt
+ M docs/PERMISSIONS.md
  M docs/THREAT-MODEL.md
+ M scripts/build.mjs
+ M src/core/platform-chrome.ts
  M src/core/worker.ts
+ M src/manifest/manifest.json
  M src/shared/protocol.ts
- M src/vault/crypto.ts
+ M src/ui/popup.html
+ M src/ui/popup.ts
+ M src/ui/ui.css
+ M src/vault/deviceState.ts
+ M src/vault/schema.ts
  M tests/unit/bundle.test.ts
-?? artifacts/evidence/vitest-w03.txt
-?? artifacts/evidence/w03-chrome-154.json
-?? artifacts/evidence/w03-edge-154.json
-?? docs/SECURITY.md
-?? src/core/platform-chrome.ts
-?? src/core/session.ts
-?? src/core/unlock.ts
-?? src/ui/kdf-runner.ts
-?? src/ui/unlock.ts
-?? tests/e2e/w03-probe.ts
-?? tests/e2e/w03-spike.mjs
-?? tests/unit/session.test.ts
-?? tests/unit/static.test.ts
-?? tests/unit/unlock.test.ts
+ M tests/unit/static.test.ts
+ M tests/unit/vault-crypto.test.ts
+?? artifacts/evidence/build.txt
+?? artifacts/evidence/vitest-w04.txt
+?? artifacts/evidence/w04-chrome-154.json
+?? artifacts/evidence/w04-edge-154.json
+?? docs/POLICY.md
+?? policies/
+?? src/core/permissions-chrome.ts
+?? src/core/policy-chrome.ts
+?? src/core/site.ts
+?? src/domain/
+?? src/vault/trust.ts
+?? tests/e2e/w04-probe.ts
+?? tests/e2e/w04-spike.mjs
+?? tests/unit/matcher.test.ts
+?? tests/unit/policy-schema.test.ts
+?? tests/unit/policy.test.ts
+?? tests/unit/site.test.ts
+?? tests/unit/url.test.ts
 ---HEAD---
-60e32cc298ca1c6e03d520477ddb831b487a3846
+20d2a6373f22986abe80d8caebc97d76b7b61d38
 ---node---
 v24.14.1
 11.11.0

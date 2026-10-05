@@ -1,0 +1,13 @@
+
+ RUN  v5.0.3 C:/innova/projeler/innova-key
+
+
+ Test Files  14 passed (14)
+      Tests  255 passed (255)
+   Start at  16:25:21
+   Duration  2.20s (tests 42%, transform 39%, import 17%, worker 2%)
+
+  Transform  transforming modules took 2.53s · 39% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

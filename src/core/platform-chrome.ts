@@ -1,4 +1,6 @@
 import type { Limits, OsIdleState, SessionPlatform, SessionRecord } from './session';
+import { policyLimits } from '../domain/policy';
+import { readPolicy } from './policy-chrome';
 import { resolveLimits } from './session';
 
 const SESSION_KEY = 'innova.session.v1';
@@ -44,5 +46,5 @@ export async function loadLimits(): Promise<Limits> {
     if (typeof raw.idleSeconds === 'number') user.idleSeconds = raw.idleSeconds;
     if (typeof raw.absoluteSeconds === 'number') user.absoluteSeconds = raw.absoluteSeconds;
   }
-  return resolveLimits(user);
+  return resolveLimits(user, policyLimits(await readPolicy())); // kullanici ve kurum yalniz kisaltir
 }

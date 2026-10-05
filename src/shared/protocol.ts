@@ -12,6 +12,11 @@ export const MESSAGE_SPECS = {
   UI_LOCK: { from: 'ui', maxBytes: 256 },
   UI_TOUCH: { from: 'ui', maxBytes: 256 },
   UI_GUARD_PROBE: { from: 'ui', maxBytes: 256 },
+  UI_SITE_INFO: { from: 'ui', maxBytes: 256 },
+  UI_SITE_STATUS: { from: 'ui', maxBytes: 256 },
+  UI_TRUST_ORIGIN: { from: 'ui', maxBytes: 512 },
+  UI_SET_DEFAULT: { from: 'ui', maxBytes: 512 },
+  UI_RESET_TRUST: { from: 'ui', maxBytes: 256 },
 } as const;
 
 export type MessageType = keyof typeof MESSAGE_SPECS;

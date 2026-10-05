@@ -7,6 +7,10 @@ const built = existsSync(new URL('manifest.json', dist));
 describe.skipIf(!built)('bundle ayrimi (A007, kismi)', () => {
   const read = (f: string) => readFileSync(new URL(f, dist), 'utf8');
 
+  it('uretim paketinde test hostu istisnasi acik degil', () => {
+    for (const f of readdirSync(dist).filter((x) => x.endsWith('.js'))) expect(read(f), f).not.toMatch(/allowTestHosts\s*:\s*true/);
+  });
+
   it('content script KDF/hash-wasm/UI kodu icermez ve kucuktur', () => {
     const c = read('content.js');
     expect(c.length).toBeLessThan(2000);
@@ -24,7 +28,8 @@ describe.skipIf(!built)('bundle ayrimi (A007, kismi)', () => {
     for (const f of readdirSync(dist)) {
       if (!/\.(js|html|json|css)$/.test(f)) continue;
       const t = read(f);
-      expect(t, f).not.toMatch(/fixture\.innova|localhost|hot-update|sourceMappingURL/);
+      // 'localhost' kelimesi URL dogrulayicinin reddetme kontrolunde gecer; gercek bir yerel adres/uc nokta aranir
+      expect(t, f).not.toMatch(/fixture\.innova|hot-update|sourceMappingURL|(?:https?|wss?):\/\/(?:localhost|127\.0\.0\.1|\[::1\])/);
       if (f.endsWith('.js')) expect(t, f).not.toMatch(/https?:\/\/(?!www\.w3\.org)[a-z0-9.-]+\.[a-z]{2,}/i);
     }
   });

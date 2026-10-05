@@ -264,6 +264,9 @@ describe('A025 payload semasi', () => {
     expect(codeSync(() => validatePayload(payloadWith(entry({ scopeRevision: 0 }))))).toBe('INVALID_VAULT');
     expect(codeSync(() => validatePayload(payloadWith(entry({ scopes: [{ type: 'EXACT_ORIGIN', origin: 'http://ornek.test' }] }))))).toBe('INVALID_VAULT');
     expect(codeSync(() => validatePayload(payloadWith(entry({ scopes: [{ type: 'EXACT_ORIGIN', origin: 'https://ornek.test/yol' }] }))))).toBe('INVALID_VAULT');
+    for (const o of ['https://*.ornek.test', 'https://a*.ornek.test', 'https://ornek.test.', 'https://exa_mple.test']) {
+      expect(codeSync(() => validatePayload(payloadWith(entry({ scopes: [{ type: 'EXACT_ORIGIN', origin: o }] })))), o).toBe('INVALID_VAULT'); // joker/gecersiz host kapsami kaydedilemez
+    }
     expect(codeSync(() => validatePayload(payloadWith(entry({ scopes: [{ type: 'EXACT_PATH', origin: 'https://ornek.test', pathname: '/a/../b' }] }))))).toBe('INVALID_VAULT');
     expect(codeSync(() => validatePayload(payloadWith(entry({ scopes: [{ type: 'EXACT_PATH', origin: 'https://ornek.test', pathname: '/a?x=1' }] }))))).toBe('INVALID_VAULT');
     expect(codeSync(() => validatePayload(payloadWith(entry({ scopes: [{ type: 'EXACT_PATH', origin: 'https://ornek.test:8443', pathname: '/giris', usernameOverride: 'x' }, { type: 'CORPORATE_INNOVA' }] }))))).toBe('OK');

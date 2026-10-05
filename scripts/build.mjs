@@ -21,6 +21,7 @@ await build({
   logLevel: 'info',
 });
 for (const f of ['popup.html', 'vault.html', 'ui.css']) cpSync(`src/ui/${f}`, `${out}/${f}`);
+cpSync('policies/managed-schema.json', `${out}/managed-schema.json`);
 const manifest = JSON.parse(readFileSync('src/manifest/manifest.json', 'utf8'));
 writeFileSync(`${out}/manifest.json`, JSON.stringify(manifest, null, 2));
 console.log('build: OK ->', out);

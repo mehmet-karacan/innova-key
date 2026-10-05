@@ -6,12 +6,32 @@
   "version": "0.0.1",
   "minimum_chrome_version": "120",
   "incognito": "not_allowed",
-  "permissions": ["storage", "scripting", "activeTab", "alarms", "idle", "webNavigation"],
-  "host_permissions": ["https://*.innova.com.tr/*"],
-  "optional_host_permissions": ["https://*/*"],
-  "background": { "service_worker": "core.js", "type": "module" },
-  "action": { "default_popup": "popup.html", "default_title": "İnnova Anahtar" },
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "alarms",
+    "idle",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://*.innova.com.tr/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "core.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "İnnova Anahtar"
+  },
   "content_security_policy": {
     "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';"
+  },
+  "storage": {
+    "managed_schema": "managed-schema.json"
   }
 }

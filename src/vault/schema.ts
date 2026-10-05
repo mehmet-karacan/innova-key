@@ -73,6 +73,8 @@ function httpsOrigin(v: unknown): string {
     return bad();
   }
   if (u.protocol !== 'https:' || u.origin !== v || u.username || u.password) return bad();
+  // WHATWG ayristirici host'ta '*' gibi karakterleri kabul eder; joker kapsam kaydedilemesin
+  if (!/^[a-z0-9.\-[\]:]+$/.test(u.hostname) || u.hostname.endsWith('.')) return bad();
   return v;
 }
 

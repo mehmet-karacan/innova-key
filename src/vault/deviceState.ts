@@ -13,6 +13,7 @@ export interface TrustRecord {
 export interface PreferredAccount {
   origin: string;
   entryId: string;
+  scopeRevision: number;
 }
 export interface DeviceState {
   trusts: TrustRecord[];
@@ -64,8 +65,10 @@ export function validateDeviceState(v: unknown): DeviceState {
       return { origin: origin(x['origin']), entryId: id(x['entryId']), scopeRevision: rev, source: x['source'] };
     }),
     preferred: p.map((r) => {
-      const x = exact(r, ['origin', 'entryId']);
-      return { origin: origin(x['origin']), entryId: id(x['entryId']) };
+      const x = exact(r, ['origin', 'entryId', 'scopeRevision']);
+      const rev = x['scopeRevision'];
+      if (typeof rev !== 'number' || !Number.isSafeInteger(rev) || rev < 1 || rev > UINT32_MAX) return bad();
+      return { origin: origin(x['origin']), entryId: id(x['entryId']), scopeRevision: rev };
     }),
   };
 }

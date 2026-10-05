@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "disabled": { "type": "boolean", "title": "Eklentiyi devre disi birak (kill switch)", "description": "True ise sir islemleri durur ve oturum kilitlenir; veri silinmez." },
+    "allowAutoFill": { "type": "boolean", "title": "Otomatik doldurmaya izin ver" },
+    "approvedAutoFillOrigins": { "type": "array", "items": { "type": "string" }, "title": "Onayli otomatik doldurma origin'leri", "description": "Yalniz tam HTTPS origin (ornek: https://uygulama.ornek.com.tr). Joker, yol, kullanici bilgisi yok." },
+    "blockedOrigins": { "type": "array", "items": { "type": "string" }, "title": "Engelli origin'ler", "description": "Tam HTTPS origin; hem otomatik hem manuel sir verme kapanir." },
+    "allowExternalSites": { "type": "boolean", "title": "Kurumsal kok disindaki sitelere izin ver" },
+    "maxUnlockedSeconds": { "type": "integer", "title": "Azami acik oturum suresi (sn)", "description": "30-900. Aralik uygulama tarafinda dogrulanir." },
+    "idleLockSeconds": { "type": "integer", "title": "Bosta kilit suresi (sn)", "description": "15-300. Aralik uygulama tarafinda dogrulanir." },
+    "allowEncryptedExport": { "type": "boolean", "title": "Sifreli disa aktarmaya izin ver" },
+    "allowClipboardCopy": { "type": "boolean", "title": "Panoya kopyalamaya izin ver" }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_aciklama": "ORNEK SABLON - gercek kuruma uygulanmadi. __EXTENSION_ID__ yerine yayinlanan gercek uzanti kimligini yazin. Linux/macOS yonetilen tercih dosyasi bicimi.",
+  "3rdparty": {
+    "extensions": {
+      "__EXTENSION_ID__": {
+        "disabled": false,
+        "allowAutoFill": true,
+        "approvedAutoFillOrigins": ["https://uygulama.ornek.com.tr"],
+        "blockedOrigins": ["https://engelli.ornek.com.tr"],
+        "allowExternalSites": true,
+        "maxUnlockedSeconds": 900,
+        "idleLockSeconds": 300,
+        "allowEncryptedExport": true,
+        "allowClipboardCopy": false
+      }
+    }
+  }
+}

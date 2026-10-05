@@ -1,15 +1,29 @@
-# IZINLER (taslak, W00)
+# İzinler (W04 güncellemesi)
 
-Kaynak: `AKTIF_GOREV.md` §5.1. Her izin icin kullanim, alternatif ve test W01-W04'te doldurulur.
+Kaynak: `AKTIF_GOREV.md` §5.1 ve §9. Manifest testi (`tests/unit/manifest.test.ts`) bu listeyi zorunlu kılar.
 
-| Izin | Gerekce | Alternatif | Test |
+| İzin | Gerekçe | Alternatif | Test |
 |---|---|---|---|
-| storage | Tercih ve oturum anahtari | - | W03 |
-| scripting | Content script enjeksiyonu | Statik content_scripts | W01 |
-| activeTab | Kullanici eylemiyle sekme erisimi | - | W06 |
-| alarms | Kilit suresi denetimi | - | W03 |
-| idle | OS kilit/bosta | - | W03 |
-| webNavigation | documentId ve ata zinciri dogrulamasi | - | W06 |
-| host: `https://*.innova.com.tr/*` | Kurumsal kesif | - | W04 |
+| `storage` | Tercihler, kısa ömürlü oturum (`storage.session`), `storage.managed` politika | — | `session.test.ts`, gerçek tarayıcı W03/W04 |
+| `scripting` | Dinamik content script kaydı (`registerContentScripts`) ve test enjeksiyonu | Statik `content_scripts` (izin verilen hostlar kullanıcıya göre değişir, bu yüzden dinamik) | `site.test.ts` (uzlaştırma), W04 gerçek kayıt |
+| `activeTab` | Kullanıcı eylemiyle (toolbar tıklaması) geçerli sekmenin gerçek adresini görmek | `tabs` izni (geniş, istenmedi) | W04: izinsiz sitenin URL'si uzantıya görünmez |
+| `alarms` | Oturum temizliği (yalnız temizlik; süreyi `guard` denetler) | — | `session.test.ts` (A047) |
+| `idle` | OS boşta/kilit olayı | — | `session.test.ts` (simüle) |
+| `webNavigation` | W06'da documentId ve ata zinciri doğrulaması için ayrılmıştır; W04'te henüz kullanılmıyor | — | W06 |
+| host `https://*.innova.com.tr/*` | Kurumsal keşif ve dinamik kayıt. **Otomatik ifşa yetkisi vermez** (ayrı güven kapısı) | — | `matcher.test.ts`, W04 gerçek |
+| opsiyonel host `https://*/*` | Aday küme: **topluca istenmez**; kullanıcı hareketinde yalnız `https://<host>/*` istenir | — | `url.test.ts` (A072), W04 gerçek: yalnız kurumsal grant |
 
-Yasak izinler: cookies, history, webRequest, debugger, management, nativeMessaging, identity, unlimitedStorage, offscreen, `<all_urls>`, tabs, clipboardRead.
+`webNavigation` henüz kullanılmıyor; W06'da kullanılmazsa kaldırılacaktır (yeni izin eklemeden önce kanıt şartı §5.1).
+
+## Gerçek davranış gözlemleri (Chrome 154 / Edge 154)
+
+- İzni olmayan bir sitenin sekmesi için `tabs.get().url` **boştur**; yalnız `activeTab` (toolbar tıklaması) veya host izni URL'yi gösterir.
+  Bu yüzden core, izinsiz sitede gözlem/doldurma yapamaz ve site adresini payload'dan **değil**, tarayıcıdan okur.
+- Host izin deseni portu içermez (`https://host/*`); port kontrolü uygulamanın exact-origin eşleştiricisindedir.
+- `storage.managed.get()` politika yokken `{}` döner (manifest şema dosyası varken); okuma hatası ayrı ele alınır.
+- `chrome.permissions.request` yalnız kullanıcı hareketi içinde çağrılır ve tarayıcıya ait bir onay penceresi açar;
+  bu pencere otomasyonla yanıtlanamaz, bu yüzden "izin ver/reddet" akışı gerçek cihazda elle doğrulanacaktır (W10).
+
+## Yasak izinler
+
+`cookies`, `history`, `webRequest`, `webRequestBlocking`, `debugger`, `management`, `nativeMessaging`, `identity`, `unlimitedStorage`, `offscreen`, `<all_urls>`, `tabs`, `clipboardRead`.

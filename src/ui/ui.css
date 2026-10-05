@@ -2,3 +2,7 @@
 body { margin: 0; min-width: 280px; }
 main { padding: 16px; }
 button { min-height: 44px; padding: 0 16px; }
+.hedef { font-weight: 700; word-break: break-all; }
+.liste { list-style: none; padding: 0; margin: 0; }
+.liste li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+button:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }

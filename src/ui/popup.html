@@ -2,7 +2,23 @@
 <html lang="tr">
 <head><meta charset="utf-8"><title>İnnova Anahtar</title><link rel="stylesheet" href="ui.css"></head>
 <body>
-<main><h1>İnnova Anahtar</h1><p id="durum">Kasa kilitli.</p><button id="ac" type="button">Kasayı aç</button></main>
+<main>
+  <h1>İnnova Anahtar</h1>
+  <section aria-labelledby="site-b">
+    <h2 id="site-b">Bu site</h2>
+    <p>Gerçek hedef: <strong id="hedef" class="hedef">—</strong></p>
+    <p id="idn" hidden></p>
+    <p id="kurumsal" hidden></p>
+    <p id="izin" role="status"></p>
+    <button id="izin-ver" type="button" hidden>Bu siteye izin ver</button>
+  </section>
+  <section aria-labelledby="hesap-b">
+    <h2 id="hesap-b">Hesaplar</h2>
+    <p id="durum" role="status">Yükleniyor…</p>
+    <ul id="liste" class="liste"></ul>
+  </section>
+  <p><button id="ac" type="button">Kasayı aç (tam sekme)</button></p>
+</main>
 <script type="module" src="popup.js"></script>
 </body>
 </html>

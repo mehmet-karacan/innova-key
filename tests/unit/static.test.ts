@@ -11,8 +11,14 @@ describe('A026 sir yasami (statik)', () => {
     for (const f of sources) expect(readFileSync(f, 'utf8'), f).not.toMatch(/\bconsole\.|\bdebugger\b|\balert\(/);
   });
 
-  it('storage.onChanged icerigi loglanmaz ve hic dinlenmez', () => {
-    for (const f of sources) expect(readFileSync(f, 'utf8'), f).not.toMatch(/storage\.onChanged/);
+  it('storage.onChanged yalniz policy-chrome.ts\'te dinlenir ve degisen icerige (changes/newValue/oldValue) bakilmaz', () => {
+    for (const f of sources) {
+      const t = readFileSync(f, 'utf8');
+      if (!/storage\.onChanged/.test(t)) continue;
+      expect(f.replace(/\\/g, '/'), f).toMatch(/src\/core\/policy-chrome\.ts$/);
+      expect(t).not.toMatch(/newValue|oldValue|changes\./);
+      expect(t).toMatch(/area !== 'managed'/); // yalniz managed alani
+    }
   });
 
   it('master/KEK kalici alana yazan kod yok: localStorage, sessionStorage ve storage.local.set\'te parola/kek anahtari yok', () => {
@@ -35,5 +41,18 @@ describe('A026 sir yasami (statik)', () => {
       const t = readFileSync(f, 'utf8');
       expect(t, f).not.toMatch(/setInterval|chrome\.offscreen|runtime\.connect\(/);
     }
+  });
+
+  it('A075: test hostu istisnasi (allowTestHosts: true) uretim kaynaginda hicbir yerde acilmaz', () => {
+    for (const f of sources) expect(readFileSync(f, 'utf8'), f).not.toMatch(/allowTestHosts\s*:\s*true/);
+  });
+
+  it('A071/A072: permissions.request yalniz popup.ts icinde, tek yerde, kullanici tiklamasinda ve yalniz tek host deseniyle', () => {
+    const hits = sources.filter((f) => /permissions\.request\(/.test(readFileSync(f, 'utf8')));
+    expect(hits.map((f) => f.replace(/\\/g, '/'))).toEqual(['src/ui/popup.ts']);
+    const t = readFileSync('src/ui/popup.ts', 'utf8');
+    expect((t.match(/permissions\.request\(/g) ?? []).length).toBe(1);
+    expect(t).toMatch(/btn\.onclick = async \(\) => \{[\s\S]*?permissions\.request\(\{ origins: \[pattern\] \}\)/);
+    expect(t).not.toMatch(/https:\/\/\*\/\*|<all_urls>/);
   });
 });

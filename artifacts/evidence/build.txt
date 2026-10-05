@@ -1,0 +1,13 @@
+
+> innova-anahtar@0.0.1 build
+> node scripts/build.mjs
+
+
+  dist\extension\core.js     71.7kb
+  dist\extension\kdf.js      40.2kb
+  dist\extension\popup.js     5.9kb
+  dist\extension\vault.js     857b 
+  dist\extension\content.js   254b 
+
+Done in 170ms
+build: OK -> dist/extension
