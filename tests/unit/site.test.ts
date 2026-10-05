@@ -148,7 +148,7 @@ describe('dinamik kayit mantigi (saf)', () => {
     expect(d.map((x) => x.matches[0]).sort()).toEqual([CORPORATE_PATTERN, 'https://a.example.com/*'].sort());
     expect(findBroadGrants(granted).sort()).toEqual(['<all_urls>', 'https://*.example.com/*', 'https://*/*'].sort());
     expect(isSafePattern('https://*/*')).toBe(false);
-    expect(d.every((x) => x.world === 'ISOLATED' && x.allFrames === false && x.js[0] === 'content.js')).toBe(true);
+    expect(d.every((x) => x.world === 'ISOLATED' && x.allFrames === true && x.js[0] === 'content.js')).toBe(true);
   });
 
   it('idempotent: ikinci uzlastirma bos; izin kalkinca kayit kalkar; yabanci kayitlara dokunulmaz', () => {

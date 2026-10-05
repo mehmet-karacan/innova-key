@@ -77,4 +77,29 @@ describe('A026 sir yasami (statik)', () => {
     const writers = sources.filter((f) => /clipboard\.writeText\(/.test(readFileSync(f, 'utf8'))).map((f) => f.replace(/\\/g, '/'));
     expect(writers).toEqual(['src/ui/app.ts']);
   });
+
+  it('A079/A089 doldurma: sir broadcast edilmez; MAIN world, eval, sayfa kopruleri ve DOM capability yok', () => {
+    const cs = sources.filter((f) => /src[\\/]content/.test(f));
+    expect(cs.length).toBeGreaterThan(0);
+    for (const f of cs) {
+      const t = readFileSync(f, 'utf8');
+      expect(t, f).not.toMatch(/\beval\s*\(|new Function|world\s*:\s*['"]MAIN|window\.postMessage|addEventListener\(\s*['"]message['"]|document\.cookie|localStorage|sessionStorage|\.dataset\.|setAttribute\(\s*['"]data-/);
+    }
+    // core -> content yalniz opId tasir (parola/kullanici adi yok), tek belgeye (documentId) gider
+    const worker = readFileSync('src/core/worker.ts', 'utf8');
+    for (const m of worker.matchAll(/tabs\.sendMessage\(([\s\S]{0,400}?)\)\s*;/g)) {
+      expect(m[1], 'tabs.sendMessage').not.toMatch(/password|username|credential/i);
+      expect(m[1], 'tabs.sendMessage').toMatch(/documentId|CORE_REEVALUATE/); // sir tasiyanlar tek belgeye; yeniden degerlendirme bildirimi payload'sizdir
+    }
+    // runtime.sendMessage yayinlari (UI bildirimi) sir tasimaz
+    for (const f of sources) {
+      const t = readFileSync(f, 'utf8');
+      for (const m of t.matchAll(/runtime\s*\.sendMessage\(([\s\S]{0,300}?)\)/g)) expect(m[1], f).not.toMatch(/password\s*:/i);
+    }
+  });
+
+  it('A079: kayitli icerik betigi yalniz ISOLATED dunyada', () => {
+    expect(readFileSync('src/domain/permissions.ts', 'utf8')).toMatch(/world: 'ISOLATED'/);
+    expect(readFileSync('src/domain/permissions.ts', 'utf8')).not.toMatch(/world:\s*'MAIN'/);
+  });
 });

@@ -41,6 +41,16 @@ Bu belge dışarıdan alınmış bir güvenlik sertifikası değildir.
 | T10 cihaz açık | Kilitte UI bellek/DOM temizliği; 30 sn sonra otomatik maskeleme; pencere gizlenince maske | W05 gerçek (A028 UI) | Etkin kötü amaçlı yazılım/keylogger |
 | T14 parola unutma | Kurulumda açık "kurtarma yok" onayı; yedek özelliğinin henüz olmadığı dürüstçe yazılır | W05 gerçek | Yedek/kurtarma W08'de |
 
+## W06 ile eklenen doldurma kontrolleri
+
+| Tehdit | Uygulanan kontrol | Kanıt | Kalan sınır |
+|---|---|---|---|
+| T03 zararlı frame / gizli alan | Tüm ata zinciri aynı exact origin; opaque/srcdoc reddi; görünürlük ve alan türü kuralları; birden çok parola alanında tahmin yok | `fill.test.ts`, W06 gerçek (yabancı ata, srcdoc, gizli/OTP/yeni parola alanları) | Görünürlük ve form semantiği tam güven kanıtı değildir |
+| T04 gezinme / sekme yarışı | `opId` sekme+frame+belge+origin+epoch'a bağlı, tek kullanımlık; teslimde canlı yeniden doğrulama; gezinme/sekme/kilit iptali | `fill.test.ts`, W06 gerçek (gezinme sonrası eski opId, replay, eşzamanlı istek) | Teslim edilmiş değer geri alınamaz |
+| T05 CS mesaj sahteciliği | Kati şema (bilinmeyen/teknik anahtar, boyut, tür); sender tarayıcıdan; hesap CS'den seçilmez; CS UI_* kullanamaz | W06 gerçek (sahte mesajlar) | Ele geçirilmiş yetkili renderer'a karşı güvence yok |
+| T02 form hedefi | Action/formaction aynı origin HTTPS olmalı; teslimde yeniden doğrulanır | `fill.test.ts`, W06 gerçek | JS'nin sonradan nereye istek yapacağı kanıtlanamaz |
+| T11 sayfa okuması | Sır yalnız teslimde, yalnız o belgeye; yayın yok | Statik test | **Sayfa betiği doldurulan input'u okuyabilir** (belgeli sınır) |
+
 ## RAM sınırı
 
 Çözülmüş DEK ve payload işlem süresince bellekte tutulur. JavaScript'te fiziksel zeroization garanti edilmez;

@@ -66,7 +66,7 @@ try {
   // --- Dinamik content script kaydi (A073 gercek: kurumsal desen, tek kayit) ---
   const regs = await (await sw()).evaluate(async () => (await chrome.scripting.getRegisteredContentScripts()).map((r) => ({ id: r.id, matches: r.matches, js: r.js, world: r.world, allFrames: r.allFrames })));
   R.info.regs = regs;
-  check('A073_kurumsal_kayit_var_tek', regs.length === 1 && regs[0].matches[0] === 'https://*.innova.com.tr/*' && regs[0].js[0] === 'content.js' && regs[0].world === 'ISOLATED' && regs[0].allFrames === false, regs);
+  check('A073_kurumsal_kayit_var_tek', regs.length === 1 && regs[0].matches[0] === 'https://*.innova.com.tr/*' && regs[0].js[0] === 'content.js' && regs[0].world === 'ISOLATED' && regs[0].allFrames === true, regs);
 
   // --- Sayfalar ---
   const tabs = {};

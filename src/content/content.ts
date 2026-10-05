@@ -1,4 +1,117 @@
 import { newRequestId, PROTOCOL_VERSION } from '../shared/protocol';
+import { applyFill, watchUserEdits, type Secrets } from './fill-dom';
+import { findLoginCandidate, type Candidate } from './scan';
 
-// Isolated world; sayfaya kasa verisi veya kopru acilmaz. W01: yalniz el sikisma.
-void chrome.runtime.sendMessage({ protocolVersion: PROTOCOL_VERSION, requestId: newRequestId(), type: 'CS_HELLO' });
+/**
+ * Icerik betigi (isolated world). Bir FIRSAT bildirir; yetki degildir. Sayfaya kasa anahtari, hesap listesi veya capability yazilmaz.
+ * Akis: CS_FILL_REQUEST -> (core tum kapilari calistirir) opId -> CS_FILL_REDEEM -> sir yalniz bu belgeye, bir kez.
+ */
+
+type Reply = { ok: boolean; code?: string; opId?: string; step?: Secrets['step']; username?: string; password?: string; overwrite?: boolean };
+const send = (type: string, payload?: Record<string, unknown>): Promise<Reply> =>
+  chrome.runtime.sendMessage({ protocolVersion: PROTOCOL_VERSION, requestId: newRequestId(), type, ...(payload ? { payload } : {}) });
+
+const handled = new WeakSet<HTMLInputElement>(); // basarili doldurma / guvenlik reddi terminaldir
+let attempts = 0;
+let busy = false;
+let queuedManual: string | undefined; // meşgulken gelen acik kullanici eylemi kaybolmaz
+const MAX_ATTEMPTS = 6; // sinirli yeniden deneme: sonsuz tarama/CPU dongusu yok
+const MUTATION_DEBOUNCE_MS = 300;
+const INITIAL_RETRIES = 3;
+const INITIAL_RETRY_MS = 700;
+
+function key(c: Candidate): HTMLInputElement | null {
+  return c.password ?? c.username;
+}
+
+async function run(manualOpId?: string): Promise<void> {
+  if (busy) {
+    if (manualOpId) queuedManual = manualOpId;
+    return;
+  }
+  busy = true;
+  try {
+    const c = findLoginCandidate(document);
+    if (!c) return;
+    const k = key(c);
+    if (!k || (handled.has(k) && !manualOpId)) return;
+    if (!manualOpId && attempts++ >= MAX_ATTEMPTS) return;
+
+    let opId = manualOpId;
+    if (!opId) {
+      const req = await send('CS_FILL_REQUEST', { step: c.step, actions: c.actions });
+      if (!req.ok || !req.opId) {
+        // Guvenlik reddi ve kalici ret terminaldir (tekrar kuyruga konmaz); gecici durumlar sonraki turda yeniden denenebilir
+        if (req.code && !['LOCKED', 'BUSY', 'INACTIVE_TAB', 'UNFOCUSED_WINDOW'].includes(req.code)) handled.add(k);
+        return;
+      }
+      opId = req.opId;
+    }
+    const red = await send('CS_FILL_REDEEM', { opId, actions: c.actions });
+    if (!red.ok) {
+      handled.add(k);
+      return;
+    }
+    // Teslimden sonra son kontrol ve doldurma (core tek belgeye gonderdi; CS yine de alani ve adresi yeniden dogrular)
+    const again = findLoginCandidate(document) ?? c;
+    const secrets: Secrets = { step: red.step ?? 'both', username: red.username, password: red.password, overwrite: red.overwrite === true };
+    const res = applyFill(again.password === c.password || again.username === c.username ? again : c, secrets, location.origin);
+    handled.add(k);
+    void send('CS_FILL_RESULT', { opId, filled: res.filled, code: res.code });
+    secrets.username = undefined;
+    secrets.password = undefined;
+  } catch {
+    /* uzanti yeniden yuklenmis olabilir; sessizce birak */
+  } finally {
+    busy = false;
+    if (queuedManual) {
+      const q = queuedManual;
+      queuedManual = undefined;
+      void run(q);
+    }
+  }
+}
+
+let timer: number | undefined;
+function schedule(delay = MUTATION_DEBOUNCE_MS): void {
+  window.clearTimeout(timer);
+  timer = window.setTimeout(() => void run(), delay);
+}
+
+function start(): void {
+  watchUserEdits(document);
+  // Sinirli ilk tarama yeniden denemesi (form henuz olusmamis olabilir)
+  for (let i = 0; i < INITIAL_RETRIES; i++) window.setTimeout(() => void run(), 100 + i * INITIAL_RETRY_MS);
+  // SPA: yalniz eklenen/degisen alt aglar icin debounced MutationObserver
+  const mo = new MutationObserver((muts) => {
+    if (muts.some((m) => m.addedNodes.length > 0 || m.type === 'attributes')) schedule();
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['type', 'hidden', 'style', 'class', 'disabled'] });
+  // BFCache / geri-ileri: bekleyen firsatlar bayat sayilir ve canli belgeyle yeniden degerlendirilir (A093)
+  window.addEventListener('pageshow', (e) => {
+    if ((e as PageTransitionEvent).persisted) {
+      attempts = 0;
+      schedule(50);
+    }
+  });
+  // Sekme arka plandayken reddedilen firsat, kullanici donunce canli belgeyle yeniden degerlendirilir
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') schedule(150);
+  });
+  window.addEventListener('pagehide', () => mo.disconnect());
+}
+
+// Core'dan manuel doldurma tetigi: yalniz kendi uzanti kimligi ve core worker'indan (parola tasimaz, yalniz opId)
+chrome.runtime.onMessage.addListener((raw, sender) => {
+  const m = raw as { type?: string; payload?: { opId?: string } } | null;
+  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL('core.js')) return;
+  if (m?.type === 'CORE_FILL_PUSH' && typeof m.payload?.opId === 'string') void run(m.payload.opId);
+  // Sekme etkinlesti (core bildirir; sir tasimaz): gecici retleri (arka sekme/odaksiz pencere) canli belgeyle yeniden degerlendir
+  if (m?.type === 'CORE_REEVALUATE') {
+    attempts = 0;
+    schedule(100);
+  }
+});
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+else start();

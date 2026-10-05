@@ -13,7 +13,7 @@ describe.skipIf(!built)('bundle ayrimi (A007, kismi)', () => {
 
   it('content script KDF/hash-wasm/UI kodu icermez ve kucuktur', () => {
     const c = read('content.js');
-    expect(c.length).toBeLessThan(2000);
+    expect(c.length).toBeLessThan(40_000); // gercek form kesfi/doldurma kodu; KDF/kripto/kasa kodu giremez
     expect(c).not.toMatch(/argon2|hash-?wasm|WebAssembly|storage\.session/i);
   });
 

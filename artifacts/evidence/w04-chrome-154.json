@@ -56,13 +56,13 @@
           "content.js"
         ],
         "world": "ISOLATED",
-        "allFrames": false
+        "allFrames": true
       }
     ],
     "tabIds": {
-      "jenkins": 1561540538,
-      "jira": 1561540539,
-      "dis": 1561540540
+      "jenkins": 2031500964,
+      "jira": 2031500965,
+      "dis": 2031500966
     },
     "popupText": "Bu sayfa HTTPS değil; parola verilmez."
   },

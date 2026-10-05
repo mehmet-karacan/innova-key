@@ -1,4 +1,17 @@
  M artifacts/evidence/build.txt
+ M artifacts/evidence/index.json
+ M artifacts/evidence/npm-audit.json
+ M artifacts/evidence/npm-ls.txt
+ M artifacts/evidence/screens/chrome-03-kayit-formu.png
+ M artifacts/evidence/screens/chrome-04-detay.png
+ M artifacts/evidence/screens/chrome-07-hakkinda.png
+ M artifacts/evidence/screens/chrome-09-telefon.png
+ M artifacts/evidence/screens/chrome-09-zoom200.png
+ M artifacts/evidence/screens/edge-03-kayit-formu.png
+ M artifacts/evidence/screens/edge-04-detay.png
+ M artifacts/evidence/screens/edge-07-hakkinda.png
+ M artifacts/evidence/screens/edge-09-telefon.png
+ M artifacts/evidence/screens/edge-09-zoom200.png
  M artifacts/evidence/w01-chrome-154.json
  M artifacts/evidence/w01-edge-154.json
  M artifacts/evidence/w03-chrome-154.json
@@ -8,47 +21,33 @@
  M artifacts/evidence/workspace-inventory.txt
  M docs/PERMISSIONS.md
  M docs/THREAT-MODEL.md
- M scripts/build.mjs
- M src/core/platform-chrome.ts
- M src/core/unlock.ts
+ M package-lock.json
+ M package.json
+ M src/content/content.ts
  M src/core/worker.ts
- M src/manifest/manifest.json
+ M src/domain/permissions.ts
  M src/shared/protocol.ts
- M src/ui/popup.html
- M src/ui/ui.css
- M src/ui/vault.html
- M src/ui/vault.ts
- M src/vault/crypto.ts
- M src/vault/errors.ts
- M tests/e2e/w01-spike.mjs
- M tests/e2e/w03-spike.mjs
+ M src/ui/popup.ts
  M tests/e2e/w04-spike.mjs
  M tests/unit/bundle.test.ts
- M tests/unit/manifest.test.ts
  M tests/unit/protocol.test.ts
+ M tests/unit/site.test.ts
  M tests/unit/static.test.ts
-?? _wip/
-?? artifacts/evidence/screens/
-?? artifacts/evidence/vitest-w05.txt
-?? artifacts/evidence/w05-chrome-154.json
-?? artifacts/evidence/w05-edge-154.json
-?? docs/UI.md
-?? src/assets/
-?? src/core/entries.ts
-?? src/domain/entry-form.ts
-?? src/domain/generator.ts
-?? src/ui/api.ts
-?? src/ui/app.ts
-?? src/ui/dom.ts
-?? src/ui/generator-ui.ts
-?? tests/e2e/idle-stub.mjs
-?? tests/e2e/w01-probe.ts
-?? tests/e2e/w05-spike.mjs
-?? tests/unit/contrast.test.ts
-?? tests/unit/entries.test.ts
-?? tests/unit/generator.test.ts
+?? artifacts/evidence/vitest-w06.txt
+?? artifacts/evidence/w06-chrome-154.json
+?? artifacts/evidence/w06-edge-154.json
+?? docs/FILL.md
+?? src/content/fill-dom.ts
+?? src/content/scan.ts
+?? src/core/fill-chrome.ts
+?? src/core/fill.ts
+?? src/domain/field-rules.ts
+?? src/domain/fill-rules.ts
+?? tests/e2e/w06-probe.ts
+?? tests/e2e/w06-spike.mjs
+?? tests/unit/fill.test.ts
 ---HEAD---
-dadfb0c3ede935d8f33e080cc61dd8e7e93a81da
+b8b84f10df94201cbfc5124183598ccaf0a50a27
 ---node---
 v24.14.1
 11.11.0

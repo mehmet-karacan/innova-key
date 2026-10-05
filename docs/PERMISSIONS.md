@@ -9,12 +9,12 @@ Kaynak: `AKTIF_GOREV.md` §5.1 ve §9. Manifest testi (`tests/unit/manifest.test
 | `activeTab` | Kullanıcı eylemiyle (toolbar tıklaması) geçerli sekmenin gerçek adresini görmek | `tabs` izni (geniş, istenmedi) | W04: izinsiz sitenin URL'si uzantıya görünmez |
 | `alarms` | Oturum temizliği (yalnız temizlik; süreyi `guard` denetler) | — | `session.test.ts` (A047) |
 | `idle` | OS boşta/kilit olayı | — | `session.test.ts` (simüle) |
-| `webNavigation` | W06'da documentId ve ata zinciri doğrulaması için ayrılmıştır; W04'te henüz kullanılmıyor | — | W06 |
+| `webNavigation` | W06: `getAllFrames` ile frame/belge kimliği ve **tüm ata zinciri** doğrulaması; gezinme olaylarıyla bekleyen doldurma işlemlerinin iptali | `tabs` izni (yok) ve mesajdaki beyan (güvenilmez) | `fill.test.ts`, W06 gerçek |
 | host `https://*.innova.com.tr/*` | Kurumsal keşif ve dinamik kayıt. **Otomatik ifşa yetkisi vermez** (ayrı güven kapısı) | — | `matcher.test.ts`, W04 gerçek |
 | opsiyonel `clipboardWrite` | Parola kopyalama: yalnız politika `allowClipboardCopy=true` iken, kullanıcı hareketinde istenir. `clipboardRead` yok | Pano yazma izni istememek (kopyalama kapalı kalır) | `static.test.ts`, W05 gerçek (politika kapalıyken RPC reddi) |
 | opsiyonel host `https://*/*` | Aday küme: **topluca istenmez**; kullanıcı hareketinde yalnız `https://<host>/*` istenir | — | `url.test.ts` (A072), W04 gerçek: yalnız kurumsal grant |
 
-`webNavigation` henüz kullanılmıyor; W06'da kullanılmazsa kaldırılacaktır (yeni izin eklemeden önce kanıt şartı §5.1).
+`webNavigation` W06'da kullanılmaktadır (frame zinciri doğrulaması için `getAllFrames` ve gezinme olayları).
 
 ## Gerçek davranış gözlemleri (Chrome 154 / Edge 154)
 

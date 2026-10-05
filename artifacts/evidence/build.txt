@@ -3,11 +3,11 @@
 > node scripts/build.mjs
 
 
-  dist\extension\core.js     91.5kb
-  dist\extension\vault.js    66.1kb
-  dist\extension\kdf.js      40.2kb
-  dist\extension\popup.js     5.9kb
-  dist\extension\content.js   254b 
+  dist\extension\core.js     108.1kb
+  dist\extension\vault.js     66.1kb
+  dist\extension\kdf.js       40.2kb
+  dist\extension\content.js   12.7kb
+  dist\extension\popup.js      7.6kb
 
 Done in 86ms
 build: OK -> dist/extension

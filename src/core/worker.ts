@@ -14,6 +14,8 @@ import { readPolicy, watchPolicy } from './policy-chrome';
 import { release, SessionManager } from './session';
 import { pruneUnpermitted, resolveSite, setDefaultAccount, trustOrigin } from './site';
 import { UnlockService } from './unlock';
+import { FillCoordinator, type SenderInfo, type SiteDecision } from './fill';
+import { chromeFillPlatform } from './fill-chrome';
 
 // Her kilit olayinda artar: uzun suren isler (sifreleme) commit oncesi kilit olup olmadigini bununla anlar
 let lockGen = 0;
@@ -24,6 +26,7 @@ const sessions = new SessionManager(chromePlatform, {
   policyBlocked: async () => secretOpsBlocked(await readPolicy()),
   onLock: async (reason) => {
     lockGen++;
+    fillCoordinator.cancelAll(); // kilit: bekleyen tum doldurma islemleri gecersiz (A052)
     // Acik UI'lari kilit ekranina cekmek icin yayin; alici yoksa hata normaldir. Sir tasimaz.
     await chrome.runtime
       .sendMessage({ protocolVersion: PROTOCOL_VERSION, requestId: newRequestId(), type: 'CORE_LOCKED', payload: { reason } })
@@ -40,6 +43,56 @@ const deps = async () => {
   const repo = await getRepo();
   return { svc: new VaultService(repo, noKdf), trust: new DeviceTrustStore(repo) };
 };
+
+async function withOpenSession<T>(fn: (s: import('./session').OpenSession) => Promise<T>): Promise<T | null> {
+  const g = await sessions.guard();
+  if (!g.ok) return null;
+  try {
+    return await fn(g.session);
+  } finally {
+    release(g.session);
+  }
+}
+
+const deny = (code: import('./fill').DenyCode): SiteDecision => ({ kind: 'DENY', code });
+
+/** Sayfa doldurma: kararlar core'da (eslesme + guven + politika). Icerik betigi yalniz firsat bildirir. */
+const fillCoordinator: FillCoordinator = new FillCoordinator({
+  platform: chromeFillPlatform,
+  session: async () => withOpenSession(async (s) => ({ epochId: s.epochId })),
+  hasPermission: hasHostPermission,
+  decide: async (url, mode, preferred) =>
+    (await withOpenSession(async (session): Promise<SiteDecision> => {
+      const d = await deps();
+      const view = await resolveSite({ ...d, policy: await readPolicy(), session }, url);
+      const r = view.result;
+      if (r.kind === 'UNSUPPORTED') return deny('UNSUPPORTED');
+      if (r.kind === 'POLICY_BLOCKED') return deny('POLICY_BLOCKED');
+      if (r.kind === 'DENIED_ORIGIN') return deny('DENIED_ORIGIN');
+      if (r.kind === 'NO_MATCH') return deny('NO_MATCH');
+      if (mode === 'manual') {
+        const c = r.manualCandidates.find((x) => x.entryId === preferred);
+        return c ? { kind: 'FILL', entryId: c.entryId, scopeRevision: c.scopeRevision } : deny('NO_MATCH');
+      }
+      const a = r.auto;
+      if (a.decision === 'FILL') {
+        const c = r.candidates.find((x) => x.entryId === a.entryId);
+        return c ? { kind: 'FILL', entryId: c.entryId, scopeRevision: c.scopeRevision } : deny('NO_MATCH');
+      }
+      if (a.decision === 'NONE') return deny('NO_MATCH');
+      return deny(a.decision);
+    })) ?? deny('LOCKED'),
+  credentials: async (entryId, url) =>
+    withOpenSession(async (session) => {
+      const d = await deps();
+      const view = await resolveSite({ ...d, policy: await readPolicy(), session }, url);
+      if (view.result.kind !== 'MATCH') return null;
+      const cand = view.result.manualCandidates.find((c) => c.entryId === entryId);
+      if (!cand) return null;
+      const e = (await d.svc.read(session)).payload.entries.find((x) => x.id === entryId);
+      return e ? { username: cand.username, password: e.password, scopeRevision: e.scopeRevision } : null;
+    }),
+});
 
 function classifySender(s: chrome.runtime.MessageSender): SenderClass | null {
   if (s.id !== chrome.runtime.id) return null;
@@ -59,7 +112,7 @@ chrome.runtime.onStartup.addListener(() => void ready.then(() => sessions.lock('
 chrome.runtime.onInstalled.addListener(() => void ready.then(() => sessions.lock('STARTUP')).then(reconcileContentScripts));
 // A073: izin degisince dinamik kayitlar uzlastirilir; acikken izni kalkan origin'lerin guveni silinir (A074)
 const onPermissionChange = () =>
-  void reconcileContentScripts()
+  void Promise.resolve(fillCoordinator.cancelAll()).then(reconcileContentScripts)
     .then(() => ready)
     .then(async () => {
       const g = await sessions.guard();
@@ -75,6 +128,16 @@ const onPermissionChange = () =>
 // Her worker acilisinda idempotent uzlastirma: kayitlar kalici oldugundan ayni sonuc, duplicate yok
 void reconcileContentScripts().catch(() => undefined);
 chrome.permissions.onAdded.addListener(onPermissionChange);
+// Navigasyon, sekme/pencere degisimi, izin degisimi: bekleyen doldurma operasyonlari iptal (A080/A093)
+chrome.webNavigation.onBeforeNavigate.addListener((d) => (d.frameId === 0 ? fillCoordinator.cancelTab(d.tabId) : fillCoordinator.cancelFrame(d.tabId, d.frameId)));
+chrome.webNavigation.onCommitted.addListener((d) => (d.frameId === 0 ? fillCoordinator.cancelTab(d.tabId) : fillCoordinator.cancelFrame(d.tabId, d.frameId)));
+chrome.tabs.onActivated.addListener(({ tabId }) => {
+  fillCoordinator.cancelAll();
+  // Etkinlesen sekmedeki icerik betiklerine yeniden degerlendirme bildirimi (sir/hesap tasimaz)
+  void chrome.tabs.sendMessage(tabId, { protocolVersion: PROTOCOL_VERSION, requestId: newRequestId(), type: 'CORE_REEVALUATE' }).catch(() => undefined);
+});
+chrome.tabs.onRemoved.addListener((tabId) => fillCoordinator.cancelTab(tabId));
+chrome.windows.onFocusChanged.addListener(() => fillCoordinator.cancelAll());
 chrome.permissions.onRemoved.addListener(onPermissionChange);
 // A138: daha siki politika oturumu aninda kapatir (yeniden baslatmaya birakilmaz)
 watchPolicy(() => void ready.then(() => sessions.lock('POLICY')));
@@ -129,11 +192,24 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
   // Icerik betigi: her mesaj GUNCEL host izniyle yeniden denetlenir (izni kalkmis eski betik reddedilir, A073)
   if (cls === 'content') {
     return respond(
-      hasHostPermission(sender.url ?? '').then((granted) => {
-        if (!granted) return { ok: false, code: 'PERMISSION_DENIED' };
+      (async () => {
+        if (!(await hasHostPermission(sender.url ?? ''))) return { ok: false, code: 'PERMISSION_DENIED' };
         if (msg.type === 'CS_HELLO') return { ok: true, documentId: sender.documentId };
-        return { ok: false, code: 'INVALID_MESSAGE' };
-      }),
+        await ready;
+        // Gonderen bilgisi tarayicidan gelir (sender); payload'daki beyan yetki degildir
+        const info: SenderInfo = { tabId: sender.tab?.id ?? -1, frameId: sender.frameId ?? -1, documentId: sender.documentId, url: sender.url ?? '', documentLifecycle: sender.documentLifecycle };
+        const acts = Array.isArray(payload['actions']) ? (payload['actions'] as string[]) : [];
+        switch (msg.type) {
+          case 'CS_FILL_REQUEST':
+            return fillCoordinator.request(info, { step: payload['step'] as 'both' | 'username' | 'password', actions: acts });
+          case 'CS_FILL_REDEEM':
+            return fillCoordinator.redeem(info, String(payload['opId']), acts);
+          case 'CS_FILL_RESULT':
+            return { ok: true };
+          default:
+            return { ok: false, code: 'INVALID_MESSAGE' };
+        }
+      })(),
     );
   }
 
@@ -205,7 +281,7 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
     // ---- W04: site izinleri ve guven ----
     case 'UI_SITE_INFO':
       // Sir icermez; kilitliyken de calisir (izin paneli)
-      return respond(tabUrl(payload['tabId']).then(async (url): Promise<object> => (url ? await siteInfo(url) : { ok: false, code: 'NO_TAB_ACCESS' })));
+      return respond(tabUrl(payload['tabId']).then(async (url): Promise<object> => (url ? { ...(await siteInfo(url)), lastFill: fillCoordinator.lastDenial(payload['tabId'] as number) } : { ok: false, code: 'NO_TAB_ACCESS' })));
     case 'UI_SITE_STATUS':
       return respond(
         tabUrl(payload['tabId']).then(async (url) => {
@@ -241,6 +317,36 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
           });
         }),
       );
+    }
+    case 'UI_FILL_SELECTED': {
+      const entryId = str(payload['entryId'], 64);
+      const tabId = payload['tabId'];
+      if (!entryId || typeof tabId !== 'number' || !Number.isInteger(tabId) || tabId < 0) {
+        sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
+        return false;
+      }
+      return respond((async () => {
+        await ready;
+        // Gercek hedef sekmeyi one getir ve canli belgeyi yeniden dogrula (arka sekmeye sir verilmez)
+        const tab = await chrome.tabs.get(tabId).catch(() => null);
+        if (!tab) return { ok: false, code: 'TAB_UNKNOWN' };
+        await chrome.tabs.update(tabId, { active: true }).catch(() => undefined);
+        await chrome.windows.update(tab.windowId, { focused: true }).catch(() => undefined);
+        const frames = await chromeFillPlatform.getAllFrames(tabId);
+        const top = frames?.find((f) => f.frameId === 0);
+        if (!top?.documentId) return { ok: false, code: 'FRAME_UNKNOWN' };
+        const info: SenderInfo = { tabId, frameId: 0, documentId: top.documentId, url: top.url, documentLifecycle: top.documentLifecycle };
+        const r = await fillCoordinator.request(info, { step: 'both', actions: [] }, 'manual', entryId);
+        if (!r.ok) return r;
+        // Icerik betigine yalniz opId gider (parola gitmez), yalniz bu belgeye
+        try {
+          await chrome.tabs.sendMessage(tabId, { protocolVersion: PROTOCOL_VERSION, requestId: newRequestId(), type: 'CORE_FILL_PUSH', payload: { opId: r.opId } }, { documentId: top.documentId });
+        } catch {
+          fillCoordinator.cancelTab(tabId);
+          return { ok: false, code: 'NO_CONTENT_SCRIPT' };
+        }
+        return { ok: true };
+      })());
     }
     case 'UI_RESET_TRUST':
       // Acik kullanici islemi; taze dogrulama ister

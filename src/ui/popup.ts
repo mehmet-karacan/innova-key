@@ -20,6 +20,27 @@ const DECISIONS: Record<string, string> = {
   NONE: 'Uygun hesap yok.',
 };
 
+const FILL_DENIALS: Record<string, string> = {
+  LOCKED: 'Doldurulmadı: kasa kilitli.',
+  NEEDS_TRUST: 'Doldurulmadı: bu site için güven onayı gerekiyor.',
+  AMBIGUOUS: 'Doldurulmadı: birden fazla hesap bulundu; birini seçin.',
+  ENTRY_VETO: 'Doldurulmadı: bu hesapta otomatik doldurma kapalı.',
+  DISABLED: 'Doldurulmadı: otomatik doldurma kapalı (ayar veya kurum politikası).',
+  DENIED_ORIGIN: 'Doldurulmadı: bu site kurum politikasıyla engelli.',
+  POLICY_BLOCKED: 'Doldurulmadı: kurum politikası parola vermeyi kapatıyor.',
+  NO_MATCH: 'Doldurulmadı: bu site için kayıtlı hesap yok.',
+  FOREIGN_ANCESTOR: 'Doldurulmadı: bu çerçeve farklı bir siteye ait.',
+  OPAQUE: 'Doldurulmadı: bu çerçevenin kaynağı doğrulanamadı.',
+  FOREIGN_ACTION: 'Doldurulmadı: form verileri başka bir siteye ya da güvensiz adrese gönderiliyor.',
+  INACTIVE_TAB: 'Doldurulmadı: sekme etkin değil.',
+  UNFOCUSED_WINDOW: 'Doldurulmadı: pencere odakta değil.',
+  NO_PERMISSION: 'Doldurulmadı: bu siteye tarayıcı izni verilmemiş.',
+  UNSUPPORTED: 'Doldurulmadı: bu adres türü desteklenmiyor (IP, localhost veya iç ağ adı).',
+  STALE_DOCUMENT: 'Doldurulmadı: sayfa değişti; yeniden deneyin.',
+  STALE_EPOCH: 'Doldurulmadı: oturum yenilendi; yeniden deneyin.',
+  STALE_ENTRY: 'Doldurulmadı: hesap veya kapsamı değişti.',
+};
+
 async function activeTabId(): Promise<number | null> {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   return typeof tab?.id === 'number' ? tab.id : null;
@@ -63,8 +84,9 @@ async function render(): Promise<void> {
   show($('idn'), host.isIdn ? `Uluslararası alan adı — Unicode: ${host.unicode} · ASCII: ${host.ascii}${host.mixedScript ? ' · UYARI: karışık yazı sistemi (benzer görünümlü adres olabilir)' : ''}` : null);
   show($('kurumsal'), info['corporate'] === true ? 'İnnova kurumsal alan adı: hesap otomatik bulunur; otomatik doldurma ayrıca güven gerektirir.' : null);
 
+  const lastFill = typeof info['lastFill'] === 'string' ? (FILL_DENIALS[info['lastFill'] as string] ?? null) : null;
   const granted = info['browserPermission'] === true;
-  show($('izin'), granted ? 'Tarayıcı izni: var.' : 'Tarayıcı izni: yok. Bu sitede gözlem ve doldurma yapılmaz.');
+  show($('izin'), (granted ? 'Tarayıcı izni: var.' : 'Tarayıcı izni: yok. Bu sitede gözlem ve doldurma yapılmaz.') + (lastFill ? ` ${lastFill}` : ''));
   const btn = $<HTMLButtonElement>('izin-ver');
   btn.hidden = granted;
   btn.onclick = async () => {

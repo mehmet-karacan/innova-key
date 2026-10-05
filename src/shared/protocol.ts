@@ -3,6 +3,8 @@ export const PROTOCOL_VERSION = 1;
 /** Mesaj turu -> izinli gonderen sinifi ve payload bayt siniri. Content script yalniz CS_* turlerini gonderebilir. */
 export const MESSAGE_SPECS = {
   CS_HELLO: { from: 'content', maxBytes: 256 },
+  CS_FILL_REQUEST: { from: 'content', maxBytes: 4096 },
+  CS_FILL_REDEEM: { from: 'content', maxBytes: 4096 },
   CS_FILL_RESULT: { from: 'content', maxBytes: 1024 },
   UI_PING: { from: 'ui', maxBytes: 256 },
   UI_SESSION_PROBE: { from: 'ui', maxBytes: 256 },
@@ -31,6 +33,7 @@ export const MESSAGE_SPECS = {
   UI_TRUST_LIST: { from: 'ui', maxBytes: 256 },
   UI_TRUST_REMOVE: { from: 'ui', maxBytes: 1024 },
   UI_POLICY_INFO: { from: 'ui', maxBytes: 256 },
+  UI_FILL_SELECTED: { from: 'ui', maxBytes: 512 },
 } as const;
 
 export type MessageType = keyof typeof MESSAGE_SPECS;
@@ -67,7 +70,27 @@ export function validateMessage(raw: unknown, sender: SenderClass): Validation {
   if (new TextEncoder().encode(JSON.stringify(payload ?? {})).length > spec.maxBytes) {
     return { ok: false, code: 'INVALID_MESSAGE' };
   }
+  if (type.startsWith('CS_') && !validateCsPayload(type, payload as Record<string, unknown> | undefined)) return { ok: false, code: 'INVALID_MESSAGE' };
   return { ok: true, msg: m as unknown as Envelope };
+}
+
+/** Icerik betigi payload'lari: kati sema (bilinmeyen/teknik anahtar, yanlis tip ve asiri uzunluk reddedilir). */
+const STEPS = new Set(['both', 'username', 'password']);
+function exact(o: Record<string, unknown>, keys: readonly string[]): boolean {
+  const own = Object.keys(o);
+  return own.length === keys.length && keys.every((k) => Object.hasOwn(o, k));
+}
+const actionsOk = (a: unknown): boolean => Array.isArray(a) && a.length <= 4 && a.every((x) => typeof x === 'string' && x.length <= 2048);
+
+export function validateCsPayload(type: string, payload: Record<string, unknown> | undefined): boolean {
+  const pl = payload ?? {};
+  switch (type) {
+    case 'CS_HELLO': return Object.keys(pl).length === 0;
+    case 'CS_FILL_REQUEST': return exact(pl, ['step', 'actions']) && typeof pl['step'] === 'string' && STEPS.has(pl['step']) && actionsOk(pl['actions']);
+    case 'CS_FILL_REDEEM': return exact(pl, ['opId', 'actions']) && typeof pl['opId'] === 'string' && /^[0-9a-f]{32}$/.test(pl['opId']) && actionsOk(pl['actions']);
+    case 'CS_FILL_RESULT': return exact(pl, ['opId', 'filled', 'code']) && typeof pl['opId'] === 'string' && /^[0-9a-f]{32}$/.test(pl['opId']) && Number.isInteger(pl['filled']) && (pl['filled'] as number) >= 0 && (pl['filled'] as number) <= 2 && typeof pl['code'] === 'string' && pl['code'].length <= 32;
+    default: return true;
+  }
 }
 
 export function newRequestId(): string {

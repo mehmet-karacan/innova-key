@@ -9,13 +9,14 @@ export interface ScriptReg {
   js: string[];
   runAt: 'document_idle';
   persistAcrossSessions: true;
-  allFrames: false;
+  allFrames: true;
   world: 'ISOLATED';
 }
 
 export interface RegisteredScript {
   id: string;
   matches?: string[] | undefined;
+  allFrames?: boolean | undefined;
 }
 
 /** Tam tek host deseni (https://host/*) veya kurumsal desen; baska hicbir desen kayit uretmez. */
@@ -47,7 +48,7 @@ export const scriptIdFor = (pattern: string): string => `innova-cs-${fnv1a(patte
 export function desiredRegistrations(grantedPatterns: readonly string[]): ScriptReg[] {
   const uniq = [...new Set(grantedPatterns.filter(isSafePattern))].sort();
   return uniq.map((p) => ({
-    id: scriptIdFor(p), matches: [p], js: ['content.js'], runAt: 'document_idle', persistAcrossSessions: true, allFrames: false, world: 'ISOLATED',
+    id: scriptIdFor(p), matches: [p], js: ['content.js'], runAt: 'document_idle', persistAcrossSessions: true, allFrames: true, world: 'ISOLATED',
   }));
 }
 
@@ -59,7 +60,7 @@ export function diffRegistrations(desired: readonly ScriptReg[], registered: rea
   const register: ScriptReg[] = [];
   for (const [id, r] of have) {
     const w = want.get(id);
-    if (!w || JSON.stringify(r.matches ?? []) !== JSON.stringify(w.matches)) unregister.push(id);
+    if (!w || JSON.stringify(r.matches ?? []) !== JSON.stringify(w.matches) || (r.allFrames !== undefined && r.allFrames !== w.allFrames)) unregister.push(id); // eski kayit (allFrames=false) yeniden kaydedilir
   }
   for (const [id, w] of want) {
     const r = have.get(id);
