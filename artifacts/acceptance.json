@@ -1,0 +1,1667 @@
+{
+  "generatedAtUtc": "2026-10-06T02:59:37.192Z",
+  "sourceSha256": "fb6abb5f7d15d9d9bcd423153ddad1008f8507a73816313efa3848e056d0ef63",
+  "summary": {
+    "PASS": 150,
+    "FAIL": 0,
+    "ERROR": 0,
+    "NOT_RUN": 0,
+    "STALE": 0,
+    "BLOCKED_EXTERNAL": 10
+  },
+  "gates": {
+    "G-ENGINEERING": {
+      "definition": "A001-A150 + A158-A159",
+      "total": 152,
+      "pass": 146,
+      "notPass": [
+        "A046:BLOCKED_EXTERNAL",
+        "A071:BLOCKED_EXTERNAL",
+        "A137:BLOCKED_EXTERNAL",
+        "A138:BLOCKED_EXTERNAL",
+        "A139:BLOCKED_EXTERNAL",
+        "A142:BLOCKED_EXTERNAL"
+      ],
+      "passed": false
+    },
+    "G-BROWSER": {
+      "definition": "A151-A152, A155-A156",
+      "total": 4,
+      "pass": 4,
+      "notPass": [],
+      "passed": true
+    },
+    "G-RELEASE": {
+      "definition": "A153-A154, A157 (+ onceki kapilar)",
+      "total": 3,
+      "pass": 0,
+      "notPass": [
+        "A153:BLOCKED_EXTERNAL",
+        "A154:BLOCKED_EXTERNAL",
+        "A157:BLOCKED_EXTERNAL"
+      ],
+      "passed": false
+    },
+    "G-DELIVERY": {
+      "definition": "A160 + tum katalog",
+      "total": 160,
+      "pass": 150,
+      "notPass": [
+        "A046:BLOCKED_EXTERNAL",
+        "A071:BLOCKED_EXTERNAL",
+        "A137:BLOCKED_EXTERNAL",
+        "A138:BLOCKED_EXTERNAL",
+        "A139:BLOCKED_EXTERNAL",
+        "A142:BLOCKED_EXTERNAL",
+        "A153:BLOCKED_EXTERNAL",
+        "A154:BLOCKED_EXTERNAL",
+        "A157:BLOCKED_EXTERNAL",
+        "A160:BLOCKED_EXTERNAL"
+      ],
+      "passed": false
+    }
+  },
+  "overall": "BLOCKED_EXTERNAL",
+  "rows": [
+    {
+      "id": "A001",
+      "title": "Çalışma alanı",
+      "criterion": "Mevcut kullanıcı dosyaları/Git değişiklikleri korunur; gerçek cwd/head/diff envanteri vardır; başka projeye yazılmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/workspace-inventory.txt",
+      "command": "git status; git rev-parse HEAD; node -v; npm -v",
+      "recordedAtUtc": "2026-10-06T02:56:52.121Z",
+      "note": "cwd/head/diff envanteri; baskaca proje yazilmadi; AGENTS.md yok"
+    },
+    {
+      "id": "A002",
+      "title": "Sürüm kilidi",
+      "criterion": "Doğrudan bağımlılıklar exact, lock integrity dolu, kullanılan Node/npm/tool sürümleri gerçek kayıttır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/npm-ls.txt",
+      "command": "npm ls --depth=0; exact surum; lock integrity",
+      "recordedAtUtc": "2026-10-06T02:56:52.446Z",
+      "note": "fake-indexeddb 6.2.5 (Apache-2.0) yalniz dev; hash-wasm integrity registry ile birebir"
+    },
+    {
+      "id": "A003",
+      "title": "KDF tedarik kaydı",
+      "criterion": "Kullanılan WASM paketinin sürümü, registry integrity, kaynak referansı ve lisansı doğrulanır; denetim yoksa denetlenmiş denmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/npm-audit.json",
+      "command": "npm view hash-wasm license dist.integrity; npm audit",
+      "recordedAtUtc": "2026-10-06T02:56:52.761Z",
+      "note": "surum+integrity+MIT dogrulandi; kaynak commit denetimi YAPILMADI, denetlenmis denmez"
+    },
+    {
+      "id": "A004",
+      "title": "Üretim manifesti",
+      "criterion": "Gerçek MV3 yüklenir; istenen izinler bütçeye uyar; otomatik geniş host grant, native app veya runtime sunucu yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w01-chrome-154.json",
+      "command": "node tests/e2e/w01-spike.mjs chrome|msedge; vitest manifest.test.ts",
+      "recordedAtUtc": "2026-10-06T02:56:53.036Z",
+      "note": "Chrome 154.0.8037.93 ve Edge 154.0.4258.53 gercek yukleme; izin butcesi manifest testinde; W04 te managed_schema eklendi, izin listesi degismedi"
+    },
+    {
+      "id": "A005",
+      "title": "CSP/WASM",
+      "criterion": "Paketli Argon2 strict CSP ile çalışır; JS eval/inline/remote script denemesi engellenir; çalışma anında WASM indirilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w01-chrome-154.json",
+      "command": "node tests/e2e/w01-spike.mjs chrome|msedge (paketli script probe)",
+      "recordedAtUtc": "2026-10-06T02:56:53.336Z",
+      "note": "eval/new Function/inline/fetch engelli, WASM calisiyor; Edge: w01-edge-154.json"
+    },
+    {
+      "id": "A006",
+      "title": "İstemci kurulumu",
+      "criterion": "Windows geliştirme komutları ve paket yüklemesi belgelenir; son kullanıcı Node/Java/Docker kurmadan kasayı kullanır.",
+      "result": "PASS",
+      "evidence": "docs/DEVELOPMENT.md",
+      "command": "docs/DEVELOPMENT.md; npm run build/package/verify",
+      "recordedAtUtc": "2026-10-06T02:57:36.265Z",
+      "note": "Windows gelistirme komutlari ve paket yukleme adimlari belgelendi; komutlar (typecheck, lint, test:unit, build, package, repro, sbom, security:scan, mutation, verify) gercekten kosuldu. Son kullanici Node/Java/Docker kurmaz: paket duz dosyalardir (gercek Chrome+Edge'e paketlenmemis olarak yuklenerek dogrulandi). Temiz klon + npm ci denemesi ayri kayitlidir"
+    },
+    {
+      "id": "A007",
+      "title": "Bundle ayrımı",
+      "criterion": "KDF/UI/test kütüphanesi content script içine taşınmaz; test root, fixture endpoint ve dev/HMR üretim paketinde bulunmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/package/manifest.json",
+      "command": "vitest bundle.test.ts; scripts/package.mjs (yasakli dosya listesi); security:scan; budget",
+      "recordedAtUtc": "2026-10-06T02:57:36.615Z",
+      "note": "content script KDF/WASM/storage.session/crypto.subtle icermez (15 KiB); core WASM icermez; pakette test kancasi (probe/idle-stub/__w0x), fixture, HMR, allowTestHosts:true, localhost uc noktasi, kaynak haritasi yok; ZIP 12 dosya"
+    },
+    {
+      "id": "A008",
+      "title": "Tarama hatası",
+      "criterion": "Scanner yok/timeout/bozuk çıktı/erişim hatası NOT_RUN veya ERROR olur; hiçbirisi sıfır açık veya PASS sayılmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/security/scan.json",
+      "command": "vitest quality-scripts.test.ts; npm run security:scan",
+      "recordedAtUtc": "2026-10-06T02:57:36.982Z",
+      "note": "araç yok=NOT_RUN, zaman asimi/bozuk/bos/JSON-degil/ozetsiz/ag-hatasi=ERROR, acik=FAIL, yalniz basarili sifir acik PASS; tarama betigi pakete konan eval/fetch/ozel anahtari yakalar (yanlis-negatif kontrolu)"
+    },
+    {
+      "id": "A009",
+      "title": "Tekrarlanabilir build",
+      "criterion": "Aynı kilitli girdilerle iki temiz build içerik hashleri eşleşir; ZIP metadata farkı kontrollü normalize edilir.",
+      "result": "PASS",
+      "evidence": "artifacts/package/repro.json",
+      "command": "npm run repro",
+      "recordedAtUtc": "2026-10-06T02:57:37.287Z",
+      "note": "iki temiz build icerik hash'i ve deterministik ZIP baytlari birebir ayni; ZIP geri okunup manifestle eslesir. Sinir: farkli Node/zlib surumunde sikistirilmis ZIP baytlari degisebilir; asil olcut icerik hash'idir"
+    },
+    {
+      "id": "A010",
+      "title": "SBOM/lisans",
+      "criterion": "Dağıtılan runtime ve build bileşenleri SBOM/lisans kayıtlarında bulunur; lisansı doğrulanmayan kopya kod yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/sbom/licenses.json",
+      "command": "npm run sbom",
+      "recordedAtUtc": "2026-10-06T02:57:37.625Z",
+      "note": "CycloneDX SBOM; dagitilan tek ucuncu taraf bilesen hash-wasm 4.12.0 (MIT) metafile ile dogrulanir; izin listesi disi lisans yok; lightningcss MPL-2.0 yalniz build/test zinciri ve kayitli istisna (pakete girmez)"
+    },
+    {
+      "id": "A011",
+      "title": "Argon2 referansları",
+      "criterion": "Ek A REF-KDF-01 ve 02 gerçek paketli WASM üzerinde tam byte eşitliğiyle geçer; NFC ve 64 MiB/t3/p4 doğrulanır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w02-chrome-154.json",
+      "command": "node tests/e2e/w02-spike.mjs chrome|msedge; npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:53.662Z",
+      "note": "REF-KDF-01/02 paketli WASM + strict CSP; Chrome+Edge; sabit profil"
+    },
+    {
+      "id": "A012",
+      "title": "AES-GCM referansları",
+      "criterion": "REF-AEAD-01 ve uyumlu bağımsız/Wycheproof negatif vektörleri gerçek WebCrypto ile beklenen sonucu verir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "vitest aead-independent.test.ts reference.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:37.936Z",
+      "note": "REF-AEAD-01 + OpenSSL (node:crypto) ile 200 rastgele capraz denetim ve Wycheproof stili negatif vektorler (bit/etiket/IV/AAD/anahtar/kisaltma/uzatma/bos). Wycheproof corpus'u INDIRILMEDI (indirme izni); 'Wycheproof kosuldu' iddiasi yapilmaz"
+    },
+    {
+      "id": "A013",
+      "title": "Tam zarf referansı",
+      "criterion": "REF-FORMAT-01 sabit girdilerinde canonical envelope SHA-256 birebir eşleşir; yalnız round-trip yeterli değildir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w02-chrome-154.json",
+      "command": "node tests/e2e/w02-spike.mjs chrome|msedge; npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:53.967Z",
+      "note": "sabit girdilerle zarf SHA-256 eslesti; yalniz round-trip degil"
+    },
+    {
+      "id": "A014",
+      "title": "Rastgelelik/IV",
+      "criterion": "Üretim yolları CSPRNG kullanır; yeni kasa/rekey salt/DEK, bütün encryption çağrıları yeni IV alır; concurrency tekrar bugı yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:54.650Z",
+      "note": "CSPRNG; 1000 sealRevision IV tekrari yok (ornek testi, ispat degil)"
+    },
+    {
+      "id": "A015",
+      "title": "Unicode sınırı",
+      "criterion": "Master NFC eşdeğerleri açılır; trim/casefold uygulanmaz; site parolası ve username byte içeriği değiştirilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:54.995Z",
+      "note": "NFC esdegerleri acilir; trim/casefold yok; site parolasi bayt olarak korunur"
+    },
+    {
+      "id": "A016",
+      "title": "Yanlış parola",
+      "criterion": "Yanlış master açamaz; dosyaya, previous snapshot’a veya kayıtlara hiçbir destructive yazım yapmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:55.422Z",
+      "note": "yanlis ana parola AUTH_FAILED; girdi ve slotlar degismez"
+    },
+    {
+      "id": "A017",
+      "title": "Header bütünlüğü",
+      "criterion": "Korunan header alanı/byte değişikliği, desteklenen görünen başka değer olsa da authentication hatası üretir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:55.826Z",
+      "note": "header degisimi AUTH_FAILED"
+    },
+    {
+      "id": "A018",
+      "title": "Key binding",
+      "criterion": "Wrapped key değiştirme veya başka kasanın wrappedKey alanını kopyalama reddedilir; plaintext üretilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:56.233Z",
+      "note": "baska kasanin wrappedKey alani reddedilir"
+    },
+    {
+      "id": "A019",
+      "title": "Payload bütünlüğü",
+      "criterion": "Ciphertext/tag/IV/revision bozulması reddedilir; kısmi veri veya boş kasa gibi sunulmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:56.534Z",
+      "note": "ciphertext/tag/IV/revision bozulmasi reddedilir"
+    },
+    {
+      "id": "A020",
+      "title": "Sürüm/algoritma",
+      "criterion": "Bilinmeyen format/schema/cipher/KDF veya profile aykırı parametre KDF/encryption öncesinde reddedilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:56.823Z",
+      "note": "bilinmeyen format/cipher/KDF KDF den once reddedilir"
+    },
+    {
+      "id": "A021",
+      "title": "KDF DoS sınırı",
+      "criterion": "Saldırgan memory/iteration/parallelism değerleri doğrulama sırasında reddedilir; büyük allocation/KDF başlatılmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:57.210Z",
+      "note": "saldirgan KDF parametreleri; KDF hic cagrilmaz"
+    },
+    {
+      "id": "A022",
+      "title": "Canonical parsing",
+      "criterion": "Duplicate/unknown key, BOM, trailing veri, hatalı UTF-8, yanlış sıra ve canonical olmayan JSON/Base64 reddedilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:57.523Z",
+      "note": "canonical JSON/Base64 negatifleri"
+    },
+    {
+      "id": "A023",
+      "title": "Byte uzunluğu",
+      "criterion": "Salt/IV/key/tag/UUID/integer ve dosya boyutu sınırları doğru; taşma, NaN, negatif sıfır gibi geçersiz temsiller reddedilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:57.800Z",
+      "note": "bayt uzunluklari, 8 MiB, NaN/-0/2^32"
+    },
+    {
+      "id": "A024",
+      "title": "Zayıf fallback yok",
+      "criterion": "WASM/KDF başarısızlığında plaintext kayıt, sabit key veya azaltılmış maliyetli KDF ile devam edilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:58.156Z",
+      "note": "KDF hata/kisa cikti KDF_FAILED; fallback yok"
+    },
+    {
+      "id": "A025",
+      "title": "Payload şeması",
+      "criterion": "Toplam boyut/kayıt/alan limitleri, UUID tekilliği, scope ve teknik/prototype anahtarları doğrulanır; kısmi sessiz import yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:58.516Z",
+      "note": "4 MiB, 5000 kayit, alan limitleri, UUID, scope (joker host dahil), prototype anahtarlari"
+    },
+    {
+      "id": "A026",
+      "title": "Sır yaşamı",
+      "criterion": "KEK/master hiçbir kalıcı alanda/logda yoktur; KDF worker iptal/sonuçta sonlanır; fiziksel zeroization iddiası yapılmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge; static.test.ts, unlock.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:08.090Z",
+      "note": "KDF iptali worker i sonlandirir (gercek tarayici); console/kalici master-KEK yazimi yok (statik); storage.onChanged yalniz policy-chrome.ts te icerige bakmadan. Dinamik log taramasi W09"
+    },
+    {
+      "id": "A027",
+      "title": "Kalıcı CRUD",
+      "criterion": "Ekle/düzenle/sil sonrası yeniden açılış doğru; IDB’de iş alanlarının plaintext karşılığı bulunmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w02-chrome-154.json",
+      "command": "node tests/e2e/w02-spike.mjs chrome|msedge; npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:54.338Z",
+      "note": "CRUD yeniden acilista dogru; gercek IDB dokumunde plaintext yok (Chrome+Edge)"
+    },
+    {
+      "id": "A028",
+      "title": "Arama gizliliği",
+      "criterion": "Arama/etiket/domain index’i kalıcı plaintext değildir; kilit sonrası UI ve geçici index temizlenir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "node tests/e2e/w05-spike.mjs chrome|msedge; entries.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:18.935Z",
+      "note": "arama/etiket yalniz bellekte; kilit sonrasi DOM'da kayit yok; kalici plaintext dizin yok (IDB dokumu)"
+    },
+    {
+      "id": "A029",
+      "title": "Transaction abort",
+      "criterion": "Commit öncesi hata/abort current/previous bütünlüğünü korur; UI başarılı kaydetme bildirmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:58.873Z",
+      "note": "commit ici QuotaExceeded: current+previous ayni"
+    },
+    {
+      "id": "A030",
+      "title": "Eşzamanlı düzenleme",
+      "criterion": "Aynı revision’a iki değişiklik sessiz veri kaybına yol açmaz; CAS conflict veya doğru serileştirme kanıtlanır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:59.189Z",
+      "note": "25 paralel mutation serilestirilir; CAS CONFLICT"
+    },
+    {
+      "id": "A031",
+      "title": "Commit öncesi sonlanma",
+      "criterion": "Worker/profil kapanması sırasında son geçerli snapshot tekrar açılır; yarım JSON/veri current olamaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w10-chrome-154.json",
+      "command": "node tests/e2e/w10-spike.mjs chrome|msedge (scripts/accept-package.mjs ile cikarilmis ZIP uzerinde)",
+      "recordedAtUtc": "2026-10-06T02:57:42.975Z",
+      "note": "gercek Browser.crash ile tarayici ani sonlandirildi (yazim sirasinda; onaylanan/gonderilen kayit sayilari kaydedildi), ayni profille yeniden acilista kasa gecerli, corrupt slotu yok, dogru master acar, yarim veri current olmadi (Chrome+Edge). Elektrik kesintisi/disk hatasi/OS cokmesi denenmedi; tek-islem atomikligi birim ve IDB garantisine dayanir"
+    },
+    {
+      "id": "A032",
+      "title": "Commit sonrası belirsizlik",
+      "criterion": "Commit oldu fakat UI cevabı kayboldu senaryosunda retry duplicate hesap veya tekrar update üretmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:59.512Z",
+      "note": "ayni opId retry ALREADY_APPLIED"
+    },
+    {
+      "id": "A033",
+      "title": "Quota/disk hatası",
+      "criterion": "Yazım kotası/hata simülasyonu mevcut kasayı bozmaz; boyut azaltma/yedek için açık hata verilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:56:59.806Z",
+      "note": "QuotaExceeded SIMULASYONU; gercek disk kotasi doldurulmadi"
+    },
+    {
+      "id": "A034",
+      "title": "Current bozulması",
+      "criterion": "Geçerli previous varsa yalnız açık recovery akışıyla doğrulanarak açılır; sessiz rollback yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:00.214Z",
+      "note": "sessiz rollback yok; dogrulamali kurtarma; corrupt slotu. W08: kurtarma arayuzu gercek Chrome+Edge te: yanlis parola yazmaz, dogru parola previous i current yapar, bozuk kopya ayri saklanir, kullaniciya son degisiklik kaybi soylenir"
+    },
+    {
+      "id": "A035",
+      "title": "İki snapshot bozuk",
+      "criterion": "Harici yedek yolu sunulur; otomatik boş kasa, veri silme veya başarılı kurtarma iddiası yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:00.550Z",
+      "note": "iki snapshot bozuk: bos kasa yok, silme yok, ham baytlar okunabilir. W08: gercek tarayicida Kasa okunamiyor ekrani ve harici yedek yolu (geri yukleme calisir)"
+    },
+    {
+      "id": "A036",
+      "title": "Hatalı unlock/reset",
+      "criterion": "Tekrarlanan yanlış ana parola veya bozuk tag kendiliğinden reset’i tetiklemez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:01.056Z",
+      "note": "12 yanlis parola slotlari degistirmez"
+    },
+    {
+      "id": "A037",
+      "title": "DB schema geçişi",
+      "criterion": "Desteklenmeyen schema güvenli durur; desteklenen migration hata verirse eski veri korunur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w09c-chrome-154.json",
+      "command": "vitest guards-w09.test.ts; node scripts/run-e2e.mjs (w09a-e chrome|msedge)",
+      "recordedAtUtc": "2026-10-06T02:57:43.384Z",
+      "note": "DESTEKLENEN MIGRATION YOK (sema v1 tek surum): 'migration hatasinda eski veri korunur' maddesi bu surumde BOS DOGRU; desteklenmeyen/daha yeni sema guvenli durur (UNSUPPORTED: yazim yok, kurtarma reddi, gercek tarayici Chrome+Edge). Ilk gercek migration eklenirse bu madde yeniden acilmalidir"
+    },
+    {
+      "id": "A038",
+      "title": "Silme sınırı",
+      "criterion": "Silinen kayıt güncel listeden kalkar; previous/dış yedek kalıcılığı UI/kılavuzda doğru açıklanır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "node tests/e2e/w05-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:19.269Z",
+      "note": "silme dialogu: silinen kayit listeden kalkar; onceki anlik goruntu/yedekte bulunabilecegi uyarisi"
+    },
+    {
+      "id": "A039",
+      "title": "Device state bozuk",
+      "criterion": "Güven kaydı bozulursa otomatik fill kapanır; sağlam credential kasası silinmez veya sahte onay üretilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w04-chrome-154.json",
+      "command": "node tests/e2e/w04-spike.mjs chrome|msedge; site.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:11.964Z",
+      "note": "bozuk cihaz durumu: otomatik doldurma kapanir (policy onayi dahil), kasa parolalari saglam, sahte onay yok, acik sifirlama duzeltir; gercek IDB de cihaz durumu plaintext icermez"
+    },
+    {
+      "id": "A040",
+      "title": "Lock/yazma yarışı",
+      "criterion": "Prepare→encrypt→commit aralarında lock test edilir; onaylanmamış sır teslimi olmaz; commit sınırı idempotent ve belgeli kalır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:01.433Z",
+      "note": "lock-vs-commit ikinci kilit denetimi; docs/VAULT-FORMAT.md"
+    },
+    {
+      "id": "A041",
+      "title": "Storage erişimi",
+      "criterion": "Gerçek content script local/session/managed hassas yetkisine erişemez; TRUSTED_CONTEXTS başarısızsa unlock kapanır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge; session.test.ts (A056)",
+      "recordedAtUtc": "2026-10-06T02:57:08.423Z",
+      "note": "gercek icerik betigi local/session/managed erisemez (Chrome+Edge); TRUSTED_CONTEXTS hatasinda unlock kapanir (birim)"
+    },
+    {
+      "id": "A042",
+      "title": "Browser restart",
+      "criterion": "Tarayıcı tamamen kapatılıp açıldığında kasa kilitli; eski DEK session’da yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:08.728Z",
+      "note": "tarayici kapat/ac: session bos, kilitli, kasa kalici (Chrome+Edge)"
+    },
+    {
+      "id": "A043",
+      "title": "Worker idle",
+      "criterion": "Worker doğal sonlanıp yeniden başladığında yalnız geçerli deadline içinde iş yapar; keepalive bağımlılığı yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:09.074Z",
+      "note": "worker hedefi kapatilip yeniden uyanma + alarm yokken gecerli deadline; CDP bagli oldugundan dogal sonlanma gozlenmedi"
+    },
+    {
+      "id": "A044",
+      "title": "Update/reload/disable",
+      "criterion": "Eklenti update/reload/disable sonrasında eski session ve UI yetkisi geçersizdir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w10-chrome-154.json",
+      "command": "node tests/e2e/w10-spike.mjs chrome|msedge (scripts/accept-package.mjs ile cikarilmis ZIP uzerinde)",
+      "recordedAtUtc": "2026-10-06T02:57:43.748Z",
+      "note": "Chrome: devre disi birakma -> servis worker kalkti, yeniden etkinlestirme -> oturum kilitli, eski epoch/UI yetkisi gecersiz, gizli islem reddedilir, kasa baytlari saglam, dogru master acar; yeniden yukleme (eski ornek kaldirilip ayni yol/profil/kimlikle yeniden yukleme) ayni sonuclar. Edge: yeniden yukleme dogrulandi; Edge uzanti sayfasinda etkinlestirme anahtari bulunamadi, devre disi adimi ATLANDI (uydurulmadi, w10-edge-154.json info). Gercek magaza/politika guncellemesi denenmedi (ED01/ED03); yerinde dosya degisimi A155'te"
+    },
+    {
+      "id": "A045",
+      "title": "OS idle",
+      "criterion": "Tanımlı idle süresinde kilitlenir; yeniden etkinlik tek başına anahtarı geri getirmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge; session.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:09.424Z",
+      "note": "uygulama-ici bosta suresi gercek tarayicida; chrome.idle OS olaylari birimde simule"
+    },
+    {
+      "id": "A046",
+      "title": "OS lock",
+      "criterion": "Gerçek hedef OS kilit olayı veya platform davranışı doğrulanır; yeni sır işlemi kilitliyken reddedilir.",
+      "result": "BLOCKED_EXTERNAL",
+      "evidence": "docs/DELIVERY.md",
+      "command": "-",
+      "recordedAtUtc": "2026-10-06T02:57:45.439Z",
+      "note": "ED01: gercek hedef OS kilit/uyku olayi gercek kurumsal cihazda denenmedi; yalniz simule saat sicramasi (A048)"
+    },
+    {
+      "id": "A047",
+      "title": "Gecikmiş alarm",
+      "criterion": "Alarm çalışmasa/gecikse de süresi geçmiş oturum ilk sır isteğinde reddedilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:09.793Z",
+      "note": "alarm temizlenip sure dolunca ilk sir istegi reddedilir (Chrome+Edge)"
+    },
+    {
+      "id": "A048",
+      "title": "Sleep/resume",
+      "criterion": "Deadline’ı aşan uyku dönüşünde ilk fill/reveal/export başlamaz; tekrar auth gerekir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:01.816Z",
+      "note": "SIMULASYON: saat +2sa sicramasi; gercek sistem uykusu denenmedi (W10)"
+    },
+    {
+      "id": "A049",
+      "title": "Saat geri sıçraması",
+      "criterion": "Tutarsız/geriye kayan wall clock izin süresini uzatmaz; güvenli kilit sonucu üretilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:02.104Z",
+      "note": "saat geri sicramasi/tutarsiz deadline fail-closed (simule); tolerans <=60 sn belgeli"
+    },
+    {
+      "id": "A050",
+      "title": "Geç KDF cevabı",
+      "criterion": "Unlock sürerken lock/cancel/rekey olursa eski KDF sonucu kasayı tekrar açamaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge; session.test.ts; unlock.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:10.189Z",
+      "note": "KDF surerken kilit: eski sonuc STALE_ATTEMPT (gercek tarayici + birim)"
+    },
+    {
+      "id": "A051",
+      "title": "Çakışan unlock",
+      "criterion": "İki UI/denemede yalnız geçerli attempt ve epoch kabul edilir; iptal edilen sonucun etkisi yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge; unlock.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:10.580Z",
+      "note": "cakisan begin: ilk STALE_ATTEMPT, ikincisi gecerli"
+    },
+    {
+      "id": "A052",
+      "title": "Eski UI/fill",
+      "criterion": "Kilit öncesi UI capability veya bekleyen fill sonucu lock sonrası kullanılamaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge; session.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:10.942Z",
+      "note": "CORE_LOCKED UI bildirimi; eski epoch STALE_EPOCH. Bekleyen fill sonucu W06 da"
+    },
+    {
+      "id": "A053",
+      "title": "Sayfa ile süre uzatma",
+      "criterion": "CS mesajı, DOM olayı veya background polling idle/absolute auth süresini yenileyemez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:11.340Z",
+      "note": "gercek CS UI_* mesajlari SENDER_NOT_ALLOWED (W04 mesajlari dahil); mutlak sure uzamaz"
+    },
+    {
+      "id": "A054",
+      "title": "Mutlak süre",
+      "criterion": "Kullanıcı sayfada etkin olsa bile mutlak session süresi geçince reauth gerekir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w03-chrome-154.json",
+      "command": "node tests/e2e/w03-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:11.672Z",
+      "note": "touch ile etkin olsa da mutlak sure dolunca kilit (Chrome+Edge). Ilk gelistirme kosusunda bir kez 0 dokunus basarisiz oldu, sonraki kosularda tekrarlanmadi, nedeni kanitlanmadi"
+    },
+    {
+      "id": "A055",
+      "title": "Taze doğrulama",
+      "criterion": "Reveal/copy/export/rekey tazelik şartını uygular; UI düğmesini gizlemek dışında core guard da vardır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "node tests/e2e/w05-spike.mjs chrome|msedge; session.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:19.678Z",
+      "note": "gercek 124 sn: UI disi RPC reveal FRESH_AUTH_REQUIRED, UI ana parola ister (Chrome+Edge). Export/rekey islemleri henuz yok (W08'de ayni kapi)"
+    },
+    {
+      "id": "A056",
+      "title": "Başlatma/session hatası",
+      "criterion": "API eksikliği, session quota veya bootstrap başarısızlığı sır işlemlerini fail-closed durdurur; yanlış unlocked görünmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:02.483Z",
+      "note": "bootstrap/storage hatasi fail-closed (birim, sahte platform)"
+    },
+    {
+      "id": "A057",
+      "title": "Kurumsal keşif",
+      "criterion": "Kök ve gerçek alt domain kurumsal kaydı bulur; keşif tek başına onaysız otomatik doldurmaya yetmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w04-chrome-154.json",
+      "command": "node tests/e2e/w04-spike.mjs chrome|msedge; url.test.ts; matcher.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:12.289Z",
+      "note": "kok+alt alan bulunur (gercek Chrome+Edge: jenkins.innova.com.tr); kesif tek basina NEEDS_TRUST"
+    },
+    {
+      "id": "A058",
+      "title": "Sahte suffix",
+      "criterion": "evilinnova.com.tr ve innova.com.tr.evil.test gibi hostlar kurumsal kayıtla eşleşmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:02.779Z",
+      "note": "evilinnova/innova.com.tr.evil.test vb. 10 sahte suffix kurumsal degil"
+    },
+    {
+      "id": "A059",
+      "title": "URL aldatmaları",
+      "criterion": "Userinfo, query, fragment ve path içindeki innova metni eşleşme yaratmaz; userinfo içeren kayıt reddedilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:03.126Z",
+      "note": "userinfo reddi; query/fragment/path ve ters egik cizgi tuzaklari; wildcard host kapatildi (testin yakaladigi gercek hata)"
+    },
+    {
+      "id": "A060",
+      "title": "HTTPS zorunlu",
+      "criterion": "HTTP downgrade ve karışık yabancı action durumlarında kullanıcı parolası verilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "url.test.ts; node tests/e2e/w04-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:12.686Z",
+      "note": "http/file/data/blob/about/javascript reddi; gercek http sekmesi desteklenmez ya da URL gorunmez. Karisik yabanci action (form) denetimi W06 da"
+    },
+    {
+      "id": "A061",
+      "title": "Port sınırı",
+      "criterion": "443 ile farklı port aynı origin sayılmaz; corporate discovery başka portu otomatik yetkilendirmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "url.test.ts; matcher.test.ts; node tests/e2e/w04-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:13.067Z",
+      "note": "443 ile 8443 ayri origin; kurumsal kesif baska portu yetkilendirmez"
+    },
+    {
+      "id": "A062",
+      "title": "Dış site tamlığı",
+      "criterion": "www/apex/başka subdomain eşitlenmez; dış kayıt yalnız exact origin/path kapsamına uygulanır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:03.463Z",
+      "note": "www/apex/baska subdomain eslesmez; EXACT_PATH birebir"
+    },
+    {
+      "id": "A063",
+      "title": "IDN/punycode",
+      "criterion": "Parser ASCII karşılığı esas alınır; Türkçe locale lower-case hatası yok; lookalike origin farklı kalır ve UI’da anlaşılırdır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:03.775Z",
+      "note": "punycode/ASCII esas; Turkce locale hatasi yok; lookalike farkli origin; Unicode+ASCII+karisik betik uyarisi hazir (popup gorsel dogrulamasi W05)"
+    },
+    {
+      "id": "A064",
+      "title": "Trailing dot",
+      "criterion": "Sondaki noktalı host otomatik fill’de sessiz normalize edilip onaylı site sayılmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:04.063Z",
+      "note": "sondaki nokta sessizce duzeltilmez"
+    },
+    {
+      "id": "A065",
+      "title": "Özgüllük",
+      "criterion": "Exact path/origin kurumsal genel adaydan önce gelir; devre dışı/belirsiz özel kayıttan genel hesaba sessiz düşülmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:04.444Z",
+      "note": "EXACT_PATH>EXACT_ORIGIN>CORPORATE; vetolu ozel kayittan genele dusulmez"
+    },
+    {
+      "id": "A066",
+      "title": "Deny önceliği",
+      "criterion": "Kullanıcı/policy veto’su daha spesifik allow veya kayıt varsayılanıyla aşılamaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:04.861Z",
+      "note": "blockedOrigins/disabled/allowExternalSites/global/entry vetolari ozgullukle asilmaz"
+    },
+    {
+      "id": "A067",
+      "title": "Çok hesap",
+      "criterion": "Birden fazla eşit uygun kayıt varsa ilk/son kullanılan hesap rastgele doldurulmaz; seçim beklenir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "matcher.test.ts; site.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:13.507Z",
+      "note": "esit adaylarda AMBIGUOUS; sira degisse de rastgele secim yok"
+    },
+    {
+      "id": "A068",
+      "title": "Varsayılan bağlama",
+      "criterion": "Açık seçilmiş varsayılan exact origin+entry+scopeRevision ile geçerli; silme/kapsam değişimi onayı geçersizleştirir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:05.502Z",
+      "note": "varsayilan origin+entry+scopeRevision bagli; silme/kapsam degisimi gecersiz"
+    },
+    {
+      "id": "A069",
+      "title": "İlk corporate origin",
+      "criterion": "Yeni subdomain’de hesap önerilir; ilk güven verilmeden unattended fill yok; onay sonrası tekrar ziyarette auto-fill çalışır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w04-chrome-154.json",
+      "command": "node tests/e2e/w04-spike.mjs chrome|msedge; site.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:13.904Z",
+      "note": "gercek tarayici: NEEDS_TRUST -> guven -> tekrar ziyarette FILL; diger subdomain guvensiz. Gercek form doldurma W06"
+    },
+    {
+      "id": "A070",
+      "title": "Managed allow sınırı",
+      "criterion": "Yalnız exact HTTPS origin ön onayı kabul edilir; kayıt scope’u, kullanıcı veto’su ve diğer kapılar atlanmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:05.822Z",
+      "note": "yalniz exact HTTPS origin onayi; scope, kayit vetosu, global tercih, blockedOrigins atlanmaz (birim; gercek managed cihaz W10)"
+    },
+    {
+      "id": "A071",
+      "title": "İzin reddi",
+      "criterion": "Yeni dış site izni reddedilince otomatik gözlem/fill başlamaz; kasa verisi kaybolmaz ve tekrar tekrar istemez.",
+      "result": "BLOCKED_EXTERNAL",
+      "evidence": "docs/DELIVERY.md",
+      "command": "-",
+      "recordedAtUtc": "2026-10-06T02:57:45.758Z",
+      "note": "ED01: izin penceresi otomasyonla yanitlanamaz; gercek 'reddet' akisi insan elinden denenmedi. Izinsiz sitede gozlem/doldurma baslamadigi gercek testte dogrulandi"
+    },
+    {
+      "id": "A072",
+      "title": "En az host grant",
+      "criterion": "User gesture’da sadece gerekli host istenir; optional https://*/* aday seti topluca grant edilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w04-chrome-154.json",
+      "command": "node tests/e2e/w04-spike.mjs chrome|msedge; url.test.ts; static.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:14.382Z",
+      "note": "gercek: yalniz kurumsal grant, https://*/* verilmemis; istenecek desen tek host; request yalniz popup tiklamasinda"
+    },
+    {
+      "id": "A073",
+      "title": "İzin iptali",
+      "criterion": "Dinamik kayıt/aktif script pasifleştirilir; stale CS mesajı güncel core permission kontrolünden geçemez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "site.test.ts; node tests/e2e/w04-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:14.804Z",
+      "note": "SIMULASYON (sahte chrome API): izin iptalinde dinamik kayit kalkar, tekrar uzlastirma duplicate uretmez, stale CS mesaji PERMISSION_DENIED; gercek kayit tek ve ISOLATED. Gercek izin iptali elle (W10)"
+    },
+    {
+      "id": "A074",
+      "title": "İzin geri verme",
+      "criterion": "Yeniden grant eski otomatik güveni körlemesine geri getirmez; current scope/policy/onay değerlendirilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:06.168Z",
+      "note": "izni kalkan origin guveni silinir; yeniden grant NEEDS_TRUST"
+    },
+    {
+      "id": "A075",
+      "title": "Destek dışı origin",
+      "criterion": "Incognito, opaque/blob/data/file/about, localhost/IP üretim otomatik fill’i ve kontrolsüz fallback reddedilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:06.645Z",
+      "note": "incognito not_allowed; opaque/blob/data/file/about/IP/localhost/tek etiket reddi; allowTestHosts uretimde kapali (kaynak+paket)"
+    },
+    {
+      "id": "A076",
+      "title": "Username istisnası",
+      "criterion": "Origin’e özel usernameOverride yalnız kendi kuralında kullanılır; ortak parolayı veya başka origin username’ini bozmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:07.087Z",
+      "note": "usernameOverride yalniz kendi kuralinda; ortak parola/baska origin etkilenmez"
+    },
+    {
+      "id": "A077",
+      "title": "Gönderen sahteciliği",
+      "criterion": "Payload origin/tab/frame taklidi yetki vermez; browser sender ve canlı belge esas alınır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:20.140Z",
+      "note": "CS'nin beyan ettigi origin/frame/entryId yetki vermez: kati sema + core'un tarayicidan cozdugu bilgi (gercek Chrome+Edge)"
+    },
+    {
+      "id": "A078",
+      "title": "CS→UI yetki atlama",
+      "criterion": "Aynı extensionId kullanan content script CRUD/unlock/export/rekey/kasa listeleme mesajıyla UI gibi davranamaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:20.481Z",
+      "note": "gercek icerik betigi UI_* mesajlarini (CRUD, reveal, copy, unlock, kurulum, ayar, kilit, manuel doldurma) gonderemez: SENDER_NOT_ALLOWED"
+    },
+    {
+      "id": "A079",
+      "title": "Tek hedef ve en az veri",
+      "criterion": "Yalnız seçili hesabın gerekli alanları tek documentId’ye gider; runtime broadcast veya tüm kasa cevabı yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; static.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:20.827Z",
+      "note": "teslimde yalniz username/password, tek belgeye; core->CS yalniz opId (parolasiz); runtime broadcast yok (statik); tum kasa cevabi yok"
+    },
+    {
+      "id": "A080",
+      "title": "Gezinme yarışı",
+      "criterion": "Aynı frameId yeni document’a geçince önceki sayfa için hazırlanan parola yeni sayfaya verilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:21.135Z",
+      "note": "gezinme sonrasi yeni belge eski opId'yi kullanamaz; teslimde belge kimligi degisimi reddedilir"
+    },
+    {
+      "id": "A081",
+      "title": "Aktiflik",
+      "criterion": "Arka sekme, odaksız pencere, prerender veya aktif olmayan belgeye otomatik doldurma olmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:21.528Z",
+      "note": "arka sekmede doldurma yok; sekme one gelince core bildirimiyle canli belge yeniden degerlendirilir ve dolar (Playwright 'visible' taklidi nedeniyle visibilitychange yerine core bildirimi kullanildi). Prerender/odaksiz pencere birimde"
+    },
+    {
+      "id": "A082",
+      "title": "Aynı-origin iframe",
+      "criterion": "Tüm ancestor’lar aynı origin ise uygun iframe çalışır; origin zinciri kanıtı vardır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:21.885Z",
+      "note": "ayni origin iframe zinciri dolduruldu"
+    },
+    {
+      "id": "A083",
+      "title": "Yabancı ancestor",
+      "criterion": "Üst ve alt host aynı görünse bile aradaki cross-origin ancestor güven kontrolünü geçemez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:22.244Z",
+      "note": "araya giren yabanci origin ata varken ic ice ayni host frame doldurulmaz (FOREIGN_ANCESTOR)"
+    },
+    {
+      "id": "A084",
+      "title": "Opaque frame",
+      "criterion": "Sandbox/srcdoc/about:blank veya eksik origin/document kimliği fallback ile yetkilendirilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:22.553Z",
+      "note": "srcdoc frame'e icerik betigi girmez/doldurulmaz; about:blank/data/blob/eksik belge kimligi birimde reddedilir"
+    },
+    {
+      "id": "A085",
+      "title": "Alan görünürlüğü",
+      "criterion": "Hidden/offscreen/disabled/readonly/inert/yanıltıcı küçük alanlara otomatik parola verilmez; kontrol fill öncesi yenilenir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:22.931Z",
+      "note": "display:none, ekran disi, opacity 0, 1px, disabled, readonly, inert alanlara parola verilmez; gorunurluk teslim oncesi yenilenir (CS)"
+    },
+    {
+      "id": "A086",
+      "title": "Login türü",
+      "criterion": "OTP, new-password/confirm, ödeme/CVV ve alakasız text alanları mevcut parola ile doldurulmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:23.334Z",
+      "note": "OTP, new-password+confirm, odeme/CVV, arama alanlari mevcut parolayla doldurulmaz"
+    },
+    {
+      "id": "A087",
+      "title": "Action sınırı",
+      "criterion": "Foreign/HTTP form action veya seçili formaction engellenir; action değişimi son kontrolü aşamaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:23.740Z",
+      "note": "yabanci/HTTP form action ve formaction engellenir; teslimde action yeniden dogrulanir (birim); JS'nin sonraki istegi kanitlanamaz"
+    },
+    {
+      "id": "A088",
+      "title": "Kullanıcı yazısı",
+      "criterion": "Dolu veya elle değiştirilmiş alanlar otomatik ezilmez; açık manual fill dışında hesap değiştirilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:24.171Z",
+      "note": "dolu alan otomatik ezilmez; acik manuel doldurma (UI_FILL_SELECTED) degistirir"
+    },
+    {
+      "id": "A089",
+      "title": "React gerçekliği",
+      "criterion": "Gerçek controlled input fixture’ında değer ve gerekli state/event sonucu doğru; MAIN world/eval kullanımı yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; static.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:24.531Z",
+      "note": "gercek React 18 controlled input: deger ve state dogru; MAIN world/eval yok (statik)"
+    },
+    {
+      "id": "A090",
+      "title": "SPA ve observer",
+      "criterion": "Geç render edilen login bulunur; observer/debounce/retry sınırlı; kullanıcı yazarken tekrarlı fill veya CPU döngüsü yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:24.968Z",
+      "note": "gec render edilen login bulundu; debounce'lu observer, sinirli yeniden deneme (6)"
+    },
+    {
+      "id": "A091",
+      "title": "Shadow DOM",
+      "criterion": "Open shadow root uygun kurallarla desteklenir; closed root hack ile aşılmaz ve gerekçe gösterilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:25.348Z",
+      "note": "open shadow root dolduruldu; closed root asilmaz (shadowRoot=null), gerekce docs/FILL.md"
+    },
+    {
+      "id": "A092",
+      "title": "İki adımlı login",
+      "criterion": "Username→password aynı origin kısa işlem bağlamında doğru hesapla sürer; origin değişince yetki taşınmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:25.687Z",
+      "note": "kullanici adi -> parola ayni hesapla; origin degisince akis tasinmaz (birim)"
+    },
+    {
+      "id": "A093",
+      "title": "BFCache/geri dönüş",
+      "criterion": "Bekleyen fırsat geri/ileri veya tab değişiminde stale olursa iptal edilir; canlı belgeyle yeniden değerlendirilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:26.070Z",
+      "note": "sekme degisimi ve geri gezinmede bekleyen islem iptal; GERCEK BFCache geri yuklemesi ayrica dogrulanmadi"
+    },
+    {
+      "id": "A094",
+      "title": "İleti şeması",
+      "criterion": "Bilinmeyen type/protocol/alan, aşırı payload, teknik/prototype key ve bozuk request güvenli reddedilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; protocol.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:26.410Z",
+      "note": "bilinmeyen/teknik anahtar, asiri payload, gecersiz adim/surum/requestId/tur reddedilir"
+    },
+    {
+      "id": "A095",
+      "title": "Replay/çifte fill",
+      "criterion": "OperationId tekrar kullanımı ve eşzamanlı aynı frame fill’i duplicate veya yanlış hesaba yol açmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:26.723Z",
+      "note": "opId replay USED; eszamanli ayni frame tek islem (BUSY); testin yakaladigi frame kilidi yarisi duzeltildi"
+    },
+    {
+      "id": "A096",
+      "title": "DOM okuma sınırı",
+      "criterion": "Sentetik sayfanın doldurulan input’u okuyabildiği gösterilir; bunu engelledik ya da submit kapalıysa sır görünmez denmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w06-chrome-154.json",
+      "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:27.030Z",
+      "note": "sayfa betigi doldurulan input'u okuyabilir (gosterildi); submit kapali olsa da sir sayfadan gizli degildir (docs/FILL.md)"
+    },
+    {
+      "id": "A097",
+      "title": "Kaydetme onayı",
+      "criterion": "Yeni aday UI’da gösterilir; onay öncesi kalıcı kayıt yok; onay sonrası doğru source scope ile kaydolur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:27.366Z",
+      "note": "gonderme sonrasi aday popup'a gelir, onay oncesi kasa degismez, onayla dogru kaynak origin kapsamiyla kaydolur ve parola dogru (gercek Chrome+Edge)"
+    },
+    {
+      "id": "A098",
+      "title": "Güncelleme ayrımı",
+      "criterion": "Değişen parolada update önerilir; aynı parolada gereksiz değişim yok; create ve update hedefi nettir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture-rules.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:27.672Z",
+      "note": "degisen parola UPDATE (hedef belirli), ayni parola/ayni hesap oneri yok, onaydan once kayit degismez, onayla guncellenir"
+    },
+    {
+      "id": "A099",
+      "title": "Hedef belirsizliği",
+      "criterion": "Çok hesap/ortak kurumsal kayıt durumunda yanlış kaydın üzerine otomatik yazılmaz; kullanıcı hedefi seçer.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture-rules.test.ts; capture.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:27.978Z",
+      "note": "ortak kurumsal/belirsiz hedefte otomatik yazma yok; uygun olmayan hedef NOT_ELIGIBLE ve kurumsal kayit degismez; new-password formunda CHANGE ve acik hedef secimi"
+    },
+    {
+      "id": "A100",
+      "title": "İzinsiz site capture",
+      "criterion": "Host yetkisi verilmemiş sayfa gizlice izlenmez; toolbar izni ve manuel kayıt yolu açıklanır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:28.454Z",
+      "note": "izinsiz sitede parola yakalanmaz (core canli kapisi); elle ekleme yolu vault.html#yeni ile vardir. Popup aciklama metninin gorsel kontrolu yapilmadi"
+    },
+    {
+      "id": "A101",
+      "title": "Aday sınırı",
+      "criterion": "120 saniye, 5 aday/128 KiB sınırları işler; session’da aday plaintext değil şifreli bulunur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge; candidates.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:28.834Z",
+      "note": "sinirlar (120 sn / 5 aday / 128 KiB, sahte saatle) birimde; session deposunda aday sifreli, acik parola yok (gercek tarayici). 120 sn gercek bekleme yapilmadi"
+    },
+    {
+      "id": "A102",
+      "title": "Kilitliyken capture",
+      "criterion": "Kasa kilitliyken form parolası toplanmaz veya gelecekte açılacak kuyrukta saklanmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:29.229Z",
+      "note": "kilitliyken aday toplanmaz/kuyruga alinmaz, kilit acilinca eski aday gelmez (gercek Chrome+Edge)"
+    },
+    {
+      "id": "A103",
+      "title": "Başarı iddiası",
+      "criterion": "Hatalı giriş veya sadece submit sinyali başarılı login diye etiketlenmez; kayıt kararı kullanıcıdadır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge; static",
+      "recordedAtUtc": "2026-10-06T02:57:29.568Z",
+      "note": "submit sinyali kendiliginden kayit yapmaz; kayit karari kullanicidadir; arayuz 'giris basarili mi bilmiyoruz' der. Hatali giris sayfasi gercek servisle denenmedi"
+    },
+    {
+      "id": "A104",
+      "title": "Redirect kaynak bağı",
+      "criterion": "Giriş sonrası başka origin’e gidilse de adayın kaynak origin’i korunur; yeni sayfa kayıt scope’u sayılmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:29.867Z",
+      "note": "baska origin'e gecilse de adayin kaynak origin'i korunur; onayda kaynak baglantisi yeniden dogrulanir (mutasyonla yakalandi)"
+    },
+    {
+      "id": "A105",
+      "title": "Değiştirme/OTP ayrımı",
+      "criterion": "New-password ve OTP değerleri sessizce eski login parolasının üzerine yazılmaz; uygun explicit update akışı gerekir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture-rules.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:30.227Z",
+      "note": "new-password+tekrar uyusmazsa aday yok; OTP alani yakalanmaz; eski login parolasi kendiliginden ezilmez"
+    },
+    {
+      "id": "A106",
+      "title": "İptal/TTL temizliği",
+      "criterion": "Kullanıcı iptalinde, TTL/lock/update olayında aday silinir; log/trace/kalıcı snapshot’a sızmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge; candidates.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:30.562Z",
+      "note": "vazgec, onay, kilit, sekme kapanisi ve TTL (birim) adayi siler; depoda kalinti yok. Izin/politika degisiminde temizlik kablolanmistir ama gercek izin iptaliyle denenmedi"
+    },
+    {
+      "id": "A107",
+      "title": "İzin/policy yarışı",
+      "criterion": "Aday onayı sırasında permission veya policy kaldırılmışsa eski adayla kısıt aşılamaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "capture.test.ts (mutasyonlu)",
+      "recordedAtUtc": "2026-10-06T02:57:30.917Z",
+      "note": "onay aninda izin/politika/kapsam yeniden dogrulanir; kalkmissa aday silinir. SAHTE platformla; gercek izin iptali veya managed degisim denenmedi (W10)"
+    },
+    {
+      "id": "A108",
+      "title": "Manuel kayıt yolu",
+      "criterion": "Algılanamayan formda kullanıcı extension UI’sından hesap ekleyebilir; gizli izleme ile zorunlu tam yakalama yapılmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w07-chrome-154.json",
+      "command": "node tests/e2e/w07-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:31.230Z",
+      "note": "formsuz/izinsiz durumda popup'tan elle ekleme: origin onceden dolu, parola bos, hash temizlenir; gizli izleme ve yazarken yakalama yok"
+    },
+    {
+      "id": "A109",
+      "title": "Onboarding",
+      "criterion": "Master koşulları/tekrar/normalizasyon açık; kurtarma arka kapısı ve yedek olmadan veri kaybı sınırı görünür.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "node tests/e2e/w05-spike.mjs chrome|msedge; entries.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:15.140Z",
+      "note": "kurulum: ana parola kosullari/tekrar/NFC aciklamasi, kurtarma yok onayi, yedek yeri (Yedek ve tasima) bildirimde yazilir; core'a ana parola gelmez (KEK); gercek Chrome+Edge"
+    },
+    {
+      "id": "A110",
+      "title": "Kasa akışları",
+      "criterion": "Arama/etiket/CRUD/maskeli detay/boş durum/hata akışları gerçek; parola editinde boş bırakmak yanlışlıkla silme değildir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "node tests/e2e/w05-spike.mjs chrome|msedge; entries.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:15.522Z",
+      "note": "arama/etiket/CRUD/maskeli ayrinti/bos durum/hata; parola alani bos birakmak parolayi silmez (keep/set); eszamanli duzenleme CONFLICT"
+    },
+    {
+      "id": "A111",
+      "title": "CSPRNG seçimi",
+      "criterion": "Generator Math.random kullanmaz; rejection sampling sınırları deterministik testle doğrulanır, modulo bias oluşturmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "generator.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:15.882Z",
+      "note": "CSPRNG; rejection sampling sinirlari deterministik; dagilim testleri (5 sigma)"
+    },
+    {
+      "id": "A112",
+      "title": "Üretici sınırları",
+      "criterion": "Uzunluk ve seçilen karakter kümesi şartları doğru; yeni değer onaysız formu veya kayıt parolasını değiştirmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "generator.test.ts; node tests/e2e/w05-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:16.207Z",
+      "note": "uzunluk 16-128, kume sartlari, sonuna sabit karakter yok; uretici kayit parolasini kendiliginden degistirmez (gercek tarayici)"
+    },
+    {
+      "id": "A113",
+      "title": "Kopyalama kapıları",
+      "criterion": "Policy+opsiyonel izin+gesture+taze auth uygulanır; UI dışı RPC bu şartları atlayamaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "node tests/e2e/w05-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:16.516Z",
+      "note": "politika kapaliyken UI disi RPC kopyalama POLICY_BLOCKED; kopyalama dugmesi devre disi ve nedeni yazili. Politika acik + izin + gesture yolu gercek yonetilen cihazda denenmedi (W10)"
+    },
+    {
+      "id": "A114",
+      "title": "Clipboard dürüstlüğü",
+      "criterion": "Pano okuma/geniş silme yok; OS pano geçmişini veya verilmiş parolayı gizleme garantisi sunulmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "static.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:16.816Z",
+      "note": "pano okuma/zamanlayicili silme yok, yalniz acik yazma; arayuz kopyanin otomatik silinmedigini soyler"
+    },
+    {
+      "id": "A115",
+      "title": "UI XSS",
+      "criterion": "Kayıt title/username/notes/tag içindeki HTML/script/event metni çalışmaz; düz metin görünür.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "node tests/e2e/w05-spike.mjs chrome|msedge; static.test.ts; entries.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:17.203Z",
+      "note": "HTML/script/event metni calismaz, duz metin gorunur (window.__xss tanimsiz); innerHTML/satir ici stil yok (statik); CSP ihlali konsolda yok"
+    },
+    {
+      "id": "A116",
+      "title": "Policy görünürlüğü",
+      "criterion": "Yönetilen seçenekler ve kapatma nedeni anlaşılır; devre dışı düğmenin yanında doğru açıklama vardır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "node tests/e2e/w05-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:17.632Z",
+      "note": "kopyalama politika nedeniyle kapaliyken dugmenin yaninda aciklama; politika yok mesaji. Diger yonetilen secenekler (export/otomatik doldurma kilitleri) gercek yonetilen cihazda denenmedi"
+    },
+    {
+      "id": "A117",
+      "title": "Klavye",
+      "criterion": "Tab sırası, focus indicator, dialog trap/return, Escape/Enter davranışı erişilebilir ve destructive eylemi yanlış tetiklemez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "node tests/e2e/w05-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:18.024Z",
+      "note": "ilk odak Vazgec, odak tuzagi, Escape, Enter yikici eylemi tetiklemez, odak geri doner, yeniden cizimde odak korunur; odak halkasi gorunur"
+    },
+    {
+      "id": "A118",
+      "title": "Ekran okuyucu",
+      "criterion": "Alan etiketleri ve hata ilişkisi doğru; parola/anahtar canlı bölge veya erişilebilir toast içinde ifşa olmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "node tests/e2e/w05-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:18.357Z",
+      "note": "etiketler/hata iliskisi (aria-describedby, aria-invalid) programatik dogrulandi; parola canli bolgede yok. GERCEK EKRAN OKUYUCU ILE DENENMEDI"
+    },
+    {
+      "id": "A119",
+      "title": "Zoom/kontrast",
+      "criterion": "%200 zoom ve küçük popup boyutunda taşma/kesilme yok; metin kontrastı ve renk-dışı durum bilgisi ölçülür.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w05-chrome-154.json",
+      "command": "contrast.test.ts; node tests/e2e/w05-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:18.658Z",
+      "note": "kontrast belirteclerde olculdu (metin>=4.5, bilesen>=3); 640px/320px/popup 340px'te yatay tasma yok. %200 zoom dar pencereyle TAKLIT edildi"
+    },
+    {
+      "id": "A120",
+      "title": "Açık geri bildirim",
+      "criterion": "Locked/needs-trust/ambiguous/denied/stale/quota/corrupt durumları anlaşılır; kullanıcı sessiz başarısızlıkta kalmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w10-chrome-154.json",
+      "command": "node tests/e2e/w10-spike.mjs chrome|msedge (scripts/accept-package.mjs ile cikarilmis ZIP uzerinde); node tests/e2e/w11-spike.mjs chrome|msedge (cikarilmis ZIP uzerinde); node tests/e2e/w08-spike.mjs chrome|msedge; node tests/e2e/w05-spike.mjs chrome|msedge; node tests/e2e/w06-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:44.043Z",
+      "note": "gercek akista aciklanan durumlar: kilitli (popup), guven gerekiyor, yabanci cerceve/action, bozuk cihaz durumu (popup+ayarlar), kasa okunamiyor/UNSUPPORTED, coklu hesapta secim, izinsiz site. Kota dolu iletisi SIMULE core yanitiyla denendi (gercek disk kotasi doldurulamadi). Denied/stale kullanici metinleri gercek yonetilen ortamda gorsel denenmedi; ekran okuyucu ile denenmedi"
+    },
+    {
+      "id": "A121",
+      "title": "Şifreli export",
+      "criterion": "Üretilen dosya geçerli ciphertext container’dır; username/domain/notes plaintext header’da yok; save iptali doğru ifade edilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:31.547Z",
+      "note": "gercek indirme: gecerli sifreli kap, baslik/dosyada kullanici adi-site-not duz metin yok, yedek 'Yedegi dogrula' ile gercekten acildi (2 kayit). Tarayici kaydin tamamlandigini/iptalini bildirmez: arayuz bunu soyler"
+    },
+    {
+      "id": "A122",
+      "title": "Export yetkisi",
+      "criterion": "Taze auth ve policy şartı core’da uygulanır; kilit/permission değişimi veya eski UI yetkisi ile export alınmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "transfer.test.ts (mutasyonlu); node tests/e2e/w08-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:31.875Z",
+      "note": "politika (baslangic+tamamlanma), eski/baska oturum epoch'u, kilit/clear sonrasi bekleyen akis gecersiz; core'da tek yol. Gercek tarayicida akislar taze oturumla kosuldu; 120 sn dolum bu islemler icin ayrica beklenmedi (kapi W03'te gercek 124 sn ile dogrulandi); yonetilen cihazda politika denenmedi (W10)"
+    },
+    {
+      "id": "A123",
+      "title": "Yeni profilde import",
+      "criterion": "Başka temiz profile kendi master’ıyla açılan dosya bütün kayıtları doğru getirir; yeniden export da tekrar açılır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:32.174Z",
+      "note": "ikinci temiz profilde dosya kendi master'iyla acildi: kayitlar, parolalar, notlar, kapsamlar dogru; yeni vaultId/DEK; kasa ana parolasi dosya ana parolasi olur; yeniden export da acildi"
+    },
+    {
+      "id": "A124",
+      "title": "Güven taşınmaması",
+      "criterion": "Device trust, tarayıcı izinleri ve session export/import ile taşınmaz; yeni profil auto-fill için yeniden güven/izin gerektirir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts (mutasyonlu)",
+      "recordedAtUtc": "2026-10-06T02:57:32.610Z",
+      "note": "cihaz guveni, tarayici izinleri ve oturum dosyaya girmez/tasinmaz; yeni profilde otomatik doldurma yeniden guven ister (gercek sayfada bos); degisimde cihaz durumu atomik silinir"
+    },
+    {
+      "id": "A125",
+      "title": "Replace onayı",
+      "criterion": "Mevcut kasa varsa replacement ve yedek riski açık onaylanır; işlem ortasında eski şifreli veri korunur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts (mutasyonlu)",
+      "recordedAtUtc": "2026-10-06T02:57:33.011Z",
+      "note": "mevcut kasa varken acik onay olmadan islem baslamaz, risk metni gorunur; eski sifreli kasa onceki anlik goruntude korunur; hata durumunda eski kasa birebir ayni (hash)"
+    },
+    {
+      "id": "A126",
+      "title": "Başarısız import",
+      "criterion": "Yanlış master, bozuk tag, unsupported format veya yazım hatası mevcut kasayı değiştirmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:33.376Z",
+      "note": "yanlis master, bozuk etiket, bozuk dosya, desteklenmeyen surum, asiri boyut ve yazim (QuotaExceeded) hatasi mevcut kasayi/slotlari degistirmez"
+    },
+    {
+      "id": "A127",
+      "title": "Import şeması",
+      "criterion": "Duplicate ID/unknown alan/yanlış scope/aşırı kayıt limitleri reddedilir; sessiz kısmi ithal yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "transfer.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:33.676Z",
+      "note": "kriptografik olarak gecerli ama bozuk payload'lar (yinelenen kimlik, bilinmeyen alan, joker host, prototype anahtari, 5001 kayit, yanlis sema surumu) reddedilir; kasa degismez, kismi import yok"
+    },
+    {
+      "id": "A128",
+      "title": "Tekrar import",
+      "criterion": "Aynı dosyanın yeniden replace edilmesi duplicate kayıt üretmez; V1’in merge/sync yapmadığı açıktır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:34.017Z",
+      "note": "ayni dosya tekrar replace: kayit cogalmaz, kimlikler benzersiz; merge/sync yok (belge ve arayuz metni)"
+    },
+    {
+      "id": "A129",
+      "title": "Yeni master doğruluğu",
+      "criterion": "Rekey sonrası yeni master current’ı açar, eski master açamaz; kullanıcı tekrar kilit açar.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:34.365Z",
+      "note": "rekey sonrasi yeni master acar, eski master acmaz, kilitlenir ve kullanici yeniden kilit acar (gercek tarayici); parola degerleri ve cihaz guveni korunur"
+    },
+    {
+      "id": "A130",
+      "title": "Rekey hata atomikliği",
+      "criterion": "Yeni key üretimi/şifreleme/commit ortasında hata eski geçerli kasayı bozmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "transfer.test.ts (mutasyonlu)",
+      "recordedAtUtc": "2026-10-06T02:57:34.633Z",
+      "note": "commit hatasi (QuotaExceeded) ve cihaz durumu CAS cakismasinda eski kasa ve cihaz durumu birebir ayni; kasa+cihaz durumu tek IDB transaction. Gercek tarayicida zorlanmis commit hatasi denenmedi (birim, sahte hata)"
+    },
+    {
+      "id": "A131",
+      "title": "Tam key yenileme",
+      "criterion": "Yeni salt+DEK+IV kullanıldığı kanıtlanır; sadece wrappedKey değiştirip eski DEK bırakılmaz; eski session iptal edilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts (mutasyonlu)",
+      "recordedAtUtc": "2026-10-06T02:57:34.947Z",
+      "note": "yeni salt+wrapIv+wrappedKey+DEK, keyEpoch+1; eski oturum DEK'i yeni kasayi acmaz; onceki anlik goruntu birakilmaz; eski oturum kilitle iptal"
+    },
+    {
+      "id": "A132",
+      "title": "Eski dış yedek sınırı",
+      "criterion": "Eski dış backup’ın eski master ile hâlâ açılabileceği açıklanır; hedef site parolaları otomatik rotate edildi denmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge; docs/BACKUP-RECOVERY.md",
+      "recordedAtUtc": "2026-10-06T02:57:35.281Z",
+      "note": "arayuz: eski dis yedeklerin eski ana parolayla acilmaya devam ettigi ve hedef site parolalarinin otomatik yenilenmedigi yazilir; rekey sonrasi eski yedek dosyasi gercekten halen acilir"
+    },
+    {
+      "id": "A133",
+      "title": "Reset kontrolü",
+      "criterion": "Destructive reset açık iki aşamalı onay ister; yanlış unlock/bozuk dosya otomatik reset başlatmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts (mutasyonlu)",
+      "recordedAtUtc": "2026-10-06T02:57:35.586Z",
+      "note": "iki asamali onay: ilk asama silmez, yanlis ifade silmez, vazgec koruyor, dogru ifade siler; yanlis unlock (12 deneme) ve bozuk dosya sifirlama baslatmaz"
+    },
+    {
+      "id": "A134",
+      "title": "Kayıp/kurtarma tatbikatı",
+      "criterion": "Profil kaybı senaryosunda harici backup ile temiz profilde kurtarma belgeli; aynı profildeki previous harici backup diye sayılmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w08-chrome-154.json",
+      "command": "node tests/e2e/w08-spike.mjs chrome|msedge; docs/BACKUP-RECOVERY.md",
+      "recordedAtUtc": "2026-10-06T02:57:35.906Z",
+      "note": "profil kaybi tatbikati iki gercek profille: yeni profilde harici yedekle kurtarma belgeli ve calisir; iki snapshot bozukken harici yedekle toparlanir, bozuk veri 'corrupt' slotunda; aynı profildeki previous harici yedek sayilmaz (belge ve arayuz). Gercek makine/profil kaybi W10"
+    },
+    {
+      "id": "A135",
+      "title": "Managed şema",
+      "criterion": "Tüm policy alanları tip/aralık/origin kurallarıyla doğrulanır; yanlış wildcard veya sahte origin kabul edilmez.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:07.417Z",
+      "note": "tip/aralik/origin kurallari; joker/yol/http/userinfo/IP/sondaki egik cizgi reddi; sema tip-only (gerekce docs/POLICY.md)"
+    },
+    {
+      "id": "A136",
+      "title": "Kısıtlayıcı birleşim",
+      "criterion": "Kurum/user/default birleşiminde minimum TTL ve veto önceliği doğru; kullanıcı üst sınırı artıramaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "npx vitest run (469 test)",
+      "recordedAtUtc": "2026-10-06T02:57:07.788Z",
+      "note": "min(TTL); kullanici ust siniri artiramaz; veto onceligi"
+    },
+    {
+      "id": "A137",
+      "title": "Bozuk policy",
+      "criterion": "Okuma hatası/bozuk değer boş policy sanılmaz; ilgili secret operation fail-closed olur ve UI açıklama verir.",
+      "result": "BLOCKED_EXTERNAL",
+      "evidence": "docs/DELIVERY.md",
+      "command": "-",
+      "recordedAtUtc": "2026-10-06T02:57:46.072Z",
+      "note": "ED01: bozuk/okunamayan policy birimde fail-closed; gercek yonetilen cihazda (GPO/MDM) denenmedi"
+    },
+    {
+      "id": "A138",
+      "title": "Canlı policy değişimi",
+      "criterion": "Daha sıkı policy pending token/session/fill’i geçersizleştirir; yalnız sonraki browser restart’a bırakılmaz.",
+      "result": "BLOCKED_EXTERNAL",
+      "evidence": "docs/DELIVERY.md",
+      "command": "-",
+      "recordedAtUtc": "2026-10-06T02:57:46.422Z",
+      "note": "ED01: canli policy sikilasmasi mantigi birimde; gercek managed degisimle onChanged yolu denenmedi"
+    },
+    {
+      "id": "A139",
+      "title": "Kill switch",
+      "criterion": "Disable bütün yeni sır işlemlerini keser ve kilitler; kullanıcı kasasını sessizce silmez.",
+      "result": "BLOCKED_EXTERNAL",
+      "evidence": "docs/DELIVERY.md",
+      "command": "-",
+      "recordedAtUtc": "2026-10-06T02:57:46.800Z",
+      "note": "ED01: kill switch SessionManager ile birimde; gercek managed disable ile worker kablolamasi denenmedi"
+    },
+    {
+      "id": "A140",
+      "title": "Ağ gizliliği",
+      "criterion": "Extension UI/core/content kaynaklı telemetry/cloud/fetch/beacon/remote asset yok; normal hedef login/browser update trafiği ayrı sınıflanır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w09a-chrome-154.json",
+      "command": "node scripts/run-e2e.mjs (w09a-e chrome|msedge); security:scan",
+      "recordedAtUtc": "2026-10-06T02:57:38.274Z",
+      "note": "gercek tarayici: eklenti kaynakli dis istek yok (tum istekler chrome-extension veya hedef fixture belge gezinmesi); CSP connect-src none: fetch/WebSocket engelli, eval/inline/uzak betik/uzak resim engelli ve aga cikmadi; paket SAST'ta ag API'si yok. Hedef site trafigi ayri siniflandirilir"
+    },
+    {
+      "id": "A141",
+      "title": "Sır taraması",
+      "criterion": "Sentetik marker master/key/password/username log, hata, evidence, trace ve izinsiz storage’da yoktur; istisnalar dar ve açıklıdır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w09a-chrome-154.json",
+      "command": "node scripts/run-e2e.mjs (w09a-e chrome|msedge); security:scan",
+      "recordedAtUtc": "2026-10-06T02:57:38.674Z",
+      "note": "sentetik isaretci ana parola/yedek parolasi/kullanici adi/parola/not: konsol ve sayfa hatalari, hata mesajlari, popup metni, storage local/session/managed (oturum kaydi yalniz beklenen alanlar, DEK istisnasi belgeli), IndexedDB ham dokumu, web storage, yedek dosyasi, teshis bilgisi icinde YOK. Istisna: hedef sayfanin doldurulan input'u (A096). Trace uretilmedi"
+    },
+    {
+      "id": "A142",
+      "title": "Açık kapanışı",
+      "criterion": "Kritik/yüksek bulgu kapanmadan release gate geçmez; medium/low için yetkili gerekçeli disposition kayıtlıdır.",
+      "result": "BLOCKED_EXTERNAL",
+      "evidence": "docs/SECURITY-FINDINGS.md",
+      "command": "-",
+      "recordedAtUtc": "2026-10-06T02:57:47.157Z",
+      "note": "acik kritik/yuksek bulgu YOK; orta/dusuk kabul kayitlari icin YETKILI ONAY makami yok (ED02); self-approval ile kapatilmaz"
+    },
+    {
+      "id": "A143",
+      "title": "Negatif kalite kontrolü",
+      "criterion": "Kritik deny/deadline/revision guard kasıtlı bozularak ilgili testin düştüğü gösterilir; testler sonra geri düzeltilip rerun edilir.",
+      "result": "PASS",
+      "evidence": "artifacts/quality/mutation.json",
+      "command": "npm run mutation",
+      "recordedAtUtc": "2026-10-06T02:57:39.030Z",
+      "note": "31 risk odakli kasitli bozma (deadline, taze dogrulama, epoch, CAS revizyonu, kasa/keyEpoch bagi, origin, eslestirici, politika, doldurma, kaydetme, tasima, format): hepsi ilgili testi dusurdu; ilk kosuda 3 hayatta kalan mutant gercek test boslugu cikti ve kapatildi; dosyalar her seferinde geri yuklenir"
+    },
+    {
+      "id": "A144",
+      "title": "Coverage dürüstlüğü",
+      "criterion": "Eşikler ve davranış kataloğu birlikte geçer; assertionsız/skip/exclusion manipülasyonu veya mock-only güvenlik kanıtı yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/coverage/combined.json",
+      "command": "npm run test:unit; scripts/run-e2e.mjs --coverage; npm run coverage:combined; npm run lint",
+      "recordedAtUtc": "2026-10-06T02:57:39.560Z",
+      "note": "birim + gercek tarayici (V8 precise coverage, kaynak haritasi) birlesik kapsam esikleri gecti; olculmeyen dosya yok, dislama yok; skip/only/assertionsiz test yok (lint); kritik mantik esikleri dosya bazinda. Kapsam dogruluk kaniti degildir; yalniz yurutme olcusudur"
+    },
+    {
+      "id": "A145",
+      "title": "Referans/lisans izi",
+      "criterion": "Alınan test vektörü ve kütüphanelerin immutable sürüm/hash/lisansı kaydedilir; doküman incelemesi tam kaynak audit’i diye sunulmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/provenance/provenance.json",
+      "command": "node scripts/provenance.mjs",
+      "recordedAtUtc": "2026-10-06T02:57:40.109Z",
+      "note": "kutuphane surum/sha512/lisans ve referans vektor dosya hash'leri kayitli; hash-wasm kaynak denetimi YAPILMADI; Wycheproof indirilmedi; dokuman incelemesi tam audit diye sunulmaz"
+    },
+    {
+      "id": "A146",
+      "title": "Üretim temizliği",
+      "criterion": "Dağıtılan artifact’ta fixture root/backdoor/master/test grant/dev certificate/private signing key/source secret yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/security/scan.json",
+      "command": "scripts/package.mjs; bundle.test.ts; security:scan; budget",
+      "recordedAtUtc": "2026-10-06T02:57:40.454Z",
+      "note": "dagitilan pakette fixture, test kancasi, ozel anahtar/token (sir taramasi), kaynak haritasi, dev/HMR, localhost, izinsiz uzak URL yok; paket imzasiz ve imzali diye sunulmaz"
+    },
+    {
+      "id": "A147",
+      "title": "Paket hafifliği",
+      "criterion": "ZIP/content script bütçeleri gerçek build çıktısından ölçülür; aşım varsa kanıtlı düzeltme veya onaylı ADR bulunur.",
+      "result": "PASS",
+      "evidence": "artifacts/quality/budgets.json",
+      "command": "npm run budget",
+      "recordedAtUtc": "2026-10-06T02:57:40.873Z",
+      "note": "ZIP ~88 KiB (<=3 MiB), content script ~15 KiB ham (<=100 KiB), KDF/crypto content script'te yok; gercek build ciktisindan olculdu"
+    },
+    {
+      "id": "A148",
+      "title": "Kullanım performansı",
+      "criterion": "Arama/unlock/form p50/p95 ve makine özellikleri gerçek; KDF maliyeti sessiz düşürülerek hedef tutturulmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w09b-chrome-154.json",
+      "command": "node tests/e2e/w09b-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:41.238Z",
+      "note": "gercek 64 MiB/t3/p4: unlock p95 261/264 ms, 1000 kayit liste p95 34/50 ms, arayuz arama p95 34 ms, form dolumu p95 ~1 sn, hafif sayfada 50 ms ustu gorev yok (agir 1500 girdili sayfada Edge te 3 uzun gorev 52-54 ms RAPORLANDI, eklentisiz taban yok; kesin neden ayristirilmadi); makine ve surum kayitli (i7-1370P, Chrome/Edge 154). Zayif kurumsal cihaz olcumu YAPILMADI (W10); KDF maliyeti dusurulmedi"
+    },
+    {
+      "id": "A149",
+      "title": "Idle davranışı",
+      "criterion": "Sürekli polling/keepalive ve boşta CPU döngüsü yoktur; service worker doğal uyuyabilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w09a-chrome-154.json",
+      "command": "node tests/e2e/w09a-spike.mjs chrome|msedge; npm run lint",
+      "recordedAtUtc": "2026-10-06T02:57:41.574Z",
+      "note": "setInterval/periodInMinutes/connect yok (statik); alarmlar tek seferlik; bosta 20 sn arayuz CPU ihmal edilebilir. Servis worker'in dogal uyumasi CDP bagliyken gozlenemez: bu iddia yapilmaz"
+    },
+    {
+      "id": "A150",
+      "title": "Büyük kasa",
+      "criterion": "1.000/5.000 kayıt ve toplam boyut sınırlarında quota, süre, memory ve recovery davranışı ölçülür; veri kaybı yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w09b-chrome-154.json",
+      "command": "node tests/e2e/w09b-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:41.883Z",
+      "note": "1000 ve 5000 kayit (2,5 MB), 5001. kayit LIMIT, payload boyut siniri TOO_LARGE; export/dogrulama/rekey 5000 kayitta calisir; veri kaybi yok. Gercek kota hatasi simule (birim). Gercek bir hatayi yakaladi: >~3,4 MB Base64'te regex yigin tasmasi (F-01), duzeltildi"
+    },
+    {
+      "id": "A151",
+      "title": "Gerçek Chrome",
+      "criterion": "Windows gerçek Chrome stable’da kritik akışlar doğru artifact hash’iyle doğrulanır; Chromium sonucu yerine yazılmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/browser-acceptance/report-chrome.json",
+      "command": "node scripts/accept-package.mjs (Chrome 154.0.8037.93 gercek kararli kanal)",
+      "recordedAtUtc": "2026-10-06T02:57:44.391Z",
+      "note": "ZIP SHA-256 manifestle eslesti, bagimsiz bsdtar ile cikarildi, icerik hash'i manifestle ayni; W01-W11 gercek tarayici kosulari cikarilmis paket uzerinde PASS; Chromium/Chrome-for-Testing sonucu yerine yazilmadi. Paket UNSIGNED"
+    },
+    {
+      "id": "A152",
+      "title": "Gerçek Edge",
+      "criterion": "Windows gerçek Edge stable’da aynı kritik akışlar doğrulanır; Chrome sonucu kopyalanmaz.",
+      "result": "PASS",
+      "evidence": "artifacts/browser-acceptance/report-edge.json",
+      "command": "node scripts/accept-package.mjs (Edge 154.0.4258.53 gercek kararli kanal)",
+      "recordedAtUtc": "2026-10-06T02:57:44.764Z",
+      "note": "ayni kritik akislar Edge'de ayri kosuldu ve ayri raporlandi; Chrome sonucu kopyalanmadi. Edge'de devre disi/etkinlestirme adimi arayuz yetersizligi nedeniyle atlandi (A044 notu)"
+    },
+    {
+      "id": "A153",
+      "title": "Managed Chrome",
+      "criterion": "Yetkili Chrome kurulum/policy/disable/update yolu gerçek yönetilen profilde doğrulanır; erişim yoksa BLOCKED_EXTERNAL olur.",
+      "result": "BLOCKED_EXTERNAL",
+      "evidence": "docs/DELIVERY.md",
+      "command": "-",
+      "recordedAtUtc": "2026-10-06T02:57:47.507Z",
+      "note": "ED01: yonetilen Chrome profili/kurulum/policy/guncelleme yoluna erisim yok; uzanti kimligi/yayin erisimi uydurulmadi"
+    },
+    {
+      "id": "A154",
+      "title": "Managed Edge",
+      "criterion": "Edge policy/kurulum yolu gerçek ortamda doğrulanır; var olmayan extension ID veya yayın erişimi uydurulmaz.",
+      "result": "BLOCKED_EXTERNAL",
+      "evidence": "docs/DELIVERY.md",
+      "command": "-",
+      "recordedAtUtc": "2026-10-06T02:57:47.989Z",
+      "note": "ED01: yonetilen Edge ortami yok; var olmayan uzanti kimligi veya yayin erisimi uydurulmadi"
+    },
+    {
+      "id": "A155",
+      "title": "Güncelleme",
+      "criterion": "Eski sürümdeki sentetik kasa yeni build sonrası korunur, session kilitli başlar ve doğru master ile açılır.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w09c-chrome-154.json",
+      "command": "node tests/e2e/w09c-spike.mjs chrome|msedge",
+      "recordedAtUtc": "2026-10-06T02:57:42.266Z",
+      "note": "eski surumde (b8b84f1) gercek arayuzle olusturulan kasa+kayitlar+cihaz guveni, ayni profil/yola yeni build konunca: slot baytlari ayni, oturum kilitli, dogru master acar, kayit/parola/guven korunur, otomatik doldurma calisir. Yerinde dosya degistirme SIMULASYONU; gercek magaza/politika guncellemesi W10"
+    },
+    {
+      "id": "A156",
+      "title": "Rollback sınırı",
+      "criterion": "Format uyumsuz eski build veri yazmadan durur; güvenli geri dönüş prosedürü test edilir.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/w09c-chrome-154.json",
+      "command": "node tests/e2e/w09c-spike.mjs chrome|msedge; vitest guards-w09.test.ts",
+      "recordedAtUtc": "2026-10-06T02:57:42.549Z",
+      "note": "daha yeni formatVersion ve daha yeni DB semasi: yazim yok, onceki goruntuye sessiz donus yok, bos kasa kurulmaz, arayuz guvenli donus prosedurunu anlatir, yedekten donus calisir ve yeni biçimli kopya silinmez (docs/COMPATIBILITY.md)"
+    },
+    {
+      "id": "A157",
+      "title": "Bağımsız inceleme",
+      "criterion": "Uygulayıcıdan ayrı inceleme/bulgu kapanışı ve gerekli kurumsal güvenlik onayı gerçek referansla kayıtlıdır; self-approval yetmez.",
+      "result": "BLOCKED_EXTERNAL",
+      "evidence": "docs/SECURITY-FINDINGS.md",
+      "command": "-",
+      "recordedAtUtc": "2026-10-06T02:57:48.422Z",
+      "note": "ED02: uygulayicidan bagimsiz insan/kurum incelemesi ve gerekli guvenlik onayi yok; /code-review ve /security-review gecisleri bunun yerine gecmez"
+    },
+    {
+      "id": "A158",
+      "title": "Belgeli teslim",
+      "criterion": "Kullanıcı, güvenlik, izin, yedek, yönetici, olay müdahalesi ve yayın belgeleri gerçek build ile uyumlu; sahte sertifika iddiası yoktur.",
+      "result": "PASS",
+      "evidence": "artifacts/evidence/vitest-w11.txt",
+      "command": "vitest docs.test.ts; docs seti",
+      "recordedAtUtc": "2026-10-06T02:57:45.039Z",
+      "note": "kullanici, yonetici, olay mudahalesi, yayin, teslim, yedek-kurtarma, guvenlik/izin/kapsam belgeleri mevcut ve test edilir (gercek build/komut/izin listesiyle uyum, yasak ifade yok); DELIVERY.md imza/yayin durumunu BLOCKED_EXTERNAL diye soyler, sahte sertifika/onay iddiasi yok"
+    },
+    {
+      "id": "A159",
+      "title": "Modelden modele devir",
+      "criterion": "Kaynak-devir paketi temiz dizinde açılır; yeni bağlam gerçek tree/hash/kanıtları doğrular ve next action’ı tahminsiz bulur.",
+      "result": "PASS",
+      "evidence": "artifacts/acceptance-handoff-pass1.json",
+      "command": "npm run handoff:pack; npm run handoff:verify (bsdtar ile temiz dizinde)",
+      "recordedAtUtc": "2026-10-06T02:59:35.095Z",
+      "note": "1. gecis: 274 dosyalik devir paketi temiz dizinde bagimsiz bsdtar ile acildi, tum dosya ve agac hash'leri manifestle eslesti, devir blogu ve kanit dogrulayicilari paket icinden PASS, next_actions tahminsiz okundu (W10/BLOCKED_EXTERNAL). Bu kaydi iceren son paket ayrica dogrulanir (artifacts/handoff/verify.json). Yeni baglamin gercekten model olarak devam etmesi denenmedi: otomatik dogrulama"
+    },
+    {
+      "id": "A160",
+      "title": "Nihai kapanış",
+      "criterion": "W11 uçtan uca senaryosu geçer; bütün zorunlu A/gate’ler güncel kanıtlı, TODO/stub ve kalan iç iş sıfır, yayın yetkisi doğru raporlanır.",
+      "result": "BLOCKED_EXTERNAL",
+      "evidence": "artifacts/evidence/w11-chrome-154.json",
+      "command": "node tests/e2e/w11-spike.mjs chrome|msedge; npm run acceptance:matrix",
+      "recordedAtUtc": "2026-10-06T02:57:48.887Z",
+      "note": "W11 uctan uca senaryo Chrome+Edge gercek tarayicida PASS (31 denetim); ancak bagimli dis kapilar (A046, A071, A137-A139, A142, A153, A154, A157) kanitlanamadigi icin nihai kapanis (DONE) ilan EDILMEZ"
+    }
+  ]
+}

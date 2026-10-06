@@ -1,120 +1,8 @@
 {
-  "startedAtUtc": "2026-10-06T01:03:04.631Z",
+  "startedAtUtc": "2026-10-06T02:33:14.884Z",
   "node": "v24.14.1",
   "coverage": false,
   "browsers": {
-    "chrome": {
-      "version": "154.0.8037.93",
-      "results": {
-        "w01": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w01-chrome-154.json",
-          "checks": 0,
-          "legacyFormat": true,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w02": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w02-chrome-154.json",
-          "checks": 0,
-          "legacyFormat": true,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w03": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w03-chrome-154.json",
-          "checks": 42,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w04": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w04-chrome-154.json",
-          "checks": 31,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w05": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w05-chrome-154.json",
-          "checks": 71,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w06": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w06-chrome-154.json",
-          "checks": 53,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w07": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w07-chrome-154.json",
-          "checks": 46,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w08": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w08-chrome-154.json",
-          "checks": 53,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w09a": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w09a-chrome-154.json",
-          "checks": 24,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w09b": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w09b-chrome-154.json",
-          "checks": 21,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w09c": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w09c-chrome-154.json",
-          "checks": 25,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w09d": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w09d-chrome-154.json",
-          "checks": 29,
-          "allPassed": true,
-          "result": "PASS"
-        },
-        "w09e": {
-          "exit": 0,
-          "signal": null,
-          "file": "artifacts/evidence/w09e-chrome-154.json",
-          "checks": 34,
-          "allPassed": true,
-          "result": "PASS"
-        }
-      },
-      "result": "PASS"
-    },
     "msedge": {
       "version": "154.0.4258.53",
       "results": {
@@ -223,10 +111,154 @@
           "checks": 34,
           "allPassed": true,
           "result": "PASS"
+        },
+        "w10": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w10-edge-154.json",
+          "checks": 24,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w11": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w11-edge-154.json",
+          "checks": 31,
+          "allPassed": true,
+          "result": "PASS"
+        }
+      },
+      "result": "PASS"
+    },
+    "chrome": {
+      "version": "154.0.8037.93",
+      "results": {
+        "w01": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w01-chrome-154.json",
+          "checks": 0,
+          "legacyFormat": true,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w02": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w02-chrome-154.json",
+          "checks": 0,
+          "legacyFormat": true,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w03": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w03-chrome-154.json",
+          "checks": 42,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w04": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w04-chrome-154.json",
+          "checks": 31,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w05": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w05-chrome-154.json",
+          "checks": 71,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w06": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w06-chrome-154.json",
+          "checks": 53,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w07": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w07-chrome-154.json",
+          "checks": 46,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w08": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w08-chrome-154.json",
+          "checks": 53,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w09a": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w09a-chrome-154.json",
+          "checks": 24,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w09b": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w09b-chrome-154.json",
+          "checks": 21,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w09c": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w09c-chrome-154.json",
+          "checks": 25,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w09d": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w09d-chrome-154.json",
+          "checks": 29,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w09e": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w09e-chrome-154.json",
+          "checks": 34,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w10": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w10-chrome-154.json",
+          "checks": 29,
+          "allPassed": true,
+          "result": "PASS"
+        },
+        "w11": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w11-chrome-154.json",
+          "checks": 31,
+          "allPassed": true,
+          "result": "PASS"
         }
       },
       "result": "PASS"
     }
   },
-  "finishedAtUtc": "2026-10-06T01:08:10.226Z"
+  "finishedAtUtc": "2026-10-06T02:47:08.383Z"
 }

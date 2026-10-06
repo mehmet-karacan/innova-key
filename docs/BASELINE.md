@@ -20,9 +20,9 @@ typescript 7.0.2, esbuild 0.28.2, vitest 5.0.3, @playwright/test 1.63.0, @types/
 
 ## Taramalar
 
-- `npm audit`: 0 aciklik (118 paket). Bu, "guvenli" kaniti degildir; SAST/OSV/SBOM W09'da.
+- `npm audit`: 0 aciklik (118 paket). Bu, "guvenli" kaniti degildir; SAST, SBOM ve lisans denetimi W09'da yapıldı (`docs/SUPPLY-CHAIN.md`).
 - `tsc --noEmit`: exit 0.
-- Calistirilmayan denetimler: hash-wasm kaynak commit incelemesi, OSV taramasi, SBOM, lisans taramasi, gercek Chrome/Edge kabulu.
+- Baslangic taramasinda calistirilmayanlar (sonradan W09/W10'da yapilanlar belgelidir): hash-wasm kaynak commit incelemesi hala YAPILMADI; OSV yerine npm audit, SBOM/lisans ve gercek Chrome/Edge kabulu W09-W10'da yapildi.
 
 ## Notlar
 

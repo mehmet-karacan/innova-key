@@ -40,4 +40,4 @@ Ayrıca W07/W08 sırasında elle yapılan mutasyonlarla bulunan boşluklar (ör.
 Bkz. `docs/SUPPLY-CHAIN.md`: araç yok/zaman aşımı/bozuk çıktı → NOT_RUN/ERROR; asla "0 açık" değil.
 
 ## Kapsamayanlar
-Kapsama dahil edilmeyen yetenekler (gerçek yönetilen cihaz, gerçek OS kilit olayları, gerçek ekran okuyucu, bağımsız inceleme) W10'dadır ve `NOT_RUN`/`BLOCKED_EXTERNAL` olarak kalır.
+Kapsama dahil edilmeyen yetenekler (gerçek yönetilen cihaz, gerçek OS kilit olayları, gerçek ekran okuyucu, bağımsız inceleme) dış ortam/insan gerektirir (`docs/BROWSER-ACCEPTANCE.md` §2) ve `NOT_RUN`/`BLOCKED_EXTERNAL` olarak kalır.

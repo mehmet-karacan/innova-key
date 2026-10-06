@@ -20,4 +20,4 @@ Popup'taki "Bu site icin elle hesap ekle" `vault.html#yeni=<origin>` acar; yalni
 - Gonderme sinyali basari kaniti degildir; hatali giris de aday olusturabilir. Karar kullanicidadir.
 - Sayfa betigi gonderme sirasinda formdaki degerleri zaten gorur; uzanti bunu gizleyemez.
 - Closed shadow root, parolanin JS ile uretilip forma yazilmadigi akislar ve fetch tabanli girisler yakalanmaz; elle ekleme kullanilir.
-- Gercek managed cihazda politika degisimi altinda aday temizligi W10'da denenecek.
+- Gercek managed cihazda politika degisimi altinda aday temizligi dis ortam gerektirir (BLOCKED_EXTERNAL, docs/BROWSER-ACCEPTANCE.md §2).

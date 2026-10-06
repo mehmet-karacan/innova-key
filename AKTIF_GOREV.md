@@ -1184,61 +1184,65 @@ product:
   suggested_repository: innova-anahtar
   name_approval: NOT_VERIFIED
 research_date: '2026-10-05'
-checkpoint_sequence: 11
-checkpoint_updated_at_utc: '2026-10-05T17:46:58Z'
-overall_state: IN_PROGRESS
+checkpoint_sequence: 12
+checkpoint_updated_at_utc: '2026-10-06T02:59:06Z'
+overall_state: BLOCKED_EXTERNAL
 current_work_package: W10
 current_action: >-
-  Gerçek çalışma dizinini ve varsa AGENTS.md/Git durumunu oku;
-  kullanıcı dosyalarını koruyarak proje kökünü ve baseline'ı belirle.
+  Erişilebilir bütün mühendislik işi (W00-W11) tamamlandı ve gerçek Chrome 154 / Edge 154 üzerinde doğrulandı.
+  Kalan kapılar (A046, A071, A137-A139, A142, A153, A154, A157, A160) yalnız dış erişimle kapanabilir: yönetilen cihaz/GPO/MDM,
+  gerçek OS kilit/izin penceresi, yetkili yayın hattı ve uygulayıcıdan bağımsız güvenlik onayı. Bunlar uydurulmadı ve self-approval ile kapatılmadı.
 workspace:
-  actual_project_root: C:innovaprojelerinnova-key
+  actual_project_root: C:\innova\projeler\innova-key
   repository_url: https://github.com/mehmet-karacan/innova-key
   git_branch: main
-  baseline_commit: null
-  current_commit: null
+  baseline_commit: 19624895e61a81033fef6dd4aa488b68175ddd71
+  current_commit: 19624895e61a81033fef6dd4aa488b68175ddd71
+  checkpoint_commit_note: Bu blogu iceren commit icin 'git log -1 --format=%H -- AKTIF_GOREV.md' kullanilir (current_commit onun ebeveynidir).
   dirty_state: CLEAN_AFTER_CHECKPOINT
-  source_fingerprint_sha256: null
-  spec_fingerprint_sha256: fa63022c857e6ef86eb4c00778f0fdc30e6d9400e79e565d3e5229c63973d00f
-  source_manifest_path: null
-  carried_source_bundle_path: null
+  source_fingerprint_sha256: fb6abb5f7d15d9d9bcd423153ddad1008f8507a73816313efa3848e056d0ef63
+  spec_fingerprint_sha256: 2b2c94fe21207f556d977d06c12ea5492f5f0532d082cad11fd52ad2baecc0d8
+  source_manifest_path: artifacts/package/manifest.json
+  carried_source_bundle_path: artifacts/handoff/innova-key-handoff.zip
   carried_source_bundle_sha256: null
-  carrier_state: TASK_ONLY_NO_PRODUCT_SOURCE_CREATED
+  carried_source_bundle_note: ZIP git'te tutulmaz; 'npm run handoff:pack' ile deterministik uretilir, sha256 ve agac hash'i artifacts/handoff/pack.json icindedir; 'npm run handoff:verify' temiz dizinde dogrular.
+  carrier_state: SOURCE_IN_GIT_PLUS_DETERMINISTIC_HANDOFF_PACK
 capabilities:
-  filesystem: NOT_ASSESSED_FOR_IMPLEMENTER
-  command_execution: NOT_ASSESSED_FOR_IMPLEMENTER
-  browser_automation: NOT_ASSESSED_FOR_IMPLEMENTER
+  filesystem: AVAILABLE
+  command_execution: AVAILABLE
+  browser_automation: AVAILABLE_REAL_CHROME_154_AND_EDGE_154_ON_WINDOWS_11
   managed_windows_devices: NOT_PROVISIONED
   publisher_access: NOT_PROVISIONED
 work_packages:
-  W00: IMPLEMENTED_UNVERIFIED
-  W01: IMPLEMENTED_UNVERIFIED
-  W02: IMPLEMENTED_UNVERIFIED
-  W03: IMPLEMENTED_UNVERIFIED
-  W04: IMPLEMENTED_UNVERIFIED
-  W05: IMPLEMENTED_UNVERIFIED
-  W06: IMPLEMENTED_UNVERIFIED
-  W07: IMPLEMENTED_UNVERIFIED
-  W08: IMPLEMENTED_UNVERIFIED
-  W09: IMPLEMENTED_UNVERIFIED
-  W10: NOT_STARTED
-  W11: NOT_STARTED
+  W00: VERIFIED
+  W01: VERIFIED
+  W02: VERIFIED
+  W03: BLOCKED_EXTERNAL
+  W04: BLOCKED_EXTERNAL
+  W05: VERIFIED
+  W06: VERIFIED
+  W07: VERIFIED
+  W08: VERIFIED
+  W09: BLOCKED_EXTERNAL
+  W10: BLOCKED_EXTERNAL
+  W11: BLOCKED_EXTERNAL
 gates:
   G-RESEARCH: DOCUMENT_PREPARED
-  G-ENGINEERING: NOT_RUN
-  G-BROWSER: NOT_RUN
-  G-RELEASE: NOT_RUN
-  G-DELIVERY: NOT_RUN
+  G-ENGINEERING: NOT_PASSED_BLOCKED_EXTERNAL_ITEMS_A046_A071_A137_A138_A139_A142
+  G-BROWSER: PASSED_A151_A152_A155_A156
+  G-RELEASE: BLOCKED_EXTERNAL_A153_A154_A157
+  G-DELIVERY: BLOCKED_EXTERNAL_A160
 acceptance:
   required_total: 160
-  passed: 142
+  passed: 150
   failed: 0
   error: 0
-  not_run: 18
+  not_run: 0
   stale: 0
-  blocked_external: 0
+  blocked_external: 10
   evidence_index_path: artifacts/evidence/index.json
   planned_acceptance_path: artifacts/acceptance.json
+  matrix_doc_path: docs/ACCEPTANCE-MATRIX.md
 preparation:
   embedded_reference_cases:
     - REF-KDF-01
@@ -1246,63 +1250,71 @@ preparation:
     - REF-AEAD-01
     - REF-FORMAT-01
   reference_generation: SYNTHETIC_INDEPENDENT_LIBRARY_OUTPUTS_PREPARED
-  extension_implementation_tested: false
+  extension_implementation_tested: true
   product_code_created_in_research_session: false
-completed_checkpoint_ids: [CP-W00-1, CP-W01-1, CP-W01-2, CP-W02-1, CP-W03-1, CP-W04-1, CP-W05-1, CP-W06-1, CP-W07-1, CP-W08-1, CP-W09-1]
-completed_implementation_actions: []
+completed_checkpoint_ids: [CP-W00-1, CP-W01-1, CP-W01-2, CP-W02-1, CP-W03-1, CP-W04-1, CP-W05-1, CP-W06-1, CP-W07-1, CP-W08-1, CP-W09-1, CP-W10-1, CP-W11-1]
+completed_implementation_actions:
+  - W00-W09 uretim kodu, birim testleri (469), mutasyon (31/31), birlesik kapsam, tedarik zinciri, SBOM, guvenlik taramasi, deterministik paket
+  - W10 gercek tarayici kabulu (cikarilmis ZIP uzerinde Chrome+Edge), ani sonlanma, devre disi/yeniden yukleme, ayri /code-review ve /security-review gecisleri, F-06..F-09 duzeltmeleri
+  - W11 son kullanici uctan uca senaryosu (Chrome+Edge), belge seti, kabul matrisi, devir paketi ve dogrulayicisi
 unverified_changes: []
 failed_commands: []
-open_findings: []
-active_blockers: []
+open_findings:
+  - id: R-01
+    note: Ham DEK oturum acikken storage.session icinde; YETKILI_ONAY_BEKLIYOR (ED02)
+  - id: R-02
+    note: Doldurulan input sayfa betigince okunabilir (tanim geregi); belgeli sinir
+  - id: F-10
+    note: webNavigation dinleyicileri rozeti her gezinmede yeniler (verim); kabul/atlandi
+  - id: F-11
+    note: Ana parola alani mantigi iki yerde yazilmis (bakim); kabul/atlandi
+active_blockers:
+  - id: ED01
+    detail: A046, A071, A137-A139, A153, A154 gercek yonetilen Chrome/Edge cihaz, GPO/MDM ve elle izin penceresi gerektirir
+  - id: ED02
+    detail: A142, A157 yetkili risk kabulu ve uygulayicidan bagimsiz inceleme gerektirir
+  - id: ED03
+    detail: A160 yayin kimligi/yetkili yayin hatti olmadan nihai kapanis ilan edilemez
 external_dependencies:
   - id: ED01
     need: Gerçek Chrome ve Edge Windows test ortamı ve managed policy yetkisi
     gate: G-BROWSER/G-RELEASE
     state: NOT_PROVISIONED
-    resume_when_available: W10 prosedürlerini gerçek paket hash'iyle çalıştır ve kanıtları kaydet.
+    resume_when_available: W10 prosedürlerini (docs/BROWSER-ACCEPTANCE.md, docs/ADMIN-GUIDE.md) gerçek paket hash'iyle çalıştır ve A046, A071, A137-A139, A153, A154 kanıtlarını kaydet.
   - id: ED02
     need: Uygulayıcıdan bağımsız güvenlik incelemesi ve kurumsal risk kabulü
     gate: G-RELEASE
     state: NOT_PROVISIONED
-    resume_when_available: Güncel kaynak/paket üzerinde bulguları kapat; gerçek onay referansını kaydet.
+    resume_when_available: Güncel kaynak/paket üzerinde bulguları kapat; gerçek onay referansını docs/SECURITY-FINDINGS.md ve A142/A157 kaydına yaz.
   - id: ED03
     need: İsim/kimlik, lisans ve yetkili yayın/sabit extension kimliği onayı
     gate: G-RELEASE
     state: NOT_VERIFIED
-    resume_when_available: Onaylı dağıtım parametreleriyle paket/policy doğrulamasını tamamla; izinsiz yayın yapma.
+    resume_when_available: Onaylı dağıtım parametreleriyle paketi imzala ve policy doğrulamasını tamamla (docs/RELEASE.md); izinsiz yayın yapma.
 remaining_work_in_order:
-  - W00
-  - W01
-  - W02
-  - W03
-  - W04
-  - W05
-  - W06
-  - W07
-  - W08
-  - W09
-  - W10
-  - W11
+  - ED01 erisimi saglandiginda A153/A154/A046/A071/A137-A139 gercek ortamda kosulup kanitlanir
+  - ED02 saglandiginda A142/A157 gercek referansla kaydedilir
+  - ED03 saglandiginda paket imzalanir ve A160 yeniden degerlendirilir
 next_actions:
-  - Gerçek cwd/AGENTS/Git envanterini al; bilinmeyen değerleri gerçek sonuçlarla doldur.
-  - Ayrılmış proje kökünde baseline, bağımlılık kilidi ve kanıt şemasını oluştur.
-  - W01 ile riskli MV3/CSP/WASM/session/documentId yollarını gerçek testte doğrula.
+  - 'Yeni baglamda once calistir: npm ci; npm run handoff:validate; npm run evidence:validate; npm run acceptance:matrix (beklenen: PASS 150, BLOCKED_EXTERNAL 10).'
+  - 'Dis erisim varsa docs/BROWSER-ACCEPTANCE.md ve docs/ADMIN-GUIDE.md proseduruyle A046/A071/A137-A139/A153/A154 kosulur; sonuc node scripts/record-evidence.mjs ile kaydedilir.'
+  - 'Kaynak degisirse npm run verify -- --browser (veya scripts/accept-package.mjs + verify --reuse-browser), kanitlari yenile, acceptance:matrix, handoff:pack, handoff:verify calistir.'
 first_inspection_commands:
   powershell:
     - Get-Location
-    - Get-ChildItem -Force
-    - 'if (Test-Path AGENTS.md) { Get-Content -Raw AGENTS.md }'
     - git status --short
     - git rev-parse HEAD
+    - npm run handoff:validate
+    - npm run acceptance:matrix
   posix:
     - pwd
-    - ls -la
-    - '[ ! -f AGENTS.md ] || cat AGENTS.md'
     - git status --short
     - git rev-parse HEAD
+    - npm run handoff:validate
+    - npm run acceptance:matrix
   note: >-
-    Ortama uygun grubu kullan. Git deposu yoksa komut hatasını dürüst kaydet;
-    başka projeyi resetleme. npm script'leri henüz üretilmedi; varmış gibi çalıştı denmez.
+    Windows'ta ZIP acmak icin System32\tar.exe (bsdtar) kullanilir; Git Bash'in GNU tar'i ZIP acamaz.
+    Tarayici kabulu icin kurulu Chrome ve Edge kararli kanallari gerekir.
 next_checkpoint_must_include:
   - Gerçek proje yolu, git/head/diff ve spec/source fingerprint
   - Tamamlanan somut dosya değişiklikleri
@@ -1311,14 +1323,15 @@ next_checkpoint_must_include:
   - İlk sonraki somut işlem, ilgili dosya ve test
   - Kaynak/kanıt taşıma yolu ve checksum; sır içermediğinin kontrolü
 release:
-  extension_version: null
-  chrome_package_path: null
-  edge_package_path: null
-  package_sha256: null
+  extension_version: 0.0.1
+  chrome_package_path: artifacts/package/innova-anahtar-0.0.1.zip
+  edge_package_path: artifacts/package/innova-anahtar-0.0.1.zip
+  package_sha256: 906b1a8b12c6746e6cb930ccf77b8ea14fa5be0c31af005b179df2f288983fd7
+  package_signing: UNSIGNED
   independent_review_reference: null
   corporate_approval_reference: null
   distribution_state: NOT_DEPLOYED
-  final_delivery_report_path: null
+  final_delivery_report_path: docs/DELIVERY.md
 ```
 <!-- HANDOFF:END -->
 

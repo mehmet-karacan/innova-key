@@ -1,0 +1,86 @@
+{
+  "result": "PASS",
+  "browser": {
+    "channel": "msedge",
+    "version": "154.0.4258.53",
+    "os": "win32 10.0.26300",
+    "note": "Kurulu kararli kanal (Playwright channel: msedge); Chromium/baska tarayici sonucu yerine yazilmaz"
+  },
+  "artifact": {
+    "zip": "innova-anahtar-0.0.1.zip",
+    "zipBytes": 91042,
+    "zipSha256": "906b1a8b12c6746e6cb930ccf77b8ea14fa5be0c31af005b179df2f288983fd7",
+    "manifestZipSha256": "906b1a8b12c6746e6cb930ccf77b8ea14fa5be0c31af005b179df2f288983fd7",
+    "zipHashMatchesManifest": true,
+    "extractedWith": "tar (bsdtar, bagimsiz arac)",
+    "extractedContentSha256": "ae233fb4add1dde134450fd5b8cfecfb70842f83877a1017ffb08d5d3818e135",
+    "manifestContentSha256": "ae233fb4add1dde134450fd5b8cfecfb70842f83877a1017ffb08d5d3818e135",
+    "contentHashMatchesManifest": true,
+    "fileCount": 12,
+    "version": "0.0.1",
+    "signing": "UNSIGNED"
+  },
+  "spikes": {
+    "w01": {
+      "result": "PASS",
+      "checks": 0
+    },
+    "w02": {
+      "result": "PASS",
+      "checks": 0
+    },
+    "w03": {
+      "result": "PASS",
+      "checks": 42
+    },
+    "w04": {
+      "result": "PASS",
+      "checks": 31
+    },
+    "w05": {
+      "result": "PASS",
+      "checks": 71
+    },
+    "w06": {
+      "result": "PASS",
+      "checks": 53
+    },
+    "w07": {
+      "result": "PASS",
+      "checks": 46
+    },
+    "w08": {
+      "result": "PASS",
+      "checks": 53
+    },
+    "w09a": {
+      "result": "PASS",
+      "checks": 24
+    },
+    "w09b": {
+      "result": "PASS",
+      "checks": 21
+    },
+    "w09c": {
+      "result": "PASS",
+      "checks": 25
+    },
+    "w09d": {
+      "result": "PASS",
+      "checks": 29
+    },
+    "w09e": {
+      "result": "PASS",
+      "checks": 34
+    },
+    "w10": {
+      "result": "PASS",
+      "checks": 24
+    },
+    "w11": {
+      "result": "PASS",
+      "checks": 31
+    }
+  },
+  "finishedAtUtc": "2026-10-06T02:47:08.428Z"
+}

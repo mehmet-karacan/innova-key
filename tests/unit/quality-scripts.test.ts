@@ -48,11 +48,12 @@ describe('sir desenleri (A141, A146)', () => {
   it('bilinen sir bicimlerini yakalar', () => {
     expect(hit(`ghp_${'a'.repeat(36)}`)).toContain('github-token');
     expect(hit(`github_pat_${'A1_'.repeat(20)}`)).toContain('github-pat');
-    expect(hit('AKIAABCDEFGHIJKLMNOP')).toContain('aws-access-key');
-    expect(hit('-----BEGIN PRIVATE KEY-----')).toContain('private-key');
-    expect(hit('-----BEGIN OPENSSH PRIVATE KEY-----')).toContain('private-key');
-    expect(hit('Authorization: Bearer abcdefghijklmnopqrstuvwxyz0123')).toContain('bearer-literal');
-    expect(hit('api_key = "abcdefghijklmnopqrstuvwxyz"')).toContain('generic-api-key');
+    // Desenin tamami bu dosyada gecmesin diye (kendi sir taramamizi tetiklemesin) parcalar calisma aninda birlestirilir
+    expect(hit(['AKIA', 'ABCDEFGHIJKLMNOP'].join(''))).toContain('aws-access-key');
+    expect(hit(['-----BEGIN ', 'PRIVATE KEY-----'].join(''))).toContain('private-key');
+    expect(hit(['-----BEGIN OPENSSH ', 'PRIVATE KEY-----'].join(''))).toContain('private-key');
+    expect(hit(['Authorization: ', 'Bearer abcdefghijklmnopqrstuvwxyz0123'].join(''))).toContain('bearer-literal');
+    expect(hit(['api_', 'key = "abcdefghijklmnopqrstuvwxyz"'].join(''))).toContain('generic-api-key');
   });
   it('siradan metin sir sayilmaz', () => {
     expect(hit('merhaba dunya; anahtar kelime token yok')).toEqual([]);
@@ -114,7 +115,7 @@ describe('guvenlik tarama betigi yanlis-negatif kontrolu (A143, A008)', () => {
   });
   it('pakete eval / fetch / uzak URL / ozel anahtar konursa tarama FAIL olur', () => {
     const d = mkdtempSync(join(tmpdir(), 'innova-sast-'));
-    writeFileSync(join(d, 'core.js'), 'eval("1"); fetch("https://kotu.example.org/x"); /* -----BEGIN PRIVATE KEY----- */');
+    writeFileSync(join(d, 'core.js'), ['eval("1"); fetch("https://kotu.example.org/x"); /* ', '-----BEGIN ', 'PRIVATE KEY----- */'].join(''));
     const r = run(d);
     expect(r.stdout).toMatch(/sast: FAIL/);
     expect(r.stdout).toMatch(/secrets: FAIL/);

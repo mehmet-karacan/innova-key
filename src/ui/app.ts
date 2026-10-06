@@ -289,7 +289,13 @@ async function enterVault(): Promise<void> {
   await loadList();
   // Popup "elle hesap ekle": #yeni=<origin> (yalniz site adresi; parola/aday tasimaz)
   if (location.hash.startsWith('#yeni=')) {
-    const n = normalizeUrl(decodeURIComponent(location.hash.slice(6)));
+    let decoded = '';
+    try {
+      decoded = decodeURIComponent(location.hash.slice(6));
+    } catch {
+      decoded = ''; // bozuk yuzde kodlamasi: on doldurma yapilmaz, sayfa bozulmaz
+    }
+    const n = normalizeUrl(decoded);
     history.replaceState(null, '', location.pathname);
     if (n.ok) {
       S.prefill = { origin: n.url.origin, title: n.url.host };

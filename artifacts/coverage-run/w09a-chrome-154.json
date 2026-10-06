@@ -1,0 +1,110 @@
+{
+  "checks": {
+    "hazirlik_kayit_eklendi": true,
+    "A141_hata_metni_parola_icermez": true,
+    "hazirlik_guven_verildi": true,
+    "hazirlik_sayfa_dolduruldu": true,
+    "A141_dogrulama_hata_metni_parola_icermez": true,
+    "A141_popup_metni_parola_icermez": true,
+    "A140_eklenti_kaynakli_dis_istek_yok": true,
+    "A140_tum_istekler_eklenti_dosyalari_veya_hedef_fixture": true,
+    "A140_hedef_trafigi_yalniz_belge_gezinmesi": true,
+    "A140_CSP_connect_src_none_fetch_ws_engelli": true,
+    "A140_CSP_eval_inline_uzak_betik_uzak_resim_engelli": true,
+    "A140_engellenen_istekler_aga_cikmadi_hicbiri_tamamlanmadi": true,
+    "A140_fetch_ws_beacon_icin_ag_istegi_hic_olusmadi": true,
+    "A141_konsol_ve_sayfa_hatalarinda_isaretci_yok": true,
+    "A141_storage_local_session_managed_isaretci_yok": true,
+    "A141_oturum_kaydi_yalniz_beklenen_alanlar": true,
+    "A141_IndexedDB_ham_dokumde_isaretci_yok": true,
+    "A141_web_storage_bos": true,
+    "A141_yedek_dosyasinda_isaretci_yok": true,
+    "A149_tek_seferlik_alarm_yalniz_periyot_yok": true,
+    "A149_arayuzde_setInterval_cagrisi_yok": true,
+    "A149_bosta_20sn_arayuz_CPU_ihmal_edilebilir": true,
+    "A149_bosta_beklemek_oturumu_yenilemez_kilitlenme_hesabi_surer": true,
+    "A149_kilitliyken_oturum_alarmi_yok": true
+  },
+  "info": {
+    "browser": "154.0.8037.93",
+    "machine": {
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-1370P",
+      "cores": 20,
+      "memGiB": 31
+    },
+    "requestCounts": {
+      "total": 15,
+      "extensionOrigin": 13,
+      "extensionToExternal": 0
+    },
+    "requestHosts": [
+      "olkgfgjfndmahhcinblhggckmpjhmfpj",
+      "app.innova.com.tr"
+    ],
+    "targetSiteRequests": 2,
+    "csp": {
+      "manifestCsp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';",
+      "fetch": "engellendi:TypeError",
+      "ws": "engellendi",
+      "beacon": "ACIK",
+      "func": "engellendi",
+      "inlineScript": "engellendi",
+      "remoteScript": "engellendi",
+      "img": "engellendi",
+      "violations": 10
+    },
+    "cspProbeRequests": {
+      "initiated": [
+        "https://example.org/x.js",
+        "https://example.org/p.png"
+      ],
+      "finished": [],
+      "failed": [
+        {
+          "url": "https://example.org/x.js",
+          "failure": "csp"
+        },
+        {
+          "url": "https://example.org/p.png",
+          "failure": "csp"
+        }
+      ]
+    },
+    "consoleLines": 9,
+    "storageKeys": {
+      "local": [],
+      "session": [
+        "innova.session.v1"
+      ],
+      "managed": []
+    },
+    "sessionRecordFields": [
+      "absoluteMs",
+      "deadline",
+      "dek",
+      "epochId",
+      "idleMs",
+      "keyEpoch",
+      "lastActivity",
+      "lastAuth",
+      "lastSeen",
+      "unlockedAt",
+      "v",
+      "vaultId"
+    ],
+    "alarmsUnlocked": [
+      {
+        "name": "innova.session.enforce",
+        "periodInMinutes": null
+      }
+    ],
+    "idle20s": {
+      "taskSec": 0.062,
+      "scriptSec": 0.0002,
+      "layoutCount": 0,
+      "recalcStyle": 0
+    }
+  },
+  "allPassed": true
+}

@@ -1,5 +1,6 @@
 // Gercek tarayici uzanti sayfasi baglaminda W09 probe'u (yalniz test paketine eklenir; uretim dist'ine girmez).
-import { b64enc, utf8 } from '../../src/vault/bytes';
+import { b64decStrict, b64enc, utf8 } from '../../src/vault/bytes';
+import { openWithDek, sealRevision } from '../../src/vault/crypto';
 import { hashWasmKdf } from '../../src/vault/kdf-hashwasm';
 import { parseEnvelope } from '../../src/vault/format';
 import type { Entry, Scope } from '../../src/vault/schema';
@@ -103,6 +104,28 @@ Object.assign(globalThis, {
       for (const [k, v] of Object.entries(raw)) if (v) out[k] = v.length;
       repo.close();
       return { slots: out, state };
+    },
+    /**
+     * SAYFA baglaminda dogrudan depo yazimi (oturumdaki DEK ile): gercek QuotaExceededError testi icin.
+     * (Storage.overrideQuotaForOrigin servis worker'ina uygulanmaz; sayfa baglami uygulanir.)
+     */
+    async directBigCommit(noteBytes: number, count = 1) {
+      const rec = (await chrome.storage.session.get('innova.session.v1'))['innova.session.v1'] as { dek: string } | undefined;
+      if (!rec) return { ok: false, code: 'NO_SESSION' };
+      const repo = await VaultRepository.open();
+      try {
+        const cur = (await repo.readCurrent())!;
+        const dek = b64decStrict(rec.dek);
+        const { payload, parsed } = await openWithDek(cur.bytes, dek);
+        const extra = Array.from({ length: count }, (_, i) => mk(900000 + i, noteBytes));
+        const bytes = await sealRevision(parsed, dek, { ...payload, entries: [...payload.entries, ...extra] });
+        await repo.commit({ expectedRevision: cur.revision, newBytes: bytes, opId: crypto.randomUUID() });
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, code: (e as { code?: string }).code ?? String(e).slice(0, 60) };
+      } finally {
+        repo.close();
+      }
     },
     async allBytesContain(needles: string[]) {
       const repo = await VaultRepository.open();

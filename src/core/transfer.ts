@@ -76,8 +76,14 @@ export class TransferService {
     return p as Extract<Pending, { kind: K }>;
   }
 
+  private timer: ReturnType<typeof setTimeout> | null = null;
+
   private set(p: Pending): void {
     this.pending = p; // tek bekleyen akis: yeni baslangic oncekini gecersiz kilar
+    // TTL dolunca (gercek zamanlayici) bekleyen kayit - yuklenmis yedek dosyasi dahil - bellekten dusurulur
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = setTimeout(() => { if (this.pending === p) this.pending = null; }, p.expires - this.d.now() + 1000);
+    (this.timer as { unref?: () => void }).unref?.();
   }
 
   // ---------------------------------------------------------------- export (A121, A122, A124)
@@ -293,7 +299,8 @@ export class TransferService {
       });
       return { ok: true };
     } catch (e) {
-      if (e instanceof VaultError && (e.code === 'NO_VAULT' || e.code === 'CONFLICT')) return { ok: false, code: 'NOT_AVAILABLE' };
+      if (e instanceof VaultError && e.code === 'NO_VAULT') return { ok: false, code: 'NOT_AVAILABLE' };
+      if (e instanceof VaultError && e.code === 'CONFLICT') return { ok: false, code: 'CONFLICT' }; // kasa degisti: durum 'uygun degil' diye gizlenmez
       return { ok: false, code: mapVault(e) };
     } finally {
       kek?.fill(0);

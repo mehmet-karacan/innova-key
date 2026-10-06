@@ -1,0 +1,101 @@
+{
+  "checks": {
+    "baslangicta_kilitli": true,
+    "yanlis_parola_AUTH_FAILED": true,
+    "yanlis_parola_sonrasi_hala_kilitli": true,
+    "yanlis_parola_session_yok": true,
+    "dogru_parola_acar": true,
+    "unlock_sonrasi_UNLOCKED": true,
+    "guard_fresh_unlock_hemen_sonra_ok": true,
+    "A041_cs_session_engelli": true,
+    "A041_cs_local_engelli": true,
+    "A041_cs_managed_engelli": true,
+    "A053_cs_UI_mesajlari_reddedilir": true,
+    "A053_cs_sonrasi_oturum_degismedi": true,
+    "local_storage_DEK_icermez": true,
+    "A052_UI_CORE_LOCKED_bildirimi": true,
+    "A050_gec_KDF_cevabi_acamaz": true,
+    "A026_iptal_worker_sonlandirir": true,
+    "A051_cakisan_unlock_ilk_gecersiz_ikinci_gecerli": true,
+    "A051_sonuc_UNLOCKED": true,
+    "kilit_sonrasi_session_silindi": true,
+    "A043_hazirlik_unlock": true,
+    "A043_worker_yeniden_basladi_ve_acik": true,
+    "A047_alarm_yok_sure_dolunca_reddedilir": true,
+    "A047_session_temizlendi": true,
+    "A054_hazirlik_unlock": true,
+    "A054_etkin_olsa_da_mutlak_sure_kilitler": true,
+    "A045_hazirlik_unlock": true,
+    "A045_idle_sonrasi_kilitli": true,
+    "A045_etkinlik_anahtari_geri_getirmez": true,
+    "A044_hazirlik_unlock": true,
+    "A044_eski_UI_reload_sonrasi_calismaz": true,
+    "A044_reload_eklentiyi_kaldirdi_eski_hedef_yok": true,
+    "A044_ayni_kimlikle_yeniden_yuklendi": true,
+    "A044_reload_sonrasi_kilitli": true,
+    "A044_reload_sonrasi_session_yok": true,
+    "A044_eski_epoch_yetkisiz": true,
+    "A044_kaldirma_yerel_veriyi_siler": true,
+    "A042_hazirlik_unlock": true,
+    "A042_kapatmadan_once_session_var": true,
+    "A042_restart_sonrasi_session_yok": true,
+    "A042_restart_sonrasi_kilitli": true,
+    "A042_kasa_kalici_durumda": true,
+    "A042_yeniden_ana_parola_gerekir_ve_acar": true
+  },
+  "info": {
+    "browserVersion": "154.0.8037.93",
+    "vaultCreated": "OK",
+    "unlockMs": 166,
+    "contentScript": {
+      "UI_GUARD_PROBE": "SENDER_NOT_ALLOWED",
+      "UI_LOCK": "SENDER_NOT_ALLOWED",
+      "UI_STATUS": "SENDER_NOT_ALLOWED",
+      "UI_TOUCH": "SENDER_NOT_ALLOWED",
+      "UI_UNLOCK_BEGIN": "SENDER_NOT_ALLOWED",
+      "UI_UNLOCK_COMPLETE": "SENDER_NOT_ALLOWED",
+      "hello": true,
+      "storage": {
+        "local": "ENGEL:Access to storage is not allowed from this context.",
+        "managed": "ENGEL:Access to storage is not allowed from this context.",
+        "session": "ENGEL:Access to storage is not allowed from this context."
+      }
+    },
+    "alarmCleared": true,
+    "swAliveAfterIdle": true,
+    "touchesOkBeforeDeadline": 4,
+    "touchLog": [
+      {
+        "at": 6012,
+        "ok": true
+      },
+      {
+        "at": 12024,
+        "ok": true
+      },
+      {
+        "at": 18050,
+        "ok": true
+      },
+      {
+        "at": 24059,
+        "ok": true
+      },
+      {
+        "at": 30066,
+        "ok": false,
+        "code": "LOCKED"
+      }
+    ],
+    "unlockU3": {
+      "ok": true,
+      "at": -30066
+    },
+    "uninstall": "OK",
+    "staleUiAfterReload": "UI_SAYFASI_KAPATILDI",
+    "extTargetsAfterReload": [],
+    "vaultStateAfterReinstall": "EMPTY",
+    "vaultRecreated": "OK"
+  },
+  "allPassed": true
+}

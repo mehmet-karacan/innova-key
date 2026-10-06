@@ -1,6 +1,6 @@
 {
   "tool": "scripts/lint.mjs",
-  "generatedAtUtc": "2026-10-06T01:16:32.036Z",
+  "generatedAtUtc": "2026-10-06T02:51:28.155Z",
   "srcRules": [
     "no-eval",
     "no-new-function",
@@ -26,7 +26,7 @@
     "no-self-compare",
     "no-assertionless-test"
   ],
-  "testsScanned": 325,
+  "testsScanned": 331,
   "findings": [],
   "result": "PASS"
 }

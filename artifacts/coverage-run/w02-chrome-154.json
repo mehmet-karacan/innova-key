@@ -1,0 +1,12 @@
+{
+  "browserVersion": "154.0.8037.93",
+  "REF-KDF-01": true,
+  "REF-KDF-02": true,
+  "REF-FORMAT-01": true,
+  "refOpens": true,
+  "idbPersisted": true,
+  "idbNoPlaintext": true,
+  "wrongPassword": "AUTH_FAILED",
+  "previousExists": true,
+  "allExpected": true
+}

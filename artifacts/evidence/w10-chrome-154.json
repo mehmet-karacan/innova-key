@@ -1,0 +1,89 @@
+{
+  "checks": {
+    "hazirlik_unlock": true,
+    "A044_oncesi_oturum_acik_epoch_var": true,
+    "A044_devre_disi_birakinca_servis_worker_kalkar": true,
+    "A044_yeniden_etkinlestirince_oturum_kilitli": true,
+    "A044_devre_disi_sonrasi_eski_epoch_ui_yetkisi_gecersiz": true,
+    "A044_devre_disi_sonrasi_gizli_islem_reddedilir": true,
+    "A044_devre_disi_kasa_baytlari_saglam": true,
+    "A044_yeniden_etkinlestirme_sonrasi_dogru_parola_acar": true,
+    "A044_yeni_oturum_yeni_epoch": true,
+    "A044_runtime_reload_eski_ornegi_kaldirir_eski_UI_baglami_gecersiz": true,
+    "A044_yeniden_yukleme_ayni_uzanti_kimligi": true,
+    "A044_yeniden_yukleme_sonrasi_oturum_kilitli": true,
+    "A044_yeniden_yukleme_sonrasi_gizli_islem_reddedilir": true,
+    "A044_yeniden_yukleme_sonrasi_eski_epoch_ui_yetkisi_gecersiz": true,
+    "A044_yeniden_yukleme_kasa_baytlari_saglam": true,
+    "A044_yeniden_yukleme_sonrasi_dogru_parola_acar": true,
+    "A031_ani_sonlanma_sonrasi_kasa_gecerli_corrupt_yok": true,
+    "A031_ani_sonlanma_sonrasi_dogru_parola_acar": true,
+    "A031_kayit_sayisi_onaylanan_ile_gonderilen_arasinda_yarim_veri_yok": true,
+    "hazirlik_kota_kasasi_acik": true,
+    "A033_bilgi_kota_override_komutu_kabul_edildi": true,
+    "A033_bilgi_kota_override_denemesi_kasa_gecerli_kalir": true,
+    "A033_bilgi_kota_kalkinca_yazim_calisir": true,
+    "A120_kota_dolu_arayuz_mesaji_simule_cekirdek_yaniti": true,
+    "A039_A120_bozuk_cihaz_durumu_popup_aciklamasi": true,
+    "A039_bozuk_cihaz_durumunda_otomatik_doldurma_kapali_kasa_saglam": true,
+    "A120_bozuk_cihaz_durumu_ayarlarda_aciklanir": true,
+    "A039_acik_sifirlama_bozuk_durumu_duzeltir": true,
+    "A120_kilitliyken_doldurma_nedeni_popupta": true
+  },
+  "info": {
+    "browser": "154.0.8037.93",
+    "toggledDisable": true,
+    "afterReloadProbe": "ENGELLI",
+    "crashRuns": [
+      {
+        "round": 0,
+        "cnt": {
+          "acked": 56,
+          "submitted": 57
+        },
+        "state": "OK",
+        "hasCorrupt": false,
+        "unlocked": true,
+        "count": 59
+      },
+      {
+        "round": 1,
+        "cnt": {
+          "acked": 33,
+          "submitted": 34
+        },
+        "state": "OK",
+        "hasCorrupt": false,
+        "unlocked": true,
+        "count": 92
+      },
+      {
+        "round": 2,
+        "cnt": {
+          "acked": 33,
+          "submitted": 34
+        },
+        "state": "OK",
+        "hasCorrupt": false,
+        "unlocked": true,
+        "count": 125
+      }
+    ],
+    "usageBytes": 714574,
+    "quotaDirectCommitWithOverride": {
+      "ok": true,
+      "note": "kota 1000 bayt ayarli iken ~2 MB yazim geçti: kasa DB sinira tabi olmadi"
+    },
+    "slotsBeforeAfter": {
+      "before": {
+        "current": 558720,
+        "previous": 732
+      },
+      "after": {
+        "current": 2743604,
+        "previous": 558720
+      }
+    }
+  },
+  "allPassed": true
+}

@@ -11,7 +11,7 @@ const onlyArg = argv.find((a) => a.startsWith('--only='))?.slice(7);
 const channels = argv.filter((a) => !a.startsWith('--'));
 const targets = channels.length ? channels : ['chrome', 'msedge'];
 const SPIKES = [
-  ['w01', 150], ['w02', 150], ['w03', 295], ['w04', 200], ['w05', 500], ['w06', 500], ['w07', 300], ['w08', 450], ['w09a', 300], ['w09b', 590], ['w09c', 400], ['w09d', 300], ['w09e', 300],
+  ['w01', 150], ['w02', 150], ['w03', 295], ['w04', 200], ['w05', 500], ['w06', 500], ['w07', 300], ['w08', 450], ['w09a', 300], ['w09b', 590], ['w09c', 400], ['w09d', 300], ['w09e', 300], ['w10', 590], ['w11', 590],
 ].filter(([s]) => !onlyArg || onlyArg.split(',').includes(s));
 const OUT = process.env['INNOVA_EVIDENCE_DIR'] ?? 'artifacts/evidence';
 mkdirSync(OUT, { recursive: true });
@@ -65,6 +65,11 @@ for (const channel of targets) {
   const prev = onlyArg && existsSync(`${OUT}/run-summary.json`) ? JSON.parse(readFileSync(`${OUT}/run-summary.json`, 'utf8')).browsers?.[channel]?.results ?? {} : {};
   const merged = { ...prev, ...results };
   summary.browsers[channel] = { version, results: merged, result: Object.values(merged).every((x) => x.result === 'PASS') ? 'PASS' : 'FAIL' };
+}
+// INNOVA_MERGE_SUMMARY=1: ayni zincirin onceki tarayici ozetini koru (accept-package iki tarayiciyi ardisik cagirir)
+if (process.env['INNOVA_MERGE_SUMMARY'] === '1' && existsSync(`${OUT}/run-summary.json`)) {
+  const prevSum = JSON.parse(readFileSync(`${OUT}/run-summary.json`, 'utf8'));
+  for (const [k, v] of Object.entries(prevSum.browsers ?? {})) if (!summary.browsers[k]) summary.browsers[k] = v;
 }
 summary.finishedAtUtc = new Date().toISOString();
 writeFileSync(`${OUT}/run-summary.json`, JSON.stringify(summary, null, 2));

@@ -1,96 +1,78 @@
  M .gitignore
+ M artifacts/coverage/combined.json
  M artifacts/evidence/index.json
+ M artifacts/evidence/run-summary.json
  M artifacts/evidence/screens/chrome-03-kayit-formu.png
  M artifacts/evidence/screens/chrome-04-detay.png
  M artifacts/evidence/screens/chrome-07-hakkinda.png
  M artifacts/evidence/screens/chrome-09-telefon.png
  M artifacts/evidence/screens/chrome-09-zoom200.png
- M artifacts/evidence/screens/chrome-10-popup.png
  M artifacts/evidence/screens/edge-03-kayit-formu.png
  M artifacts/evidence/screens/edge-04-detay.png
+ M artifacts/evidence/screens/edge-07-hakkinda.png
  M artifacts/evidence/screens/edge-09-telefon.png
  M artifacts/evidence/screens/edge-09-zoom200.png
- M artifacts/evidence/screens/edge-10-popup.png
  M artifacts/evidence/w01-chrome-154.json
  M artifacts/evidence/w01-edge-154.json
  M artifacts/evidence/w03-chrome-154.json
  M artifacts/evidence/w03-edge-154.json
  M artifacts/evidence/w04-chrome-154.json
  M artifacts/evidence/w04-edge-154.json
+ M artifacts/evidence/w09a-chrome-154.json
+ M artifacts/evidence/w09a-edge-154.json
+ M artifacts/evidence/w09b-chrome-154.json
+ M artifacts/evidence/w09b-edge-154.json
  M artifacts/evidence/workspace-inventory.txt
- M docs/THREAT-MODEL.md
- M package-lock.json
+ M artifacts/package/SHA256SUMS
+ M artifacts/package/manifest.json
+ M artifacts/package/metafile.json
+ M artifacts/package/repro.json
+ M artifacts/provenance/provenance.json
+ M artifacts/quality/budgets.json
+ M artifacts/quality/lint.json
+ M artifacts/quality/mutation.json
+ M artifacts/sbom/licenses.json
+ M artifacts/security/scan.json
+ M artifacts/verify/summary.json
+ M docs/BASELINE.md
+ M docs/CAPTURE.md
+ M docs/PERFORMANCE.md
+ M docs/QUALITY.md
+ M docs/SECURITY-FINDINGS.md
+ M docs/VAULT-FORMAT.md
  M package.json
- M scripts/build.mjs
+ M scripts/run-e2e.mjs
  M src/core/transfer.ts
- M src/core/unlock.ts
- M src/core/worker.ts
- M src/ui/api.ts
  M src/ui/app.ts
- M src/ui/transfer-ui.ts
- M src/vault/bytes.ts
  M src/vault/repository.ts
- M tests/e2e/w01-spike.mjs
- M tests/e2e/w02-spike.mjs
- M tests/e2e/w03-spike.mjs
- M tests/e2e/w04-spike.mjs
- M tests/e2e/w05-spike.mjs
- M tests/e2e/w06-spike.mjs
- M tests/e2e/w07-spike.mjs
- M tests/e2e/w08-spike.mjs
- M tests/unit/bundle.test.ts
- M tests/unit/fill.test.ts
-?? artifacts/coverage/
-?? artifacts/evidence/run-summary.json
-?? artifacts/evidence/vitest-w09.txt
-?? artifacts/evidence/w09a-chrome-154.json
-?? artifacts/evidence/w09a-edge-154.json
-?? artifacts/evidence/w09b-chrome-154.json
-?? artifacts/evidence/w09b-edge-154.json
-?? artifacts/evidence/w09c-chrome-154.json
-?? artifacts/evidence/w09c-edge-154.json
-?? artifacts/evidence/w09d-chrome-154.json
-?? artifacts/evidence/w09d-edge-154.json
-?? artifacts/evidence/w09e-chrome-154.json
-?? artifacts/evidence/w09e-edge-154.json
-?? artifacts/package/
-?? artifacts/provenance/
-?? artifacts/quality/
-?? artifacts/sbom/
-?? artifacts/security/
-?? artifacts/verify/
-?? docs/COMPATIBILITY.md
-?? docs/DEVELOPMENT.md
-?? docs/PERFORMANCE.md
-?? docs/QUALITY.md
-?? docs/SECURITY-FINDINGS.md
-?? docs/SUPPLY-CHAIN.md
-?? scripts/budget-check.mjs
-?? scripts/coverage.mjs
-?? scripts/lib/
-?? scripts/lint.mjs
-?? scripts/mutation-check.mjs
-?? scripts/package.mjs
-?? scripts/provenance.mjs
-?? scripts/repro-check.mjs
-?? scripts/run-e2e.mjs
-?? scripts/sbom.mjs
-?? scripts/security-scan.mjs
-?? scripts/verify.mjs
-?? tests/e2e/lib/
-?? tests/e2e/w09-probe.ts
-?? tests/e2e/w09a-spike.mjs
-?? tests/e2e/w09b-spike.mjs
-?? tests/e2e/w09c-spike.mjs
-?? tests/e2e/w09d-spike.mjs
-?? tests/e2e/w09e-spike.mjs
-?? tests/unit/aead-independent.test.ts
-?? tests/unit/bytes-b64.test.ts
-?? tests/unit/coverage-gaps-w09.test.ts
-?? tests/unit/guards-w09.test.ts
-?? tests/unit/quality-scripts.test.ts
+ M tests/e2e/w09-probe.ts
+ M tests/e2e/w09d-spike.mjs
+ M tests/unit/guards-w09.test.ts
+ M tests/unit/quality-scripts.test.ts
+?? artifacts/acceptance.json
+?? artifacts/browser-acceptance/
+?? artifacts/coverage-run/
+?? artifacts/evidence/vitest-w11.txt
+?? artifacts/evidence/w10-chrome-154.json
+?? artifacts/evidence/w10-edge-154.json
+?? artifacts/evidence/w11-chrome-154.json
+?? artifacts/evidence/w11-edge-154.json
+?? docs/ACCEPTANCE-MATRIX.md
+?? docs/ADMIN-GUIDE.md
+?? docs/BROWSER-ACCEPTANCE.md
+?? docs/DELIVERY.md
+?? docs/INCIDENT-RESPONSE.md
+?? docs/RELEASE.md
+?? docs/USER-GUIDE.md
+?? scripts/accept-package.mjs
+?? scripts/acceptance-matrix.mjs
+?? scripts/handoff-pack.mjs
+?? scripts/handoff-verify.mjs
+?? tests/e2e/w10-spike.mjs
+?? tests/e2e/w11-spike.mjs
+?? tests/unit/docs.test.ts
 ---HEAD---
-249d46c6b8c03c06308e75d7078b5f225f78682a
+19624895e61a81033fef6dd4aa488b68175ddd71
 ---node---
 v24.14.1
 11.11.0

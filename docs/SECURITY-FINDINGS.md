@@ -28,3 +28,16 @@ Bu depoda "yetkili onay" makamı yoktur (ED02): aşağıdaki kabul bekleyen kay�
 | R-10 | Bilgi | Bağımsız güvenlik incelemesi ve kurumsal risk kabulü yapılmadı | Uygulayıcıdan bağımsız inceleyici yok (ED02) | BLOCKED_EXTERNAL (A157) |
 
 Bu tabloda **açık kritik veya yüksek bulgu yoktur**. Bu, "güvenlidir" anlamına gelmez; yalnızca bilinen ve kanıtlı bulgular kapatılmıştır.
+
+## Ayrı inceleme geçişleri (W10; uygulayıcının kendi kod yazımından ayrı, ama KURUMSAL/BAĞIMSIZ ONAY DEĞİLDİR)
+`/code-review` (yüksek seviye, `src` hedefi) ve `/security-review` geçişleri yapıldı. Bunlar insan/kurum incelemesinin yerine geçmez (A157 dış kapıdır).
+
+| ID | Önem | Bulgu | Durum |
+|---|---|---|---|
+| F-06 | Orta (veri kaybı) | Karantina `corrupt` slotu, ikinci karantinada önceki kopyayı eziyordu | Düzeltildi: önceki kopya `corrupt2`'ye taşınır (`guards-w09.test.ts`) |
+| F-07 | Düşük | `#yeni=` hash'inde bozuk yüzde kodlaması `decodeURIComponent`'i fırlatıyordu | Düzeltildi (try/catch) |
+| F-08 | Düşük | Terk edilen içe aktarmada yüklenen yedek dosyası TTL dolsa da bellekte kalıyordu | Düzeltildi (gerçek zamanlayıcı ile düşürülür) |
+| F-09 | Düşük | `recoverComplete` gerçek `CONFLICT`'i "uygun değil" diye maskeliyordu | Düzeltildi |
+| F-10 | Düşük (verim) | `webNavigation` dinleyicileri her gezinmede rozet yeniler (servis worker uyanır) | Kabul/atlandı: davranış riski ve tasarım gerektirir; açık verim notu |
+| F-11 | Düşük (bakım) | Ana parola alanı mantığı kurulum formu ile taşıma diyaloglarında iki kez yazılmış | Kabul/atlandı |
+| — | — | `/security-review`: bu değişiklik kümesinde yüksek güvenle sömürülebilir bulgu yok | Kayıtlı |

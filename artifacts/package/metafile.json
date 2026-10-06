@@ -53,7 +53,7 @@
   ],
   "outputs": {
     "core.js": {
-      "bytes": 147582,
+      "bytes": 148321,
       "inputs": [
         "src/core/candidates.ts",
         "src/core/capture.ts",
@@ -98,7 +98,7 @@
       ]
     },
     "vault.js": {
-      "bytes": 94017,
+      "bytes": 94114,
       "inputs": [
         "src/domain/entry-form.ts",
         "src/domain/generator.ts",

@@ -4,7 +4,7 @@ Tüm sayılar **gerçek** Chrome ve Edge üzerinde, **gerçek Argon2id 64 MiB / 
 Ham ölçümler: `artifacts/evidence/w09a-*.json`, `w09b-*.json` (`info` alanı). Ölçüm kodu: `tests/e2e/w09a-spike.mjs`, `w09b-spike.mjs`, `w09-probe.ts`.
 
 **Ölçüm ortamı (tek makine, genelleme yapılmaz):** Windows 11 Enterprise 10.0.26300, 13th Gen Intel Core i7-1370P, 20 mantıksal çekirdek, 31 GiB RAM.
-Chrome 154.0.8037.93, Edge 154.0.4258.53 (kararlı kanal, kurulu sürüm). **Bu sonuç daha zayıf kurumsal cihazlara genellenemez**; hedef cihaz ölçümü W10'dadır.
+Chrome 154.0.8037.93, Edge 154.0.4258.53 (kararlı kanal, kurulu sürüm). **Bu sonuç daha zayıf kurumsal cihazlara genellenemez**; zayıf/yönetilen hedef cihaz ölçümü dış ortam gerektirir (BLOCKED_EXTERNAL, docs/BROWSER-ACCEPTANCE.md).
 Ölçümler koşudan koşuya küçük farklar gösterir (örn. önceki koşuda Chrome unlock p95 294 ms, bu kayıtta 261 ms); tablo kayda alınan son koşudur.
 
 ## Hafiflik bütçeleri (A147) — `npm run budget`

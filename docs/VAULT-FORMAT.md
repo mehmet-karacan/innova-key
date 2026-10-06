@@ -57,5 +57,4 @@ içerebilir. Güvenli disk silme veya geçmiş yedeklerden geri alma garantisi y
 
 ## Henüz yapılmayanlar (bu belge tamamlandı demek değildir)
 
-Wycheproof AES-GCM negatif vektörleri koşulmadı; arama dizini, KDF worker iptali/sonlandırması, gerçek
-profil kapanması simülasyonu ve DB migration'ı (v1 dışında schema yok) sonraki iş paketlerindedir.
+Wycheproof corpus'u indirilmedi (OpenSSL tabanlı bağımsız AES-GCM vektörleri koşuldu: `docs/SUPPLY-CHAIN.md`); DB migration'ı yoktur (v1 dışında şema yok; daha yeni şema/biçim güvenli durur: `docs/COMPATIBILITY.md`). Arama dizini kalıcı değildir, KDF worker iptali/sonlandırması ve ani tarayıcı sonlanması gerçek tarayıcıda doğrulandı (W03, W10).

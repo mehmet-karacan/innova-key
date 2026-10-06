@@ -1,0 +1,14 @@
+{
+  "zip": "innova-anahtar-0.0.1.zip",
+  "zipBytes": 91042,
+  "zipSha256": "906b1a8b12c6746e6cb930ccf77b8ea14fa5be0c31af005b179df2f288983fd7",
+  "manifestZipSha256": "906b1a8b12c6746e6cb930ccf77b8ea14fa5be0c31af005b179df2f288983fd7",
+  "zipHashMatchesManifest": true,
+  "extractedWith": "tar (bsdtar, bagimsiz arac)",
+  "extractedContentSha256": null,
+  "manifestContentSha256": "ae233fb4add1dde134450fd5b8cfecfb70842f83877a1017ffb08d5d3818e135",
+  "contentHashMatchesManifest": false,
+  "fileCount": 0,
+  "version": "0.0.1",
+  "signing": "UNSIGNED"
+}

@@ -34,15 +34,15 @@
       "memGiB": 31
     },
     "requestCounts": {
-      "total": 16,
+      "total": 15,
       "extensionOrigin": 13,
       "extensionToExternal": 0
     },
     "requestHosts": [
-      "cbienkjnbacacpinodnmkgdnbhiechmi",
+      "efmjondkdnaknppifoppnecaclglmaek",
       "app.innova.com.tr"
     ],
-    "targetSiteRequests": 3,
+    "targetSiteRequests": 2,
     "csp": {
       "manifestCsp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';",
       "fetch": "engellendi:TypeError",
@@ -100,7 +100,7 @@
       }
     ],
     "idle20s": {
-      "taskSec": 0.0351,
+      "taskSec": 0.033,
       "scriptSec": 0.0002,
       "layoutCount": 0,
       "recalcStyle": 0

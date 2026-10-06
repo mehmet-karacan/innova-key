@@ -7,7 +7,7 @@ const DB_NAME = 'innova-anahtar';
 const DB_VERSION = 1;
 const SCHEMA_VERSION = 1;
 
-type Slot = 'current' | 'previous' | 'corrupt';
+type Slot = 'current' | 'previous' | 'corrupt' | 'corrupt2';
 
 /** Yalniz hassas olmayan alanlar acik: vaultId zaten header'da aciktir. Icerik bayt'lari sifrelidir. */
 interface SnapshotRecord {
@@ -125,7 +125,7 @@ export class VaultRepository {
   /** Ham slotlar: harici yedek/kurtarma yolu icin (silme veya degistirme yapmaz). */
   async rawSlots(): Promise<Partial<Record<Slot, Uint8Array>>> {
     const out: Partial<Record<Slot, Uint8Array>> = {};
-    for (const s of ['current', 'previous', 'corrupt'] as const) {
+    for (const s of ['current', 'previous', 'corrupt', 'corrupt2'] as const) {
       const r = await this.get(s);
       if (r) out[s] = r.bytes;
     }
@@ -225,7 +225,15 @@ export class VaultRepository {
             };
             if (p.dropPrevious) store.delete('previous');
             if (cur) {
-              if (p.quarantineCurrent) store.put({ ...cur, slot: 'corrupt' } satisfies SnapshotRecord);
+              if (p.quarantineCurrent) {
+                // onceki karantina kopyasi ezilmez: 'corrupt2'ye tasinir
+                const gc = store.get('corrupt');
+                gc.onsuccess = () => {
+                  if (gc.result) store.put({ ...(gc.result as SnapshotRecord), slot: 'corrupt2' } satisfies SnapshotRecord);
+                  store.put({ ...cur, slot: 'corrupt' } satisfies SnapshotRecord);
+                };
+                gc.onerror = () => fail(gc.error);
+              }
               else if (!p.dropPrevious) store.put({ ...cur, slot: 'previous' } satisfies SnapshotRecord);
             }
             applyDevice();
@@ -265,7 +273,13 @@ export class VaultRepository {
       const g = st.get('current');
       g.onsuccess = () => {
         const cur = g.result as SnapshotRecord | undefined;
-        if (cur) st.put({ ...cur, slot: 'corrupt' } satisfies SnapshotRecord);
+        const gc = st.get('corrupt');
+        gc.onsuccess = () => {
+          if (cur) {
+            if (gc.result) st.put({ ...(gc.result as SnapshotRecord), slot: 'corrupt2' } satisfies SnapshotRecord); // onceki karantina kopyasi ezilmez
+            st.put({ ...cur, slot: 'corrupt' } satisfies SnapshotRecord);
+          }
+        };
         st.put({ ...prev, slot: 'current', opId: null } satisfies SnapshotRecord);
       };
       tx.oncomplete = () => resolve();

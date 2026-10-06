@@ -1,18 +1,18 @@
 {
-  "extensionId": "gldghmhacgnjhkfmkckemhnkojpeanja",
+  "extensionId": "phigkfljficaagpldciaejpalhbhgcno",
   "browserVersion": "154.0.4258.53",
   "ping": {
     "ok": true,
-    "requestId": "1814ca80-d61e-44e9-a57c-22e7fb9b418f"
+    "requestId": "8fc7a3d8-3d75-492b-9f07-2c770c1ddedd"
   },
   "sessionProbe": {
-    "requestId": "c73ecd1b-6fe8-4959-94a9-097d0f6294b9",
+    "requestId": "9dd803a4-de19-4737-80db-6aff5dfc2461",
     "ok": true,
     "probe": "w01-ok"
   },
   "kdfHex": "52a0f53e933f562e76e8c17ea43935d466cb31a150b26a245355ae62c8c0f210",
   "kdfMatchesRef": true,
-  "swUrl": "chrome-extension://gldghmhacgnjhkfmkckemhnkojpeanja/core.js",
+  "swUrl": "chrome-extension://phigkfljficaagpldciaejpalhbhgcno/core.js",
   "sessionAccessFromPage": "NO_CHROME_STORAGE_IN_PAGE",
   "csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';",
   "cspNegatives": {
@@ -30,9 +30,9 @@
   },
   "contentScript": {
     "hello": {
-      "documentId": "7E25C8A7754962BBFE751AAD0F7FD34B",
+      "documentId": "968A53236F57077BDB055F1545B67EA1",
       "ok": true,
-      "requestId": "e934861e-76a3-490c-82fa-332bf72588fe"
+      "requestId": "b6ab0504-fd8f-41d0-8d1d-7da79f97796f"
     },
     "sessionProbeFromCs": {
       "code": "SENDER_NOT_ALLOWED",
@@ -46,10 +46,10 @@
   },
   "pingAfterSwRestart": {
     "ok": true,
-    "requestId": "663f568b-23bf-484f-b3df-970532a552e4"
+    "requestId": "4152dbc8-26bf-43a7-9249-0a62047d62f7"
   },
   "sessionAfterSwRestart": {
-    "requestId": "d5280bb5-6a69-4e4c-9963-f9e66cb8ce50",
+    "requestId": "1a41715b-7f54-48e8-a172-6f305bcbe150",
     "ok": true,
     "probe": "w01-ok"
   }

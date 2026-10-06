@@ -29,7 +29,11 @@
     "verify": "node scripts/verify.mjs",
     "handoff:validate": "node scripts/validate-handoff.mjs",
     "evidence:validate": "node scripts/validate-evidence.mjs",
-    "budget": "node scripts/budget-check.mjs"
+    "budget": "node scripts/budget-check.mjs",
+    "accept:package": "node scripts/accept-package.mjs",
+    "acceptance:matrix": "node scripts/acceptance-matrix.mjs",
+    "handoff:pack": "node scripts/handoff-pack.mjs",
+    "handoff:verify": "node scripts/handoff-verify.mjs"
   },
   "dependencies": {
     "hash-wasm": "4.12.0"

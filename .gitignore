@@ -8,3 +8,5 @@ artifacts/coverage/*
 !artifacts/coverage/combined.json
 artifacts/package/metafile-cov.json
 artifacts/coverage-unit/
+MANIFEST.handoff.json
+artifacts/handoff/*.zip

@@ -48,6 +48,20 @@ try {
       await sleep(250);
     }
   };
+  // formu doldurup gonder; aday olusmazsa (yuk altinda icerik betigi gec hazir olabilir) en cok 3 kez yeniden dene
+  const submitCapture = async (pg, user, pass) => {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await pg.fill('input[name="username"]', user);
+      await pg.fill('input[name="password"]', pass);
+      await pg.click('#go');
+      const tid = await (await b.sw()).evaluate(async (u) => (await chrome.tabs.query({})).find((t) => (t.url ?? '').startsWith(u))?.id ?? null, new URL(pg.url()).origin);
+      for (let i = 0; i < 16; i++) {
+        const r = tid === null ? null : await b.msg('UI_CANDIDATE_LIST', { tabId: tid });
+        if (r?.ok && r.candidates.length > 0) return;
+        await sleep(250);
+      }
+    }
+  };
   const popupOn = async (p) => { await p.bringToFront(); await sleep(250); const pop = await openPopup(b); const status = await pop.ready(); return { pop, status }; };
 
   // ---------- popup: belirsiz (iki hesap) ----------
@@ -142,10 +156,7 @@ try {
 
   // ---------- popup: gonderim sonrasi kaydetme onerisi paneli (W07 gercek popup) ----------
   p = await open('https://solo.innova.com.tr/login');
-  await p.fill('input[name="username"]', 'yeni-kullanici');
-  await p.fill('input[name="password"]', 'D-YENI-PAROLA-5');
-  await p.click('#go');
-  await waitCand(p);
+  await submitCapture(p, 'yeni-kullanici', 'D-YENI-PAROLA-5');
   ({ pop, status } = await popupOn(p));
   txt = await pop.text();
   check('A097_popup_aday_karti_kaynak_origin_parola_gizli', /Bu hesap bilgisini kaydet/.test(txt) && txt.includes('https://solo.innova.com.tr') && txt.includes('Parola: gizli') && !txt.includes('D-YENI-PAROLA-5'), txt.slice(0, 400));
@@ -160,10 +171,7 @@ try {
   check('A106_popup_vazgec_adayi_siler', /Bekleyen kayıt önerisi yok/.test(await pop.text()));
   await pop.done();
   // tekrar yakala ve onayla (CREATE)
-  await p.fill('input[name="username"]', 'yeni-kullanici');
-  await p.fill('input[name="password"]', 'D-YENI-PAROLA-5');
-  await p.click('#go');
-  await waitCand(p);
+  await submitCapture(p, 'yeni-kullanici', 'D-YENI-PAROLA-5');
   ({ pop, status } = await popupOn(p));
   await pop.eval("(() => { const r = [...document.querySelectorAll('input[type=radio]')].find((x) => x.value === 'NEW'); if (r) r.checked = true; return !!r; })()");
   await pop.clickText('Kaydet');
@@ -174,10 +182,7 @@ try {
   // mevcut hesap icin degisen parola (UPDATE)
   await p.reload();
   await sleep(2500);
-  await p.fill('input[name="username"]', 'solo');
-  await p.fill('input[name="password"]', 'D-DEGISEN-PAROLA-6');
-  await p.click('#go');
-  await waitCand(p);
+  await submitCapture(p, 'solo', 'D-DEGISEN-PAROLA-6');
   ({ pop, status } = await popupOn(p));
   txt = await pop.text();
   check('A098_popup_guncelleme_karti', /parolasını güncelle/.test(txt), txt.slice(0, 300));

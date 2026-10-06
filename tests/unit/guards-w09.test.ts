@@ -116,3 +116,27 @@ describe('A156: daha yeni biçim/sema sessizce geri alinmaz ve hicbir sey yazilm
     await expect(VaultRepository.open(factory)).rejects.toMatchObject({ code: 'UNSUPPORTED_SCHEMA' });
   });
 });
+
+describe('karantina (corrupt) slotu onceki kopyayi ezmez', () => {
+  it('iki ardisik karantinada ilk kopya corrupt2 olarak korunur, ikincisi corrupt olur; ucuncude en eski dusurulur', async () => {
+    const repo = await VaultRepository.open(new IDBFactory());
+    const mkVault = async () => (await createVault({ master: MASTER, payload: emptyPayload(), kdf: fastKdf })).bytes;
+    const v1 = await mkVault();
+    const v2 = await mkVault();
+    const v3 = await mkVault();
+    const v4 = await mkVault();
+    await repo.commit({ expectedRevision: null, newBytes: v1, opId: 'a' });
+    await repo.commit({ expectedRevision: 1, newBytes: v2, opId: 'b', allowReplace: true, quarantineCurrent: true });
+    let s = await repo.rawSlots();
+    expect(Buffer.from(s.corrupt!).equals(Buffer.from(v1))).toBe(true);
+    expect(s.corrupt2).toBeUndefined();
+    await repo.commit({ expectedRevision: 1, newBytes: v3, opId: 'c', allowReplace: true, quarantineCurrent: true });
+    s = await repo.rawSlots();
+    expect(Buffer.from(s.corrupt!).equals(Buffer.from(v2))).toBe(true);
+    expect(Buffer.from(s.corrupt2!).equals(Buffer.from(v1))).toBe(true); // ilk kopya yok olmadi
+    await repo.commit({ expectedRevision: 1, newBytes: v4, opId: 'd', allowReplace: true, quarantineCurrent: true });
+    s = await repo.rawSlots();
+    expect(Buffer.from(s.corrupt!).equals(Buffer.from(v3))).toBe(true);
+    expect(Buffer.from(s.corrupt2!).equals(Buffer.from(v2))).toBe(true);
+  });
+});
