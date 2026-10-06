@@ -54,7 +54,7 @@ const vaultPage = async (b) => { const v = await b.ctx.newPage(); await v.goto(`
 const dlg = (v) => v.locator('dialog[open]');
 const unlockUi = async (v, master) => {
   await v.locator('#view input[type="password"]').first().fill(master);
-  await v.getByRole('button', { name: 'Kilidi aç' }).click();
+  await v.getByRole('button', { name: 'Kilidi Aç' }).click();
 };
 const waitVault = async (v) => v.locator('#lock-btn:not([hidden])').waitFor({ timeout: 25000 });
 const openSettings = async (v) => { await v.locator('#nav button[data-tab="settings"]').click(); await v.locator('#backup-card').waitFor({ timeout: 10000 }); };
@@ -88,12 +88,12 @@ try {
   await v.locator('#btn-export').click();
   await dlg(v).locator('input[type="password"]').nth(0).fill(FILE_MASTER);
   await dlg(v).locator('input[type="password"]').nth(1).fill(FILE_MASTER);
-  await dlg(v).getByRole('button', { name: 'Yedeği oluştur' }).click();
+  await dlg(v).getByRole('button', { name: 'Yedeği Oluştur' }).click();
   check('A121_onay_kutusu_olmadan_export_baslamaz', (await dlgError(v))?.includes('onaylamanız') === true, await dlgError(v));
   await dlg(v).locator('#exp-ack').check();
   const [dl] = await Promise.all([
     v.waitForEvent('download', { timeout: 60000 }),
-    dlg(v).getByRole('button', { name: 'Yedeği oluştur' }).click(),
+    dlg(v).getByRole('button', { name: 'Yedeği Oluştur' }).click(),
   ]);
   await dl.saveAs(exportFile);
   const fileBytes = readFileSync(exportFile);
@@ -130,7 +130,7 @@ try {
   await dlg(v).locator('#rk-ack').check();
   const dialogText = await dlg(v).textContent();
   check('A132_arayuz_eski_dis_yedek_sinirini_ve_site_parolasi_uyarisini_soyler', /ESKİ ana parolayla açılmaya devam eder/.test(dialogText) && /otomatik yenilenmez|değişmez/.test(dialogText), dialogText.slice(0, 300));
-  await dlg(v).getByRole('button', { name: 'Ana parolayı değiştir' }).click();
+  await dlg(v).getByRole('button', { name: 'Ana Parolayı Değiştir' }).click();
   await v.locator('#view input[type="password"]').first().waitFor({ timeout: 60000 }); // kilit ekrani
   check('A129_rekey_sonrasi_kilitlenir_ve_bildirim_gosterilir', /Ana parola değiştirildi/.test(await noticeText(v)), await noticeText(v));
   const headerAfter = await A.call('header');
@@ -155,16 +155,16 @@ try {
   const slotsCorrupt = await A.call('slots');
   check('A034_current_bozuk_previous_gecerli_RECOVERY', slotsCorrupt.state === 'RECOVERY_AVAILABLE', slotsCorrupt.state);
   await v.reload();
-  await v.getByRole('heading', { name: 'Kasa kurtarma gerekiyor' }).waitFor({ timeout: 15000 });
+  await v.getByRole('heading', { name: 'Kasa Kurtarma Gerekiyor' }).waitFor({ timeout: 15000 });
   check('A034_sessiz_rollback_yok_kurtarma_ekrani', (await A.call('slots')).state === 'RECOVERY_AVAILABLE');
   await v.locator('#view input[type="password"]').first().fill('Yanlis Sentetik Ana Parola 42!!');
   const slotsB4 = await A.call('slots');
-  await v.getByRole('button', { name: 'Önceki anlık görüntüden kurtar' }).click();
+  await v.getByRole('button', { name: 'Önceki Anlık Görüntüden Kurtar' }).click();
   check('A034_yanlis_parola_kurtarmaz', (await v.locator('#view .error[role="alert"]:not([hidden])').first().textContent({ timeout: 40000 }).catch(() => ''))?.length > 0);
   check('A034_yanlis_parola_hicbir_sey_yazmaz', JSON.stringify(slotsB4) === JSON.stringify(await A.call('slots')));
   await v.locator('#view input[type="password"]').first().fill(NEW_MASTER);
-  await v.getByRole('button', { name: 'Önceki anlık görüntüden kurtar' }).click();
-  await v.getByRole('heading', { name: 'Kasa kilitli' }).waitFor({ timeout: 40000 });
+  await v.getByRole('button', { name: 'Önceki Anlık Görüntüden Kurtar' }).click();
+  await v.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor({ timeout: 40000 });
   const slotsRec = await A.call('slots');
   check('A034_dogru_parola_kurtarir_bozuk_kopya_ayri_saklanir', slotsRec.state === 'OK' && !!slotsRec.slots.corrupt, slotsRec);
   check('A034_kullaniciya_son_degisiklik_kaybi_soylenir', /son değişiklikleriniz kaybolmuş olabilir/.test(await noticeText(v)), await noticeText(v));
@@ -177,20 +177,20 @@ try {
   const slotsBeforeReset = await A.call('slots');
   await v.locator('#btn-reset').click();
   await dlg(v).getByRole('button', { name: 'Devam' }).click();
-  await v.getByText('Kasayı sıfırla — 2/2').waitFor({ timeout: 10000 });
+  await v.getByText('Kasayı Sıfırla — 2/2').waitFor({ timeout: 10000 });
   check('A133_ilk_asamada_veri_silinmez', JSON.stringify(slotsBeforeReset) === JSON.stringify(await A.call('slots')));
   await dlg(v).locator('input[type="text"]').fill('sil');
-  await dlg(v).getByRole('button', { name: 'Kalıcı olarak sil' }).click();
+  await dlg(v).getByRole('button', { name: 'Kalıcı Olarak Sil' }).click();
   await sleep(500);
   check('A133_yanlis_ifade_silmez', JSON.stringify(slotsBeforeReset) === JSON.stringify(await A.call('slots')));
   await dlg(v).getByRole('button', { name: 'Vazgeç' }).click();
   check('A133_vazgecince_veri_duruyor', (await A.call('slots')).state === 'OK');
   await v.locator('#btn-reset').click();
   await dlg(v).getByRole('button', { name: 'Devam' }).click();
-  await v.getByText('Kasayı sıfırla — 2/2').waitFor({ timeout: 10000 });
+  await v.getByText('Kasayı Sıfırla — 2/2').waitFor({ timeout: 10000 });
   await dlg(v).locator('input[type="text"]').fill('SIL');
-  await dlg(v).getByRole('button', { name: 'Kalıcı olarak sil' }).click();
-  await v.getByRole('heading', { name: 'İnnova Anahtar’a hoş geldiniz' }).waitFor({ timeout: 20000 });
+  await dlg(v).getByRole('button', { name: 'Kalıcı Olarak Sil' }).click();
+  await v.getByRole('heading', { name: 'İnnova Anahtar’a Hoş Geldiniz' }).waitFor({ timeout: 20000 });
   const slotsReset = await A.call('slots');
   check('A133_iki_asamali_onay_sonrasi_temizlendi', slotsReset.state === 'EMPTY' && Object.keys(slotsReset.slots).length === 0 && !(await A.call('deviceStateExists')), slotsReset);
   await A.ctx.close();
@@ -199,7 +199,7 @@ try {
   // =========================================================== PROFIL B (ikinci, temiz profil)
   B = await launch('B');
   v = await vaultPage(B);
-  await v.getByRole('heading', { name: 'İnnova Anahtar’a hoş geldiniz' }).waitFor({ timeout: 15000 });
+  await v.getByRole('heading', { name: 'İnnova Anahtar’a Hoş Geldiniz' }).waitFor({ timeout: 15000 });
   const emptySlots = await B.call('slots');
   check('A123_ikinci_profil_gercekten_temiz', emptySlots.state === 'EMPTY', emptySlots);
 
@@ -207,14 +207,14 @@ try {
   await v.locator('#btn-restore-setup').click();
   await dlg(v).locator('input[type="file"]').setInputFiles(exportFile);
   await dlg(v).locator('input[type="password"]').fill('Yanlis Sentetik Yedek Parolasi 99');
-  await dlg(v).getByRole('button', { name: 'Geri yükle' }).click();
+  await dlg(v).getByRole('button', { name: 'Geri Yükle' }).click();
   check('A126_yanlis_parola_import_reddedilir', (await dlgError(v))?.includes('yanlış') === true, await dlgError(v));
   check('A126_basarisiz_import_kasa_olusturmaz', (await B.call('slots')).state === 'EMPTY');
   const garbage = join(root, 'bozuk.ivault');
   writeFileSync(garbage, '{"degil":"kasa"}');
   await dlg(v).locator('input[type="file"]').setInputFiles(garbage);
   await dlg(v).locator('input[type="password"]').fill(FILE_MASTER);
-  await dlg(v).getByRole('button', { name: 'Geri yükle' }).click();
+  await dlg(v).getByRole('button', { name: 'Geri Yükle' }).click();
   check('A126_bozuk_dosya_reddedilir', (await dlgError(v))?.length > 0 && (await B.call('slots')).state === 'EMPTY', await dlgError(v));
   const tampered = JSON.parse(fileBytes.toString('utf8'));
   const ctBuf = Buffer.from(tampered.ciphertext, 'base64');
@@ -223,13 +223,13 @@ try {
   const tamperedPath = join(root, 'etiket.ivault');
   writeFileSync(tamperedPath, JSON.stringify(tampered));
   await dlg(v).locator('input[type="file"]').setInputFiles(tamperedPath);
-  await dlg(v).getByRole('button', { name: 'Geri yükle' }).click();
+  await dlg(v).getByRole('button', { name: 'Geri Yükle' }).click();
   check('A126_bozuk_etiket_reddedilir_kasa_olusmaz', (await dlgError(v))?.length > 0 && (await B.call('slots')).state === 'EMPTY');
 
   // basarili tasima
   await dlg(v).locator('input[type="file"]').setInputFiles(exportFile);
-  await dlg(v).getByRole('button', { name: 'Geri yükle' }).click();
-  await v.getByRole('heading', { name: 'Kasa kilitli' }).waitFor({ timeout: 60000 });
+  await dlg(v).getByRole('button', { name: 'Geri Yükle' }).click();
+  await v.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor({ timeout: 60000 });
   check('A123_temiz_profile_kendi_master_ile_geri_yuklendi', /Yedek geri yüklendi: 2 kayıt/.test(await noticeText(v)), await noticeText(v));
   await unlockUi(v, FILE_MASTER);
   await waitVault(v);
@@ -263,17 +263,17 @@ try {
   await v.locator('#btn-import').click();
   await dlg(v).locator('input[type="file"]').setInputFiles(exportFile);
   await dlg(v).locator('input[type="password"]').fill(FILE_MASTER);
-  await dlg(v).getByRole('button', { name: 'Geri yükle' }).click();
+  await dlg(v).getByRole('button', { name: 'Geri Yükle' }).click();
   check('A125_mevcut_kasa_varken_acik_onay_olmadan_islem_baslamaz', (await dlgError(v))?.includes('onaylamanız') === true && JSON.stringify(slotsPre) === JSON.stringify(await B.call('slots')), await dlgError(v));
   const ctext = await dlg(v).textContent();
   check('A125_degisim_ve_onceki_goruntu_riski_acikca_yazilir', /DEĞİŞTİRİLECEĞİNİ/.test(ctext) && /önceki anlık görüntü/.test(ctext), ctext.slice(0, 200));
   await dlg(v).locator('#imp-ack').check();
   await dlg(v).locator('input[type="file"]').setInputFiles(garbage);
-  await dlg(v).getByRole('button', { name: 'Geri yükle' }).click();
+  await dlg(v).getByRole('button', { name: 'Geri Yükle' }).click();
   check('A126_degisim_sirasinda_bozuk_dosya_mevcut_kasayi_korur', (await dlgError(v))?.length > 0 && JSON.stringify(slotsPre) === JSON.stringify(await B.call('slots')), await dlgError(v));
   await dlg(v).locator('input[type="file"]').setInputFiles(exportFile);
-  await dlg(v).getByRole('button', { name: 'Geri yükle' }).click();
-  await v.getByRole('heading', { name: 'Kasa kilitli' }).waitFor({ timeout: 60000 });
+  await dlg(v).getByRole('button', { name: 'Geri Yükle' }).click();
+  await v.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor({ timeout: 60000 });
   const slotsPost = await B.call('slots');
   check('A125_eski_sifreli_kasa_onceki_anlik_goruntude_korunur', !!slotsPost.slots.previous && slotsPost.slots.previous.h === slotsPre.slots.current.h, [slotsPre, slotsPost]);
   await unlockUi(v, FILE_MASTER);
@@ -287,7 +287,7 @@ try {
   await dlg(v).locator('input[type="password"]').nth(0).fill(NEW_MASTER);
   await dlg(v).locator('input[type="password"]').nth(1).fill(NEW_MASTER);
   await dlg(v).locator('#exp-ack').check();
-  const [dl2] = await Promise.all([v.waitForEvent('download', { timeout: 60000 }), dlg(v).getByRole('button', { name: 'Yedeği oluştur' }).click()]);
+  const [dl2] = await Promise.all([v.waitForEvent('download', { timeout: 60000 }), dlg(v).getByRole('button', { name: 'Yedeği Oluştur' }).click()]);
   const export2 = join(root, 'yedek2.ivault');
   await dl2.saveAs(export2);
   await v.locator('dialog[open]').waitFor({ state: 'detached', timeout: 10000 }).catch(() => undefined);
@@ -304,14 +304,14 @@ try {
   await B.call('corrupt', 'previous');
   check('A035_iki_snapshot_bozuk', (await B.call('slots')).state === 'BOTH_INVALID');
   await v.reload();
-  await v.getByRole('heading', { name: 'Kasa okunamıyor' }).waitFor({ timeout: 15000 });
+  await v.getByRole('heading', { name: 'Kasa Okunamıyor' }).waitFor({ timeout: 15000 });
   check('A035_otomatik_bos_kasa_veya_silme_yok', (await B.call('slots')).state === 'BOTH_INVALID' && !!(await B.call('slots')).slots.current);
-  await v.getByRole('button', { name: 'Yedek dosyasından geri yükle…' }).click();
+  await v.getByRole('button', { name: 'Yedek Dosyasından Geri Yükle…' }).click();
   await dlg(v).locator('input[type="file"]').setInputFiles(export2);
   await dlg(v).locator('input[type="password"]').fill(NEW_MASTER);
   await dlg(v).locator('#imp-ack').check();
-  await dlg(v).getByRole('button', { name: 'Geri yükle' }).click();
-  await v.getByRole('heading', { name: 'Kasa kilitli' }).waitFor({ timeout: 60000 });
+  await dlg(v).getByRole('button', { name: 'Geri Yükle' }).click();
+  await v.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor({ timeout: 60000 });
   const recSlots = await B.call('slots');
   check('A134_harici_yedekle_temiz_kurtarma_bozuk_veri_ayrilir', recSlots.state === 'OK' && !!recSlots.slots.corrupt, recSlots);
   await unlockUi(v, NEW_MASTER);

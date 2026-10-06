@@ -45,12 +45,12 @@ const visit = async (b, url, expectFilled, tries = 4) => {
 const addEntryUi = async (v, { title, user, pass, kind = 'EXACT_ORIGIN', url = '', override = '' }) => {
   await v.locator('#btn-new').click();
   await v.getByLabel('Başlık', { exact: true }).fill(title);
-  await v.getByLabel('Kullanıcı adı', { exact: true }).fill(user);
+  await v.getByLabel('Kullanıcı Adı', { exact: true }).fill(user);
   await v.getByLabel('Parola', { exact: true }).fill(pass);
-  await v.getByLabel('Kapsam 1 türü').selectOption(kind);
+  await v.getByLabel('Site 1 türü').selectOption(kind);
   if (kind !== 'CORPORATE_INNOVA') {
-    await v.getByLabel('Kapsam 1 adresi').fill(url);
-    if (override) await v.getByLabel('Kapsam 1 özel kullanıcı adı').fill(override);
+    await v.getByLabel('Site 1 adresi').fill(url);
+    if (override) await v.getByLabel('Site 1 özel kullanıcı adı').fill(override);
   }
   await v.getByRole('button', { name: 'Kaydet' }).click();
   await v.waitForFunction((t) => [...document.querySelectorAll('#entry-list li button')].some((b2) => b2.textContent.includes(t)), title, { timeout: 10000 });
@@ -62,12 +62,12 @@ try {
   R.info.browser = b.version;
   const v = await vaultPage(b);
   // ---- kurulum + master ----
-  await v.getByRole('heading', { name: 'İnnova Anahtar’a hoş geldiniz' }).waitFor({ timeout: 15000 });
+  await v.getByRole('heading', { name: 'İnnova Anahtar’a Hoş Geldiniz' }).waitFor({ timeout: 15000 });
   const f = v.locator('#view form input');
   await f.nth(0).fill(M1);
   await f.nth(1).fill(M1);
   await v.locator('#ack').check();
-  await v.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await v.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   await waitVault(v);
   check('W11_kurulum_ve_master_ile_kasa_olustu', (await b.msg('UI_STATUS')).state === 'UNLOCKED');
   check('W11_baslangicta_hicbir_site_guvenilir_degil', (await b.msg('UI_TRUST_LIST')).trusts.length === 0);
@@ -87,7 +87,7 @@ try {
   let pop = await openPopup(b);
   const st = await pop.ready();
   check('W11_popup_guven_gerektigini_soyler', /güven vermeniz gerekir|güven/.test(st), st);
-  check('W11_popup_guven_dugmesi_calisir', (await pop.clickText('Bu sitede otomatik doldurmaya güven')) === true);
+  check('W11_popup_guven_dugmesi_calisir', (await pop.clickText('Bu Sitede Otomatik Doldurmaya Güven')) === true);
   await sleep(1200);
   await pop.done();
   await p.close();
@@ -107,7 +107,7 @@ try {
   await o.p.bringToFront();
   pop = await openPopup(b);
   await pop.ready();
-  await pop.clickText('Bu sitede otomatik doldurmaya güven');
+  await pop.clickText('Bu Sitede Otomatik Doldurmaya Güven');
   await sleep(1000);
   await pop.done();
   await o.p.close();
@@ -121,9 +121,9 @@ try {
   await vm.waitForSelector('#view input', { timeout: 10000 }).catch(() => undefined);
   await sleep(800);
   await vm.getByLabel('Başlık', { exact: true }).fill('Dis site');
-  await vm.getByLabel('Kullanıcı adı', { exact: true }).fill('dis-kullanici');
+  await vm.getByLabel('Kullanıcı Adı', { exact: true }).fill('dis-kullanici');
   await vm.getByLabel('Parola', { exact: true }).fill(P_DIS);
-  const scopeVal = await vm.getByLabel('Kapsam 1 adresi').inputValue();
+  const scopeVal = await vm.getByLabel('Site 1 adresi').inputValue();
   check('W11_dis_site_elle_ekleme_origin_onceden_dolu', scopeVal === 'https://dis.example.com', scopeVal);
   await vm.getByRole('button', { name: 'Kaydet' }).click();
   await vm.waitForFunction(() => [...document.querySelectorAll('#entry-list li button')].some((x) => x.textContent.includes('Dis site')), null, { timeout: 10000 });
@@ -152,7 +152,7 @@ try {
   await v.locator('#nav button[data-tab="settings"]').click();
   await v.locator('#idle-sel').waitFor();
   await v.locator('#idle-sel').selectOption('15');
-  await v.getByRole('button', { name: 'Süreleri kaydet' }).click();
+  await v.getByRole('button', { name: 'Süreleri Kaydet' }).click();
   await sleep(600);
   await v.close(); // arayuz etkilesimi yok: yalniz bosta suresi isler
   await sleep(18000);
@@ -174,7 +174,7 @@ try {
   await v2.locator('dialog[open] input[type="password"]').nth(0).fill(M2);
   await v2.locator('dialog[open] input[type="password"]').nth(1).fill(M2);
   await v2.locator('dialog[open] #exp-ack').check();
-  const [dl] = await Promise.all([v2.waitForEvent('download', { timeout: 60000 }), v2.locator('dialog[open]').getByRole('button', { name: 'Yedeği oluştur' }).click()]);
+  const [dl] = await Promise.all([v2.waitForEvent('download', { timeout: 60000 }), v2.locator('dialog[open]').getByRole('button', { name: 'Yedeği Oluştur' }).click()]);
   const exportPath = join(root, 'w11.ivault');
   await dl.saveAs(exportPath);
   await v2.locator('dialog[open]').waitFor({ state: 'detached', timeout: 10000 }).catch(() => undefined);
@@ -186,13 +186,13 @@ try {
   // ============================================================ PROFIL 2 (temiz): baska profilde import
   const c = await open('G');
   const w = await vaultPage(c);
-  await w.getByRole('heading', { name: 'İnnova Anahtar’a hoş geldiniz' }).waitFor({ timeout: 15000 });
+  await w.getByRole('heading', { name: 'İnnova Anahtar’a Hoş Geldiniz' }).waitFor({ timeout: 15000 });
   check('W11_ikinci_profil_temiz', (await c.call('slots')).state === 'EMPTY');
   await w.locator('#btn-restore-setup').click();
   await w.locator('dialog[open] input[type="file"]').setInputFiles(exportPath);
   await w.locator('dialog[open] input[type="password"]').fill(M2);
-  await w.locator('dialog[open]').getByRole('button', { name: 'Geri yükle' }).click();
-  await w.getByRole('heading', { name: 'Kasa kilitli' }).waitFor({ timeout: 60000 });
+  await w.locator('dialog[open]').getByRole('button', { name: 'Geri Yükle' }).click();
+  await w.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor({ timeout: 60000 });
   await unlockUi(w, M2);
   await waitVault(w);
   const e2 = (await c.msg('UI_ENTRY_LIST')).entries;
@@ -204,7 +204,7 @@ try {
   await sleep(300);
   const pop2 = await openPopup(c);
   await pop2.ready();
-  await pop2.clickText('Bu sitede otomatik doldurmaya güven');
+  await pop2.clickText('Bu Sitede Otomatik Doldurmaya Güven');
   await sleep(1200);
   await pop2.done();
   await n1.p.close();
@@ -220,8 +220,8 @@ try {
   await w.locator('dialog[open] input[type="password"]').nth(0).fill(M3);
   await w.locator('dialog[open] input[type="password"]').nth(1).fill(M3);
   await w.locator('dialog[open] #rk-ack').check();
-  await w.locator('dialog[open]').getByRole('button', { name: 'Ana parolayı değiştir' }).click();
-  await w.getByRole('heading', { name: 'Kasa kilitli' }).waitFor({ timeout: 60000 });
+  await w.locator('dialog[open]').getByRole('button', { name: 'Ana Parolayı Değiştir' }).click();
+  await w.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor({ timeout: 60000 });
   await unlockUi(w, M2);
   const oldErr = await w.locator('#view .error[role="alert"]:not([hidden])').first().textContent({ timeout: 40000 }).catch(() => '');
   check('W11_rekey_sonrasi_eski_parola_yeni_kasayi_acmaz', (oldErr ?? '').length > 0 && (await c.msg('UI_STATUS')).state === 'LOCKED', oldErr);

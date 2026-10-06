@@ -31,120 +31,128 @@
       "memGiB": 31
     },
     "seed1000": {
-      "createMs": 155,
-      "mutateMs": 53,
+      "createMs": 428,
+      "mutateMs": 145,
       "fileBytes": 499728,
       "revision": 2
     },
     "unlock": {
       "ms": [
-        270,
-        220,
-        234,
-        230,
-        220,
-        217,
-        278,
-        258,
-        243,
-        219,
-        220,
-        224
+        655,
+        675,
+        540,
+        575,
+        533,
+        531,
+        512,
+        457,
+        526,
+        462,
+        534,
+        512
       ],
       "n": 12,
-      "p50": 224,
-      "p95": 278,
-      "max": 278,
-      "min": 217,
+      "p50": 531,
+      "p95": 675,
+      "max": 675,
+      "min": 457,
       "note": "KDF worker + core dogrulama + oturum yazimi; gercek Argon2id 64 MiB/t3/p4; ilk kosu soguk olabilir"
     },
     "unlockMeetsTarget2s": true,
     "list1000": {
       "count": 1000,
       "n": 30,
-      "p50": 31,
-      "p95": 33,
-      "max": 34,
-      "min": 29,
-      "heap": 10237559
+      "p50": 78,
+      "p95": 84,
+      "max": 91,
+      "min": 65,
+      "heap": 8080914
     },
     "uiSearch1000": {
       "n": 30,
-      "p50": 33,
-      "p95": 34,
-      "max": 35,
+      "p50": 34,
+      "p95": 100,
+      "max": 116,
       "finalRows": 1000
     },
     "formFillLatency": {
       "n": 5,
-      "p50": 936,
-      "p95": 974,
-      "max": 974,
+      "p50": 2151,
+      "p95": 4008,
+      "max": 4008,
       "note": "sayfa gezinmesi basindan alanin dolmasina (100 ms sorgu cozunurlugu, yonlendirme/route dahil)"
     },
     "longTasks": {
       "light": [],
-      "heavy": []
+      "heavy": [
+        93,
+        152,
+        103
+      ]
     },
-    "heavyPageLongTasksOver50": [],
+    "heavyPageLongTasksOver50": [
+      93,
+      152,
+      103
+    ],
     "seed5000": {
-      "createMs": 166,
-      "mutateMs": 229,
+      "createMs": 449,
+      "mutateMs": 538,
       "fileBytes": 2519400,
       "revision": 2
     },
     "unlock5000": {
       "ms": [
-        538,
-        502,
-        502,
-        493,
-        568
+        1166,
+        1202,
+        1440,
+        1421,
+        1253
       ],
       "n": 5,
-      "p50": 502,
-      "p95": 568,
-      "max": 568,
-      "min": 493
+      "p50": 1253,
+      "p95": 1440,
+      "max": 1440,
+      "min": 1166
     },
     "list5000": {
       "count": 5000,
       "n": 10,
-      "p50": 157,
-      "p95": 160,
-      "max": 160,
-      "min": 154,
-      "heap": 10082312
+      "p50": 376,
+      "p95": 415,
+      "max": 415,
+      "min": 349,
+      "heap": 10143796
     },
     "export5000": {
-      "ms": 459,
+      "ms": 1127,
       "b64Length": 3359200
     },
     "verify5000": {
       "ok": true,
-      "ms": 582,
+      "ms": 1335,
       "entries": 5000
     },
     "overLimit": {
-      "requestId": "783d2572-dfeb-422e-b3af-a88c6af0dc8d",
+      "requestId": "e315aa6f-b974-4211-94d9-4c581e0f79ab",
       "ok": false,
       "code": "LIMIT"
     },
     "rekey5000": {
       "ok": true,
-      "ms": 760
+      "ms": 1717
     },
-    "heapAfter5000": 47110799,
+    "heapAfter5000": 47143315,
     "seedBig": {
-      "createMs": 183,
-      "mutateMs": 368,
+      "createMs": 553,
+      "mutateMs": 1153,
       "fileBytes": 5240044,
       "revision": 2
     },
     "sizeLimit": {
       "accepted": 16,
       "firstFail": {
-        "requestId": "6212d408-e827-4f72-8ae6-2f0358955478",
+        "requestId": "cf1cd318-9795-485a-a686-498fe7db5412",
         "ok": false,
         "code": "TOO_LARGE"
       }

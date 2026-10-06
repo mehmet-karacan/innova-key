@@ -54,37 +54,37 @@ try {
 
   await open();
   // ---------- Kurulum (A109) ----------
-  await page.getByRole('heading', { name: 'İnnova Anahtar’a hoş geldiniz' }).waitFor();
-  const logo = await page.evaluate(() => { const i = document.querySelector('img.logo-light'); return i && { w: i.getBoundingClientRect().width, h: i.getBoundingClientRect().height, nw: i.naturalWidth, nh: i.naturalHeight, src: i.getAttribute('src'), alt: i.alt }; });
+  await page.getByRole('heading', { name: 'İnnova Anahtar’a Hoş Geldiniz' }).waitFor();
+  const logo = await page.evaluate(() => { const i = [...document.querySelectorAll('img.logo')].find((x) => x.getBoundingClientRect().width > 0); return i && { w: i.getBoundingClientRect().width, h: i.getBoundingClientRect().height, nw: i.naturalWidth, nh: i.naturalHeight, src: i.getAttribute('src'), alt: i.alt }; });
   R.info.logo = logo;
-  check('logo_yerel_ve_oran_korunur', logo && logo.src === 'assets/innova-logo.svg' && logo.h >= 25 && Math.abs(logo.w / logo.h - 825.84 / 157.13) < 0.05, logo);
+  check('logo_yerel_ve_oran_korunur', logo && /^assets\/innova-logo(-beyaz)?\.svg$/.test(logo.src) && logo.h >= 25 && Math.abs(logo.w / logo.h - 825.84 / 157.13) < 0.05, logo);
   check('logo_alt_metni', logo?.alt === 'İnnova', logo);
   check('kurtarma_siniri_gorunur', /kurtarma yolu yok|kurtaramaz/.test(await text()));
   await shot('01-kurulum');
 
-  await page.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await page.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   check('bos_kurulum_hata_ve_odak', (await page.locator('[aria-invalid="true"]').count()) >= 1 && (await page.evaluate(() => document.activeElement?.getAttribute('aria-invalid'))) === 'true');
-  const m1 = page.getByLabel('Ana parola', { exact: true });
-  const m2 = page.getByLabel('Ana parolayı tekrar girin');
+  const m1 = page.getByLabel('Ana Parola', { exact: true });
+  const m2 = page.getByLabel('Ana Parolayı Tekrar Girin');
   await m1.fill('kisa parola 14c'.slice(0, 14));
   await m2.fill('kisa parola 14c'.slice(0, 14));
-  await page.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await page.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   check('kisa_master_reddedilir', /en az 15 karakter/.test(await page.locator('.error').first().innerText()));
   const describedBy = await m1.getAttribute('aria-describedby');
   check('hata_iliskisi_aria_describedby', !!describedBy && (await page.locator(`#${describedBy.split(' ').pop()}`).innerText()).length > 0, describedBy);
   await m1.fill(MASTER);
   await m2.fill(MASTER + 'x');
-  await page.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await page.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   check('tekrar_uyusmazligi_ve_onay_zorunlu', /aynı değil/.test(await text()) && /onaylamanız gerekir/.test(await text()));
   await m2.fill(MASTER);
   await page.getByLabel(/Ana parolamı unutursam/).check();
   await page.getByLabel('Parolaları göster').check();
   check('goster_isaret_kutusu_alan_tipini_degistirir', (await m1.getAttribute('type')) === 'text');
   await page.getByLabel('Parolaları göster').uncheck();
-  await page.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await page.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   await page.getByRole('button', { name: 'Kilitle' }).waitFor({ timeout: 30000 });
   check('kurulum_tamam_kasa_acik', true);
-  check('kurulum_bilgi_notu_yedek_dürüst', /Yedek ve taşıma/.test(await text()) && /yalnızca bu cihazdadır/.test(await text()));
+  check('kurulum_bilgi_notu_yedek_dürüst', /Yedek ve Taşıma/.test(await text()) && /yalnızca bu cihazdadır/.test(await text()));
   check('kurulum_sonrasi_ana_parola_alanda_kalmaz', !(await page.content()).includes(MASTER));
 
   // ---------- Bos durum ----------
@@ -92,14 +92,14 @@ try {
   await shot('02-bos-kasa');
 
   // ---------- Kayit ekleme: uretici + XSS yukleri (A110/A112/A115) ----------
-  await page.getByRole('button', { name: 'Yeni kayıt' }).click();
+  await page.getByRole('button', { name: 'Yeni Kayıt' }).click();
   await page.getByLabel('Başlık', { exact: true }).fill(`Jira ${XSS}`);
-  await page.getByLabel('Kullanıcı adı', { exact: true }).fill(`kullanici ${XSS}`);
-  await page.getByRole('button', { name: 'Yeni değer üret' }).click();
+  await page.getByLabel('Kullanıcı Adı', { exact: true }).fill(`kullanici ${XSS}`);
+  await page.getByRole('button', { name: 'Yeni Parola Üret' }).click();
   const gen = await page.getByLabel(/Üretilen parola/).inputValue();
   check('uretici_24_karakter_ve_kume_sartlari', gen.length === 24 && /[a-z]/.test(gen) && /[A-Z]/.test(gen) && /[0-9]/.test(gen) && /[^a-zA-Z0-9]/.test(gen), gen.length);
   check('uretici_parolayi_kendiliginden_degistirmez', (await page.getByLabel('Parola', { exact: true }).inputValue()) === '');
-  await page.getByRole('button', { name: 'Bu değeri kullan' }).click();
+  await page.getByRole('button', { name: 'Bu Parolayı Kullan' }).click();
   const pwField = await page.getByLabel('Parola', { exact: true }).inputValue();
   check('uretici_degeri_acik_eylemle_yerlesir', pwField === gen);
   check('uretilen_deger_canli_bolgede_yok', !(await page.locator('#status-region, #alert-region').allInnerTexts()).join(' ').includes(gen));
@@ -117,7 +117,7 @@ try {
   check('A115_alert_cagrilmadi', R.info.unexpectedDialog === undefined, R.info.unexpectedDialog);
   const detailText = await page.locator('#detail').innerText();
   check('detay_parola_maskeli', !detailText.includes(gen) && detailText.includes('Parola'));
-  check('kapsam_adresten_uretildi_query_atildi', /Tam site: https:\/\/jira\.ornek\.com(?!\/giris)/.test(detailText), detailText.slice(0, 300));
+  check('kapsam_adresten_uretildi_query_atildi', /Site: https:\/\/jira\.ornek\.com(?!\/giris)/.test(detailText), detailText.slice(0, 300));
   await shot('04-detay');
 
   // ---------- Goster / Kopyala (A113/A114/A116) ----------
@@ -139,7 +139,7 @@ try {
 
   // ---------- Duzenleme: parola korunur (A110) ----------
   await page.getByRole('button', { name: 'Düzenle' }).click();
-  check('duzenle_parola_alani_yok_degistir_dugmesi_var', (await page.getByRole('button', { name: 'Parolayı değiştir' }).count()) === 1 && (await page.getByLabel('Yeni parola').count()) === 0);
+  check('duzenle_parola_alani_yok_degistir_dugmesi_var', (await page.getByRole('button', { name: 'Parolayı Değiştir' }).count()) === 1 && (await page.getByLabel('Yeni Parola').count()) === 0);
   await page.getByLabel('Başlık', { exact: true }).fill('');
   await page.getByRole('button', { name: 'Kaydet' }).click();
   check('duzenle_bos_baslik_hata_ve_odak', (await page.evaluate(() => document.activeElement?.getAttribute('aria-invalid'))) === 'true');
@@ -187,24 +187,24 @@ try {
   await page.getByRole('button', { name: 'Vazgeç' }).click();
 
   // ---------- Odak gorunurlugu (A117/A119) ----------
-  await page.getByRole('button', { name: 'Yeni kayıt' }).focus();
+  await page.getByRole('button', { name: 'Yeni Kayıt' }).focus();
   const fo = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return { style: s.outlineStyle, width: parseFloat(s.outlineWidth) }; });
   check('odak_gostergesi_gorunur', fo.style !== 'none' && fo.width >= 2, fo);
 
   // ---------- Ayarlar (A116) ----------
-  await page.getByRole('button', { name: 'Güvenlik ve ayarlar' }).click();
-  await page.getByRole('heading', { name: 'Güvenilen siteler' }).waitFor();
+  await page.getByRole('button', { name: 'Güvenlik ve Ayarlar' }).click();
+  await page.getByRole('heading', { name: 'Güvenilen Siteler' }).waitFor();
   check('ayarlar_politika_yok_aciklamasi', /yönetilen bir kurum politikası yok/.test(await text()));
   check('ayarlar_guvenilen_site_bos', /Henüz otomatik doldurmaya güvenilen bir site yok/.test(await text()));
-  await page.getByLabel('Boşta kilit süresi').selectOption('60');
-  await page.getByRole('button', { name: 'Süreleri kaydet' }).click();
+  await page.getByLabel('Boşta Kilit Süresi').selectOption('60');
+  await page.getByRole('button', { name: 'Süreleri Kaydet' }).click();
   await sleep(500);
   const effAfter = await rpc('UI_SETTINGS_GET');
   check('ayarlar_sure_kisaltma_kaydedildi', effAfter.effective.idleSeconds === 60, effAfter);
   const longer = await rpc('UI_SETTINGS_SET', { idleSeconds: 9999 });
   // chrome.idle gercek OS girdisini olcer (otomasyon girdisi sayilmaz): uzun beklemelerde yanlis kilit olmasin diye varsayilana don
-  await page.getByLabel('Boşta kilit süresi').selectOption('300');
-  await page.getByRole('button', { name: 'Süreleri kaydet' }).click();
+  await page.getByLabel('Boşta Kilit Süresi').selectOption('300');
+  await page.getByRole('button', { name: 'Süreleri Kaydet' }).click();
   await sleep(500);
   check('ayarlar_sure_varsayilana_donuldu', (await rpc('UI_SETTINGS_GET')).effective.idleSeconds === 300);
   check('ayarlar_sure_uzatma_reddedilir', longer.ok === false);
@@ -219,9 +219,9 @@ try {
   const about = await text();
   check('hakkinda_kurum_surum_gizlilik', about.includes('İnnova Bilişim Çözümleri A.Ş.') && /Sürüm\s*0\.0\.1/.test(about) && /ağ bağlantısı kullanmaz/.test(about));
   check('hakkinda_sertifika_iddiasi_yok', /sertifikasına veya denetimine sahip değildir/.test(about) && !/askeri|kırılamaz/i.test(about));
-  await page.getByRole('button', { name: 'Teşhis bilgisini göster' }).click();
+  await page.getByRole('button', { name: 'Destek Bilgisini Göster' }).click();
   await page.waitForFunction(() => (document.querySelector('textarea')?.value ?? '').length > 0);
-  const diag = await page.getByLabel('Redakte teşhis bilgisi').inputValue();
+  const diag = await page.getByLabel('Destek bilgisi').inputValue();
   check('teshis_redakte', !diag.includes(gen) && !diag.includes('Jira') && !diag.includes(MASTER) && diag.includes('surum'), diag);
   await shot('07-hakkinda');
 
@@ -232,7 +232,7 @@ try {
   // ---------- Kilitleme: UI temizlenir (A028) ----------
   await page.getByRole('button', { name: 'Kasa', exact: true }).click();
   await page.getByRole('button', { name: 'Kilitle' }).click();
-  await page.getByRole('heading', { name: 'Kasa kilitli' }).waitFor();
+  await page.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor();
   const afterLock = await page.evaluate(() => document.body.innerText + document.documentElement.innerHTML);
   check('A028_kilit_sonrasi_dom_kayit_icermez', !afterLock.includes('Jira') && !afterLock.includes(gen) && !afterLock.includes('düzenlendi'));
   const lockedList = await rpc('UI_ENTRY_LIST');
@@ -240,11 +240,11 @@ try {
   await shot('08-kilitli');
 
   // ---------- Kilit acma: Caps Lock, yanlis parola, iptal, dogru parola ----------
-  const up = page.getByLabel('Ana parola', { exact: true });
+  const up = page.getByLabel('Ana Parola', { exact: true });
   await up.focus();
   await page.keyboard.down('CapsLock'); await page.keyboard.up('CapsLock');
   await up.fill('yanlis ana parola numarasi 1');
-  await page.getByRole('button', { name: 'Kilidi aç' }).click();
+  await page.getByRole('button', { name: 'Kilidi Aç' }).click();
   await page.getByText('Ana parola yanlış veya dosya bozuk.').waitFor();
   check('yanlis_parola_belirsiz_hata_mesaji', true);
   check('yanlis_parola_alert_rolu', (await page.locator('.error[role="alert"]').count()) >= 1);
@@ -252,7 +252,7 @@ try {
   await page.getByRole('button', { name: 'İptal' }).click();
   check('iptal_alani_temizler', (await up.inputValue()) === '');
   await up.fill(MASTER);
-  await page.getByRole('button', { name: 'Kilidi aç' }).click();
+  await page.getByRole('button', { name: 'Kilidi Aç' }).click();
   await page.getByRole('button', { name: 'Kilitle' }).waitFor({ timeout: 30000 });
   await page.waitForFunction(() => document.querySelectorAll('#entry-list button.item').length >= 1, null, { timeout: 8000 }).catch(() => undefined); // liste cizimi asenkron
   check('dogru_parola_kasayi_acar', (await page.locator('#entry-list button.item').count()) === 1);
@@ -277,14 +277,14 @@ try {
   await page.locator('#entry-list button.item').first().click();
   await page.locator('#detail-title').waitFor();
   await page.getByRole('button', { name: 'Göster' }).click();
-  const rdlg = page.getByRole('dialog', { name: 'Ana parolanızı yeniden girin' });
+  const rdlg = page.getByRole('dialog', { name: 'Ana Parolanızı Yeniden Girin' });
   await rdlg.waitFor();
   check('A055_UI_ana_parola_ister', true);
-  await rdlg.getByLabel('Ana parola').fill('yanlis ana parola numarasi 7');
+  await rdlg.getByLabel('Ana Parola').fill('yanlis ana parola numarasi 7');
   await rdlg.getByRole('button', { name: 'Doğrula' }).click();
   await rdlg.getByText('Ana parola yanlış veya dosya bozuk.').waitFor();
   check('A055_yanlis_parola_dialogu_acik_birakir', await rdlg.isVisible());
-  await rdlg.getByLabel('Ana parola').fill(MASTER);
+  await rdlg.getByLabel('Ana Parola').fill(MASTER);
   await rdlg.getByRole('button', { name: 'Doğrula' }).click();
   await rdlg.waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'Gizle' }).waitFor();
@@ -309,7 +309,7 @@ try {
   await popup.waitForTimeout(800);
   const pov = await popup.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, h1: document.querySelector('h1')?.textContent }));
   check('A119_popup_340px_tasma_yok', pov.sw <= pov.cw + 1, pov);
-  const plogo = await popup.evaluate(() => { const i = document.querySelector('img.logo-light'); return i && i.getBoundingClientRect().height; });
+  const plogo = await popup.evaluate(() => { const i = [...document.querySelectorAll('img.logo')].find((x) => x.getBoundingClientRect().width > 0); return i && i.getBoundingClientRect().height; });
   check('popup_logo_min_25px', plogo >= 25, plogo);
   await popup.screenshot({ path: join(shots, `${tag}-10-popup.png`) });
   await popup.close();

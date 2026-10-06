@@ -80,7 +80,7 @@ export const MESSAGES: Record<string, string> = {
   UNSUPPORTED_FORMAT: 'Bu dosya biçimi veya sürümü desteklenmiyor. Hiçbir şey değiştirilmedi.',
   WRITE_FAILED: 'Kasaya yazılamadı; mevcut kasa değiştirilmedi.',
   NOT_AVAILABLE: 'Bu işlem şu anda uygun değil.',
-  KDF_FAILED: 'Anahtar türetilemedi; hiçbir şey değiştirilmedi. Tarayıcıyı yeniden başlatıp tekrar deneyin.',
+  KDF_FAILED: 'Kasa açılamadı; hiçbir şey değiştirilmedi. Tarayıcıyı yeniden başlatıp tekrar deneyin.',
   INVALID_INPUT: 'Girilen değer geçersiz.',
   UNSUPPORTED_SCHEMA: 'Kasa deposu daha yeni bir sürümle oluşturulmuş; bu sürüm hiçbir şey yazmadı.',
   INTERNAL: 'Beklenmeyen bir hata oluştu. Hiçbir şey değiştirilmedi.',

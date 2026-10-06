@@ -20,26 +20,26 @@ try {
   const errs = () => v.locator('#view .error:not([hidden])').allTextContents();
 
   // ---------- kurulum dogrulamasi ----------
-  await v.getByRole('heading', { name: 'İnnova Anahtar’a hoş geldiniz' }).waitFor({ timeout: 15000 });
-  await v.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await v.getByRole('heading', { name: 'İnnova Anahtar’a Hoş Geldiniz' }).waitFor({ timeout: 15000 });
+  await v.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   let e = (await errs()).join(' | ');
   check('A109_kurulum_bos_form_parola_ve_onay_hatalari', /en az 15 karakter/.test(e) && /onaylamanız gerekir/.test(e), e);
   const pws = v.locator('#view form input');
   await pws.nth(0).fill('kisa');
-  await v.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await v.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   check('A109_kurulum_kisa_parola_sayaci', /şu an 4/.test((await errs()).join(' ')), await errs());
   await pws.nth(0).fill(MASTER);
   await pws.nth(1).fill(`${MASTER}x`);
-  await v.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await v.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   check('A109_kurulum_tekrar_uyusmuyor', /aynı değil/.test((await errs()).join(' ')), await errs());
   await v.locator('#show-pw').check();
   check('A109_kurulum_parolayi_goster_secenegi', (await pws.nth(0).getAttribute('type')) === 'text');
   await v.locator('#show-pw').uncheck();
   await pws.nth(1).fill(MASTER);
   await v.locator('#ack').check();
-  await v.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await v.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   await waitVault(v);
-  check('A109_kurulum_tamam_bildirim_yedek_yeri', /Yedek ve taşıma/.test((await v.locator('#view .notice').first().textContent()) ?? ''));
+  check('A109_kurulum_tamam_bildirim_yedek_yeri', /Yedek ve Taşıma/.test((await v.locator('#view .notice').first().textContent()) ?? ''));
 
   // ---------- duzenleyici dogrulama hatalari ----------
   await v.locator('#btn-new').click();
@@ -47,36 +47,36 @@ try {
   e = (await errs()).join(' | ');
   check('A110_duzenleyici_bos_alan_hatalari', /zorunlu/.test(e), e);
   await v.getByLabel('Başlık', { exact: true }).fill('Tur Kaydi 1');
-  await v.getByLabel('Kullanıcı adı', { exact: true }).fill('tur-kullanici');
-  await v.getByLabel('Kapsam 1 adresi').fill('http://guvensiz.example.com');
+  await v.getByLabel('Kullanıcı Adı', { exact: true }).fill('tur-kullanici');
+  await v.getByLabel('Site 1 adresi').fill('http://guvensiz.example.com');
   await v.getByLabel('Parola', { exact: true }).fill('TUR-PAROLA-1');
   await v.getByRole('button', { name: 'Kaydet' }).click();
-  check('A110_duzenleyici_gecersiz_kapsam_adresi_hatasi', /Kapsam alanlarını kontrol edin/.test((await errs()).join(' ')), await errs());
-  await v.getByLabel('Kapsam 1 türü').selectOption('EXACT_PATH');
-  await v.getByLabel('Kapsam 1 adresi').fill('https://tur.innova.com.tr/giris');
-  await v.getByLabel('Kapsam 1 özel kullanıcı adı').fill('ozel-kullanici');
-  await v.getByRole('button', { name: 'Kapsam ekle' }).click();
-  await v.getByLabel('Kapsam 2 türü').selectOption('CORPORATE_INNOVA');
-  await v.getByRole('button', { name: 'Kapsam ekle' }).click();
-  await v.getByLabel('Kapsam 3 adresi').fill('https://ucuncu.example.com');
-  await v.getByRole('button', { name: 'Kapsam 3 sil' }).click();
-  check('A110_kapsam_satiri_silinir', (await v.getByLabel('Kapsam 3 adresi').count()) === 0);
+  check('A110_duzenleyici_gecersiz_kapsam_adresi_hatasi', /Site bilgilerini kontrol edin/.test((await errs()).join(' ')), await errs());
+  await v.getByLabel('Site 1 türü').selectOption('EXACT_PATH');
+  await v.getByLabel('Site 1 adresi').fill('https://tur.innova.com.tr/giris');
+  await v.getByLabel('Site 1 özel kullanıcı adı').fill('ozel-kullanici');
+  await v.getByRole('button', { name: 'Site Ekle' }).click();
+  await v.getByLabel('Site 2 türü').selectOption('CORPORATE_INNOVA');
+  await v.getByRole('button', { name: 'Site Ekle' }).click();
+  await v.getByLabel('Site 3 adresi').fill('https://ucuncu.example.com');
+  await v.getByRole('button', { name: 'Site 3 sil' }).click();
+  check('A110_kapsam_satiri_silinir', (await v.getByLabel('Site 3 adresi').count()) === 0);
   await v.getByLabel('Etiketler').fill('is, tur');
   await v.getByLabel('Notlar').fill('<img src=x onerror=alert(1)> tur notu');
   // parola uretici (kayit icinde)
   await v.locator('#view input[type="number"]').fill('5');
-  await v.getByRole('button', { name: 'Yeni değer üret' }).click();
+  await v.getByRole('button', { name: 'Yeni Parola Üret' }).click();
   check('A112_uretici_gecersiz_uzunluk_hatasi', /16 ile|arasında olmalı/.test((await errs()).join(' ')) || (await v.locator('#view .error:not([hidden])').count()) > 0, await errs());
   await v.locator('#view input[type="number"]').fill('24');
   for (const lab of ['Küçük harf', 'Büyük harf', 'Rakam', 'Sembol']) await v.getByLabel(lab).uncheck();
-  await v.getByRole('button', { name: 'Yeni değer üret' }).click();
+  await v.getByRole('button', { name: 'Yeni Parola Üret' }).click();
   check('A112_uretici_kume_secilmezse_hata', /En az bir karakter kümesi/.test((await errs()).join(' ')), await errs());
   for (const lab of ['Küçük harf', 'Büyük harf', 'Rakam']) await v.getByLabel(lab).check();
   await v.getByLabel('Karıştırılan karakterleri çıkar').check();
-  await v.getByRole('button', { name: 'Yeni değer üret' }).click();
+  await v.getByRole('button', { name: 'Yeni Parola Üret' }).click();
   const gen = await v.locator('#gen-out').inputValue();
   check('A112_uretici_uzunluk_ve_belirsiz_karakter_dislama', gen.length === 24 && !/[Il1O0o]/.test(gen) && !/[^A-Za-z0-9]/.test(gen), gen.length);
-  await v.getByRole('button', { name: 'Bu değeri kullan' }).click();
+  await v.getByRole('button', { name: 'Bu Parolayı Kullan' }).click();
   check('A112_uretilen_deger_alana_yerlesir', (await v.getByLabel('Parola', { exact: true }).inputValue()) === gen);
   await v.locator('#show-edit-pw').check();
   await v.getByRole('button', { name: 'Kaydet' }).click();
@@ -87,7 +87,7 @@ try {
   // ikinci kayit (etiketsiz) ve etiket suzgeci / arama
   await v.locator('#btn-new').click();
   await v.getByLabel('Başlık', { exact: true }).fill('Ikinci Kayit');
-  await v.getByLabel('Kapsam 1 adresi').fill('https://ikinci.example.com');
+  await v.getByLabel('Site 1 adresi').fill('https://ikinci.example.com');
   await v.getByLabel('Parola', { exact: true }).fill('IKINCI-PAROLA-2');
   await v.getByLabel('Bu kayıtta otomatik doldurmaya izin ver').uncheck();
   await v.getByRole('button', { name: 'Kaydet' }).click();
@@ -113,8 +113,8 @@ try {
   await v.locator('#btn-copy').evaluate((e) => e.click()); // aria-disabled: gercek kullanici tiklamasi etkisizdir
   check('A113_kopyala_politika_kapaliyken_islem_yok_aciklama_var', /Kopyalama kapalı/.test(await v.locator('#detail').innerText()));
   await v.locator('#btn-edit').click();
-  await v.getByRole('button', { name: 'Parolayı değiştir' }).click();
-  await v.getByLabel('Yeni parola').fill('TUR-PAROLA-DEGISTI');
+  await v.getByRole('button', { name: 'Parolayı Değiştir' }).click();
+  await v.getByLabel('Yeni Parola').fill('TUR-PAROLA-DEGISTI');
   await v.getByLabel('Başlık', { exact: true }).fill('Tur Kaydi 1 (duzenlendi)');
   await v.getByRole('button', { name: 'Kaydet' }).click();
   await v.waitForFunction(() => /duzenlendi/.test(document.querySelector('#detail')?.textContent ?? ''));
@@ -127,20 +127,20 @@ try {
   await v.locator('dialog[open]').getByRole('button', { name: 'Vazgeç' }).click();
   check('A117_vazgec_silmez', (await v.locator('#entry-list li').count()) === 2);
   await v.locator('#btn-del').click();
-  await v.locator('dialog[open]').getByRole('button', { name: 'Kaydı sil' }).click();
+  await v.locator('dialog[open]').getByRole('button', { name: 'Kaydı Sil' }).click();
   await v.waitForFunction(() => document.querySelectorAll('#entry-list li').length === 1);
   check('A038_silinen_kayit_listeden_kalkar', (await v.locator('#entry-list li').count()) === 1);
 
   // ---------- uretici sekmesi ----------
   await v.locator('#nav button[data-tab="generator"]').click();
-  await v.getByRole('button', { name: 'Yeni değer üret' }).click();
+  await v.getByRole('button', { name: 'Yeni Parola Üret' }).click();
   check('A112_uretici_sekmesi_deger_uretir_kopya_kapali_aciklamasi', (await v.locator('#gen-out').inputValue()).length >= 16 && /Kopyalama kapalı/.test(await v.locator('#view').innerText()));
 
   // ---------- ayarlar ----------
   await v.locator('#nav button[data-tab="settings"]').click();
   await v.locator('#backup-card').waitFor();
   await v.locator('#idle-sel').selectOption({ index: 0 });
-  await v.getByRole('button', { name: 'Süreleri kaydet' }).click();
+  await v.getByRole('button', { name: 'Süreleri Kaydet' }).click();
   await v.locator('#af-global').uncheck();
   await sleep(300);
   await v.locator('#af-global').check();
@@ -164,33 +164,33 @@ try {
   await v.getByRole('button', { name: /güveni kaldır/ }).first().click();
   await v.waitForFunction(() => /Henüz otomatik doldurmaya güvenilen bir site yok/.test(document.querySelector('#settings')?.textContent ?? ''));
   check('A074_guven_kaldirildi', true);
-  await v.getByRole('button', { name: 'Tüm güvenleri sıfırla' }).click();
+  await v.getByRole('button', { name: 'Tüm Güvenleri Sıfırla' }).click();
   await v.locator('dialog[open]').getByRole('button', { name: 'Vazgeç' }).click();
-  await v.getByRole('button', { name: 'Tüm güvenleri sıfırla' }).click();
+  await v.getByRole('button', { name: 'Tüm Güvenleri Sıfırla' }).click();
   await v.locator('dialog[open]').getByRole('button', { name: 'Sıfırla' }).click();
   await v.locator('dialog[open]').waitFor({ state: 'detached', timeout: 8000 });
   check('A074_guven_sifirlama_diyalogu_calisir', true);
 
   // ---------- hakkinda ----------
   await v.locator('#nav button[data-tab="about"]').click();
-  await v.getByRole('button', { name: 'Teşhis bilgisini göster' }).click();
-  await v.waitForFunction(() => (document.querySelector('textarea[aria-label="Redakte teşhis bilgisi"]')?.value ?? '') !== '', null, { timeout: 8000 }).catch(() => undefined);
-  const diag = await v.locator('textarea[aria-label="Redakte teşhis bilgisi"]').inputValue();
+  await v.getByRole('button', { name: 'Destek Bilgisini Göster' }).click();
+  await v.waitForFunction(() => (document.querySelector('textarea[aria-label="Destek bilgisi"]')?.value ?? '') !== '', null, { timeout: 8000 }).catch(() => undefined);
+  const diag = await v.locator('textarea[aria-label="Destek bilgisi"]').inputValue();
   check('A141_teshis_bilgisi_redakte', /kasaDurumu/.test(diag) && !diag.includes(MASTER) && !/TUR-PAROLA|tur-kullanici/.test(diag), diag.slice(0, 200));
 
   // ---------- kilit ekrani ----------
   await v.locator('#lock-btn').click();
-  await v.getByRole('heading', { name: 'Kasa kilitli' }).waitFor({ timeout: 8000 });
-  await v.getByRole('button', { name: 'Kilidi aç' }).click();
+  await v.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor({ timeout: 8000 });
+  await v.getByRole('button', { name: 'Kilidi Aç' }).click();
   check('A052_kilit_bos_parola_hatasi', /Ana parolayı girin/.test((await errs()).join(' ')) || (await v.locator('#view [aria-invalid="true"]').count()) > 0);
   await v.locator('#show-unlock').check();
   check('A052_kilit_parolayi_goster', (await v.locator('#view input[type="text"]').count()) >= 1);
   await v.locator('#view input[type="text"]').first().fill('Yanlis-Sentetik-Parola-9999!!');
-  await v.getByRole('button', { name: 'Kilidi aç' }).click();
+  await v.getByRole('button', { name: 'Kilidi Aç' }).click();
   check('A016_kilit_yanlis_parola_belirsiz_mesaj', /yanlış veya dosya bozuk/.test(await v.locator('#view .error[role="alert"]:not([hidden])').first().textContent({ timeout: 30000 })));
   await v.getByRole('button', { name: 'İptal' }).click();
   await v.locator('#view input').first().fill(MASTER);
-  await v.getByRole('button', { name: 'Kilidi aç' }).click();
+  await v.getByRole('button', { name: 'Kilidi Aç' }).click();
   await waitVault(v);
   check('A052_dogru_parola_acar_kayit_korundu', (await b.msg('UI_ENTRY_LIST')).entries.length === 2);
 } catch (err) {

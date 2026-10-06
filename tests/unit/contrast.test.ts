@@ -9,7 +9,8 @@ function tokens(block: string): Record<string, string> {
   return out;
 }
 const light = tokens(/:root\s*\{([^}]*)\}/.exec(css)![1]!);
-const darkOver = tokens(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{([^}]*)\}/.exec(css)![1]!);
+const darkOver = tokens(/:root\.theme-dark\s*\{([^}]*)\}/.exec(css)![1]!);
+const darkSystem = tokens(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\.theme-light\)\s*\{([^}]*)\}/.exec(css)![1]!);
 const dark = { ...light, ...darkOver };
 
 const chan = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
@@ -31,6 +32,7 @@ const TEXT_PAIRS: Array<[string, string, number]> = [
   ['warn-soft-text', 'warn-soft', 4.5], ['ok-soft-text', 'ok-soft', 4.5],
   ['link', 'bg', 4.5], ['link', 'surface', 4.5],
   ['text', 'accent-soft', 4.5],
+  ['header-text', 'header-bg', 4.5], ['header-muted', 'header-bg', 4.5],
 ];
 const UI_PAIRS: Array<[string, string, number]> = [
   ['border', 'surface', 3], ['border', 'bg', 3], ['focus', 'surface', 3], ['focus', 'bg', 3], ['danger', 'surface', 3], ['accent', 'surface', 3],
@@ -49,6 +51,17 @@ describe('A119 kontrast (tasarim belirtecleri, WCAG 2.2)', () => {
       const r = ratio(t[on]!, t[bg]!);
       expect(r, `${on} / ${bg} = ${r.toFixed(2)}`).toBeGreaterThanOrEqual(min);
     }
+  });
+
+  it('koyu tema: "Sistem" (medya sorgusu) ve "Koyu" (sinif) ayni renk degerlerini kullanir', () => {
+    const colorKeys = Object.keys(darkOver).filter((k) => k !== 'shadow');
+    for (const k of colorKeys) expect(darkSystem[k], k).toBe(darkOver[k]);
+  });
+
+  it('avatar renkleri uzerinde beyaz harf >= 4.5:1', () => {
+    const avatars = [...css.matchAll(/\.avatar(?:\.av\d)?\s*\{[^}]*background:\s*(#[0-9a-fA-F]{6})/g)].map((m) => m[1]!.toLowerCase());
+    expect(avatars.length).toBeGreaterThanOrEqual(6);
+    for (const bg of avatars) expect(ratio('#ffffff', bg), bg).toBeGreaterThanOrEqual(4.5);
   });
 
   it('marka kirmizisi metin rengi olarak kullanilmaz (yalniz dekoratif)', () => {

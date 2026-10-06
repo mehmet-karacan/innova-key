@@ -1,3 +1,5 @@
+import { initI18n } from './i18n';
+import { applyTheme, loadPrefs } from './prefs';
 import { send } from './unlock';
 
 // Yalnizca textContent/createElement: kullanici verisiyle innerHTML yok. Sayfanin <title>'i gercek host yerine kullanilmaz.
@@ -83,18 +85,18 @@ function candidateCard(c: CandView, onDone: () => Promise<void>): HTMLElement {
   };
   for (const t of c.targets) group.append(radio(t.entryId, `${t.title} — ${t.username || 'kullanıcı adı yok'}${t.shared ? ' (ortak kayıt: parola tüm bağlı sitelerde değişir)' : ''}`, c.preselect === t.entryId));
   const canCreate = c.mode === 'CREATE' || c.mode === 'CHANGE';
-  if (canCreate) group.append(radio('NEW', 'Yeni kayıt olarak ekle', c.mode === 'CREATE' && !c.preselect));
+  if (canCreate) group.append(radio('NEW', 'Yeni Kayıt Olarak Ekle', c.mode === 'CREATE' && !c.preselect));
   const title = document.createElement('input');
   title.type = 'text';
   title.value = new URL(c.origin).hostname;
-  title.setAttribute('aria-label', 'Yeni kaydın başlığı');
+  title.setAttribute('aria-label', 'Yeni Kaydın Başlığı');
   const note = document.createElement('p');
   note.className = 'notice warn';
   note.textContent = 'Bu bilgilerle gerçekten giriş yapılıp yapılmadığını bilmiyoruz; yanlış veya geçici bir parola olabilir. Yalnızca doğru olduğundan eminseniz kaydedin.';
   const save = document.createElement('button');
   save.type = 'button';
   save.className = 'primary';
-  save.textContent = c.mode === 'UPDATE' ? 'Parolayı güncelle' : 'Kaydet';
+  save.textContent = c.mode === 'UPDATE' ? 'Parolayı Güncelle' : 'Kaydet';
   const cancel = document.createElement('button');
   cancel.type = 'button';
   cancel.textContent = 'Vazgeç';
@@ -227,11 +229,12 @@ async function render(): Promise<void> {
     const li = document.createElement('li');
     const name = document.createElement('span');
     name.textContent = `${c.title} — ${c.username}`;
+    name.setAttribute('translate', 'no'); // kullanici verisi cevrilmez
     li.append(name);
     if (c.entryAutoFill) {
       const trust = document.createElement('button');
       trust.type = 'button';
-      trust.textContent = 'Bu sitede otomatik doldurmaya güven';
+      trust.textContent = 'Bu Sitede Otomatik Doldurmaya Güven';
       trust.onclick = async () => {
         const r = await send('UI_TRUST_ORIGIN', { tabId, entryId: c.entryId });
         hesapDurum.textContent = r.ok ? 'Güven verildi.' : `Güven verilemedi (${String(r.code)}).`;
@@ -239,7 +242,7 @@ async function render(): Promise<void> {
       };
       const def = document.createElement('button');
       def.type = 'button';
-      def.textContent = 'Varsayılan yap';
+      def.textContent = 'Varsayılan Yap';
       def.onclick = async () => {
         const r = await send('UI_SET_DEFAULT', { tabId, entryId: c.entryId });
         hesapDurum.textContent = r.ok ? 'Varsayılan ayarlandı.' : `Ayarlanamadı (${String(r.code)}).`;
@@ -258,4 +261,10 @@ async function render(): Promise<void> {
 $('ac').addEventListener('click', () => {
   void chrome.tabs.create({ url: chrome.runtime.getURL('vault.html') });
 });
-void render();
+// Tercihler (dil/tema) kasa sayfasindan secilir; popup ayni tercihi okur
+void (async () => {
+  const prefs = await loadPrefs();
+  applyTheme(prefs.theme);
+  initI18n(prefs.lang);
+  await render();
+})();

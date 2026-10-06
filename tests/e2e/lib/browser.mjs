@@ -63,7 +63,7 @@ export const vaultPage = async (b) => { const v = await b.ctx.newPage(); await v
 export const waitVault = async (v) => v.locator('#lock-btn:not([hidden])').waitFor({ timeout: 25000 });
 export const unlockUi = async (v, master) => {
   await v.locator('#view input[type="password"]').first().fill(master);
-  await v.getByRole('button', { name: 'Kilidi aç' }).click();
+  await v.getByRole('button', { name: 'Kilidi Aç' }).click();
 };
 export const machine = async () => {
   const os = await import('node:os');

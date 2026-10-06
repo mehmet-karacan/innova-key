@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-10-06T02:51:52.617Z",
+  "generatedAtUtc": "2026-10-06T14:05:27.806Z",
   "runtimeLibraries": [
     {
       "name": "hash-wasm",
@@ -96,7 +96,7 @@
     {
       "id": "REF-KDF-01/02, REF-AEAD-01, REF-FORMAT-01",
       "source": "AKTIF_GOREV.md Ek A (bagimsiz kutuphane ciktilariyla uretilmis sentetik girdiler)",
-      "specSha256": "3c26f6abac820b5abf0790c618c415c69f185abf0cea3817d56ed29acb7ea438",
+      "specSha256": "b87c67581afd3c4b188d32896375b8d8b56b983f7b1732f51819a8cab1d02582",
       "testFile": "tests/unit/reference.test.ts",
       "testFileSha256": "56ab4c1a033d294c8227ae8b73bf73d36be98cd8c495d2d8ce10a0818f7896c1"
     },

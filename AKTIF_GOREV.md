@@ -1184,8 +1184,8 @@ product:
   suggested_repository: innova-anahtar
   name_approval: NOT_VERIFIED
 research_date: '2026-10-05'
-checkpoint_sequence: 12
-checkpoint_updated_at_utc: '2026-10-06T02:59:06Z'
+checkpoint_sequence: 13
+checkpoint_updated_at_utc: '2026-10-06T14:11:17Z'
 overall_state: BLOCKED_EXTERNAL
 current_work_package: W10
 current_action: >-
@@ -1196,11 +1196,11 @@ workspace:
   actual_project_root: C:\innova\projeler\innova-key
   repository_url: https://github.com/mehmet-karacan/innova-key
   git_branch: main
-  baseline_commit: 19624895e61a81033fef6dd4aa488b68175ddd71
-  current_commit: 19624895e61a81033fef6dd4aa488b68175ddd71
+  baseline_commit: 2ec5abd983cc6562990fc4ab4e648b7f2c6cf302
+  current_commit: 2ec5abd983cc6562990fc4ab4e648b7f2c6cf302
   checkpoint_commit_note: Bu blogu iceren commit icin 'git log -1 --format=%H -- AKTIF_GOREV.md' kullanilir (current_commit onun ebeveynidir).
   dirty_state: CLEAN_AFTER_CHECKPOINT
-  source_fingerprint_sha256: fb6abb5f7d15d9d9bcd423153ddad1008f8507a73816313efa3848e056d0ef63
+  source_fingerprint_sha256: 4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189
   spec_fingerprint_sha256: 2b2c94fe21207f556d977d06c12ea5492f5f0532d082cad11fd52ad2baecc0d8
   source_manifest_path: artifacts/package/manifest.json
   carried_source_bundle_path: artifacts/handoff/innova-key-handoff.zip
@@ -1252,11 +1252,12 @@ preparation:
   reference_generation: SYNTHETIC_INDEPENDENT_LIBRARY_OUTPUTS_PREPARED
   extension_implementation_tested: true
   product_code_created_in_research_session: false
-completed_checkpoint_ids: [CP-W00-1, CP-W01-1, CP-W01-2, CP-W02-1, CP-W03-1, CP-W04-1, CP-W05-1, CP-W06-1, CP-W07-1, CP-W08-1, CP-W09-1, CP-W10-1, CP-W11-1]
+completed_checkpoint_ids: [CP-W00-1, CP-W01-1, CP-W01-2, CP-W02-1, CP-W03-1, CP-W04-1, CP-W05-1, CP-W06-1, CP-W07-1, CP-W08-1, CP-W09-1, CP-W10-1, CP-W11-1, CP-W12-1]
 completed_implementation_actions:
   - W00-W09 uretim kodu, birim testleri (469), mutasyon (31/31), birlesik kapsam, tedarik zinciri, SBOM, guvenlik taramasi, deterministik paket
   - W10 gercek tarayici kabulu (cikarilmis ZIP uzerinde Chrome+Edge), ani sonlanma, devre disi/yeniden yukleme, ayri /code-review ve /security-review gecisleri, F-06..F-09 duzeltmeleri
   - W11 son kullanici uctan uca senaryosu (Chrome+Edge), belge seti, kabul matrisi, devir paketi ve dogrulayicisi
+  - W12 arayuz yenileme: kurumsal standart yerlesim (sol menu, ust serit, avatarli liste), Turkce/Ingilizce dil destegi (bayrakli menu, tarayici dilinden varsayilan), Sistem/Acik/Koyu tema, 320-1100 px duyarli yerlesim, sade dil ve Baslik Bicimi; gercek hata duzeltildi: liste yuklenirken acilan kayit formu siliniyordu; e2e kosucusuna seffaf sinirli yeniden deneme
 unverified_changes: []
 failed_commands: []
 open_findings:
@@ -1326,7 +1327,7 @@ release:
   extension_version: 0.0.1
   chrome_package_path: artifacts/package/innova-anahtar-0.0.1.zip
   edge_package_path: artifacts/package/innova-anahtar-0.0.1.zip
-  package_sha256: 906b1a8b12c6746e6cb930ccf77b8ea14fa5be0c31af005b179df2f288983fd7
+  package_sha256: 109b3e105d558348421b0b2b516ec8544c01b2464b06a4581516980e329e739c
   package_signing: UNSIGNED
   independent_review_reference: null
   corporate_approval_reference: null

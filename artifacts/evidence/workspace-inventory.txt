@@ -1,27 +1,54 @@
- M .gitignore
+ M artifacts/browser-acceptance/report-chrome.json
+ M artifacts/browser-acceptance/report-edge.json
+ M artifacts/coverage-run/run-summary.json
+ M artifacts/coverage-run/w01-chrome-154.json
+ M artifacts/coverage-run/w03-chrome-154.json
+ M artifacts/coverage-run/w04-chrome-154.json
+ M artifacts/coverage-run/w05-chrome-154.json
+ M artifacts/coverage-run/w06-chrome-154.json
+ M artifacts/coverage-run/w07-chrome-154.json
+ M artifacts/coverage-run/w09a-chrome-154.json
+ M artifacts/coverage-run/w09b-chrome-154.json
+ M artifacts/coverage-run/w09d-chrome-154.json
+ M artifacts/coverage-run/w10-chrome-154.json
  M artifacts/coverage/combined.json
- M artifacts/evidence/index.json
  M artifacts/evidence/run-summary.json
+ M artifacts/evidence/screens/chrome-01-kurulum.png
+ M artifacts/evidence/screens/chrome-02-bos-kasa.png
  M artifacts/evidence/screens/chrome-03-kayit-formu.png
  M artifacts/evidence/screens/chrome-04-detay.png
+ M artifacts/evidence/screens/chrome-05-silme-dialogu.png
+ M artifacts/evidence/screens/chrome-06-ayarlar.png
  M artifacts/evidence/screens/chrome-07-hakkinda.png
+ M artifacts/evidence/screens/chrome-08-kilitli.png
  M artifacts/evidence/screens/chrome-09-telefon.png
  M artifacts/evidence/screens/chrome-09-zoom200.png
+ M artifacts/evidence/screens/chrome-10-popup.png
+ M artifacts/evidence/screens/edge-01-kurulum.png
+ M artifacts/evidence/screens/edge-02-bos-kasa.png
  M artifacts/evidence/screens/edge-03-kayit-formu.png
  M artifacts/evidence/screens/edge-04-detay.png
+ M artifacts/evidence/screens/edge-05-silme-dialogu.png
+ M artifacts/evidence/screens/edge-06-ayarlar.png
  M artifacts/evidence/screens/edge-07-hakkinda.png
+ M artifacts/evidence/screens/edge-08-kilitli.png
  M artifacts/evidence/screens/edge-09-telefon.png
  M artifacts/evidence/screens/edge-09-zoom200.png
+ M artifacts/evidence/screens/edge-10-popup.png
  M artifacts/evidence/w01-chrome-154.json
  M artifacts/evidence/w01-edge-154.json
  M artifacts/evidence/w03-chrome-154.json
  M artifacts/evidence/w03-edge-154.json
  M artifacts/evidence/w04-chrome-154.json
  M artifacts/evidence/w04-edge-154.json
+ M artifacts/evidence/w05-chrome-154.json
+ M artifacts/evidence/w05-edge-154.json
  M artifacts/evidence/w09a-chrome-154.json
  M artifacts/evidence/w09a-edge-154.json
  M artifacts/evidence/w09b-chrome-154.json
  M artifacts/evidence/w09b-edge-154.json
+ M artifacts/evidence/w10-chrome-154.json
+ M artifacts/evidence/w10-edge-154.json
  M artifacts/evidence/workspace-inventory.txt
  M artifacts/package/SHA256SUMS
  M artifacts/package/manifest.json
@@ -34,45 +61,52 @@
  M artifacts/sbom/licenses.json
  M artifacts/security/scan.json
  M artifacts/verify/summary.json
- M docs/BASELINE.md
- M docs/CAPTURE.md
- M docs/PERFORMANCE.md
- M docs/QUALITY.md
- M docs/SECURITY-FINDINGS.md
- M docs/VAULT-FORMAT.md
- M package.json
+ M docs/BROWSER-ACCEPTANCE.md
+ M docs/UI.md
+ M docs/USER-GUIDE.md
+ M scripts/accept-package.mjs
  M scripts/run-e2e.mjs
- M src/core/transfer.ts
+ M src/ui/api.ts
  M src/ui/app.ts
- M src/vault/repository.ts
- M tests/e2e/w09-probe.ts
+ M src/ui/dom.ts
+ M src/ui/generator-ui.ts
+ M src/ui/popup.html
+ M src/ui/popup.ts
+ M src/ui/transfer-ui.ts
+ M src/ui/ui.css
+ M src/ui/vault.ts
+ M tests/e2e/lib/browser.mjs
+ M tests/e2e/w05-spike.mjs
+ M tests/e2e/w08-spike.mjs
+ M tests/e2e/w09a-spike.mjs
+ M tests/e2e/w09c-spike.mjs
  M tests/e2e/w09d-spike.mjs
- M tests/unit/guards-w09.test.ts
+ M tests/e2e/w09e-spike.mjs
+ M tests/e2e/w10-spike.mjs
+ M tests/e2e/w11-spike.mjs
+ M tests/unit/contrast.test.ts
  M tests/unit/quality-scripts.test.ts
-?? artifacts/acceptance.json
-?? artifacts/browser-acceptance/
-?? artifacts/coverage-run/
-?? artifacts/evidence/vitest-w11.txt
-?? artifacts/evidence/w10-chrome-154.json
-?? artifacts/evidence/w10-edge-154.json
-?? artifacts/evidence/w11-chrome-154.json
-?? artifacts/evidence/w11-edge-154.json
-?? docs/ACCEPTANCE-MATRIX.md
-?? docs/ADMIN-GUIDE.md
-?? docs/BROWSER-ACCEPTANCE.md
-?? docs/DELIVERY.md
-?? docs/INCIDENT-RESPONSE.md
-?? docs/RELEASE.md
-?? docs/USER-GUIDE.md
-?? scripts/accept-package.mjs
-?? scripts/acceptance-matrix.mjs
-?? scripts/handoff-pack.mjs
-?? scripts/handoff-verify.mjs
-?? tests/e2e/w10-spike.mjs
-?? tests/e2e/w11-spike.mjs
-?? tests/unit/docs.test.ts
+?? .chain2.sh
+?? artifacts/coverage-run/w06-chrome-154.attempt1.json
+?? artifacts/coverage-run/w07-chrome-154.attempt1.json
+?? artifacts/coverage-run/w09b-chrome-154.attempt1.json
+?? artifacts/coverage-run/w09d-chrome-154.attempt1.json
+?? artifacts/coverage-run/w10-chrome-154.attempt1.json
+?? artifacts/coverage-run/w12-chrome-154.json
+?? artifacts/evidence/vitest-w12.txt
+?? artifacts/evidence/w09c-chrome-154.attempt1.json
+?? artifacts/evidence/w09d-chrome-154.attempt1.json
+?? artifacts/evidence/w10-chrome-154.attempt1.json
+?? artifacts/evidence/w12-chrome-154.json
+?? artifacts/evidence/w12-edge-154.json
+?? src/ui/i18n-en.ts
+?? src/ui/i18n.ts
+?? src/ui/prefs.ts
+?? tests/e2e/lib/locale-hook.mjs
+?? tests/e2e/w12-spike.mjs
+?? tests/unit/i18n.test.ts
 ---HEAD---
-19624895e61a81033fef6dd4aa488b68175ddd71
+2ec5abd983cc6562990fc4ab4e648b7f2c6cf302
 ---node---
 v24.14.1
 11.11.0

@@ -1,5 +1,5 @@
 {
-  "startedAtUtc": "2026-10-06T02:33:14.884Z",
+  "startedAtUtc": "2026-10-06T13:46:25.500Z",
   "node": "v24.14.1",
   "coverage": false,
   "browsers": {
@@ -127,6 +127,14 @@
           "checks": 31,
           "allPassed": true,
           "result": "PASS"
+        },
+        "w12": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w12-edge-154.json",
+          "checks": 27,
+          "allPassed": true,
+          "result": "PASS"
         }
       },
       "result": "PASS"
@@ -222,7 +230,17 @@
           "file": "artifacts/evidence/w09c-chrome-154.json",
           "checks": 25,
           "allPassed": true,
-          "result": "PASS"
+          "result": "PASS",
+          "attempts": [
+            {
+              "attempt": 1,
+              "result": "FAIL"
+            },
+            {
+              "attempt": 2,
+              "result": "PASS"
+            }
+          ]
         },
         "w09d": {
           "exit": 0,
@@ -230,7 +248,17 @@
           "file": "artifacts/evidence/w09d-chrome-154.json",
           "checks": 29,
           "allPassed": true,
-          "result": "PASS"
+          "result": "PASS",
+          "attempts": [
+            {
+              "attempt": 1,
+              "result": "FAIL"
+            },
+            {
+              "attempt": 2,
+              "result": "PASS"
+            }
+          ]
         },
         "w09e": {
           "exit": 0,
@@ -246,7 +274,17 @@
           "file": "artifacts/evidence/w10-chrome-154.json",
           "checks": 29,
           "allPassed": true,
-          "result": "PASS"
+          "result": "PASS",
+          "attempts": [
+            {
+              "attempt": 1,
+              "result": "FAIL"
+            },
+            {
+              "attempt": 2,
+              "result": "PASS"
+            }
+          ]
         },
         "w11": {
           "exit": 0,
@@ -255,10 +293,18 @@
           "checks": 31,
           "allPassed": true,
           "result": "PASS"
+        },
+        "w12": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/evidence/w12-chrome-154.json",
+          "checks": 27,
+          "allPassed": true,
+          "result": "PASS"
         }
       },
       "result": "PASS"
     }
   },
-  "finishedAtUtc": "2026-10-06T02:47:08.383Z"
+  "finishedAtUtc": "2026-10-06T14:04:36.821Z"
 }

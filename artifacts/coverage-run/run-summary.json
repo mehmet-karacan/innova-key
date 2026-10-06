@@ -1,5 +1,5 @@
 {
-  "startedAtUtc": "2026-10-06T02:01:39.265Z",
+  "startedAtUtc": "2026-10-06T12:16:58.508Z",
   "node": "v24.14.1",
   "coverage": true,
   "browsers": {
@@ -49,20 +49,40 @@
           "result": "PASS"
         },
         "w06": {
-          "exit": 0,
+          "exit": 1,
           "signal": null,
           "file": "artifacts/coverage-run/w06-chrome-154.json",
           "checks": 53,
-          "allPassed": true,
-          "result": "PASS"
+          "allPassed": false,
+          "result": "FAIL",
+          "attempts": [
+            {
+              "attempt": 1,
+              "result": "FAIL"
+            },
+            {
+              "attempt": 2,
+              "result": "FAIL"
+            }
+          ]
         },
         "w07": {
-          "exit": 0,
+          "exit": 1,
           "signal": null,
           "file": "artifacts/coverage-run/w07-chrome-154.json",
-          "checks": 46,
-          "allPassed": true,
-          "result": "PASS"
+          "checks": 0,
+          "allPassed": false,
+          "result": "FAIL",
+          "attempts": [
+            {
+              "attempt": 1,
+              "result": "ERROR"
+            },
+            {
+              "attempt": 2,
+              "result": "FAIL"
+            }
+          ]
         },
         "w08": {
           "exit": 0,
@@ -81,12 +101,22 @@
           "result": "PASS"
         },
         "w09b": {
-          "exit": 0,
+          "exit": 1,
           "signal": null,
           "file": "artifacts/coverage-run/w09b-chrome-154.json",
-          "checks": 21,
-          "allPassed": true,
-          "result": "PASS"
+          "checks": 26,
+          "allPassed": false,
+          "result": "FAIL",
+          "attempts": [
+            {
+              "attempt": 1,
+              "result": "FAIL"
+            },
+            {
+              "attempt": 2,
+              "result": "FAIL"
+            }
+          ]
         },
         "w09c": {
           "exit": 0,
@@ -102,7 +132,17 @@
           "file": "artifacts/coverage-run/w09d-chrome-154.json",
           "checks": 29,
           "allPassed": false,
-          "result": "FAIL"
+          "result": "FAIL",
+          "attempts": [
+            {
+              "attempt": 1,
+              "result": "FAIL"
+            },
+            {
+              "attempt": 2,
+              "result": "FAIL"
+            }
+          ]
         },
         "w09e": {
           "exit": 0,
@@ -118,7 +158,17 @@
           "file": "artifacts/coverage-run/w10-chrome-154.json",
           "checks": 29,
           "allPassed": true,
-          "result": "PASS"
+          "result": "PASS",
+          "attempts": [
+            {
+              "attempt": 1,
+              "result": "ERROR"
+            },
+            {
+              "attempt": 2,
+              "result": "PASS"
+            }
+          ]
         },
         "w11": {
           "exit": 0,
@@ -127,10 +177,18 @@
           "checks": 31,
           "allPassed": true,
           "result": "PASS"
+        },
+        "w12": {
+          "exit": 0,
+          "signal": null,
+          "file": "artifacts/coverage-run/w12-chrome-154.json",
+          "checks": 27,
+          "allPassed": true,
+          "result": "PASS"
         }
       },
       "result": "FAIL"
     }
   },
-  "finishedAtUtc": "2026-10-06T02:16:04.778Z"
+  "finishedAtUtc": "2026-10-06T13:16:41.374Z"
 }

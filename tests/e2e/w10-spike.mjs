@@ -203,12 +203,12 @@ try {
     });
     await vq.locator('#btn-new').click();
     await vq.getByLabel('Başlık', { exact: true }).fill('Kota testi');
-    await vq.getByLabel('Kapsam 1 adresi').fill('https://kota.example.com');
+    await vq.getByLabel('Site 1 adresi').fill('https://kota.example.com');
     await vq.getByLabel('Parola', { exact: true }).fill('KOTA-TEST-PAROLA-1');
     await vq.getByRole('button', { name: 'Kaydet' }).click();
     const msg = await vq.locator('#view .error[role="alert"]:not([hidden])').first().textContent({ timeout: 15000 }).catch(() => '');
     const allErr = await vq.locator('#view .error:not([hidden])').allTextContents();
-    check('A120_kota_dolu_arayuz_mesaji_simule_cekirdek_yaniti', /depolama alanı dolu/.test(allErr.join(' ')) && /değiştirilmedi/.test(allErr.join(' ')), allErr);
+    check('A120_kota_dolu_arayuz_mesaji_simule_cekirdek_yaniti', /depolama alanı dolu/.test(allErr.join(' ')) && /değiştirilmedi/.test(allErr.join(' ')), { allErr, view: ((await vq.locator('#view').textContent()) ?? '').slice(0, 500) });
     await vq.close();
   }
 
@@ -242,7 +242,7 @@ try {
   await vs.locator('#settings').waitFor();
   await vs.waitForFunction(() => /Cihaz güven kaydı bozuk/.test(document.querySelector('#settings')?.textContent ?? ''), null, { timeout: 8000 }).catch(() => undefined);
   check('A120_bozuk_cihaz_durumu_ayarlarda_aciklanir', /Cihaz güven kaydı bozuk/.test(await vs.locator('#settings').innerText()));
-  await vs.getByRole('button', { name: 'Tüm güvenleri sıfırla' }).click();
+  await vs.getByRole('button', { name: 'Tüm Güvenleri Sıfırla' }).click();
   await vs.locator('dialog[open]').getByRole('button', { name: 'Sıfırla' }).click();
   await vs.locator('dialog[open]').waitFor({ state: 'detached', timeout: 8000 });
   await vs.waitForFunction(() => !/Cihaz güven kaydı bozuk/.test(document.querySelector('#settings')?.textContent ?? ''), null, { timeout: 8000 }).catch(() => undefined);

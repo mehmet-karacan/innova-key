@@ -34,12 +34,12 @@
       "memGiB": 31
     },
     "requestCounts": {
-      "total": 15,
-      "extensionOrigin": 13,
+      "total": 12,
+      "extensionOrigin": 10,
       "extensionToExternal": 0
     },
     "requestHosts": [
-      "efmjondkdnaknppifoppnecaclglmaek",
+      "cjfnpjlbnmogichmbobkcodmjdnnpkih",
       "app.innova.com.tr"
     ],
     "targetSiteRequests": 2,
@@ -73,7 +73,9 @@
     },
     "consoleLines": 17,
     "storageKeys": {
-      "local": [],
+      "local": [
+        "uiPrefs"
+      ],
       "session": [
         "innova.session.v1"
       ],
@@ -100,7 +102,7 @@
       }
     ],
     "idle20s": {
-      "taskSec": 0.033,
+      "taskSec": 0.0225,
       "scriptSec": 0.0002,
       "layoutCount": 0,
       "recalcStyle": 0

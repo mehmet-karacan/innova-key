@@ -10,8 +10,9 @@ const coverage = argv.includes('--coverage');
 const onlyArg = argv.find((a) => a.startsWith('--only='))?.slice(7);
 const channels = argv.filter((a) => !a.startsWith('--'));
 const targets = channels.length ? channels : ['chrome', 'msedge'];
+const MAX_ATTEMPTS = Math.max(1, Number(process.env['INNOVA_E2E_ATTEMPTS'] ?? 2));
 const SPIKES = [
-  ['w01', 150], ['w02', 150], ['w03', 295], ['w04', 200], ['w05', 500], ['w06', 500], ['w07', 300], ['w08', 450], ['w09a', 300], ['w09b', 590], ['w09c', 400], ['w09d', 300], ['w09e', 300], ['w10', 590], ['w11', 590],
+  ['w01', 150], ['w02', 150], ['w03', 295], ['w04', 200], ['w05', 500], ['w06', 500], ['w07', 300], ['w08', 450], ['w09a', 300], ['w09b', 590], ['w09c', 400], ['w09d', 300], ['w09e', 300], ['w10', 590], ['w11', 590], ['w12', 400],
 ].filter(([s]) => !onlyArg || onlyArg.split(',').includes(s));
 const OUT = process.env['INNOVA_EVIDENCE_DIR'] ?? 'artifacts/evidence';
 mkdirSync(OUT, { recursive: true });
@@ -44,22 +45,35 @@ for (const channel of targets) {
   for (const [spike, tmo] of SPIKES) {
     const file = `${OUT}/${spike}-${n}-${major}.json`;
     const env = { ...process.env };
-    const args = [`tests/e2e/${spike}-spike.mjs`, channel];
+    const args = ['--import', './tests/e2e/lib/locale-hook.mjs', `tests/e2e/${spike}-spike.mjs`, channel];
     if (coverage) {
       env['INNOVA_COVERAGE_DIR'] = 'artifacts/coverage-raw';
       env['INNOVA_EXT_DIR'] = 'dist/coverage-ext';
-      args.unshift('--import', './tests/e2e/lib/coverage-hook.mjs');
+      args.splice(2, 0, '--import', './tests/e2e/lib/coverage-hook.mjs'); // yerel hook'tan sonra: kapsam kancasi sarmalanmis baslatmayi sarar
     }
-    const r = spawnSync(process.execPath, args, { env, encoding: 'utf8', timeout: tmo * 1000, maxBuffer: 64 * 1024 * 1024 });
-    writeFileSync(file, r.stdout ?? '');
+    // Sinirli ve SEFFAF yeniden deneme: pencere odagi/makine yuku gibi ortam kaynakli kararsizliklar icin en cok MAX_ATTEMPTS deneme.
+    // Ilk denemenin ciktisi "<dosya>.attemptN.json" olarak saklanir ve rapordaki "attempts" alaninda gorunur; her denemede dusen test FAIL kalir.
+    const attempts = [];
+    let r = null;
     let parsed = null;
-    try { parsed = JSON.parse(r.stdout); } catch { /* bozuk cikti */ }
-    const checks = parsed ? Object.keys(parsed.checks ?? {}).length : 0;
-    // w03+ : { checks, allPassed }. w01/w02 eski cikti bicimindedir (allPassed yok): cikis kodu 0, 'error' alani yok ve allExpected/allPassed false degilse PASS
+    let passed = false;
     const legacy = spike === 'w01' || spike === 'w02';
-    const passed = r.status === 0 && parsed !== null && !parsed.error && (legacy ? parsed.allExpected !== false : parsed.allPassed === true);
-    results[spike] = { exit: r.status, signal: r.signal, file, checks, legacyFormat: legacy || undefined, allPassed: passed, result: passed ? 'PASS' : parsed ? 'FAIL' : 'ERROR' };
-    console.log(`${channel} ${spike}: ${results[spike].result} (${checks} kontrol)`);
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS && !passed; attempt++) {
+      r = spawnSync(process.execPath, args, { env, encoding: 'utf8', timeout: tmo * 1000, maxBuffer: 64 * 1024 * 1024 });
+      parsed = null;
+      try { parsed = JSON.parse(r.stdout); } catch { /* bozuk cikti */ }
+      // w03+ : { checks, allPassed }. w01/w02 eski cikti bicimindedir (allPassed yok): cikis kodu 0, 'error' alani yok ve allExpected/allPassed false degilse PASS
+      passed = r.status === 0 && parsed !== null && !parsed.error && (legacy ? parsed.allExpected !== false : parsed.allPassed === true);
+      attempts.push({ attempt, result: passed ? 'PASS' : parsed ? 'FAIL' : 'ERROR' });
+      if (!passed && attempt < MAX_ATTEMPTS) {
+        writeFileSync(file.replace(/\.json$/, `.attempt${attempt}.json`), r.stdout ?? '');
+        console.log(`${channel} ${spike}: ${attempts.at(-1).result} (${attempt}. deneme; yeniden denenecek)`);
+      }
+    }
+    writeFileSync(file, r.stdout ?? '');
+    const checks = parsed ? Object.keys(parsed.checks ?? {}).length : 0;
+    results[spike] = { exit: r.status, signal: r.signal, file, checks, legacyFormat: legacy || undefined, allPassed: passed, result: passed ? 'PASS' : parsed ? 'FAIL' : 'ERROR', ...(attempts.length > 1 ? { attempts } : {}) };
+    console.log(`${channel} ${spike}: ${results[spike].result} (${checks} kontrol${attempts.length > 1 ? `, ${attempts.length}. denemede` : ''})`);
   }
   // --only ile kismi kosu: onceki ozetin diger sonuclariyla birlestirilir
   const prev = onlyArg && existsSync(`${OUT}/run-summary.json`) ? JSON.parse(readFileSync(`${OUT}/run-summary.json`, 'utf8')).browsers?.[channel]?.results ?? {} : {};

@@ -34,8 +34,19 @@
       {
         "round": 0,
         "cnt": {
-          "acked": 49,
-          "submitted": 50
+          "acked": 31,
+          "submitted": 32
+        },
+        "state": "OK",
+        "hasCorrupt": false,
+        "unlocked": true,
+        "count": 34
+      },
+      {
+        "round": 1,
+        "cnt": {
+          "acked": 18,
+          "submitted": 19
         },
         "state": "OK",
         "hasCorrupt": false,
@@ -43,26 +54,15 @@
         "count": 53
       },
       {
-        "round": 1,
-        "cnt": {
-          "acked": 31,
-          "submitted": 32
-        },
-        "state": "OK",
-        "hasCorrupt": false,
-        "unlocked": true,
-        "count": 84
-      },
-      {
         "round": 2,
         "cnt": {
-          "acked": 28,
-          "submitted": 29
+          "acked": 16,
+          "submitted": 17
         },
         "state": "OK",
         "hasCorrupt": false,
         "unlocked": true,
-        "count": 112
+        "count": 69
       }
     ],
     "usageBytes": 714574,

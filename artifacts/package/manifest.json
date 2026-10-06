@@ -4,12 +4,12 @@
   "manifestVersion": 3,
   "zip": {
     "file": "innova-anahtar-0.0.1.zip",
-    "bytes": 91042,
-    "sha256": "906b1a8b12c6746e6cb930ccf77b8ea14fa5be0c31af005b179df2f288983fd7"
+    "bytes": 126716,
+    "sha256": "109b3e105d558348421b0b2b516ec8544c01b2464b06a4581516980e329e739c"
   },
   "content": {
-    "sha256": "ae233fb4add1dde134450fd5b8cfecfb70842f83877a1017ffb08d5d3818e135",
-    "totalBytes": 329816,
+    "sha256": "9e88109ca3353e904625ffe535eba55b174a3a4907e3f5c184875c091cb95f3d",
+    "totalBytes": 454571,
     "fileCount": 12
   },
   "files": [
@@ -50,18 +50,18 @@
     },
     {
       "path": "popup.html",
-      "size": 1408,
-      "sha256": "22cf4f1f456ae133a73e5ff36ffe4c3859a8acf82ac38e964f9317f68a94ef7f"
+      "size": 1412,
+      "sha256": "abf18a2eba8441f7cfd890ff6bc6b4fbd89ed8bfd89d41e9169ba61d25e67539"
     },
     {
       "path": "popup.js",
-      "size": 13529,
-      "sha256": "3334a244f73e9b5481712687adde74ddbfb0968275ac1895d61679ffefba6086"
+      "size": 68545,
+      "sha256": "f013670929ff37dc890651eadc291f3d49c16d9b56fbb265826d046b5f30f257"
     },
     {
       "path": "ui.css",
-      "size": 8695,
-      "sha256": "635327b922820ffeba04ff88f6ec01b2eb15ec6d1f3b4a7eb649d6118191dbf5"
+      "size": 15661,
+      "sha256": "aa062fa278b94ddf185627acbe47782d554b6f08b9c7fbd8fcdb7287889c44eb"
     },
     {
       "path": "vault.html",
@@ -70,8 +70,8 @@
     },
     {
       "path": "vault.js",
-      "size": 94114,
-      "sha256": "2be2b3e9f54489a4cb8293884eba3397969480291a9c0f381db5e8af939198e3"
+      "size": 156883,
+      "sha256": "b0c1dbbd478e25eb16ae75aa6d4c82b2396f6b0dc726b7e0980a627d2ea2f5fc"
     }
   ],
   "signing": "UNSIGNED",

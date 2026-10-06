@@ -112,7 +112,7 @@ describe('guvenlik tarama betigi yanlis-negatif kontrolu (A143, A008)', () => {
     expect(r.stdout).toMatch(/sast: NOT_RUN/);
     expect(r.stdout).not.toMatch(/toplam: PASS/);
     expect(r.status).not.toBe(0);
-  });
+  }, 60_000); // her kosu npm audit sorgusu yapar; paralel kosuda 5 sn varsayilani asilabilir
   it('pakete eval / fetch / uzak URL / ozel anahtar konursa tarama FAIL olur', () => {
     const d = mkdtempSync(join(tmpdir(), 'innova-sast-'));
     writeFileSync(join(d, 'core.js'), ['eval("1"); fetch("https://kotu.example.org/x"); /* ', '-----BEGIN ', 'PRIVATE KEY----- */'].join(''));

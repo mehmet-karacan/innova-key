@@ -65,7 +65,7 @@ for (const channel of channels) {
   const r = spawnSync(process.execPath, args, { env: { ...process.env, INNOVA_EXT_DIR: extDir, INNOVA_EVIDENCE_DIR: 'artifacts/evidence', INNOVA_MERGE_SUMMARY: reports && Object.keys(reports).length ? '1' : '0' }, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 7_200_000 });
   const summary = existsSync('artifacts/evidence/run-summary.json') ? JSON.parse(readFileSync('artifacts/evidence/run-summary.json', 'utf8')) : null;
   const b = summary?.browsers?.[channel] ?? null;
-  const spikes = b ? Object.fromEntries(Object.entries(b.results).map(([k, v]) => [k, { result: v.result, checks: v.checks }])) : {};
+  const spikes = b ? Object.fromEntries(Object.entries(b.results).map(([k, v]) => [k, { result: v.result, checks: v.checks, ...(v.attempts ? { attempts: v.attempts } : {}) }])) : {};
   reports[channel] = {
     result: b?.result === 'PASS' && r.status === 0 ? 'PASS' : 'FAIL',
     browser: { channel, version: b?.version ?? info.version, os: `${process.platform} ${(await import('node:os')).release()}`, note: 'Kurulu kararli kanal (Playwright channel: ' + channel + '); Chromium/baska tarayici sonucu yerine yazilmaz' },

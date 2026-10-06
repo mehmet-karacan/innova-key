@@ -38,35 +38,35 @@
       {
         "round": 0,
         "cnt": {
-          "acked": 56,
-          "submitted": 57
+          "acked": 32,
+          "submitted": 33
         },
         "state": "OK",
         "hasCorrupt": false,
         "unlocked": true,
-        "count": 59
+        "count": 36
       },
       {
         "round": 1,
         "cnt": {
-          "acked": 33,
-          "submitted": 34
+          "acked": 20,
+          "submitted": 21
         },
         "state": "OK",
         "hasCorrupt": false,
         "unlocked": true,
-        "count": 92
+        "count": 56
       },
       {
         "round": 2,
         "cnt": {
-          "acked": 33,
-          "submitted": 34
+          "acked": 20,
+          "submitted": 21
         },
         "state": "OK",
         "hasCorrupt": false,
         "unlocked": true,
-        "count": 125
+        "count": 77
       }
     ],
     "usageBytes": 714574,

@@ -20,7 +20,7 @@
     "A086_card_mevcut_parola_verilmez": true,
     "A086_search_mevcut_parola_verilmez": true,
     "A087_login-foreign_parola_verilmez": true,
-    "A120_yabanci_action_nedeni_gosterilir": true,
+    "A120_yabanci_action_nedeni_gosterilir": false,
     "A087_login-http_parola_verilmez": true,
     "A087_login-formaction_parola_verilmez": true,
     "A088_dolu_alan_ezilmez_ve_parola_verilmez": true,
@@ -38,8 +38,8 @@
     "A081_arka_sekmede_doldurma_yok": true,
     "A081_one_gelince_canli_belgeyle_yeniden_degerlendirilir": true,
     "A067_cok_hesapta_rastgele_doldurma_yok": true,
-    "manuel_secilen_hesapla_doldurma": true,
-    "A088_acik_manuel_doldurma_dolu_alani_degistirir": true,
+    "manuel_secilen_hesapla_doldurma": false,
+    "A088_acik_manuel_doldurma_dolu_alani_degistirir": false,
     "A094_bilinmeyen_anahtar_ve_teknik_anahtar_reddedilir": true,
     "A094_asiri_payload_gecersiz_adim_surum_requestId_tur": true,
     "A077_beyan_yetki_vermez_bilinmeyen_opId": true,
@@ -50,13 +50,35 @@
     "A087_istek_aninda_yabanci_action_reddi": true,
     "A093_sekme_degisiminde_bekleyen_islem_iptal": true,
     "A093_geri_gezinmede_bekleyen_islem_iptal": true,
-    "A080_gezinme_sonrasi_yeni_belge_eski_opId_kullanamaz": true,
+    "A080_gezinme_sonrasi_yeni_belge_eski_opId_kullanamaz": false,
     "A052_kilitliyken_doldurma_yok": true,
     "A120_kilitli_nedeni_gosterilir": true
   },
   "info": {
     "browserVersion": "154.0.8037.93",
     "A096_sayfa_doldurulan_degeri_okuyabilir": true,
+    "manuel_secilen_hesapla_doldurma_detail": {
+      "man": {
+        "requestId": "a7d7f69b-937a-467d-bb46-fbc45f3e0f05",
+        "ok": false,
+        "code": "BUSY"
+      },
+      "vman": {
+        "u": "",
+        "p": ""
+      }
+    },
+    "A088_acik_manuel_doldurma_dolu_alani_degistirir_detail": {
+      "man2": {
+        "requestId": "12323b63-1e35-4da0-bd7a-9ebbd6483345",
+        "ok": false,
+        "code": "BUSY"
+      },
+      "vman2": {
+        "u": "elle-yazilmis",
+        "p": ""
+      }
+    },
     "forged": {
       "UI_ENTRY_COPY": "SENDER_NOT_ALLOWED",
       "UI_ENTRY_DELETE": "SENDER_NOT_ALLOWED",
@@ -94,7 +116,14 @@
       "replay": "USED",
       "replayHasSecret": false,
       "secondWhileOpen": "BUSY"
+    },
+    "A080_gezinme_sonrasi_yeni_belge_eski_opId_kullanamaz_detail": {
+      "op": "LOCKED",
+      "stale": {
+        "code": "INVALID_MESSAGE",
+        "secret": false
+      }
     }
   },
-  "allPassed": true
+  "allPassed": false
 }

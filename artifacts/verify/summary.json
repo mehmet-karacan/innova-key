@@ -1,7 +1,7 @@
 {
-  "generatedAtUtc": "2026-10-06T02:53:44.536Z",
+  "generatedAtUtc": "2026-10-06T14:08:16.186Z",
   "node": "v24.14.1",
-  "sourceSha256": "6419f4d88956150a0fcffcf64cca7fe4e22bad957036cd59ab93b6890bf07103",
+  "sourceSha256": "39704feacd6a4b19b1e300fa08c0212e4349ec98aa5968fc8b60454f14759473",
   "includesBrowser": false,
   "reusedBrowserResults": true,
   "result": "PASS",
@@ -9,44 +9,44 @@
     {
       "name": "typecheck",
       "result": "PASS",
-      "seconds": 1,
+      "seconds": 4,
       "tail": ""
     },
     {
       "name": "lint",
       "result": "PASS",
-      "seconds": 1,
-      "tail": "lint: PASS (0 bulgu, 331 test tarandi)"
+      "seconds": 2,
+      "tail": "lint: PASS (0 bulgu, 344 test tarandi)"
     },
     {
       "name": "test:unit (kapsam)",
       "result": "PASS",
-      "seconds": 18,
+      "seconds": 34,
       "tail": "  id: undefined, |   pos: 0 | }"
     },
     {
       "name": "build",
       "result": "PASS",
       "seconds": 2,
-      "tail": "  dist\\extension\\popup.js     13.2kb |  | Done in 96ms"
+      "tail": "  dist\\extension\\content.js   15.3kb |  | Done in 106ms"
     },
     {
       "name": "repro (A009)",
       "result": "PASS",
       "seconds": 2,
-      "tail": "repro: PASS icerik=ae233fb4add1dde1 dosya=12"
+      "tail": "repro: PASS icerik=9e88109ca3353e90 dosya=12"
     },
     {
       "name": "package",
       "result": "PASS",
       "seconds": 1,
-      "tail": "package: OK innova-anahtar-0.0.1.zip 91042 bayt zip=906b1a8b12c6746e icerik=ae233fb4add1dde1"
+      "tail": "package: OK innova-anahtar-0.0.1.zip 126716 bayt zip=109b3e105d558348 icerik=9e88109ca3353e90"
     },
     {
       "name": "budget (A147)",
       "result": "PASS",
       "seconds": 1,
-      "tail": "budget: PASS zip=91042 B (<=3145728) content=15709 B (<=102400) kdf/crypto-content=false"
+      "tail": "budget: PASS zip=126716 B (<=3145728) content=15709 B (<=102400) kdf/crypto-content=false"
     },
     {
       "name": "sbom (A010)",
@@ -63,13 +63,13 @@
     {
       "name": "security:scan (A008)",
       "result": "PASS",
-      "seconds": 3,
+      "seconds": 7,
       "tail": "security:scan secrets: PASS | security:scan evidenceLeak: PASS | security:scan toplam: PASS"
     },
     {
       "name": "mutation (A143)",
       "result": "PASS",
-      "seconds": 105,
+      "seconds": 157,
       "tail": "KILLED   format-profile (1 test dustu) | KILLED   unlock-conflict (1 test dustu) | mutation-check: PASS 31/31 yakalandi; hayatta kalan: -; hata: -"
     },
     {
@@ -77,13 +77,13 @@
       "result": "PASS",
       "reused": true,
       "seconds": 0,
-      "tail": "run-summary finishedAtUtc=2026-10-06T02:47:08.383Z"
+      "tail": "run-summary finishedAtUtc=2026-10-06T14:04:36.821Z"
     },
     {
       "name": "coverage:combined (A144)",
       "result": "PASS",
-      "seconds": 2,
-      "tail": "kapsam derlemesi yeniden uretildi: dist/coverage-ext | kapsam: toplam satir 90.15% dal 84.06% | kritik satir 99.12% dal 96.75% | olculmeyen dosya 0 | PASS"
+      "seconds": 3,
+      "tail": "kapsam derlemesi yeniden uretildi: dist/coverage-ext | kapsam: toplam satir 92.06% dal 85.26% | kritik satir 99.05% dal 96.9% | olculmeyen dosya 0 | PASS"
     },
     {
       "name": "handoff:validate",

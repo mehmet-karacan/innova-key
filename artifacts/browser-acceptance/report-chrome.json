@@ -8,13 +8,13 @@
   },
   "artifact": {
     "zip": "innova-anahtar-0.0.1.zip",
-    "zipBytes": 91042,
-    "zipSha256": "906b1a8b12c6746e6cb930ccf77b8ea14fa5be0c31af005b179df2f288983fd7",
-    "manifestZipSha256": "906b1a8b12c6746e6cb930ccf77b8ea14fa5be0c31af005b179df2f288983fd7",
+    "zipBytes": 126716,
+    "zipSha256": "109b3e105d558348421b0b2b516ec8544c01b2464b06a4581516980e329e739c",
+    "manifestZipSha256": "109b3e105d558348421b0b2b516ec8544c01b2464b06a4581516980e329e739c",
     "zipHashMatchesManifest": true,
     "extractedWith": "tar (bsdtar, bagimsiz arac)",
-    "extractedContentSha256": "ae233fb4add1dde134450fd5b8cfecfb70842f83877a1017ffb08d5d3818e135",
-    "manifestContentSha256": "ae233fb4add1dde134450fd5b8cfecfb70842f83877a1017ffb08d5d3818e135",
+    "extractedContentSha256": "9e88109ca3353e904625ffe535eba55b174a3a4907e3f5c184875c091cb95f3d",
+    "manifestContentSha256": "9e88109ca3353e904625ffe535eba55b174a3a4907e3f5c184875c091cb95f3d",
     "contentHashMatchesManifest": true,
     "fileCount": 12,
     "version": "0.0.1",
@@ -63,11 +63,31 @@
     },
     "w09c": {
       "result": "PASS",
-      "checks": 25
+      "checks": 25,
+      "attempts": [
+        {
+          "attempt": 1,
+          "result": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "result": "PASS"
+        }
+      ]
     },
     "w09d": {
       "result": "PASS",
-      "checks": 29
+      "checks": 29,
+      "attempts": [
+        {
+          "attempt": 1,
+          "result": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "result": "PASS"
+        }
+      ]
     },
     "w09e": {
       "result": "PASS",
@@ -75,12 +95,26 @@
     },
     "w10": {
       "result": "PASS",
-      "checks": 29
+      "checks": 29,
+      "attempts": [
+        {
+          "attempt": 1,
+          "result": "FAIL"
+        },
+        {
+          "attempt": 2,
+          "result": "PASS"
+        }
+      ]
     },
     "w11": {
       "result": "PASS",
       "checks": 31
+    },
+    "w12": {
+      "result": "PASS",
+      "checks": 27
     }
   },
-  "finishedAtUtc": "2026-10-06T02:33:10.909Z"
+  "finishedAtUtc": "2026-10-06T13:46:15.806Z"
 }

@@ -8,14 +8,14 @@ Bu kılavuz, derlenmiş paketle (`dist/innova-anahtar-<sürüm>.zip` içeriği) 
 - Node, Java veya Docker **gerekmez**.
 
 ## 2. İlk kullanım: ana parola
-Eklenti simgesi → "Kasayı aç (tam sekme)". Ana parola en az 15 karakter olmalı (boşluk serbest). **Ana parolayı kimse sıfırlayamaz ve kurtaramaz**; unutursanız verilerinize erişemezsiniz. Bu yüzden şifreli yedek almanız önerilir (§8).
+Eklenti simgesi → "Kasayı Aç". Ana parola en az 15 karakter olmalı (boşluk serbest). **Ana parolayı kimse sıfırlayamaz ve kurtaramaz**; unutursanız verilerinize erişemezsiniz. Bu yüzden şifreli yedek almanız önerilir (§8).
 
-## 3. Hesap ekleme ve kapsam
-"Yeni kayıt": başlık, kullanıcı adı, parola (üretici ile oluşturabilirsiniz), **hangi sitelerde kullanılacağı**:
-- *Tam site*: yalnızca o alan adı + port (ör. `https://uygulama.ornek.com.tr`).
-- *Tam yol*: yalnızca o yol.
-- *İnnova kurumsal alan adları*: `innova.com.tr` ve alt alanları için ortak hesap. **Bu, otomatik doldurma yetkisi vermez** (§4).
-- Bir kapsam için "özel kullanıcı adı" tanımlayabilirsiniz (yalnızca o sitede kullanılır).
+## 3. Hesap ekleme ve siteler
+"Yeni Kayıt": başlık, kullanıcı adı, parola (üretici ile oluşturabilirsiniz), **hangi sitelerde kullanılacağı**:
+- *Yalnızca Bu Site*: yalnızca o site adresi (ör. `https://uygulama.ornek.com.tr`).
+- *Belirli Bir Sayfa*: yalnızca o sayfa.
+- *Tüm İnnova Siteleri*: `innova.com.tr` ve alt alanları için ortak hesap. **Bu, otomatik doldurma yetkisi vermez** (§4).
+- Bir site için "özel kullanıcı adı" tanımlayabilirsiniz (yalnızca o sitede kullanılır). Başka site eklemek için "Site Ekle"yi kullanın.
 Yazdığınız metin düz metindir; HTML çalıştırılmaz.
 
 ## 4. Otomatik doldurma ve güven
@@ -36,11 +36,16 @@ Boşta 5 dk ve en çok 15 dk sonra kasa kilitlenir (süreleri yalnızca kısalta
 ## 7. Parola göster/kopyala
 "Göster" 30 sn sonra maskelenir ve (son 2 dk içinde ana parola girilmediyse) ana parolanızı yeniden ister. Kopyalama kurum politikasına bağlıdır; varsayılan kapalıdır. Pano geçmişi ve ekran görüntüsü eklentinin denetiminde değildir.
 
+## 7a. Dil ve tema
+- **Dil:** üst şeritteki bayraklı menüden Türkçe (TR) veya English (EN) seçin. İlk açılışta tarayıcınızın diline göre seçilir: Türkçe ise Türkçe, diğer durumlarda İngilizce. Seçim kaydedilir; kasa açıksa açık kalır. Kayıtlarınızın başlıkları, kullanıcı adları ve notlarınız çevrilmez.
+- **Tema:** tema düğmesi Sistem → Açık → Koyu arasında döner. "Sistem" bilgisayarınızın ayarını izler.
+- Bu iki tercih yalnızca görünümdür; parola veya kasa verisi içermez.
+
 ## 8. Yedek, taşıma, ana parola değişimi, kurtarma, sıfırlama
-Ayrıntı: `docs/BACKUP-RECOVERY.md`. Özet (Güvenlik ve ayarlar > Yedek ve taşıma):
-- **Şifreli yedek al:** ayrı bir *dosya ana parolası* ile `.ivault` dosyası indirilir. Cihaz güvenleri ve tarayıcı izinleri yedeğe girmez. Tarayıcı kaydın tamamlandığını bildirmez: **Yedeği doğrula** ile açılabildiğini görün.
-- **Yedekten geri yükle:** mevcut kasanın yerine geçer (birleştirme yoktur). Yeni profilde ilk ekrandan da yapılır. Yeni profilde otomatik doldurma için siteleri yeniden onaylamanız gerekir.
-- **Ana parolayı değiştir:** tüm kasa yeni anahtarla yeniden şifrelenir. Eski dış yedekler **eski** parolayla açılmaya devam eder; hedef sitelerdeki parolalar değişmez.
+Ayrıntı: `docs/BACKUP-RECOVERY.md`. Özet (Güvenlik ve Ayarlar > Yedek ve Taşıma):
+- **Şifreli Yedek Al:** ayrı bir *dosya ana parolası* ile `.ivault` dosyası indirilir. Cihaz güvenleri ve tarayıcı izinleri yedeğe girmez. Tarayıcı kaydın tamamlandığını bildirmez: **Yedeği doğrula** ile açılabildiğini görün.
+- **Yedekten Geri Yükle:** mevcut kasanın yerine geçer (birleştirme yoktur). Yeni profilde ilk ekrandan da yapılır. Yeni profilde otomatik doldurma için siteleri yeniden onaylamanız gerekir.
+- **Ana Parolayı Değiştir:** kasanız yeni parolayla yeniden korunur. Eski dış yedekler **eski** parolayla açılmaya devam eder; hedef sitelerdeki parolalar değişmez.
 - **Kurtarma:** güncel kasa bozulduysa ve önceki anlık görüntü sağlamsa ana parolanızla geri alınır (son değişiklikler kaybolmuş olabilir). İkisi de bozuksa dış yedeği kullanın.
 - **Kasayı sıfırla:** iki aşamalı onayla yerel kasayı kalıcı siler.
 

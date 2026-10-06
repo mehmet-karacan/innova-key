@@ -4,7 +4,9 @@ import { displayHost, normalizeUrl } from '../domain/url';
 import { b64enc } from '../vault/bytes';
 import type { Scope } from '../vault/schema';
 import { api, FIELD_MESSAGES, msg, type PolicyInfo, type SettingsInfo, type TrustRow } from './api';
-import { $, announce, clear, field, h, openDialog } from './dom';
+import { $, announce, clear, field, flag, h, icon, openDialog } from './dom';
+import { initI18n, currentLocale } from './i18n';
+import { applyTheme, loadPrefs, type Prefs, savePrefs, type Theme } from './prefs';
 import { generatorPanel } from './generator-ui';
 import { KdfCancelled, KdfRunner, type KdfWorkerLike } from './kdf-runner';
 import { masterProblem, MASTER_MIN } from './master';
@@ -37,34 +39,88 @@ const runner = new KdfRunner(() => new Worker(new URL('kdf.js', import.meta.url)
 const root = () => $('#view');
 
 // ---------- kabuk ----------
+/** Her ekranin ortak basligi: ekran adi + 3 saniyede ne yapilacagini soyleyen tek cumle (kurumsal arayuz standardi). */
+function pageHead(title: string, lead: string): HTMLElement {
+  return h('header', { class: 'page-head' }, h('h1', {}, title), h('p', { class: 'lead' }, lead));
+}
+
 function logo(compact = false): HTMLElement {
+  // Ust serit her temada koyu lacivert oldugundan beyaz logo kullanilir (rehber: yalniz boyut orani korunur)
   return h('div', { class: compact ? 'brand brand-compact' : 'brand' },
-    h('img', { class: 'logo logo-light', src: 'assets/innova-logo.svg', alt: 'İnnova' }),
-    h('img', { class: 'logo logo-dark', src: 'assets/innova-logo-beyaz.svg', alt: '', 'aria-hidden': 'true' }),
+    h('img', { class: 'logo logo-dark', src: 'assets/innova-logo-beyaz.svg', alt: 'İnnova' }),
   );
+}
+
+const TAB_ICONS: Record<Tab, string> = { vault: 'key', generator: 'spark', settings: 'sliders', about: 'info' };
+const THEME_LABEL: Record<Theme, string> = { system: 'Sistem', light: 'Açık', dark: 'Koyu' };
+const THEME_ICON: Record<Theme, string> = { system: 'monitor', light: 'sun', dark: 'moon' };
+const THEME_NEXT: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' };
+let prefs: Prefs = { lang: 'tr', theme: 'system' };
+
+/** Dil menusu: bayrak + kod; secim tercihi kaydeder ve sayfayi yeniden yukler (kasa oturumu cekirdekte kalir). */
+function langMenu(): HTMLElement {
+  const btn = h('button', { type: 'button', id: 'lang-btn', class: 'pill', 'aria-haspopup': 'menu', 'aria-expanded': 'false', 'aria-label': 'Dil' }, flag(prefs.lang), h('span', { translate: 'no' }, prefs.lang.toUpperCase()), icon('chevron'));
+  const menu = h('ul', { class: 'menu', role: 'menu', id: 'lang-menu', hidden: true });
+  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  for (const [code, name] of [['tr', 'Türkçe'], ['en', 'English']] as const) {
+    const item = h('button', { type: 'button', role: 'menuitemradio', 'aria-checked': prefs.lang === code ? 'true' : 'false', 'data-lang': code }, flag(code), h('span', { translate: 'no' }, name));
+    item.addEventListener('click', async () => {
+      close();
+      if (prefs.lang === code) return;
+      prefs = { ...prefs, lang: code };
+      await savePrefs(prefs);
+      location.reload();
+    });
+    menu.append(h('li', { role: 'none' }, item));
+  }
+  btn.addEventListener('click', () => { menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true'); if (!menu.hidden) menu.querySelector('button')?.focus(); });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target as Node)) close(); });
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); btn.focus(); } });
+  const wrap = h('div', { class: 'menu-wrap' }, btn, menu);
+  return wrap;
+}
+
+/** Tema dugmesi: Sistem -> Acik -> Koyu; hemen uygulanir ve kaydedilir. */
+function themeButton(): HTMLElement {
+  const btn = h('button', { type: 'button', id: 'theme-btn', class: 'pill' });
+  const draw = () => {
+    btn.replaceChildren(icon(THEME_ICON[prefs.theme]), h('span', {}, THEME_LABEL[prefs.theme]));
+    btn.setAttribute('aria-label', `Tema: ${THEME_LABEL[prefs.theme]}`);
+  };
+  btn.addEventListener('click', async () => {
+    prefs = { ...prefs, theme: THEME_NEXT[prefs.theme] };
+    applyTheme(prefs.theme);
+    draw();
+    announce(`Tema: ${THEME_LABEL[prefs.theme]}`);
+    await savePrefs(prefs);
+  });
+  draw();
+  return btn;
 }
 
 function shell(): void {
   const nav = h('ul', { class: 'nav', 'aria-label': 'Bölümler', id: 'nav' });
-  const items: Array<[Tab, string]> = [['vault', 'Kasa'], ['generator', 'Üretici'], ['settings', 'Güvenlik ve ayarlar'], ['about', 'Hakkında']];
+  const items: Array<[Tab, string]> = [['vault', 'Kasa'], ['generator', 'Üretici'], ['settings', 'Güvenlik ve Ayarlar'], ['about', 'Hakkında']];
   for (const [t, label] of items) {
-    const b = h('button', { type: 'button', 'data-tab': t }, label);
+    const b = h('button', { type: 'button', 'data-tab': t }, icon(TAB_ICONS[t]), h('span', {}, label));
     b.addEventListener('click', () => {
       S.tab = t;
+      S.notice = null; // baska ekrana gecince eski bildirim kalmaz
       render();
     });
     nav.append(h('li', {}, b));
   }
-  const lockBtn = h('button', { type: 'button', id: 'lock-btn', hidden: true }, 'Kilitle');
+  const lockBtn = h('button', { type: 'button', id: 'lock-btn', class: 'pill', hidden: true }, icon('lock'), h('span', {}, 'Kilitle'));
   lockBtn.addEventListener('click', async () => {
     await api.lock();
     announce('Kasa kilitlendi.');
   });
   document.body.replaceChildren(
     h('a', { href: '#view', class: 'sr-only' }, 'Ana içeriğe geç'),
-    h('header', { class: 'topbar' }, logo(), h('div', { class: 'grow' }, h('strong', {}, 'İnnova Anahtar'), h('div', { class: 'muted' }, 'Yerel Parola Kasası')), lockBtn),
-    h('nav', { 'aria-label': 'Ana gezinme', id: 'nav-wrap', hidden: true }, nav),
-    h('main', { id: 'view', tabindex: '-1' }),
+    h('header', { class: 'topbar' }, logo(), h('div', { class: 'grow' }, h('strong', {}, 'İnnova Anahtar'), h('div', { class: 'muted' }, 'Yerel Parola Kasası')), langMenu(), themeButton(), lockBtn),
+    h('div', { class: 'layout' },
+      h('nav', { 'aria-label': 'Ana gezinme', id: 'nav-wrap', class: 'sidebar', hidden: true }, nav),
+      h('main', { id: 'view', tabindex: '-1' })),
     h('div', { id: 'status-region', class: 'sr-only', role: 'status', 'aria-live': 'polite' }),
     h('div', { id: 'alert-region', class: 'sr-only', role: 'alert' }),
   );
@@ -82,7 +138,9 @@ function setChrome(): void {
 
 function noticeEl(): HTMLElement | null {
   if (!S.notice) return null;
-  return h('div', { class: `notice ${S.notice.kind}`, role: 'status' }, S.notice.text);
+  const close = h('button', { type: 'button', class: 'notice-close', 'aria-label': 'Bildirimi kapat' }, '×');
+  close.addEventListener('click', () => { S.notice = null; render(); });
+  return h('div', { class: `notice ${S.notice.kind}`, role: 'status' }, h('span', { class: 'notice-text' }, S.notice.text), close);
 }
 
 // ---------- akis ----------
@@ -183,14 +241,14 @@ function viewSetup(): HTMLElement {
   const pw = h('input', { type: 'password', autocomplete: 'new-password', spellcheck: 'false' });
   const pw2 = h('input', { type: 'password', autocomplete: 'new-password', spellcheck: 'false' });
   const ack = h('input', { type: 'checkbox', id: 'ack' });
-  const f1 = field('Ana parola', pw, { hint: `En az ${MASTER_MIN} karakter. Boşluk kullanabilirsiniz; yapıştırma serbest. Büyük/küçük harf ve noktalama olduğu gibi korunur; yalnızca Unicode NFC biçimine çevrilir.` });
-  const f2 = field('Ana parolayı tekrar girin', pw2);
+  const f1 = field('Ana Parola', pw, { hint: `En az ${MASTER_MIN} karakter. Boşluk kullanabilirsiniz; yapıştırma serbest. Büyük/küçük harf ve noktalama olduğu gibi korunur. Farklı klavyelerde aynı görünen harfler aynı kabul edilir.` });
+  const f2 = field('Ana Parolayı Tekrar Girin', pw2);
   const fa = h('div', { class: 'field' }, h('label', { class: 'check', for: 'ack' }, ack, 'Ana parolamı unutursam verilerime ulaşamayacağımı ve bunun için bir kurtarma yolu olmadığını anladım.'), h('div', { class: 'error', id: 'ack-err', hidden: true }));
   const show = h('input', { type: 'checkbox', id: 'show-pw' });
   show.addEventListener('change', () => { pw.type = pw2.type = show.checked ? 'text' : 'password'; });
   const status = h('p', { role: 'status', class: 'hint' });
   const cancel = h('button', { type: 'button', hidden: true }, 'İptal');
-  const submit = h('button', { type: 'submit', class: 'primary' }, 'Kasayı oluştur');
+  const submit = h('button', { type: 'submit', class: 'primary' }, 'Kasayı Oluştur');
   const err = h('div', { class: 'error', role: 'alert', hidden: true });
 
   cancel.addEventListener('click', () => runner.cancel());
@@ -207,7 +265,7 @@ function viewSetup(): HTMLElement {
     if (p1 || pw.value !== pw2.value || !ack.checked) return $<HTMLElement>('[aria-invalid="true"]', form)?.focus();
     submit.disabled = true;
     cancel.hidden = false;
-    status.textContent = 'Anahtar türetiliyor (birkaç saniye sürebilir)…';
+    status.textContent = 'Kasa hazırlanıyor, birkaç saniye sürebilir…';
     try {
       const begin = await api.setupBegin();
       if (!begin.ok) throw new Error(begin.code === 'CONFLICT' ? 'Bu cihazda zaten bir kasa var.' : msg(begin.code));
@@ -219,7 +277,7 @@ function viewSetup(): HTMLElement {
       pw.value = pw2.value = '';
       S.epochId = done.epochId;
       S.view = 'vault';
-      S.notice = { kind: 'info', text: 'Kasa oluşturuldu. İlk kaydınızı "Yeni kayıt" ile ekleyebilirsiniz. Veriler yalnızca bu cihazdadır: Güvenlik ve ayarlar > Yedek ve taşıma bölümünden şifreli yedek almanız önerilir; cihazı veya profili kaybederseniz kasa da kaybolur.' };
+      S.notice = { kind: 'info', text: 'Kasa oluşturuldu. İlk kaydınızı "Yeni Kayıt" ile ekleyebilirsiniz. Veriler yalnızca bu cihazdadır: Güvenlik ve Ayarlar > Yedek ve Taşıma bölümünden şifreli yedek almanız önerilir; cihazı veya profili kaybederseniz kasa da kaybolur.' };
       render();
       await enterVault();
     } catch (e2) {
@@ -230,7 +288,8 @@ function viewSetup(): HTMLElement {
     }
   });
   return h('section', { class: 'card stack' },
-    h('h1', {}, 'İnnova Anahtar’a hoş geldiniz'),
+    h('h1', {}, 'İnnova Anahtar’a Hoş Geldiniz'),
+    h('p', { class: 'lead' }, 'Kasanızı oluşturmak için bir ana parola belirleyin. Aşağıdaki bilgileri okuyup onaylayın.'),
     h('ul', {}, h('li', {}, 'Parolalarınız yalnızca bu cihazda, şifreli olarak saklanır. Sunucuya veya buluta gönderilmez.'),
       h('li', {}, 'Ana parolanızı kimse sıfırlayamaz ve kurtaramaz; unutursanız veriye erişemezsiniz.'),
       h('li', {}, 'Otomatik doldurma, her site ve hesap için ayrıca verdiğiniz onayla çalışır. Başlangıçta hiçbir site onaylı değildir.'),
@@ -242,11 +301,11 @@ function viewSetup(): HTMLElement {
 // ---------- kilit açma ----------
 function viewUnlock(): HTMLElement {
   const pw = h('input', { type: 'password', autocomplete: 'current-password', spellcheck: 'false' });
-  const f = field('Ana parola', pw);
+  const f = field('Ana Parola', pw);
   const caps = h('div', { class: 'notice warn', role: 'status', hidden: true }, 'Caps Lock açık görünüyor.');
   const err = h('div', { class: 'error', role: 'alert', hidden: true });
   const status = h('p', { role: 'status', class: 'hint' });
-  const submit = h('button', { type: 'submit', class: 'primary' }, 'Kilidi aç');
+  const submit = h('button', { type: 'submit', class: 'primary' }, 'Kilidi Aç');
   const cancel = h('button', { type: 'button' }, 'İptal');
   const show = h('input', { type: 'checkbox', id: 'show-unlock' });
   show.addEventListener('change', () => { pw.type = show.checked ? 'text' : 'password'; });
@@ -261,7 +320,7 @@ function viewUnlock(): HTMLElement {
     f.setError(null);
     if (!pw.value) { f.setError('Ana parolayı girin.'); return pw.focus(); }
     submit.disabled = true;
-    status.textContent = 'Anahtar türetiliyor…';
+    status.textContent = 'Kasa açılıyor…';
     const r = await unlockFlow(runner, pw.value);
     submit.disabled = false;
     status.textContent = '';
@@ -280,7 +339,7 @@ function viewUnlock(): HTMLElement {
     pw.select();
     return undefined;
   });
-  return h('section', { class: 'card stack' }, h('h1', {}, 'Kasa kilitli'), h('p', { class: 'muted' }, 'Devam etmek için ana parolanızı girin. Ana parola bu cihazın dışına çıkmaz.'), form);
+  return h('section', { class: 'card stack' }, h('h1', {}, 'Kasa Kilitli'), h('p', { class: 'lead' }, 'Devam etmek için ana parolanızı girin. Ana parola bu cihazın dışına çıkmaz.'), form);
 }
 
 // ---------- kasa kabugu ----------
@@ -307,20 +366,23 @@ async function enterVault(): Promise<void> {
   }
 }
 
+/** Liste yuklenirken kullanici kayit formunu actiysa form yeniden cizilmez (yazdiklari silinmesin); liste durumu yine guncellenir. */
+const renderUnlessEditing = (): void => { if (!S.editing) render(); };
+
 async function loadList(): Promise<void> {
   S.listState = 'loading';
-  render();
+  renderUnlessEditing();
   const r = await api.list();
   if (!r.ok) {
     if (r.code === 'LOCKED') return lockedUi('Oturum süresi doldu veya kasa kilitlendi.');
     S.listState = 'error';
     S.listError = msg(r.code);
-    return render();
+    return renderUnlessEditing();
   }
   S.entries = r.entries;
   S.listState = 'ok';
   if (S.selectedId && !S.entries.some((e) => e.id === S.selectedId)) { S.selectedId = null; S.detail = null; }
-  render();
+  renderUnlessEditing();
 }
 
 function lockedUi(text: string): void {
@@ -352,9 +414,9 @@ function filtered(): EntrySummary[] {
 }
 
 function scopeLabel(s: Scope): string {
-  if (s.type === 'CORPORATE_INNOVA') return 'İnnova kurumsal alan adları (innova.com.tr)';
+  if (s.type === 'CORPORATE_INNOVA') return 'Tüm İnnova siteleri (innova.com.tr)';
   const u = s.usernameOverride ? ` · bu sitede kullanıcı adı: ${s.usernameOverride}` : '';
-  return s.type === 'EXACT_ORIGIN' ? `Tam site: ${s.origin}${u}` : `Tam yol: ${s.origin}${s.pathname}${u}`;
+  return s.type === 'EXACT_ORIGIN' ? `Site: ${s.origin}${u}` : `Sayfa: ${s.origin}${s.pathname}${u}`;
 }
 
 function viewVault(): HTMLElement {
@@ -362,7 +424,7 @@ function viewVault(): HTMLElement {
   const all = [...new Set(S.entries.flatMap((e) => e.tags))].sort((a, b) => a.localeCompare(b, 'tr'));
   const search = h('input', { type: 'search', value: S.query, autocomplete: 'off' });
   search.addEventListener('input', () => { S.query = search.value; refreshList(); });
-  const add = h('button', { type: 'button', class: 'primary', id: 'btn-new' }, 'Yeni kayıt');
+  const add = h('button', { type: 'button', class: 'primary', id: 'btn-new' }, 'Yeni Kayıt');
   add.addEventListener('click', () => { S.editing = 'new'; render(); $<HTMLElement>('#view input')?.focus(); });
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Etiket süzgeci' }, ...all.map((t) => {
     const b = h('button', { type: 'button', id: `chip-${[...t].map((c) => c.codePointAt(0)!.toString(16)).join('-')}`, 'aria-pressed': S.tags.has(t) ? 'true' : 'false' }, t);
@@ -374,7 +436,7 @@ function viewVault(): HTMLElement {
   const left = h('div', { class: 'stack' }, h('div', { class: 'row' }, add), h('div', { class: 'field' }, h('label', { for: 'q' }, 'Ara'), Object.assign(search, { id: 'q' })), all.length ? chips : null, count, list);
   const right = h('div', { id: 'detail' });
   setTimeout(() => { refreshList(); void refreshDetail(); }, 0);
-  return h('div', { class: 'split' }, h('section', { 'aria-label': 'Kayıt listesi', class: 'card' }, left), h('section', { 'aria-label': 'Kayıt ayrıntısı', class: 'card', tabindex: '-1', id: 'detail-wrap' }, right));
+  return h('div', { class: 'page' }, pageHead('Kasa', 'Hesaplarınızı arayın, görüntüleyin ve düzenleyin. Başlamak için listeden bir kayıt seçin veya “Yeni kayıt” ekleyin.'), h('div', { class: 'split' }, h('section', { 'aria-label': 'Kayıt listesi', class: 'card' }, left), h('section', { 'aria-label': 'Kayıt ayrıntısı', class: 'card', tabindex: '-1', id: 'detail-wrap' }, right)));
 }
 
 function refreshList(): void {
@@ -385,17 +447,17 @@ function refreshList(): void {
   if (S.listState === 'loading') { count.textContent = 'Yükleniyor…'; return; }
   if (S.listState === 'error') {
     count.textContent = '';
-    const retry = h('button', { type: 'button' }, 'Yeniden dene');
+    const retry = h('button', { type: 'button' }, 'Yeniden Dene');
     retry.addEventListener('click', () => void loadList());
     list.append(h('li', {}, h('div', { class: 'error', role: 'alert' }, S.listError), retry));
     return;
   }
   const items = filtered();
   count.textContent = S.entries.length === 0 ? '' : `${items.length} / ${S.entries.length} kayıt`;
-  if (S.entries.length === 0) { list.append(h('li', { class: 'muted' }, 'Henüz kayıt yok. "Yeni kayıt" ile ilk hesabınızı ekleyin.')); return; }
+  if (S.entries.length === 0) { list.append(h('li', { class: 'muted' }, 'Henüz kayıt yok. "Yeni Kayıt" ile ilk hesabınızı ekleyin.')); return; }
   if (items.length === 0) { list.append(h('li', { class: 'muted' }, 'Aramanızla eşleşen kayıt yok.')); return; }
   for (const e of items) {
-    const b = h('button', { type: 'button', class: 'item', 'aria-current': S.selectedId === e.id ? 'true' : undefined }, e.title, h('small', {}, e.username || '(kullanıcı adı yok)'));
+    const b = h('button', { type: 'button', class: 'item', 'aria-current': S.selectedId === e.id ? 'true' : undefined }, avatar(e.title), h('span', { class: 'item-text' }, h('span', { translate: 'no' }, e.title), e.username ? h('small', { translate: 'no' }, e.username) : h('small', {}, '(kullanıcı adı yok)')));
     b.addEventListener('click', () => { S.selectedId = e.id; maskRevealed(); refreshList(); void refreshDetail(true); });
     list.append(h('li', {}, b));
   }
@@ -426,8 +488,16 @@ async function refreshDetail(focus = false): Promise<void> {
   if (focus) $<HTMLElement>('#detail-wrap')?.focus();
 }
 
-function badge(text: string, kind: 'ok' | 'warn' | 'bad' | 'info'): HTMLElement {
-  return h('span', { class: `badge ${kind}` }, text);
+function badge(text: string, kind: 'ok' | 'warn' | 'bad' | 'info', userData = false): HTMLElement {
+  return h('span', { class: `badge ${kind}`, translate: userData ? 'no' : undefined }, text);
+}
+
+/** Kayit avatari: basligin ilk harfi, baslik metninden turetilen sabit renk (yalniz gorsel ayirt edici). */
+function avatar(title: string, large = false): HTMLElement {
+  const letter = ([...title.trim()][0] ?? '?').toLocaleUpperCase(currentLocale());
+  let hash = 0;
+  for (const c of title) hash = (hash * 31 + c.codePointAt(0)!) >>> 0;
+  return h('span', { class: `avatar av${hash % 6}${large ? ' avatar-lg' : ''}`, 'aria-hidden': 'true', translate: 'no' }, letter);
 }
 
 function detailView(e: EntryDetail): HTMLElement {
@@ -473,15 +543,15 @@ function detailView(e: EntryDetail): HTMLElement {
 
   const auto = e.autoFillEnabled ? badge('Otomatik doldurma: bu kayıtta açık', 'info') : badge('Otomatik doldurma: bu kayıtta kapalı', 'warn');
   return h('div', { class: 'stack' },
-    h('h2', { id: 'detail-title' }, e.title),
+    h('div', { class: 'detail-head' }, avatar(e.title, true), h('h2', { id: 'detail-title', translate: 'no' }, e.title)),
     h('dl', { class: 'kv' },
-      h('dt', {}, 'Kullanıcı adı'), h('dd', {}, e.username || '—'),
+      h('dt', {}, 'Kullanıcı Adı'), h('dd', { translate: 'no' }, e.username || '—'),
       h('dt', {}, 'Parola'), h('dd', {}, pwShown, h('div', { class: 'row' }, reveal, copy)),
-      h('dt', {}, 'Kullanılacağı siteler'), h('dd', {}, h('ul', {}, ...e.scopes.map((s) => h('li', {}, scopeLabel(s))))),
-      h('dt', {}, 'Etiketler'), h('dd', {}, e.tags.length ? h('span', { class: 'chips' }, ...e.tags.map((t) => badge(t, 'info'))) : '—'),
-      h('dt', {}, 'Notlar'), h('dd', {}, e.notes ? h('span', { class: 'prewrap' }, e.notes) : '—'),
-      h('dt', {}, 'Otomatik doldurma'), h('dd', {}, auto),
-      h('dt', {}, 'Son güncelleme'), h('dd', {}, new Date(e.updatedAt).toLocaleString('tr-TR')),
+      h('dt', {}, 'Kullanıldığı Siteler'), h('dd', {}, h('ul', {}, ...e.scopes.map((s) => h('li', {}, scopeLabel(s))))),
+      h('dt', {}, 'Etiketler'), h('dd', {}, e.tags.length ? h('span', { class: 'chips' }, ...e.tags.map((t) => badge(t, 'info', true))) : '—'),
+      h('dt', {}, 'Notlar'), h('dd', {}, e.notes ? h('span', { class: 'prewrap', translate: 'no' }, e.notes) : '—'),
+      h('dt', {}, 'Otomatik Doldurma'), h('dd', {}, auto),
+      h('dt', {}, 'Son Güncelleme'), h('dd', {}, new Date(e.updatedAt).toLocaleString(currentLocale())),
     ),
     copyAllowed ? null : h('p', { id: 'copy-neden', class: 'notice info' }, 'Kopyalama kapalı: kurum politikası panoya parola kopyalamaya izin vermiyor. Parolayı "Göster" ile görebilirsiniz.'),
     status,
@@ -499,10 +569,10 @@ async function withFresh<T extends { ok: boolean; code?: string }>(op: () => Pro
 function reauth(): Promise<boolean> {
   return new Promise((resolve) => {
     const pw = h('input', { type: 'password', autocomplete: 'current-password' });
-    const f = field('Ana parola', pw, { hint: 'Güvenliğiniz için bu işlem son 2 dakika içinde ana parola doğrulaması ister.' });
+    const f = field('Ana Parola', pw, { hint: 'Güvenliğiniz için bu işlem son 2 dakika içinde ana parola doğrulaması ister.' });
     let done = false;
     const dlg = openDialog({
-      title: 'Ana parolanızı yeniden girin',
+      title: 'Ana Parolanızı Yeniden Girin',
       body: h('form', { novalidate: true, onsubmit: (e: Event) => e.preventDefault() }, f.wrap),
       actions: [
         { label: 'Vazgeç', onClick: () => { done = true; runner.cancel(); resolve(false); } },
@@ -529,7 +599,7 @@ function confirmDelete(e: EntryDetail): void {
       h('p', { class: 'notice warn' }, 'Silinen kayıt listeden kalkar; ancak önceki anlık görüntüde ve daha önce aldığınız yedeklerde bir süre bulunabilir. Güvenli disk silme veya eski yedeklerden geri alma garantisi yoktur.')),
     actions: [
       { label: 'Vazgeç', initial: true },
-      { label: 'Kaydı sil', kind: 'danger', onClick: async () => {
+      { label: 'Kaydı Sil', kind: 'danger', onClick: async () => {
         const r = await api.remove(e.id);
         if (!r.ok) throw new Error(msg(r.code));
         S.selectedId = null; S.detail = null; maskRevealed();
@@ -561,18 +631,18 @@ function viewEditor(): HTMLElement {
   const tags = h('input', { type: 'text', value: (cur?.tags ?? []).join(', '), autocomplete: 'off' });
   const af = h('input', { type: 'checkbox', id: 'af', checked: cur?.autoFillEnabled ?? true });
   const fTitle = field('Başlık', title);
-  const fUser = field('Kullanıcı adı', username, { hint: 'Siteye olduğu gibi gönderilir; boşluklar korunur.' });
+  const fUser = field('Kullanıcı Adı', username, { hint: 'Siteye olduğu gibi gönderilir; boşluklar korunur.' });
   const fNotes = field('Notlar', notes, { hint: 'Düz metindir; HTML çalıştırılmaz.' });
   const fTags = field('Etiketler', tags, { hint: 'Virgülle ayırın. En fazla 16 etiket.' });
   let changePw = isNew;
   const pwWrap = h('div', {});
-  const fPw = field(isNew ? 'Parola' : 'Yeni parola', password, { hint: 'Boşluklar ve harf biçimi olduğu gibi saklanır.' });
+  const fPw = field(isNew ? 'Parola' : 'Yeni Parola', password, { hint: 'Boşluklar ve harf biçimi olduğu gibi saklanır.' });
   const show = h('input', { type: 'checkbox', id: 'show-edit-pw' });
   show.addEventListener('change', () => { password.type = show.checked ? 'text' : 'password'; });
   const gen = generatorPanel({ onUse: (v) => { password.value = v; } });
   const pwControls = h('div', { class: 'stack' }, fPw.wrap, h('label', { class: 'check', for: 'show-edit-pw' }, show, 'Parolayı göster'), gen.el);
   const keep = h('div', { class: 'stack' }, h('p', {}, 'Mevcut parola değiştirilmeyecek. Alanı boş bırakmak parolayı silmez.'));
-  const changeBtn = h('button', { type: 'button' }, 'Parolayı değiştir');
+  const changeBtn = h('button', { type: 'button' }, 'Parolayı Değiştir');
   keep.append(changeBtn);
   const syncPw = () => { clear(pwWrap); pwWrap.append(changePw ? pwControls : keep); };
   changeBtn.addEventListener('click', () => { changePw = true; syncPw(); password.focus(); });
@@ -586,23 +656,23 @@ function viewEditor(): HTMLElement {
   const drawScopes = () => {
     clear(scopeBox);
     rows.forEach((r, i) => {
-      const kind = h('select', { 'aria-label': `Kapsam ${i + 1} türü` },
-        h('option', { value: 'EXACT_ORIGIN', selected: r.kind === 'EXACT_ORIGIN' }, 'Tam site (alan adı + port)'),
-        h('option', { value: 'EXACT_PATH', selected: r.kind === 'EXACT_PATH' }, 'Tam yol'),
-        h('option', { value: 'CORPORATE_INNOVA', selected: r.kind === 'CORPORATE_INNOVA' }, 'İnnova kurumsal alan adları'));
-      const url = h('input', { type: 'text', value: r.url, placeholder: 'https://uygulama.ornek.com.tr/giris', 'aria-label': `Kapsam ${i + 1} adresi`, autocomplete: 'off', hidden: r.kind === 'CORPORATE_INNOVA' });
-      const ov = h('input', { type: 'text', value: r.override, placeholder: 'Bu siteye özel kullanıcı adı (isteğe bağlı)', 'aria-label': `Kapsam ${i + 1} özel kullanıcı adı`, autocomplete: 'off', hidden: r.kind === 'CORPORATE_INNOVA' });
-      const rm = h('button', { type: 'button', 'aria-label': `Kapsam ${i + 1} sil`, disabled: rows.length === 1 ? true : undefined }, 'Kaldır');
+      const kind = h('select', { 'aria-label': `Site ${i + 1} türü` },
+        h('option', { value: 'EXACT_ORIGIN', selected: r.kind === 'EXACT_ORIGIN' }, 'Yalnızca Bu Site'),
+        h('option', { value: 'EXACT_PATH', selected: r.kind === 'EXACT_PATH' }, 'Belirli Bir Sayfa'),
+        h('option', { value: 'CORPORATE_INNOVA', selected: r.kind === 'CORPORATE_INNOVA' }, 'Tüm İnnova Siteleri'));
+      const url = h('input', { type: 'text', value: r.url, placeholder: 'https://uygulama.ornek.com.tr/giris', 'aria-label': `Site ${i + 1} adresi`, autocomplete: 'off', hidden: r.kind === 'CORPORATE_INNOVA' });
+      const ov = h('input', { type: 'text', value: r.override, placeholder: 'Bu siteye özel kullanıcı adı (isteğe bağlı)', 'aria-label': `Site ${i + 1} özel kullanıcı adı`, autocomplete: 'off', hidden: r.kind === 'CORPORATE_INNOVA' });
+      const rm = h('button', { type: 'button', 'aria-label': `Site ${i + 1} sil`, disabled: rows.length === 1 ? true : undefined }, 'Kaldır');
       kind.addEventListener('change', () => { r.kind = kind.value as ScopeRow['kind']; drawScopes(); });
       url.addEventListener('input', () => { r.url = url.value; });
       ov.addEventListener('input', () => { r.override = ov.value; });
       rm.addEventListener('click', () => { rows.splice(i, 1); drawScopes(); });
       const e = scopeErrors.get(i);
-      scopeBox.append(h('div', { class: 'card stack', role: 'group', 'aria-label': `Kapsam ${i + 1}` }, kind, url, ov, e ? h('div', { class: 'error', role: 'alert' }, e) : null, rm));
+      scopeBox.append(h('div', { class: 'card stack', role: 'group', 'aria-label': `Site ${i + 1}` }, kind, url, ov, e ? h('div', { class: 'error', role: 'alert' }, e) : null, rm));
     });
   };
   drawScopes();
-  const addScope = h('button', { type: 'button' }, 'Kapsam ekle');
+  const addScope = h('button', { type: 'button' }, 'Site Ekle');
   addScope.addEventListener('click', () => { rows.push({ kind: 'EXACT_ORIGIN', url: '', override: '' }); drawScopes(); });
 
   const err = h('div', { class: 'error', role: 'alert', hidden: true });
@@ -611,7 +681,7 @@ function viewEditor(): HTMLElement {
   cancel.addEventListener('click', () => { gen.clear(); S.editing = null; S.prefill = null; render(); });
 
   const form = h('form', { novalidate: true, class: 'stack' },
-    h('h2', {}, isNew ? 'Yeni kayıt' : 'Kaydı düzenle'),
+    h('h2', {}, isNew ? 'Yeni Kayıt' : 'Kaydı Düzenle'),
     fTitle.wrap, fUser.wrap, pwWrap,
     h('fieldset', {}, h('legend', {}, 'Bu hesap hangi sitelerde kullanılsın?'), h('p', { class: 'hint' }, 'Adresin sorgu ve parça kısmı (? ve #) yok sayılır. IP, localhost ve iç ağ adları desteklenmez.'), scopeBox, scopeErr, addScope),
     fTags.wrap, fNotes.wrap,
@@ -640,10 +710,10 @@ function viewEditor(): HTMLElement {
     for (const e of errs) {
       const m = FIELD_MESSAGES[e.code] ?? 'Geçersiz değer.';
       if (e.field.startsWith('tags')) { fTags.setError(m); first ??= tags; }
-      else if (e.field.startsWith('scopes')) { scopeFail = true; scopeErr.hidden = false; scopeErr.textContent = 'Kapsam alanlarını kontrol edin.'; }
+      else if (e.field.startsWith('scopes')) { scopeFail = true; scopeErr.hidden = false; scopeErr.textContent = 'Site bilgilerini kontrol edin.'; }
       else if (map[e.field]) { map[e.field]!(m); first ??= ({ title, username, notes, password } as Record<string, HTMLElement>)[e.field] ?? null; }
     }
-    if (scopeFail) { drawScopes(); scopeErr.hidden = false; scopeErr.textContent = 'Kapsam alanlarını kontrol edin.'; first ??= scopeBox.querySelector('input,select') as HTMLElement | null; }
+    if (scopeFail) { drawScopes(); scopeErr.hidden = false; scopeErr.textContent = 'Site bilgilerini kontrol edin.'; first ??= scopeBox.querySelector('input,select') as HTMLElement | null; }
     if (errs.length || scopeFail) return first?.focus();
 
     const input: EntryInput = {
@@ -678,6 +748,7 @@ function viewGeneratorTab(): HTMLElement {
   const allowed = pol?.policy.allowClipboardCopy === true;
   const status = h('p', { class: 'hint', role: 'status', id: 'gen-status' });
   const panel = generatorPanel({
+    hideTitle: true,
     copyBlockedReason: allowed ? null : 'Kopyalama kapalı: kurum politikası panoya kopyalamaya izin vermiyor.',
     onCopy: allowed ? async (pw) => {
       if (!pol?.clipboardPermission) {
@@ -688,15 +759,17 @@ function viewGeneratorTab(): HTMLElement {
       try { await navigator.clipboard.writeText(pw); status.textContent = 'Panoya kopyalandı. Kopya otomatik silinmez.'; } catch { status.textContent = 'Panoya yazılamadı.'; }
     } : undefined as never,
   });
-  return h('section', { class: 'stack' }, h('h1', {}, 'Parola üretici'), panel.el, status);
+  return h('div', { class: 'page stack' }, pageHead('Parola Üretici', 'Rastgele ve güçlü bir parola üretin. Değer yalnızca bu cihazda oluşturulur; siz kullanmadıkça hiçbir kaydı değiştirmez.'), panel.el, status);
 }
 
 // ---------- ayarlar ----------
 function viewSettings(): HTMLElement {
-  const wrap = h('section', { class: 'stack', id: 'settings' }, h('h1', {}, 'Güvenlik ve ayarlar'), h('p', { role: 'status' }, 'Yükleniyor…'));
+  const wrap = h('section', { class: 'page stack', id: 'settings' }, SETTINGS_HEAD(), h('p', { role: 'status' }, 'Yükleniyor…'));
   void fillSettings(wrap);
   return wrap;
 }
+
+const SETTINGS_HEAD = (): HTMLElement => pageHead('Güvenlik ve Ayarlar', 'Kilit süreleri, otomatik doldurma, güvenilen siteler, yedek ve taşıma burada yönetilir.');
 
 function mins(sec: number): string {
   return sec % 60 === 0 ? `${sec / 60} dk` : `${sec} sn`;
@@ -707,14 +780,14 @@ async function fillSettings(wrap: HTMLElement): Promise<void> {
   S.policy = pol as unknown as PolicyInfo;
   if (!st.ok || !tr.ok) {
     if (st.code === 'LOCKED' || tr.code === 'LOCKED') return lockedUi('Oturum süresi doldu veya kasa kilitlendi.');
-    return wrap.replaceChildren(h('h1', {}, 'Güvenlik ve ayarlar'), h('div', { class: 'error', role: 'alert' }, msg(st.code ?? tr.code)));
+    return wrap.replaceChildren(SETTINGS_HEAD(), h('div', { class: 'error', role: 'alert' }, msg(st.code ?? tr.code)));
   }
   const s = st as unknown as SettingsInfo;
   const p = pol as unknown as PolicyInfo;
-  const blocks: HTMLElement[] = [h('h1', {}, 'Güvenlik ve ayarlar')];
+  const blocks: HTMLElement[] = [SETTINGS_HEAD()];
 
   // politika durumu (A116)
-  const polBox = h('section', { class: 'card stack', 'aria-label': 'Kurum politikası' }, h('h2', {}, 'Kurum politikası'));
+  const polBox = h('section', { class: 'card stack', 'aria-label': 'Kurum Politikası' }, h('h2', {}, 'Kurum Politikası'));
   if (p.status === 'NONE') polBox.append(h('p', {}, 'Bu cihazda yönetilen bir kurum politikası yok; yerel varsayılanlar geçerli.'));
   else if (p.status === 'OK') polBox.append(h('p', {}, badge('Politika uygulanıyor', 'info'), ' Aşağıda kısıtlanan seçeneklerin yanında nedeni yazar.'));
   else polBox.append(h('div', { class: 'notice bad', role: 'status' }, `Politika geçersiz veya okunamadı (${p.status}). Parola işlemleri durdurulur. Hata kodları: ${p.errors.join(', ') || '—'}`));
@@ -728,25 +801,25 @@ async function fillSettings(wrap: HTMLElement): Promise<void> {
     if (!r.ok) { afBox.checked = !afBox.checked; announce(msg(r.code), 'alert'); return; }
     announce(afBox.checked ? 'Otomatik doldurma açıldı.' : 'Otomatik doldurma kapatıldı.');
   });
-  blocks.push(h('section', { class: 'card stack', 'aria-label': 'Otomatik doldurma' }, h('h2', {}, 'Otomatik doldurma'),
+  blocks.push(h('section', { class: 'card stack', 'aria-label': 'Otomatik Doldurma' }, h('h2', {}, 'Otomatik Doldurma'),
     h('label', { class: 'check', for: 'af-global' }, afBox, 'Güvenilen sitelerde parolayı kendiliğinden doldur'),
     h('p', { id: 'af-note', class: p.policy.allowAutoFill ? 'hint' : 'notice info' }, p.policy.allowAutoFill
       ? 'Her site ve hesap için ayrıca güven vermeniz gerekir. Eklenti hiçbir zaman "Giriş" düğmesine kendiliğinden basmaz.'
       : 'Kurum politikası otomatik doldurmayı kapatmış. Elle doldurma kullanılabilir.')));
 
   // sureler
-  const idleSel = durationSelect('idle-sel', 'Boşta kilit süresi', [15, 30, 60, 120, 300], s.effective.idleSeconds, s.policyLimits.idleSeconds, s.defaults.idleSeconds);
-  const absSel = durationSelect('abs-sel', 'En uzun açık kalma süresi', [30, 120, 300, 600, 900], s.effective.absoluteSeconds, s.policyLimits.absoluteSeconds, s.defaults.absoluteSeconds);
-  const saveT = h('button', { type: 'button' }, 'Süreleri kaydet');
+  const idleSel = durationSelect('idle-sel', 'Boşta Kilit Süresi', [15, 30, 60, 120, 300], s.effective.idleSeconds, s.policyLimits.idleSeconds, s.defaults.idleSeconds);
+  const absSel = durationSelect('abs-sel', 'En Uzun Açık Kalma Süresi', [30, 120, 300, 600, 900], s.effective.absoluteSeconds, s.policyLimits.absoluteSeconds, s.defaults.absoluteSeconds);
+  const saveT = h('button', { type: 'button' }, 'Süreleri Kaydet');
   saveT.addEventListener('click', async () => {
     const r = await api.setSettings({ idleSeconds: Number(idleSel.sel.value), absoluteSeconds: Number(absSel.sel.value) });
     announce(r.ok ? 'Süreler kaydedildi. Daha kısa süreler hemen uygulanır.' : msg(r.code), r.ok ? 'status' : 'alert');
   });
-  blocks.push(h('section', { class: 'card stack', 'aria-label': 'Kilit süreleri' }, h('h2', {}, 'Kilit süreleri'), idleSel.wrap, absSel.wrap, saveT,
-    h('p', { class: 'hint' }, 'Süreleri yalnızca kısaltabilirsiniz; "hiç kilitleme" yoktur. Ana parola yeniden girilmeden mutlak süre uzamaz.')));
+  blocks.push(h('section', { class: 'card stack', 'aria-label': 'Kilit Süreleri' }, h('h2', {}, 'Kilit Süreleri'), idleSel.wrap, absSel.wrap, saveT,
+    h('p', { class: 'hint' }, 'Süreleri yalnızca kısaltabilirsiniz; "hiç kilitleme" yoktur. Ana parolayı yeniden girmeden en uzun açık kalma süresi uzamaz.')));
 
   // guvenilen siteler
-  const trustBox = h('section', { class: 'card stack', 'aria-label': 'Güvenilen siteler' }, h('h2', {}, 'Güvenilen siteler'));
+  const trustBox = h('section', { class: 'card stack', 'aria-label': 'Güvenilen Siteler' }, h('h2', {}, 'Güvenilen Siteler'));
   if (tr.deviceStatus === 'CORRUPT') trustBox.append(h('div', { class: 'notice bad', role: 'status' }, 'Cihaz güven kaydı bozuk: otomatik doldurma kapalı. Kasa parolalarınız etkilenmedi. Aşağıdan sıfırlayabilirsiniz.'));
   const rows = tr.trusts ?? [];
   if (rows.length === 0 && tr.deviceStatus !== 'CORRUPT') trustBox.append(h('p', { class: 'muted' }, 'Henüz otomatik doldurmaya güvenilen bir site yok.'));
@@ -755,13 +828,13 @@ async function fillSettings(wrap: HTMLElement): Promise<void> {
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Site'), h('th', { scope: 'col' }, 'Hesap'), h('th', { scope: 'col' }, 'Durum'), h('th', { scope: 'col' }, 'İşlem'))),
       h('tbody', {}, ...rows.map((t: TrustRow) => {
         const host = displayHost(new URL(t.origin).hostname);
-        const b = h('button', { type: 'button', 'aria-label': `${t.origin} için güveni kaldır` }, 'Güveni kaldır');
+        const b = h('button', { type: 'button', 'aria-label': `${t.origin} için güveni kaldır` }, 'Güveni Kaldır');
         b.addEventListener('click', async () => { const r = await api.removeTrust(t.origin, t.entryId); announce(r.ok ? 'Güven kaldırıldı.' : msg(r.code), r.ok ? 'status' : 'alert'); await fillSettings(wrap); });
         return h('tr', {}, h('td', {}, h('strong', {}, t.origin), host.isIdn ? h('div', { class: 'hint' }, `Unicode: ${host.unicode}`) : null),
           h('td', {}, t.title ?? '(silinmiş kayıt)'), h('td', {}, t.stale ? badge('Geçersiz (kapsam değişti)', 'warn') : badge('Geçerli', 'ok')), h('td', {}, b));
       }))));
   }
-  const reset = h('button', { type: 'button', class: 'danger' }, 'Tüm güvenleri sıfırla');
+  const reset = h('button', { type: 'button', class: 'danger' }, 'Tüm Güvenleri Sıfırla');
   reset.addEventListener('click', () => openDialog({
     title: 'Tüm güvenleri sıfırlayın mı?',
     body: h('p', {}, 'Bu cihazdaki tüm site güvenleri ve varsayılan hesap seçimleri silinir. Kasa kayıtlarınız silinmez. Otomatik doldurma, siteleri yeniden onaylayana kadar durur.'),
@@ -794,16 +867,15 @@ function durationSelect(id: string, label: string, options: number[], current: n
 // ---------- hakkinda ----------
 function viewAbout(): HTMLElement {
   const m = chrome.runtime.getManifest();
-  const diag = h('textarea', { readonly: true, rows: '5', 'aria-label': 'Redakte teşhis bilgisi', hidden: true });
-  const show = h('button', { type: 'button' }, 'Teşhis bilgisini göster');
+  const diag = h('textarea', { readonly: true, rows: '5', 'aria-label': 'Destek bilgisi', hidden: true });
+  const show = h('button', { type: 'button' }, 'Destek Bilgisini Göster');
   show.addEventListener('click', async () => {
     const st = await api.vaultState();
     diag.hidden = false;
     diag.value = JSON.stringify({ surum: m.version, kasaDurumu: st.state, politika: S.policy?.status ?? 'bilinmiyor', not: 'Parola, anahtar, kullanıcı adı, site listesi, tam adres veya kasa içeriği içermez.' }, null, 2);
     diag.focus();
   });
-  return h('section', { class: 'card stack' },
-    h('h1', {}, 'Hakkında'),
+  return h('div', { class: 'page stack' }, pageHead('Hakkında', 'Ürün, sürüm, gizlilik ve güvence bilgisi. Destek için destek bilgisini kopyalayabilirsiniz.'), h('section', { class: 'card stack' },
     h('dl', { class: 'kv' },
       h('dt', {}, 'Ürün'), h('dd', {}, 'İnnova Anahtar · Yerel Parola Kasası'),
       h('dt', {}, 'Kurum'), h('dd', {}, 'İnnova Bilişim Çözümleri A.Ş.'),
@@ -811,11 +883,14 @@ function viewAbout(): HTMLElement {
       h('dt', {}, 'Gizlilik'), h('dd', {}, 'Veriler yalnızca bu cihazda şifreli saklanır. Eklenti ağ bağlantısı kullanmaz, telemetri göndermez ve uzaktan kod yüklemez.'),
       h('dt', {}, 'Güvence'), h('dd', {}, 'Bu uygulama bağımsız bir güvenlik sertifikasına veya denetimine sahip değildir. Ana parolanızı unutursanız kurtarma yolu yoktur.'),
       h('dt', {}, 'Lisanslar'), h('dd', {}, 'hash-wasm 4.12.0 (MIT) — Argon2id. Logo ve kurumsal kimlik: İnnova Bilişim Çözümleri A.Ş.')),
-    show, diag);
+    show, diag));
 }
 
 // ---------- baslangic ----------
-export function start(): void {
+export async function start(): Promise<void> {
+  prefs = await loadPrefs();
+  applyTheme(prefs.theme);
+  initI18n(prefs.lang);
   shell();
   document.title = 'İnnova Anahtar · Kasa';
   onCoreLocked((reason) => {

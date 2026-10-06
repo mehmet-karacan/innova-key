@@ -12,7 +12,7 @@ export interface GeneratorPanel {
  * Parola uretici: uzunluk/karakter kumeleri, CSPRNG sonuc, "Yeni deger uret" ve "Bu degeri kullan" acik kullanici eylemleridir.
  * Uretilen deger ag/log/gecmise gitmez; aria-live alanina yazilmaz (yalniz kullanici ele aldiginda okunur).
  */
-export function generatorPanel(opts: { onUse?: (pw: string) => void; copyBlockedReason?: string | null; onCopy?: (pw: string) => void } = {}): GeneratorPanel {
+export function generatorPanel(opts: { onUse?: (pw: string) => void; copyBlockedReason?: string | null; onCopy?: (pw: string) => void; hideTitle?: boolean } = {}): GeneratorPanel {
   const cfg: GeneratorOptions = { ...DEFAULT_OPTIONS };
   let current = '';
 
@@ -52,7 +52,7 @@ export function generatorPanel(opts: { onUse?: (pw: string) => void; copyBlocked
   }
   len.addEventListener('input', refreshBits);
 
-  const gen = h('button', { type: 'button', class: 'primary' }, 'Yeni değer üret');
+  const gen = h('button', { type: 'button', class: 'primary' }, 'Yeni Parola Üret');
   gen.addEventListener('click', () => {
     err.hidden = true;
     if (readLength() === null) return;
@@ -65,7 +65,7 @@ export function generatorPanel(opts: { onUse?: (pw: string) => void; copyBlocked
       err.textContent = e instanceof GeneratorError && e.code === 'NO_SET' ? 'En az bir karakter kümesi seçin.' : 'Parola üretilemedi.';
     }
   });
-  const use = opts.onUse ? h('button', { type: 'button' }, 'Bu değeri kullan') : null;
+  const use = opts.onUse ? h('button', { type: 'button' }, 'Bu Parolayı Kullan') : null;
   use?.addEventListener('click', () => {
     if (!current) return announce('Önce bir değer üretin.');
     opts.onUse?.(current);
@@ -79,16 +79,16 @@ export function generatorPanel(opts: { onUse?: (pw: string) => void; copyBlocked
     return undefined;
   });
 
-  const el = h('section', { class: 'card stack', 'aria-label': 'Parola üretici' },
-    h('h3', {}, 'Parola üretici'),
+  const el = h('section', { class: 'card stack', 'aria-label': 'Parola Üretici' },
+    opts.hideTitle ? null : h('h3', {}, 'Parola Üretici'),
     lenF.wrap,
-    h('fieldset', {}, h('legend', {}, 'Karakter kümeleri'), box('lower', 'Küçük harf (a–z)'), box('upper', 'Büyük harf (A–Z)'), box('digits', 'Rakam (0–9)'), box('symbols', 'Sembol (!@#…)'),
+    h('fieldset', {}, h('legend', {}, 'Karakter Kümeleri'), box('lower', 'Küçük harf (a–z)'), box('upper', 'Büyük harf (A–Z)'), box('digits', 'Rakam (0–9)'), box('symbols', 'Sembol (!@#…)'),
       h('label', { class: 'check', for: ambiguous.id }, ambiguous, 'Karıştırılan karakterleri çıkar (I l 1 O 0 o)')),
-    h('div', { class: 'field' }, h('label', { for: 'gen-out' }, 'Üretilen değer'), Object.assign(out, { id: 'gen-out' })),
+    h('div', { class: 'field' }, h('label', { for: 'gen-out' }, 'Üretilen Parola'), Object.assign(out, { id: 'gen-out' })),
     bits, err,
     h('div', { class: 'row' }, gen, use, opts.onCopy ? copy : null),
     opts.copyBlockedReason ? h('p', { id: 'gen-copy-neden', class: 'hint' }, opts.copyBlockedReason) : null,
-    h('p', { class: 'hint' }, 'Değer yalnızca bu cihazda üretilir; ağa gönderilmez, kaydedilmez ve siz "Bu değeri kullan" demedikçe hiçbir parolayı değiştirmez.'),
+    h('p', { class: 'hint' }, 'Değer yalnızca bu cihazda üretilir; ağa gönderilmez, kaydedilmez ve siz "Bu Parolayı Kullan" demedikçe hiçbir parolayı değiştirmez.'),
   );
   refreshBits();
   return { el, value: () => current, clear: () => { current = ''; out.value = ''; } };

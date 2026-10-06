@@ -79,7 +79,7 @@ function ack(id: string, text: string) {
 
 function filePicker(label: string) {
   const input = h('input', { type: 'file', accept: '.ivault,application/octet-stream' });
-  const f = field(label, input, { hint: 'Daha önce "Şifreli yedek al" ile oluşturduğunuz .ivault dosyası.' });
+  const f = field(label, input, { hint: 'Daha önce "Şifreli Yedek Al" ile oluşturduğunuz .ivault dosyası.' });
   return {
     wrap: f.wrap,
     async read(): Promise<string> {
@@ -114,11 +114,11 @@ function progress(): { el: HTMLElement; set(t: string): void } {
 
 // ---------------------------------------------------------------- Yedek al
 export function exportDialog(ctx: TransferCtx, onDone: (text: string) => void): void {
-  const pair = masterPair('Yedek dosyası ana parolası', `En az ${MASTER_MIN} karakter. Kasa ana parolanızla aynı olabilir; farklı bir parola seçmek dosyayı kasadan bağımsız korur.`);
+  const pair = masterPair('Yedek Dosyası Ana Parolası', `En az ${MASTER_MIN} karakter. Kasa ana parolanızla aynı olabilir; farklı bir parola seçmek dosyayı kasadan bağımsız korur.`);
   const ok = ack('exp-ack', 'Yedek dosyasının ana parolasını unutursam yedeğin açılamayacağını ve kurtarma yolu olmadığını anladım.');
   const pr = progress();
   openDialog({
-    title: 'Şifreli yedek al',
+    title: 'Şifreli Yedek Al',
     body: h('div', { class: 'stack' },
       h('p', {}, 'Tüm kayıtlarınız tek bir şifreli dosyaya yazılır. Dosyada kullanıcı adı, site adresi veya not açık metin olarak bulunmaz.'),
       h('p', { class: 'notice info' }, 'Cihaz güvenleri (otomatik doldurmaya izin verilen siteler), tarayıcı izinleri ve açık oturum yedeğe dahil edilmez. Başka bir profilde geri yüklediğinizde bunları yeniden vermeniz gerekir.'),
@@ -126,21 +126,21 @@ export function exportDialog(ctx: TransferCtx, onDone: (text: string) => void): 
       pair.wrap, ok.wrap, pr.el),
     actions: [
       { label: 'Vazgeç', initial: true, onClick: () => { ctx.runner.cancel(); } },
-      { label: 'Yedeği oluştur', kind: 'primary', onClick: async () => {
+      { label: 'Yedeği Oluştur', kind: 'primary', onClick: async () => {
         if (!pair.validate() || !ok.checked()) return false;
         try {
           pr.set('Hazırlanıyor…');
           const b = await ctx.withFresh(() => api.exportBegin());
           if (!b) return false;
           if (!b.ok) throw new Error(failText(b.code));
-          pr.set('Anahtar türetiliyor (birkaç saniye sürebilir)…');
+          pr.set('Kasa hazırlanıyor, birkaç saniye sürebilir…');
           const kek = await derive(ctx, pair.value(), b.salt);
           const r = await ctx.withFresh(() => api.exportComplete(b.exportId, kek));
           if (!r) return false;
           if (!r.ok) throw new Error(failText(r.code));
           offerDownload(r.bytes);
           pair.clear();
-          onDone(`Yedek dosyası hazırlandı ve tarayıcı indirmeyi başlattı (${r.entries} kayıt). Tarayıcı, kaydın tamamlandığını veya iptal edilip edilmediğini bildirmez: dosyanın indiğini kontrol edin ve "Yedeği doğrula" ile açılabildiğini görün.`);
+          onDone(`Yedek dosyası hazırlandı ve tarayıcı indirmeyi başlattı (${r.entries} kayıt). Tarayıcı, kaydın tamamlandığını veya iptal edilip edilmediğini bildirmez: dosyanın indiğini kontrol edin ve "Yedeği Doğrula" ile açılabildiğini görün.`);
           return undefined;
         } catch (e) {
           if (e instanceof KdfCancelled) { pr.set('İptal edildi. Yedek oluşturulmadı.'); return false; }
@@ -154,11 +154,11 @@ export function exportDialog(ctx: TransferCtx, onDone: (text: string) => void): 
 
 // ---------------------------------------------------------------- Yedegi dogrula
 export function verifyDialog(ctx: TransferCtx, onDone: (text: string) => void): void {
-  const file = filePicker('Yedek dosyası');
-  const master = singleMaster('Yedek dosyası ana parolası');
+  const file = filePicker('Yedek Dosyası');
+  const master = singleMaster('Yedek Dosyası Ana Parolası');
   const pr = progress();
   openDialog({
-    title: 'Yedeği doğrula',
+    title: 'Yedeği Doğrula',
     body: h('div', { class: 'stack' },
       h('p', {}, 'Dosya yalnızca açılabilir mi diye denenir. Kasanıza hiçbir şey yazılmaz ve hiçbir şey değişmez.'),
       file.wrap, master.wrap, pr.el),
@@ -171,7 +171,7 @@ export function verifyDialog(ctx: TransferCtx, onDone: (text: string) => void): 
           pr.set('Dosya inceleniyor…');
           const b = await api.importBegin(f, 'verify');
           if (!b.ok) throw new Error(failText(b.code));
-          pr.set('Anahtar türetiliyor…');
+          pr.set('Kasa açılıyor…');
           const kek = await derive(ctx, master.value(), b.fileSalt);
           const r = await api.importComplete({ importId: b.importId, kekFile: kek });
           if (!r.ok) throw new Error(failText(r.code));
@@ -190,24 +190,24 @@ export function verifyDialog(ctx: TransferCtx, onDone: (text: string) => void): 
 
 // ---------------------------------------------------------------- Yedekten geri yukle
 export function importDialog(ctx: TransferCtx, opts: { hasExisting: boolean; where: 'settings' | 'setup' | 'recovery' }): void {
-  const file = filePicker('Yedek dosyası');
-  const master = singleMaster('Yedek dosyası ana parolası', 'Geri yüklenen kasanın yeni ana parolası bu parola olur.');
+  const file = filePicker('Yedek Dosyası');
+  const master = singleMaster('Yedek Dosyası Ana Parolası', 'Geri yüklenen kasanın yeni ana parolası bu parola olur.');
   const confirm = opts.hasExisting
     ? ack('imp-ack', 'Bu cihazdaki mevcut kasanın bu dosyayla DEĞİŞTİRİLECEĞİNİ anladım. Birleştirme yapılmaz; dosyada olmayan kayıtlar yeni kasada bulunmaz.')
     : null;
   const pr = progress();
   openDialog({
-    title: opts.hasExisting ? 'Yedekten geri yükle (mevcut kasanın yerine geçer)' : 'Yedekten geri yükle',
+    title: opts.hasExisting ? 'Yedekten Geri Yükle' : 'Yedekten Geri Yükle',
     body: h('div', { class: 'stack' },
-      h('p', {}, 'Dosya kendi ana parolasıyla açılır. Kayıtlar yeni bir kasaya, yeni anahtarlarla taşınır.'),
+      h('p', {}, 'Dosya kendi ana parolasıyla açılır. Kayıtlar yeni bir kasaya taşınır.'),
       h('p', { class: 'notice info' }, 'Cihaz güvenleri ve tarayıcı izinleri taşınmaz; otomatik doldurma için siteleri yeniden onaylamanız gerekir.'),
       opts.hasExisting
-        ? h('p', { class: 'notice warn' }, 'Mevcut kasa, eski ana parolasıyla açılabilen "önceki anlık görüntü" olarak bu cihazda kalır; işlem sırasında hata olursa eski kasa aynen korunur. Yanlış dosya seçtiyseniz önce "Yedeği doğrula" ile deneyin.')
+        ? h('p', { class: 'notice warn' }, 'Mevcut kasa, eski ana parolasıyla açılabilen "önceki anlık görüntü" olarak bu cihazda kalır; işlem sırasında hata olursa eski kasa aynen korunur. Yanlış dosya seçtiyseniz önce "Yedeği Doğrula" ile deneyin.')
         : null,
       file.wrap, master.wrap, confirm?.wrap, pr.el),
     actions: [
       { label: 'Vazgeç', initial: true, onClick: () => { ctx.runner.cancel(); } },
-      { label: 'Geri yükle', kind: opts.hasExisting ? 'danger' : 'primary', onClick: async () => {
+      { label: 'Geri Yükle', kind: opts.hasExisting ? 'danger' : 'primary', onClick: async () => {
         if (!master.validate() || (confirm && !confirm.checked())) return false;
         try {
           const f = await file.read();
@@ -215,7 +215,7 @@ export function importDialog(ctx: TransferCtx, opts: { hasExisting: boolean; whe
           const b = await ctx.withFresh(() => api.importBegin(f, 'replace'));
           if (!b) return false;
           if (!b.ok) throw new Error(failText(b.code));
-          pr.set('Anahtar türetiliyor (iki aşama, birkaç saniye sürebilir)…');
+          pr.set('Yedek açılıyor, birkaç saniye sürebilir…');
           const kekFile = await derive(ctx, master.value(), b.fileSalt);
           const kekNew = await derive(ctx, master.value(), b.newSalt ?? '');
           pr.set('Kasa değiştiriliyor…');
@@ -237,32 +237,32 @@ export function importDialog(ctx: TransferCtx, opts: { hasExisting: boolean; whe
 
 // ---------------------------------------------------------------- Ana parola degistir (rekey)
 export function rekeyDialog(ctx: TransferCtx): void {
-  const pair = masterPair('Yeni ana parola', `En az ${MASTER_MIN} karakter.`);
+  const pair = masterPair('Yeni Ana Parola', `En az ${MASTER_MIN} karakter.`);
   const ok = ack('rk-ack', 'Yeni ana parolayı unutursam kasaya ulaşamayacağımı anladım.');
   const pr = progress();
   openDialog({
-    title: 'Ana parolayı değiştir (tam anahtar yenileme)',
+    title: 'Ana Parolayı Değiştir',
     body: h('div', { class: 'stack' },
-      h('p', {}, 'Yeni tuz ve yeni şifreleme anahtarı üretilir, tüm kasa yeniden şifrelenir. İşlem bitince kilitlenir ve yeni ana parolayla yeniden açarsınız.'),
+      h('p', {}, 'Kasanız yeni ana parolayla yeniden korunur. İşlem bitince kasa kilitlenir; yeni ana parolanızla açarsınız.'),
       h('p', { class: 'notice warn' }, 'Daha önce aldığınız dış yedekler (dosyalar) ESKİ ana parolayla açılmaya devam eder: bu işlem onları değiştirmez. Sızıntı şüphesi varsa eski yedekleri silin. Hedef sitelerdeki parolalarınız bu işlemle değişmez; gerekirse onları ayrıca yenileyin.'),
       h('p', { class: 'hint' }, 'Bu cihazdaki "önceki anlık görüntü" (eski ana parolayla açılabilir) bu işlemle silinir.'),
       pair.wrap, ok.wrap, pr.el),
     actions: [
       { label: 'Vazgeç', initial: true, onClick: () => { ctx.runner.cancel(); } },
-      { label: 'Ana parolayı değiştir', kind: 'danger', onClick: async () => {
+      { label: 'Ana Parolayı Değiştir', kind: 'danger', onClick: async () => {
         if (!pair.validate() || !ok.checked()) return false;
         try {
           const b = await ctx.withFresh(() => api.rekeyBegin());
           if (!b) return false;
           if (!b.ok) throw new Error(failText(b.code));
-          pr.set('Anahtar türetiliyor (birkaç saniye sürebilir)…');
+          pr.set('Kasa hazırlanıyor, birkaç saniye sürebilir…');
           const kek = await derive(ctx, pair.value(), b.salt);
           pr.set('Kasa yeniden şifreleniyor…');
           const r = await ctx.withFresh(() => api.rekeyComplete(b.rekeyId, kek));
           if (!r) return false;
           if (!r.ok) throw new Error(failText(r.code));
           pair.clear();
-          await ctx.afterVaultChanged('Ana parola değiştirildi ve kasa yeni anahtarlarla yeniden şifrelendi. Yeni ana parolanızla kilidi açın. Eski dış yedekler eski ana parolayla açılabilir; hedef sitelerdeki parolalar değişmedi.');
+          await ctx.afterVaultChanged('Ana parola değiştirildi. Yeni ana parolanızla kilidi açın. Eski yedek dosyaları eski ana parolayla açılabilir; sitelerdeki parolalarınız değişmedi.');
           return undefined;
         } catch (e) {
           if (e instanceof KdfCancelled) { pr.set('İptal edildi. Kasa değiştirilmedi.'); return false; }
@@ -277,10 +277,10 @@ export function rekeyDialog(ctx: TransferCtx): void {
 // ---------------------------------------------------------------- Sifirla (iki asama)
 export function resetFlow(ctx: TransferCtx): void {
   openDialog({
-    title: 'Kasayı sıfırla — 1/2',
+    title: 'Kasayı Sıfırla — 1/2',
     body: h('div', { class: 'stack' },
       h('p', { class: 'notice bad' }, 'Bu işlem bu cihazdaki kasayı, önceki anlık görüntüyü, bozuk kopyaları ve cihaz güvenlerini KALICI olarak siler. Geri alınamaz.'),
-      h('p', {}, 'Dış yedek dosyalarınıza dokunulmaz. Yedeğiniz yoksa önce "Şifreli yedek al" ile yedek alın (kasa kilitliyse önce kilidi açın).'),
+      h('p', {}, 'Dış yedek dosyalarınıza dokunulmaz. Yedeğiniz yoksa önce "Şifreli Yedek Al" ile yedek alın (kasa kilitliyse önce kilidi açın).'),
       h('p', { class: 'hint' }, 'Bir sonraki adımda silme için bir ifadeyi yazmanız istenecek. Yanlış ana parola veya bozuk dosya sıfırlamayı kendiliğinden başlatmaz.')),
     actions: [
       { label: 'Vazgeç', initial: true },
@@ -298,11 +298,11 @@ function secondStep(ctx: TransferCtx, resetId: string, phrase: string): void {
   const input = h('input', { type: 'text', autocomplete: 'off', spellcheck: 'false' });
   const f = field(`Onaylamak için ${phrase} yazın`, input, { hint: 'Büyük harfle, tam olarak. Süre: 60 saniye.' });
   openDialog({
-    title: 'Kasayı sıfırla — 2/2',
+    title: 'Kasayı Sıfırla — 2/2',
     body: h('div', { class: 'stack' }, h('p', { class: 'notice bad' }, 'Son uyarı: tüm yerel kasa verisi silinecek.'), f.wrap),
     actions: [
       { label: 'Vazgeç', initial: true },
-      { label: 'Kalıcı olarak sil', kind: 'danger', onClick: async () => {
+      { label: 'Kalıcı Olarak Sil', kind: 'danger', onClick: async () => {
         if (input.value !== phrase) { f.setError(`Tam olarak "${phrase}" yazın.`); return false; }
         const r = await api.resetConfirm(resetId, input.value);
         if (!r.ok) throw new Error(failText(r.code));
@@ -322,30 +322,30 @@ export function backupCard(ctx: TransferCtx): HTMLElement {
     b.addEventListener('click', fn);
     return b;
   };
-  const exportBtn = mk('btn-export', 'Şifreli yedek al…', 'primary', () => exportDialog(ctx, say), !ctx.exportAllowed);
-  return h('section', { class: 'card stack', 'aria-label': 'Yedek ve taşıma', id: 'backup-card' },
-    h('h2', {}, 'Yedek ve taşıma'),
+  const exportBtn = mk('btn-export', 'Şifreli Yedek Al…', 'primary', () => exportDialog(ctx, say), !ctx.exportAllowed);
+  return h('section', { class: 'card stack', 'aria-label': 'Yedek ve Taşıma', id: 'backup-card' },
+    h('h2', {}, 'Yedek ve Taşıma'),
     h('p', {}, 'Kasa verisi yalnızca bu cihazdadır. Profil silinirse veya cihaz kaybolursa kasa da kaybolur; bu yüzden şifreli yedek almanız önerilir. Aynı profildeki "önceki anlık görüntü" bir dış yedek değildir.'),
     ctx.exportAllowed ? null : h('p', { class: 'notice info' }, 'Kurum politikası şifreli dışa aktarmayı kapatmış. Geri yükleme ve doğrulama kullanılabilir.'),
     status,
     h('div', { class: 'row' },
       exportBtn,
-      mk('btn-verify', 'Yedeği doğrula…', '', () => verifyDialog(ctx, say)),
-      mk('btn-import', 'Yedekten geri yükle…', '', () => importDialog(ctx, { hasExisting: true, where: 'settings' }))),
+      mk('btn-verify', 'Yedeği Doğrula…', '', () => verifyDialog(ctx, say)),
+      mk('btn-import', 'Yedekten Geri Yükle…', '', () => importDialog(ctx, { hasExisting: true, where: 'settings' }))),
     h('p', { class: 'hint' }, 'Geri yükleme birleştirme/senkronizasyon yapmaz: mevcut kasanın yerine geçer. Cihaz güvenleri ve tarayıcı izinleri yedeğe girmez.'),
-    h('h3', {}, 'Anahtar yenileme ve sıfırlama'),
+    h('h3', {}, 'Ana Parola ve Sıfırlama'),
     h('div', { class: 'row' },
-      mk('btn-rekey', 'Ana parolayı değiştir…', '', () => rekeyDialog(ctx)),
-      mk('btn-reset', 'Kasayı sıfırla…', 'danger', () => resetFlow(ctx))),
-    h('p', { class: 'hint' }, 'Ana parola değişimi tüm kasayı yeni tuz ve yeni anahtarla yeniden şifreler. Eski dış yedekler eski ana parolayla açılır; hedef sitelerdeki parolalar otomatik yenilenmez.'));
+      mk('btn-rekey', 'Ana Parolayı Değiştir…', '', () => rekeyDialog(ctx)),
+      mk('btn-reset', 'Kasayı Sıfırla…', 'danger', () => resetFlow(ctx))),
+    h('p', { class: 'hint' }, 'Ana parolayı değiştirdiğinizde kasanız yeni parolayla yeniden korunur. Eski yedek dosyaları eski ana parolayla açılır; sitelerdeki parolalarınız otomatik yenilenmez.'));
 }
 
 // ---------------------------------------------------------------- Kurtarma ve bozuk kasa gorunumleri
 export function recoveryView(ctx: TransferCtx): HTMLElement {
-  const master = singleMaster('Ana parola', 'Önceki anlık görüntüyü açmak için kasanızın ana parolası.');
+  const master = singleMaster('Ana Parola', 'Önceki anlık görüntüyü açmak için kasanızın ana parolası.');
   const err = h('div', { class: 'error', role: 'alert', hidden: true });
   const pr = progress();
-  const go = h('button', { type: 'button', class: 'primary' }, 'Önceki anlık görüntüden kurtar');
+  const go = h('button', { type: 'button', class: 'primary' }, 'Önceki Anlık Görüntüden Kurtar');
   const cancel = h('button', { type: 'button' }, 'İptal');
   cancel.addEventListener('click', () => ctx.runner.cancel());
   go.addEventListener('click', async () => {
@@ -355,7 +355,7 @@ export function recoveryView(ctx: TransferCtx): HTMLElement {
     try {
       const b = await api.recoverBegin();
       if (!b.ok) throw new Error(failText(b.code));
-      pr.set('Anahtar türetiliyor…');
+      pr.set('Kasa açılıyor…');
       const kek = await derive(ctx, master.value(), b.salt);
       const r = await api.recoverComplete(b.recoverId, kek);
       if (!r.ok) throw new Error(failText(r.code));
@@ -369,49 +369,49 @@ export function recoveryView(ctx: TransferCtx): HTMLElement {
       go.disabled = false;
     }
   });
-  const importBtn = h('button', { type: 'button' }, 'Yedek dosyasından geri yükle…');
+  const importBtn = h('button', { type: 'button' }, 'Yedek Dosyasından Geri Yükle…');
   importBtn.addEventListener('click', () => importDialog(ctx, { hasExisting: true, where: 'recovery' }));
   return h('section', { class: 'card stack' },
-    h('h1', {}, 'Kasa kurtarma gerekiyor'),
+    h('h1', {}, 'Kasa Kurtarma Gerekiyor'),
     h('p', {}, 'Güncel kasa dosyası doğrulanamadı, ancak önceki anlık görüntü sağlam görünüyor. Hiçbir şey silinmedi ve kendiliğinden geri alınmadı.'),
     h('p', { class: 'notice warn' }, 'Önceki anlık görüntü, en son değişiklikten bir önceki halidir; son kaydettiğiniz kayıtlar eksik olabilir. Bu işlem yalnızca ana parolanızla anlık görüntü gerçekten açılırsa yapılır.'),
     master.wrap, err, pr.el, h('div', { class: 'row' }, go, cancel),
-    h('h2', {}, 'Başka seçenek'),
+    h('h2', {}, 'Başka Seçenek'),
     h('p', {}, 'Elinizde bir şifreli yedek dosyası varsa onunla geri yükleyebilirsiniz. Bozuk kopya silinmez, ayrı saklanır.'),
     importBtn);
 }
 
 export function invalidView(ctx: TransferCtx): HTMLElement {
-  const importBtn = h('button', { type: 'button', class: 'primary' }, 'Yedek dosyasından geri yükle…');
+  const importBtn = h('button', { type: 'button', class: 'primary' }, 'Yedek Dosyasından Geri Yükle…');
   importBtn.addEventListener('click', () => importDialog(ctx, { hasExisting: true, where: 'recovery' }));
-  const resetBtn = h('button', { type: 'button', class: 'danger' }, 'Kasayı sıfırla…');
+  const resetBtn = h('button', { type: 'button', class: 'danger' }, 'Kasayı Sıfırla…');
   resetBtn.addEventListener('click', () => resetFlow(ctx));
   return h('section', { class: 'card stack' },
-    h('h1', {}, 'Kasa okunamıyor'),
+    h('h1', {}, 'Kasa Okunamıyor'),
     h('p', {}, 'Kasa verisi ve önceki anlık görüntü doğrulanamadı. Otomatik boş kasa oluşturulmadı ve hiçbir şey silinmedi.'),
-    h('p', { class: 'notice warn' }, 'Şifreli yedek dosyanız (aynı profilde olmayan, "Şifreli yedek al" ile aldığınız dosya) varsa onunla geri yükleyebilirsiniz. Bozuk veri silinmez, ayrı saklanır.'),
+    h('p', { class: 'notice warn' }, 'Şifreli yedek dosyanız (aynı profilde olmayan, "Şifreli Yedek Al" ile aldığınız dosya) varsa onunla geri yükleyebilirsiniz. Bozuk veri silinmez, ayrı saklanır.'),
     h('div', { class: 'row' }, importBtn),
-    h('h2', {}, 'Son çare'),
+    h('h2', {}, 'Son Çare'),
     h('p', {}, 'Yedeğiniz yoksa ve bozuk veriyi kurtarmayı denemeyecekseniz kasayı sıfırlayabilirsiniz (iki aşamalı onay).'),
     h('div', { class: 'row' }, resetBtn));
 }
 
 /** Daha yeni bir surumun kasa biçimi veya depo semasi: bu surum hicbir sey yazmaz. Guvenli geri donus yolu aciklanir (A156). */
 export function unsupportedView(ctx: TransferCtx): HTMLElement {
-  const importBtn = h('button', { type: 'button' }, 'Yedek dosyasından geri yükle…');
+  const importBtn = h('button', { type: 'button' }, 'Yedek Dosyasından Geri Yükle…');
   importBtn.addEventListener('click', () => importDialog(ctx, { hasExisting: true, where: 'recovery' }));
   return h('section', { class: 'card stack' },
-    h('h1', {}, 'Kasa daha yeni bir sürümle oluşturulmuş'),
+    h('h1', {}, 'Kasa Daha Yeni Bir Sürümle Oluşturulmuş'),
     h('p', {}, 'Bu cihazdaki kasa veya veri deposu, kurulu eklenti sürümünün tanımadığı daha yeni bir biçimde. Eklenti hiçbir şey yazmadı, silmedi veya "önceki anlık görüntü"ye geri dönmedi; verileriniz olduğu gibi duruyor.'),
-    h('p', { class: 'notice warn' }, 'Güvenli yol: eklentinin daha yeni sürümünü yükleyin (eski sürüme dönmek bu kasayı açmaz). Eski sürüme dönmeniz gerekiyorsa önce yeni sürümde "Şifreli yedek al" ile yedek alın, sonra bu sürümde yedekten geri yükleyin.'),
+    h('p', { class: 'notice warn' }, 'Güvenli yol: eklentinin daha yeni sürümünü yükleyin (eski sürüme dönmek bu kasayı açmaz). Eski sürüme dönmeniz gerekiyorsa önce yeni sürümde "Şifreli Yedek Al" ile yedek alın, sonra bu sürümde yedekten geri yükleyin.'),
     h('p', { class: 'hint' }, 'Yedekten geri yükleme, mevcut (desteklenmeyen) kasayı silmez; ayrı bir kopya olarak saklar.'),
     importBtn);
 }
 
 export function setupRestoreLink(ctx: TransferCtx): HTMLElement {
-  const b = h('button', { type: 'button', id: 'btn-restore-setup' }, 'Yedek dosyasından geri yükle…');
+  const b = h('button', { type: 'button', id: 'btn-restore-setup' }, 'Yedek Dosyasından Geri Yükle…');
   b.addEventListener('click', () => importDialog(ctx, { hasExisting: false, where: 'setup' }));
-  return h('section', { class: 'card stack', 'aria-label': 'Yedekten geri yükle' },
+  return h('section', { class: 'card stack', 'aria-label': 'Yedekten Geri Yükle' },
     h('h2', {}, 'Başka bir profilden mi taşıyorsunuz?'),
     h('p', {}, 'Daha önce aldığınız şifreli yedek dosyasını (.ivault) dosyanın ana parolasıyla bu profile geri yükleyebilirsiniz.'),
     b);

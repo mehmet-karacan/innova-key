@@ -10,7 +10,7 @@ Komut: `npm run build && npm run package && npm run accept:package`
 `scripts/accept-package.mjs`:
 1. `dist/innova-anahtar-<sürüm>.zip` SHA-256'sı `artifacts/package/manifest.json` ile eşleşmeli (eşleşmezse doğrulama **yapılmaz**).
 2. ZIP, kendi ZIP yazıcımızdan bağımsız bir araçla (`tar`/bsdtar) açılır; açılan ağacın içerik hash'i manifestle eşleşmeli.
-3. Tüm e2e doğrulamaları (W01–W10) **açılmış ZIP içeriği** üzerinde, kurulu **Chrome** ve **Edge** (Playwright `channel`, kararlı kurulum) ile ayrı ayrı koşar; test koduna ait `probe*` dosyaları yalnızca testin kendi kopyasına eklenir, dağıtılan pakete girmez.
+3. Tüm e2e doğrulamaları (W01–W12; W12: dil, tema ve duyarlı yerleşim) **açılmış ZIP içeriği** üzerinde, kurulu **Chrome** ve **Edge** (Playwright `channel`, kararlı kurulum) ile ayrı ayrı koşar; test koduna ait `probe*` dosyaları yalnızca testin kendi kopyasına eklenir, dağıtılan pakete girmez.
 4. Raporlar: `artifacts/browser-acceptance/report-chrome.json`, `report-edge.json` (tarayıcı sürümü, işletim sistemi, ZIP hash'i, içerik hash'i, doğrulama başına sonuç). Chrome sonucu Edge'e kopyalanmaz; her tarayıcı kendi koşusuyla raporlanır.
 
 Gösterilen akışlar (özet): kurulum/kilit/unlock, CRUD, güven + otomatik doldurma (React/iframe/shadow/iki adımlı), kaydetme önerisi, popup (gerçek eylem penceresi), şifreli yedek/içe aktarma (iki gerçek profil), rekey, kurtarma, sıfırlama, ağ gizliliği/CSP, sızıntı taraması, performans, 1.000/5.000 kayıt, güncelleme/geri dönüş, devre dışı bırakma/yeniden yükleme, ani tarayıcı sonlanması.

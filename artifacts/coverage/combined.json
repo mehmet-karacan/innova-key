@@ -1,29 +1,29 @@
 {
-  "generatedAtUtc": "2026-10-06T02:53:43.214Z",
+  "generatedAtUtc": "2026-10-06T14:08:14.660Z",
   "node": "v24.14.1",
   "inputs": {
-    "unitFiles": 54,
-    "rawRuns": 29,
+    "unitFiles": 57,
+    "rawRuns": 36,
     "e2eBundles": [
       {
         "bundle": "core.js",
-        "runs": 31
-      },
-      {
-        "bundle": "vault.js",
-        "runs": 26
-      },
-      {
-        "bundle": "kdf.js",
-        "runs": 11
-      },
-      {
-        "bundle": "content.js",
-        "runs": 86
+        "runs": 38
       },
       {
         "bundle": "popup.js",
-        "runs": 9
+        "runs": 15
+      },
+      {
+        "bundle": "vault.js",
+        "runs": 32
+      },
+      {
+        "bundle": "kdf.js",
+        "runs": 28
+      },
+      {
+        "bundle": "content.js",
+        "runs": 123
       }
     ],
     "mapDir": "dist/coverage-ext"
@@ -40,27 +40,27 @@
   },
   "total": {
     "lines": {
-      "covered": 3141,
-      "total": 3484,
-      "pct": 90.15
+      "covered": 3362,
+      "total": 3652,
+      "pct": 92.06
     },
     "branches": {
-      "covered": 2594,
-      "total": 3086,
-      "pct": 84.06
+      "covered": 2731,
+      "total": 3203,
+      "pct": 85.26
     }
   },
   "critical": {
     "files": 22,
     "lines": {
-      "covered": 1458,
+      "covered": 1457,
       "total": 1471,
-      "pct": 99.12
+      "pct": 99.05
     },
     "branches": {
-      "covered": 1309,
+      "covered": 1311,
       "total": 1353,
-      "pct": 96.75
+      "pct": 96.9
     },
     "below": []
   },
@@ -69,45 +69,62 @@
     {
       "file": "src/content/capture-dom.ts",
       "lines": {
-        "covered": 22,
+        "covered": 18,
         "total": 22,
-        "pct": 100
+        "pct": 81.82
       },
       "branches": {
-        "covered": 27,
+        "covered": 17,
         "total": 27,
-        "pct": 100
-      },
-      "sources": [
-        "unit",
-        "e2e"
-      ],
-      "uncoveredLines": [],
-      "uncoveredBranches": []
-    },
-    {
-      "file": "src/content/content.ts",
-      "lines": {
-        "covered": 83,
-        "total": 86,
-        "pct": 96.51
-      },
-      "branches": {
-        "covered": 83,
-        "total": 94,
-        "pct": 88.3
+        "pct": 62.96
       },
       "sources": [
         "unit",
         "e2e"
       ],
       "uncoveredLines": [
-        105,
-        128,
-        129
+        36,
+        37,
+        38,
+        39
       ],
       "uncoveredBranches": [
+        "if@25:2#0",
+        "cond-expr@28:45#1",
+        "cond-expr@31:11#1",
+        "if@34:2#0",
+        "if@38:4#0",
+        "if@38:4#1",
+        "binary-expr@38:8#0",
+        "binary-expr@38:8#1",
+        "if@42:2#0",
+        "if@44:2#0"
+      ]
+    },
+    {
+      "file": "src/content/content.ts",
+      "lines": {
+        "covered": 85,
+        "total": 86,
+        "pct": 98.84
+      },
+      "branches": {
+        "covered": 81,
+        "total": 94,
+        "pct": 86.17
+      },
+      "sources": [
+        "unit",
+        "e2e"
+      ],
+      "uncoveredLines": [
+        105
+      ],
+      "uncoveredBranches": [
+        "if@81:4#0",
         "if@96:47#1",
+        "if@98:4#0",
+        "binary-expr@102:9#4",
         "if@105:4#0",
         "if@105:4#1",
         "binary-expr@105:8#0",
@@ -116,7 +133,6 @@
         "binary-expr@105:8#3",
         "if@122:4#1",
         "binary-expr@122:25#1",
-        "if@127:4#0",
         "if@142:2#0"
       ]
     },
@@ -128,9 +144,9 @@
         "pct": 96.88
       },
       "branches": {
-        "covered": 45,
+        "covered": 46,
         "total": 63,
-        "pct": 71.43
+        "pct": 73.02
       },
       "sources": [
         "unit",
@@ -146,7 +162,6 @@
         "if@43:2#0",
         "binary-expr@43:6#1",
         "if@47:2#0",
-        "if@50:4#0",
         "if@51:4#0",
         "if@53:4#0",
         "binary-expr@53:8#1",
@@ -203,9 +218,9 @@
     {
       "file": "src/core/capture.ts",
       "lines": {
-        "covered": 69,
+        "covered": 68,
         "total": 69,
-        "pct": 100
+        "pct": 98.55
       },
       "branches": {
         "covered": 56,
@@ -216,7 +231,9 @@
         "unit",
         "e2e"
       ],
-      "uncoveredLines": [],
+      "uncoveredLines": [
+        146
+      ],
       "uncoveredBranches": [
         "if@166:4#1"
       ]
@@ -224,14 +241,14 @@
     {
       "file": "src/core/entries.ts",
       "lines": {
-        "covered": 69,
+        "covered": 63,
         "total": 73,
-        "pct": 94.52
+        "pct": 86.3
       },
       "branches": {
-        "covered": 97,
+        "covered": 89,
         "total": 122,
-        "pct": 79.51
+        "pct": 72.95
       },
       "sources": [
         "unit",
@@ -240,8 +257,14 @@
       "uncoveredLines": [
         134,
         141,
+        174,
+        181,
+        182,
+        183,
         184,
-        185
+        185,
+        186,
+        187
       ],
       "uncoveredBranches": [
         "binary-expr@124:60#0",
@@ -267,16 +290,24 @@
         "if@158:2#1",
         "binary-expr@159:6#1",
         "cond-expr@162:8#0",
+        "if@182:2#0",
         "if@182:2#1",
-        "if@186:4#1"
+        "binary-expr@183:15#0",
+        "binary-expr@183:15#1",
+        "if@186:4#0",
+        "if@186:4#1",
+        "cond-expr@187:50#0",
+        "cond-expr@187:50#1",
+        "cond-expr@188:28#0",
+        "cond-expr@188:28#1"
       ]
     },
     {
       "file": "src/core/fill-chrome.ts",
       "lines": {
-        "covered": 3,
+        "covered": 6,
         "total": 15,
-        "pct": 20
+        "pct": 40
       },
       "branches": {
         "covered": 0,
@@ -296,10 +327,7 @@
         19,
         20,
         26,
-        27,
-        29,
-        32,
-        33
+        32
       ],
       "uncoveredBranches": [
         "if@9:6#0",
@@ -314,9 +342,9 @@
         "pct": 100
       },
       "branches": {
-        "covered": 120,
+        "covered": 121,
         "total": 124,
-        "pct": 96.77
+        "pct": 97.58
       },
       "sources": [
         "unit",
@@ -326,7 +354,6 @@
       "uncoveredBranches": [
         "if@205:4#0",
         "if@242:44#1",
-        "if@245:40#1",
         "cond-expr@264:40#0"
       ]
     },
@@ -354,14 +381,14 @@
     {
       "file": "src/core/platform-chrome.ts",
       "lines": {
-        "covered": 24,
+        "covered": 25,
         "total": 34,
-        "pct": 70.59
+        "pct": 73.53
       },
       "branches": {
-        "covered": 12,
+        "covered": 13,
         "total": 20,
-        "pct": 60
+        "pct": 65
       },
       "sources": [
         "unit",
@@ -376,8 +403,7 @@
         22,
         27,
         34,
-        45,
-        55
+        45
       ],
       "uncoveredBranches": [
         "if@30:4#1",
@@ -385,7 +411,6 @@
         "binary-expr@45:6#0",
         "binary-expr@45:6#1",
         "if@46:4#1",
-        "binary-expr@54:8#1",
         "if@61:2#1",
         "if@62:4#1"
       ]
@@ -393,9 +418,9 @@
     {
       "file": "src/core/policy-chrome.ts",
       "lines": {
-        "covered": 5,
+        "covered": 6,
         "total": 11,
-        "pct": 45.45
+        "pct": 54.55
       },
       "branches": {
         "covered": 1,
@@ -408,17 +433,16 @@
       ],
       "uncoveredLines": [
         11,
-        22,
-        23,
         24,
         25,
-        26
+        26,
+        27
       ],
       "uncoveredBranches": [
-        "if@23:4#0",
         "if@23:4#1",
         "binary-expr@25:19#0",
         "binary-expr@25:19#1",
+        "if@27:6#0",
         "if@27:6#1"
       ]
     },
@@ -529,14 +553,14 @@
     {
       "file": "src/core/worker.ts",
       "lines": {
-        "covered": 312,
+        "covered": 321,
         "total": 453,
-        "pct": 68.87
+        "pct": 70.86
       },
       "branches": {
-        "covered": 215,
+        "covered": 211,
         "total": 373,
-        "pct": 57.64
+        "pct": 56.57
       },
       "sources": [
         "unit",
@@ -544,9 +568,8 @@
       ],
       "uncoveredLines": [
         30,
-        48,
-        49,
-        87,
+        80,
+        82,
         88,
         95,
         101,
@@ -555,12 +578,15 @@
         135,
         136,
         139,
-        145,
-        146,
+        141,
         147,
         148,
         151,
         152,
+        154,
+        155,
+        163,
+        164,
         170,
         171,
         177,
@@ -575,23 +601,16 @@
         195,
         196,
         198,
-        199,
-        200,
         206,
+        207,
         210,
         213,
-        237,
-        238,
         247,
         248,
-        250,
-        251,
         252,
         253,
         255,
-        256,
-        259,
-        272,
+        262,
         273,
         275,
         277,
@@ -599,18 +618,16 @@
         296,
         300,
         301,
-        316,
+        302,
         318,
-        319,
         323,
-        325,
-        336,
-        338,
+        328,
+        341,
+        343,
         352,
         355,
         366,
-        384,
-        386,
+        383,
         388,
         389,
         400,
@@ -620,13 +637,17 @@
         416,
         429,
         430,
-        432,
-        434,
         436,
         437,
+        445,
+        446,
+        447,
+        448,
+        450,
         452,
-        460,
-        462,
+        457,
+        458,
+        459,
         464,
         465,
         479,
@@ -634,7 +655,6 @@
         493,
         505,
         513,
-        526,
         533,
         542,
         553,
@@ -645,28 +665,24 @@
         572,
         573,
         579,
-        581,
+        580,
         583,
         584,
-        587,
-        588,
         600,
         609,
         617,
         618,
         623,
-        626,
-        628,
         629,
         630,
+        631,
         639,
         640,
         646,
         647,
         649,
         653,
-        661,
-        663,
+        658,
         664,
         665,
         666,
@@ -676,7 +692,6 @@
         680,
         682,
         683,
-        703,
         713,
         745,
         746,
@@ -687,26 +702,24 @@
       ],
       "uncoveredBranches": [
         "if@55:2#1",
-        "binary-expr@80:5#1",
         "if@84:6#1",
-        "if@85:6#0",
-        "if@86:6#0",
-        "if@87:6#0",
+        "if@85:6#1",
+        "if@86:6#1",
         "if@87:6#1",
         "if@88:6#1",
-        "if@97:6#0",
+        "if@97:6#1",
         "if@104:6#1",
         "if@106:6#1",
         "if@126:4#1",
         "binary-expr@139:5#0",
         "if@143:6#1",
-        "if@144:6#0",
+        "if@144:6#1",
         "if@145:6#0",
-        "if@145:6#1",
         "if@147:6#0",
         "if@147:6#1",
         "if@160:2#0",
         "if@162:2#1",
+        "if@163:2#0",
         "if@163:2#1",
         "binary-expr@163:6#0",
         "binary-expr@163:6#1",
@@ -719,27 +732,27 @@
         "if@185:6#0",
         "if@185:6#1",
         "cond-expr@198:58#0",
+        "cond-expr@198:58#1",
         "if@210:2#0",
         "if@210:2#1",
         "if@213:2#0",
         "if@213:2#1",
         "default-arg@220:25#0",
+        "cond-expr@220:55#0",
         "cond-expr@220:55#1",
         "binary-expr@220:55#0",
         "binary-expr@220:55#1",
+        "binary-expr@220:55#2",
         "if@224:2#1",
         "binary-expr@224:6#0",
         "if@236:2#1",
         "if@246:2#0",
         "if@251:2#0",
-        "if@251:2#1",
-        "binary-expr@256:15#0",
         "binary-expr@256:15#1",
         "binary-expr@256:15#2",
         "if@268:2#1",
         "if@271:8#1",
         "binary-expr@271:38#0",
-        "if@272:8#0",
         "if@272:8#1",
         "binary-expr@275:42#0",
         "switch@311:2#2",
@@ -747,17 +760,15 @@
         "switch@311:2#5",
         "switch@311:2#7",
         "switch@311:2#10",
-        "switch@311:2#12",
         "switch@311:2#13",
-        "switch@311:2#17",
-        "switch@311:2#21",
-        "switch@311:2#23",
-        "switch@311:2#25",
+        "switch@311:2#15",
+        "switch@311:2#16",
         "switch@311:2#26",
         "switch@311:2#30",
         "switch@311:2#34",
         "switch@311:2#35",
         "switch@311:2#41",
+        "cond-expr@327:23#1",
         "if@344:6#1",
         "cond-expr@348:76#0",
         "cond-expr@348:76#1",
@@ -765,6 +776,7 @@
         "cond-expr@355:24#0",
         "cond-expr@355:24#1",
         "cond-expr@361:84#0",
+        "cond-expr@361:84#1",
         "if@365:10#1",
         "if@382:6#1",
         "if@388:10#0",
@@ -778,11 +790,23 @@
         "if@417:8#1",
         "if@430:6#1",
         "binary-expr@430:10#0",
+        "binary-expr@430:10#2",
+        "cond-expr@437:17#0",
+        "cond-expr@437:17#1",
+        "cond-expr@445:20#0",
+        "cond-expr@445:20#1",
+        "if@446:6#0",
         "if@446:6#1",
+        "binary-expr@446:10#0",
+        "binary-expr@446:10#1",
+        "binary-expr@446:10#2",
+        "binary-expr@446:10#3",
+        "binary-expr@446:10#4",
         "cond-expr@452:41#0",
         "cond-expr@452:41#1",
         "cond-expr@452:87#0",
         "cond-expr@452:87#1",
+        "if@458:6#0",
         "if@458:6#1",
         "if@474:6#0",
         "if@487:6#1",
@@ -807,20 +831,19 @@
         "if@560:8#0",
         "if@560:8#1",
         "if@562:8#1",
+        "if@580:10#0",
         "if@580:10#1",
         "if@582:10#1",
         "if@584:10#0",
         "if@584:10#1",
         "if@585:10#1",
-        "if@586:10#0",
-        "if@587:10#0",
-        "if@587:10#1",
+        "if@586:10#1",
         "if@595:10#0",
         "if@612:6#1",
         "cond-expr@618:15#0",
         "cond-expr@618:15#1",
         "if@624:6#1",
-        "if@633:10#0",
+        "if@633:10#1",
         "if@641:6#0",
         "if@650:8#1",
         "if@659:6#1",
@@ -828,15 +851,11 @@
         "if@666:8#1",
         "if@668:10#0",
         "if@668:10#1",
-        "if@669:10#1",
         "if@688:8#1",
         "binary-expr@701:60#0",
         "binary-expr@701:60#1",
         "binary-expr@701:60#2",
         "binary-expr@701:60#3",
-        "if@703:6#1",
-        "binary-expr@703:11#0",
-        "binary-expr@703:11#1",
         "if@711:8#1",
         "if@716:10#1",
         "if@718:8#1",
@@ -934,9 +953,9 @@
     {
       "file": "src/domain/generator.ts",
       "lines": {
-        "covered": 33,
+        "covered": 34,
         "total": 35,
-        "pct": 94.29
+        "pct": 97.14
       },
       "branches": {
         "covered": 38,
@@ -948,8 +967,7 @@
         "e2e"
       ],
       "uncoveredLines": [
-        50,
-        53
+        50
       ],
       "uncoveredBranches": [
         "if@80:2#0"
@@ -1088,8 +1106,8 @@
       ],
       "uncoveredLines": [
         7,
-        30,
         34,
+        37,
         39,
         90
       ],
@@ -1100,157 +1118,152 @@
     {
       "file": "src/ui/app.ts",
       "lines": {
-        "covered": 481,
-        "total": 525,
-        "pct": 91.62
+        "covered": 536,
+        "total": 572,
+        "pct": 93.71
       },
       "branches": {
-        "covered": 321,
-        "total": 399,
-        "pct": 80.45
+        "covered": 340,
+        "total": 421,
+        "pct": 80.76
       },
       "sources": [
         "unit",
         "e2e"
       ],
       "uncoveredLines": [
-        17,
-        141,
-        144,
-        172,
-        173,
-        174,
-        175,
-        176,
-        177,
-        178,
-        223,
-        224,
-        226,
-        227,
-        228,
-        229,
-        372,
-        373,
-        374,
-        375,
-        377,
-        404,
-        410,
-        420,
-        421,
-        455,
-        456,
-        457,
-        458,
-        460,
-        461,
-        462,
-        463,
-        464,
-        465,
-        466,
-        506,
-        508,
-        683,
-        684,
-        685,
-        686,
-        688,
-        753
+        68,
+        69,
+        70,
+        71,
+        72,
+        199,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        284,
+        285,
+        286,
+        287,
+        525,
+        526,
+        527,
+        528,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        576,
+        578,
+        754,
+        755,
+        756,
+        757,
+        759,
+        826
       ],
       "uncoveredBranches": [
-        "if@174:2#0",
-        "if@174:2#1",
-        "if@176:2#0",
-        "if@176:2#1",
-        "if@213:6#0",
-        "cond-expr@213:37#0",
-        "cond-expr@213:37#1",
-        "if@218:6#0",
-        "if@226:6#0",
-        "if@226:6#1",
-        "cond-expr@227:51#0",
-        "cond-expr@227:51#1",
-        "cond-expr@252:52#1",
-        "if@276:4#0",
-        "cond-expr@279:22#1",
-        "if@300:4#1",
-        "if@315:4#1",
-        "if@410:2#1",
-        "if@419:4#1",
-        "if@442:4#0",
-        "if@443:4#0",
-        "cond-expr@452:78#0",
-        "cond-expr@452:132#0",
-        "if@454:4#1",
-        "if@455:4#0",
-        "if@455:4#1",
-        "if@457:6#0",
-        "if@457:6#1",
-        "if@461:4#0",
-        "if@461:4#1",
-        "if@462:4#0",
-        "if@462:4#1",
-        "cond-expr@486:4#0",
-        "if@510:10#0",
-        "cond-expr@513:34#1",
-        "if@519:23#0",
-        "if@521:44#0",
-        "if@521:44#1",
-        "if@534:8#0",
-        "cond-expr@571:58#1",
-        "binary-expr@631:50#1",
-        "binary-expr@641:16#1",
-        "if@642:6#0",
-        "if@643:11#0",
-        "if@643:11#1",
-        "if@644:11#0",
-        "if@644:11#1",
-        "binary-expr@644:60#1",
-        "if@658:6#0",
-        "cond-expr@660:24#0",
-        "binary-expr@660:82#0",
-        "binary-expr@660:82#1",
-        "binary-expr@660:124#0",
-        "binary-expr@660:124#1",
-        "cond-expr@681:23#0",
-        "cond-expr@682:12#0",
-        "if@683:6#0",
-        "if@683:6#1",
-        "if@685:8#0",
-        "if@685:8#1",
-        "if@709:4#1",
-        "if@719:7#0",
-        "if@719:7#1",
-        "if@728:4#0",
-        "cond-expr@743:13#1",
-        "cond-expr@743:92#1",
-        "if@753:7#0",
-        "if@753:7#1",
-        "cond-expr@759:113#1",
-        "cond-expr@759:155#1",
-        "cond-expr@760:66#0",
-        "binary-expr@761:22#1",
-        "cond-expr@761:66#0",
-        "binary-expr@802:84#1",
-        "if@824:9#0",
-        "if@824:9#1",
-        "if@643:148#1",
-        "if@752:153#1"
+        "if@69:6#0",
+        "if@69:6#1",
+        "cond-expr@76:102#0",
+        "cond-expr@76:102#1",
+        "if@76:135#0",
+        "if@76:135#1",
+        "if@77:46#1",
+        "if@78:44#0",
+        "if@78:44#1",
+        "if@232:2#0",
+        "if@232:2#1",
+        "if@234:2#0",
+        "if@234:2#1",
+        "if@271:6#0",
+        "cond-expr@271:37#0",
+        "cond-expr@271:37#1",
+        "if@276:6#0",
+        "if@284:6#0",
+        "if@284:6#1",
+        "cond-expr@285:51#0",
+        "cond-expr@285:51#1",
+        "cond-expr@311:52#1",
+        "if@359:4#1",
+        "if@370:42#1",
+        "if@377:4#1",
+        "if@481:4#1",
+        "if@512:4#0",
+        "if@513:4#0",
+        "cond-expr@522:78#0",
+        "cond-expr@522:132#0",
+        "if@524:4#1",
+        "if@525:4#0",
+        "if@525:4#1",
+        "if@527:6#0",
+        "if@527:6#1",
+        "if@531:4#0",
+        "if@531:4#1",
+        "if@532:4#0",
+        "if@532:4#1",
+        "cond-expr@556:4#0",
+        "if@580:10#0",
+        "cond-expr@583:34#1",
+        "if@589:23#0",
+        "if@591:44#0",
+        "if@591:44#1",
+        "if@604:8#0",
+        "cond-expr@641:58#1",
+        "binary-expr@701:50#1",
+        "binary-expr@711:16#1",
+        "if@712:6#0",
+        "if@713:11#0",
+        "if@713:11#1",
+        "if@714:11#0",
+        "if@714:11#1",
+        "binary-expr@714:60#1",
+        "if@728:6#0",
+        "cond-expr@730:24#0",
+        "binary-expr@730:82#0",
+        "binary-expr@730:82#1",
+        "binary-expr@730:124#0",
+        "binary-expr@730:124#1",
+        "cond-expr@753:12#0",
+        "if@754:6#0",
+        "if@754:6#1",
+        "if@756:8#0",
+        "if@756:8#1",
+        "if@782:4#1",
+        "if@792:7#0",
+        "if@792:7#1",
+        "if@801:4#0",
+        "cond-expr@816:13#1",
+        "cond-expr@816:92#1",
+        "if@826:7#0",
+        "if@826:7#1",
+        "cond-expr@832:113#1",
+        "cond-expr@832:155#1",
+        "binary-expr@875:84#1",
+        "if@899:9#0",
+        "if@899:9#1",
+        "if@713:147#1",
+        "if@825:153#1"
       ]
     },
     {
       "file": "src/ui/dom.ts",
       "lines": {
-        "covered": 41,
-        "total": 59,
-        "pct": 69.49
+        "covered": 62,
+        "total": 80,
+        "pct": 77.5
       },
       "branches": {
-        "covered": 62,
-        "total": 71,
-        "pct": 87.32
+        "covered": 70,
+        "total": 79,
+        "pct": 88.61
       },
       "sources": [
         "unit",
@@ -1258,8 +1271,6 @@
       ],
       "uncoveredLines": [
         57,
-        58,
-        72,
         79,
         80,
         83,
@@ -1274,7 +1285,9 @@
         96,
         97,
         98,
-        99
+        99,
+        111,
+        127
       ],
       "uncoveredBranches": [
         "if@11:9#0",
@@ -1296,9 +1309,9 @@
         "pct": 94.23
       },
       "branches": {
-        "covered": 24,
-        "total": 28,
-        "pct": 85.71
+        "covered": 26,
+        "total": 30,
+        "pct": 86.67
       },
       "sources": [
         "unit",
@@ -1317,16 +1330,59 @@
       ]
     },
     {
-      "file": "src/ui/kdf-runner.ts",
+      "file": "src/ui/i18n-en.ts",
       "lines": {
-        "covered": 31,
-        "total": 31,
+        "covered": 22,
+        "total": 38,
+        "pct": 57.89
+      },
+      "branches": {
+        "covered": 12,
+        "total": 18,
+        "pct": 66.67
+      },
+      "sources": [
+        "unit",
+        "e2e"
+      ],
+      "uncoveredLines": [
+        418,
+        420,
+        427,
+        430,
+        431,
+        433,
+        434,
+        435,
+        436,
+        437,
+        440,
+        442,
+        444,
+        445,
+        446,
+        447
+      ],
+      "uncoveredBranches": [
+        "cond-expr@438:119#0",
+        "cond-expr@440:86#0",
+        "cond-expr@440:86#1",
+        "cond-expr@442:206#0",
+        "cond-expr@442:206#1",
+        "cond-expr@443:123#1"
+      ]
+    },
+    {
+      "file": "src/ui/i18n.ts",
+      "lines": {
+        "covered": 45,
+        "total": 45,
         "pct": 100
       },
       "branches": {
-        "covered": 13,
-        "total": 14,
-        "pct": 92.86
+        "covered": 42,
+        "total": 47,
+        "pct": 89.36
       },
       "sources": [
         "unit",
@@ -1334,8 +1390,31 @@
       ],
       "uncoveredLines": [],
       "uncoveredBranches": [
-        "if@47:8#0"
+        "if@67:11#0",
+        "if@67:11#1",
+        "if@68:11#0",
+        "if@68:11#1",
+        "if@67:56#1"
       ]
+    },
+    {
+      "file": "src/ui/kdf-runner.ts",
+      "lines": {
+        "covered": 31,
+        "total": 31,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 14,
+        "total": 14,
+        "pct": 100
+      },
+      "sources": [
+        "unit",
+        "e2e"
+      ],
+      "uncoveredLines": [],
+      "uncoveredBranches": []
     },
     {
       "file": "src/ui/master.ts",
@@ -1345,205 +1424,127 @@
         "pct": 100
       },
       "branches": {
-        "covered": 5,
+        "covered": 6,
         "total": 6,
-        "pct": 83.33
+        "pct": 100
       },
       "sources": [
         "unit",
         "e2e"
       ],
       "uncoveredLines": [],
-      "uncoveredBranches": [
-        "if@7:2#1"
-      ]
+      "uncoveredBranches": []
     },
     {
       "file": "src/ui/popup.ts",
       "lines": {
-        "covered": 139,
-        "total": 167,
-        "pct": 83.23
+        "covered": 162,
+        "total": 172,
+        "pct": 94.19
       },
       "branches": {
-        "covered": 44,
+        "covered": 75,
         "total": 108,
-        "pct": 40.74
+        "pct": 69.44
       },
       "sources": [
         "unit",
         "e2e"
       ],
       "uncoveredLines": [
-        104,
-        105,
         106,
         107,
         108,
-        148,
-        149,
-        150,
-        151,
-        155,
-        183,
-        184,
+        109,
+        110,
         185,
         186,
-        197,
-        198,
-        199,
-        211,
-        212,
-        216,
-        217,
-        222,
-        223,
-        224,
-        250,
-        251,
-        252,
-        259
+        187,
+        188,
+        262
       ],
       "uncoveredBranches": [
-        "cond-expr@62:18#0",
-        "cond-expr@62:75#0",
-        "binary-expr@84:75#1",
-        "cond-expr@84:111#0",
-        "binary-expr@85:20#1",
-        "if@86:2#1",
-        "cond-expr@97:21#0",
-        "if@103:4#1",
-        "cond-expr@105:14#0",
-        "cond-expr@105:14#1",
-        "if@107:4#0",
-        "if@107:4#1",
-        "binary-expr@108:25#0",
-        "binary-expr@108:25#1",
+        "cond-expr@64:18#0",
+        "cond-expr@64:75#0",
+        "binary-expr@86:75#1",
+        "cond-expr@86:111#0",
+        "binary-expr@87:20#1",
+        "if@88:2#1",
+        "cond-expr@99:21#0",
+        "if@105:4#1",
+        "cond-expr@107:14#0",
+        "cond-expr@107:14#1",
         "if@109:4#0",
-        "binary-expr@109:8#1",
-        "binary-expr@109:8#2",
-        "binary-expr@109:8#3",
-        "binary-expr@119:38#1",
-        "if@124:2#1",
-        "cond-expr@131:9#1",
-        "cond-expr@141:15#0",
-        "if@147:2#0",
-        "if@154:2#0",
-        "binary-expr@161:20#1",
-        "cond-expr@169:17#0",
-        "cond-expr@169:104#0",
-        "cond-expr@169:104#1",
-        "cond-expr@170:22#1",
-        "cond-expr@172:19#1",
-        "binary-expr@172:59#1",
-        "cond-expr@174:19#1",
-        "cond-expr@174:118#1",
-        "cond-expr@185:28#0",
-        "cond-expr@185:28#1",
-        "binary-expr@194:16#1",
-        "if@196:2#0",
-        "cond-expr@198:20#0",
-        "cond-expr@198:20#1",
-        "if@200:9#0",
-        "if@200:9#1",
-        "cond-expr@203:20#1",
-        "if@210:2#0",
-        "if@215:2#0",
-        "cond-expr@216:29#0",
-        "cond-expr@216:29#1",
-        "if@221:7#0",
-        "if@221:7#1",
-        "binary-expr@221:61#1",
-        "binary-expr@221:71#1",
-        "if@222:7#0",
-        "if@222:7#1",
+        "if@109:4#1",
+        "binary-expr@110:25#0",
+        "binary-expr@110:25#1",
+        "if@111:4#0",
+        "binary-expr@111:8#1",
+        "binary-expr@111:8#2",
+        "binary-expr@111:8#3",
+        "binary-expr@121:38#1",
+        "if@126:2#1",
+        "cond-expr@187:28#0",
+        "cond-expr@187:28#1",
+        "if@202:9#0",
+        "if@202:9#1",
         "if@223:7#0",
         "if@223:7#1",
-        "binary-expr@226:18#1",
-        "if@231:4#1",
-        "cond-expr@237:33#1",
-        "cond-expr@245:33#1",
-        "if@200:2#1",
-        "if@220:65#1",
-        "if@221:107#0",
-        "if@221:107#1",
-        "if@222:69#0",
-        "if@222:69#1"
+        "if@224:7#0",
+        "if@224:7#1",
+        "if@225:7#0",
+        "if@225:7#1",
+        "cond-expr@240:33#1",
+        "cond-expr@248:33#1",
+        "if@202:2#1"
       ]
+    },
+    {
+      "file": "src/ui/prefs.ts",
+      "lines": {
+        "covered": 12,
+        "total": 12,
+        "pct": 100
+      },
+      "branches": {
+        "covered": 20,
+        "total": 20,
+        "pct": 100
+      },
+      "sources": [
+        "unit",
+        "e2e"
+      ],
+      "uncoveredLines": [],
+      "uncoveredBranches": []
     },
     {
       "file": "src/ui/transfer-ui.ts",
       "lines": {
-        "covered": 158,
+        "covered": 199,
         "total": 207,
-        "pct": 76.33
+        "pct": 96.14
       },
       "branches": {
-        "covered": 61,
+        "covered": 78,
         "total": 100,
-        "pct": 61
+        "pct": 78
       },
       "sources": [
         "unit",
         "e2e"
       ],
       "uncoveredLines": [
-        35,
-        38,
         41,
-        46,
-        47,
-        48,
-        54,
-        55,
-        56,
-        68,
-        69,
-        70,
-        74,
-        75,
-        82,
-        89,
-        90,
-        99,
-        100,
-        102,
-        117,
-        118,
         128,
-        137,
         146,
         147,
         148,
-        158,
         166,
-        180,
         209,
-        242,
-        243,
-        251,
-        253,
-        254,
-        255,
-        256,
-        266,
-        268,
-        269,
-        270,
-        298,
-        309,
-        322,
-        326,
-        385,
-        412,
-        414
+        251
       ],
       "uncoveredBranches": [
-        "cond-expr@47:18#0",
-        "binary-expr@47:18#0",
-        "binary-expr@47:18#1",
-        "binary-expr@48:13#0",
-        "binary-expr@48:13#1",
         "cond-expr@61:17#1",
         "if@87:6#0",
         "if@88:6#0",
@@ -1555,25 +1556,13 @@
         "if@146:10#1",
         "if@168:8#0",
         "if@173:10#0",
-        "if@177:10#1",
         "if@182:10#0",
         "if@216:10#0",
         "binary-expr@220:59#1",
         "if@223:10#0",
-        "if@253:8#0",
-        "if@253:8#1",
-        "binary-expr@253:12#0",
-        "binary-expr@253:12#1",
-        "if@256:10#0",
-        "if@256:10#1",
-        "if@257:10#1",
-        "if@262:10#1",
-        "if@263:10#1",
-        "if@268:10#0",
         "if@268:10#1",
-        "if@289:8#1",
+        "if@289:8#0",
         "if@308:8#0",
-        "cond-expr@321:71#1",
         "if@353:4#0",
         "if@357:6#0",
         "cond-expr@367:24#0",
@@ -1588,9 +1577,9 @@
         "pct": 100
       },
       "branches": {
-        "covered": 12,
+        "covered": 17,
         "total": 21,
-        "pct": 57.14
+        "pct": 80.95
       },
       "sources": [
         "unit",
@@ -1598,15 +1587,10 @@
       ],
       "uncoveredLines": [],
       "uncoveredBranches": [
-        "if@21:2#0",
-        "binary-expr@21:50#0",
-        "binary-expr@21:50#1",
-        "binary-expr@26:96#1",
         "cond-expr@28:30#0",
         "cond-expr@28:30#1",
         "if@38:4#1",
-        "if@39:4#0",
-        "binary-expr@39:50#0"
+        "if@39:4#0"
       ]
     },
     {
@@ -1804,9 +1788,9 @@
         "pct": 96.43
       },
       "branches": {
-        "covered": 91,
+        "covered": 92,
         "total": 96,
-        "pct": 94.79
+        "pct": 95.83
       },
       "sources": [
         "unit",
@@ -1819,7 +1803,6 @@
       ],
       "uncoveredBranches": [
         "if@41:2#0",
-        "if@63:2#0",
         "if@95:2#1",
         "if@102:4#1",
         "if@116:2#0"
@@ -1872,27 +1855,32 @@
     {
       "file": "src/workers/kdf.ts",
       "lines": {
-        "covered": 9,
+        "covered": 5,
         "total": 12,
-        "pct": 75
+        "pct": 41.67
       },
       "branches": {
-        "covered": 9,
+        "covered": 8,
         "total": 12,
-        "pct": 75
+        "pct": 66.67
       },
       "sources": [
         "unit",
         "e2e"
       ],
       "uncoveredLines": [
+        15,
         18,
         19,
+        21,
+        22,
+        24,
         26
       ],
       "uncoveredBranches": [
         "if@16:2#0",
         "if@17:2#0",
+        "binary-expr@17:6#1",
         "if@23:4#0"
       ]
     }

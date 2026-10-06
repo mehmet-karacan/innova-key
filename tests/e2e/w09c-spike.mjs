@@ -41,11 +41,11 @@ try {
   R.info.browser = b.version;
   const idOld = b.id;
   let v = await vaultPage(b);
-  await v.getByRole('heading', { name: 'İnnova Anahtar’a hoş geldiniz' }).waitFor({ timeout: 15000 });
+  await v.getByRole('heading', { name: 'İnnova Anahtar’a Hoş Geldiniz' }).waitFor({ timeout: 15000 });
   await v.locator('#view input[type="password"]').nth(0).fill(MASTER);
   await v.locator('#view input[type="password"]').nth(1).fill(MASTER);
   await v.locator('#ack').check();
-  await v.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await v.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   await waitVault(v);
   const s1 = await b.msg('UI_ENTRY_SAVE', { opId: crypto.randomUUID(), entry: { title: 'Guncelleme-1', username: U1, autoFillEnabled: true, notes: 'eski surum notu', tags: ['etiket'], scopes: [{ type: 'EXACT_ORIGIN', origin: APP }], password: { mode: 'set', value: P1 } } });
   const s2 = await b.msg('UI_ENTRY_SAVE', { opId: crypto.randomUUID(), entry: { title: 'Guncelleme-2', username: 'ikinci', autoFillEnabled: true, notes: '', tags: [], scopes: [{ type: 'CORPORATE_INNOVA' }], password: { mode: 'set', value: 'W09C-IKINCI-222' } } });
@@ -74,7 +74,7 @@ try {
   const stBoot = await b.msg('UI_STATUS');
   check('A155_session_kilitli_baslar', stBoot.ok === true && stBoot.state === 'LOCKED', stBoot);
   v = await vaultPage(b);
-  await v.getByRole('heading', { name: 'Kasa kilitli' }).waitFor({ timeout: 15000 });
+  await v.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor({ timeout: 15000 });
   await unlockUi(v, 'Yanlis-Sentetik-Parola-12345!!');
   const wrong = await v.locator('#view .error[role="alert"]:not([hidden])').first().textContent({ timeout: 40000 }).catch(() => '');
   check('A155_yanlis_master_acmaz', (wrong ?? '').length > 0 && (await b.call('slots')).state === 'OK');
@@ -109,7 +109,7 @@ try {
   await v.locator('dialog[open] input[type="password"]').nth(0).fill(MASTER);
   await v.locator('dialog[open] input[type="password"]').nth(1).fill(MASTER);
   await v.locator('dialog[open] #exp-ack').check();
-  const [dl] = await Promise.all([v.waitForEvent('download', { timeout: 60000 }), v.locator('dialog[open]').getByRole('button', { name: 'Yedeği oluştur' }).click()]);
+  const [dl] = await Promise.all([v.waitForEvent('download', { timeout: 60000 }), v.locator('dialog[open]').getByRole('button', { name: 'Yedeği Oluştur' }).click()]);
   const backup = join(root, 'geri-donus.ivault');
   await dl.saveAs(backup);
   await v.locator('dialog[open]').waitFor({ state: 'detached', timeout: 10000 }).catch(() => undefined);
@@ -119,9 +119,9 @@ try {
   const slotsFuture = await b.call('slots');
   check('A156_daha_yeni_bicim_UNSUPPORTED_durumu', slotsFuture.state === 'UNSUPPORTED', slotsFuture);
   await v.reload();
-  await v.getByRole('heading', { name: 'Kasa daha yeni bir sürümle oluşturulmuş' }).waitFor({ timeout: 15000 });
+  await v.getByRole('heading', { name: 'Kasa Daha Yeni Bir Sürümle Oluşturulmuş' }).waitFor({ timeout: 15000 });
   const vt = await v.locator('#view').innerText();
-  check('A156_arayuz_guvenli_geri_donus_prosedurunu_anlatir', /hiçbir şey yazmadı/.test(vt) && /Şifreli yedek al/.test(vt) && /yedekten geri yükleyin/.test(vt), vt.slice(0, 300));
+  check('A156_arayuz_guvenli_geri_donus_prosedurunu_anlatir', /hiçbir şey yazmadı/.test(vt) && /Şifreli Yedek Al/.test(vt) && /yedekten geri yükleyin/.test(vt), vt.slice(0, 300));
   const begin = await b.msg('UI_UNLOCK_BEGIN', { mode: 'unlock' });
   check('A156_kilit_acma_desteklenmeyen_biçim_kodu_ile_durur', begin.ok === false && begin.code === 'UNSUPPORTED_FORMAT', begin);
   const setup = await b.msg('UI_SETUP_BEGIN');
@@ -131,12 +131,12 @@ try {
   check('A156_hicbir_sey_yazilmadi_slotlar_ayni', JSON.stringify(await b.call('slots')) === JSON.stringify(slotsFuture));
 
   // guvenli donus: yedekten geri yukle (bozuk/yeni kopya silinmez, ayri saklanir)
-  await v.getByRole('button', { name: 'Yedek dosyasından geri yükle…' }).click();
+  await v.getByRole('button', { name: 'Yedek Dosyasından Geri Yükle…' }).click();
   await v.locator('dialog[open] input[type="file"]').setInputFiles(backup);
   await v.locator('dialog[open] input[type="password"]').fill(MASTER);
   await v.locator('dialog[open] #imp-ack').check();
-  await v.locator('dialog[open]').getByRole('button', { name: 'Geri yükle' }).click();
-  await v.getByRole('heading', { name: 'Kasa kilitli' }).waitFor({ timeout: 60000 });
+  await v.locator('dialog[open]').getByRole('button', { name: 'Geri Yükle' }).click();
+  await v.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor({ timeout: 60000 });
   const slotsBack = await b.call('slots');
   check('A156_yedekten_geri_donus_calisir_yeni_biçimli_kopya_ayri_saklanir', slotsBack.state === 'OK' && !!slotsBack.slots.corrupt, slotsBack);
   await unlockUi(v, MASTER);
@@ -153,7 +153,7 @@ try {
   const stSchema = await b.msg('UI_VAULT_STATE').catch(() => ({ ok: false }));
   check('A156_sema_99_cekirdek_UNSUPPORTED_SCHEMA_bildirir', stSchema.ok === false && stSchema.code === 'UNSUPPORTED_SCHEMA', stSchema);
   v = await vaultPage(b);
-  await v.getByRole('heading', { name: 'Kasa daha yeni bir sürümle oluşturulmuş' }).waitFor({ timeout: 15000 });
+  await v.getByRole('heading', { name: 'Kasa Daha Yeni Bir Sürümle Oluşturulmuş' }).waitFor({ timeout: 15000 });
   check('A156_sema_99_arayuz_guvenli_durur', true);
   const metaVersion = await v.evaluate(() => new Promise((res) => { const r = indexedDB.open('innova-anahtar'); r.onsuccess = () => { const g = r.result.transaction('meta').objectStore('meta').get('schema'); g.onsuccess = () => { r.result.close(); res(g.result.version); }; }; }));
   check('A156_sema_99_veri_depo_degismedi', metaVersion === 99, metaVersion);

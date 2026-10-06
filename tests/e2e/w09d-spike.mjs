@@ -86,12 +86,12 @@ try {
   p = await open('https://solo.innova.com.tr/login');
   ({ pop, status } = await popupOn(p));
   check('popup_tek_hesapta_guven_gerekir', /güven vermeniz gerekir/.test(status), status);
-  await pop.clickText('Bu sitede otomatik doldurmaya güven');
+  await pop.clickText('Bu Sitede Otomatik Doldurmaya Güven');
   await sleep(1200);
   status = await pop.ready();
   txt = await pop.text();
   check('popup_guven_verildi_bildirimi_ve_otomatik_doldurulacak', /Güven verildi|otomatik doldurulacak/.test(txt), txt);
-  check('popup_varsayilan_yap_dugmesi_calisir', (await pop.clickText('Varsayılan yap')) === true);
+  check('popup_varsayilan_yap_dugmesi_calisir', (await pop.clickText('Varsayılan Yap')) === true);
   await sleep(1000);
   await pop.done();
   let filledSolo = '';
@@ -186,7 +186,7 @@ try {
   ({ pop, status } = await popupOn(p));
   txt = await pop.text();
   check('A098_popup_guncelleme_karti', /parolasını güncelle/.test(txt), txt.slice(0, 300));
-  await pop.clickText('Parolayı güncelle');
+  await pop.clickText('Parolayı Güncelle');
   await sleep(1500);
   const soloId = (await b.msg('UI_ENTRY_LIST')).entries.find((e) => e.title === 'Solo').id;
   const rv = await b.msg('UI_ENTRY_REVEAL', { id: soloId });

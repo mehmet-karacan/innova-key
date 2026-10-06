@@ -32,9 +32,12 @@
     "src/ui/app.ts",
     "src/ui/dom.ts",
     "src/ui/generator-ui.ts",
+    "src/ui/i18n-en.ts",
+    "src/ui/i18n.ts",
     "src/ui/kdf-runner.ts",
     "src/ui/master.ts",
     "src/ui/popup.ts",
+    "src/ui/prefs.ts",
     "src/ui/transfer-ui.ts",
     "src/ui/unlock.ts",
     "src/ui/vault.ts",
@@ -89,16 +92,19 @@
       ]
     },
     "popup.js": {
-      "bytes": 13529,
+      "bytes": 68545,
       "inputs": [
         "src/shared/protocol.ts",
+        "src/ui/i18n-en.ts",
+        "src/ui/i18n.ts",
         "src/ui/popup.ts",
+        "src/ui/prefs.ts",
         "src/ui/unlock.ts",
         "src/vault/bytes.ts"
       ]
     },
     "vault.js": {
-      "bytes": 94114,
+      "bytes": 156883,
       "inputs": [
         "src/domain/entry-form.ts",
         "src/domain/generator.ts",
@@ -108,8 +114,11 @@
         "src/ui/app.ts",
         "src/ui/dom.ts",
         "src/ui/generator-ui.ts",
+        "src/ui/i18n-en.ts",
+        "src/ui/i18n.ts",
         "src/ui/kdf-runner.ts",
         "src/ui/master.ts",
+        "src/ui/prefs.ts",
         "src/ui/transfer-ui.ts",
         "src/ui/unlock.ts",
         "src/ui/vault.ts",

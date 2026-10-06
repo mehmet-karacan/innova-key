@@ -28,11 +28,11 @@ try {
 
   // ---- kurulum (gercek arayuz) ----
   await v.reload();
-  await v.getByRole('heading', { name: 'İnnova Anahtar’a hoş geldiniz' }).waitFor({ timeout: 15000 });
+  await v.getByRole('heading', { name: 'İnnova Anahtar’a Hoş Geldiniz' }).waitFor({ timeout: 15000 });
   await v.locator('#view input[type="password"]').nth(0).fill(MASTER);
   await v.locator('#view input[type="password"]').nth(1).fill(MASTER);
   await v.locator('#ack').check();
-  await v.getByRole('button', { name: 'Kasayı oluştur' }).click();
+  await v.getByRole('button', { name: 'Kasayı Oluştur' }).click();
   await waitVault(v);
 
   const sv = await b.msg('UI_ENTRY_SAVE', { opId: crypto.randomUUID(), entry: { title: 'Isaretci', username: U1, autoFillEnabled: true, notes: NOTE1, tags: [], scopes: [{ type: 'EXACT_ORIGIN', origin: APP }], password: { mode: 'set', value: P1 } } });
@@ -40,7 +40,7 @@ try {
 
   // ---- yanlis ana parola hatasi (hata metni sizdirmaz) ----
   await b.msg('UI_LOCK');
-  await v.getByRole('heading', { name: 'Kasa kilitli' }).waitFor({ timeout: 15000 });
+  await v.getByRole('heading', { name: 'Kasa Kilitli' }).waitFor({ timeout: 15000 });
   await unlockUi(v, WRONG);
   const errText = await v.locator('#view .error[role="alert"]:not([hidden])').first().textContent({ timeout: 40000 });
   check('A141_hata_metni_parola_icermez', !!errText && !MARKERS.some((m) => errText.includes(m)), errText);
@@ -71,7 +71,7 @@ try {
   await v.locator('dialog[open] input[type="password"]').nth(0).fill(FILE_MASTER);
   await v.locator('dialog[open] input[type="password"]').nth(1).fill(FILE_MASTER);
   await v.locator('dialog[open] #exp-ack').check();
-  const [dl] = await Promise.all([v.waitForEvent('download', { timeout: 60000 }), v.locator('dialog[open]').getByRole('button', { name: 'Yedeği oluştur' }).click()]);
+  const [dl] = await Promise.all([v.waitForEvent('download', { timeout: 60000 }), v.locator('dialog[open]').getByRole('button', { name: 'Yedeği Oluştur' }).click()]);
   const exportPath = join(root, 'yedek.ivault');
   await dl.saveAs(exportPath);
   await v.locator('dialog[open]').waitFor({ state: 'detached', timeout: 10000 }).catch(() => undefined);

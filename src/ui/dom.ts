@@ -106,3 +106,71 @@ export function field(label: string, control: HTMLElement, opts: { hint?: string
     },
   };
 }
+
+// ---------- simgeler ve bayraklar (satir ici SVG; stil ozelligi yok, yalniz sunum ozellikleri) ----------
+const SVG_NS = 'http://www.w3.org/2000/svg';
+type SvgSpec = [string, Record<string, string>];
+
+function svg(viewBox: string, cls: string, children: SvgSpec[], label?: string): SVGSVGElement {
+  const el = document.createElementNS(SVG_NS, 'svg');
+  el.setAttribute('viewBox', viewBox);
+  el.setAttribute('class', cls);
+  if (label) { el.setAttribute('role', 'img'); el.setAttribute('aria-label', label); } else el.setAttribute('aria-hidden', 'true');
+  for (const [tag, attrs] of children) {
+    const c = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) c.setAttribute(k, v);
+    el.append(c);
+  }
+  return el;
+}
+
+const ICONS: Record<string, SvgSpec[]> = {
+  key: [['circle', { cx: '8', cy: '15', r: '4' }], ['path', { d: 'M11 12l9-9M16 7l3 3M14 9l2 2' }]],
+  spark: [['path', { d: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' }], ['path', { d: 'M19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z' }]],
+  sliders: [['path', { d: 'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1' }], ['circle', { cx: '15', cy: '6', r: '2' }], ['circle', { cx: '9', cy: '12', r: '2' }], ['circle', { cx: '17', cy: '18', r: '2' }]],
+  info: [['circle', { cx: '12', cy: '12', r: '9' }], ['path', { d: 'M12 8h.01M11 12h1v5h1' }]],
+  lock: [['rect', { x: '5', y: '11', width: '14', height: '9', rx: '2' }], ['path', { d: 'M8 11V8a4 4 0 0 1 8 0v3' }]],
+  search: [['circle', { cx: '11', cy: '11', r: '6' }], ['path', { d: 'M16 16l4 4' }]],
+  chevron: [['path', { d: 'M6 9l6 6 6-6' }]],
+  sun: [['circle', { cx: '12', cy: '12', r: '4' }], ['path', { d: 'M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5' }]],
+  moon: [['path', { d: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' }]],
+  monitor: [['rect', { x: '3', y: '4', width: '18', height: '12', rx: '2' }], ['path', { d: 'M8 20h8M12 16v4' }]],
+  plus: [['path', { d: 'M12 5v14M5 12h14' }]],
+  shield: [['path', { d: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z' }]],
+};
+
+/** Sade cizgi simgesi (erisilebilirlik icin dekoratif: aria-hidden). */
+export function icon(name: keyof typeof ICONS | string): SVGSVGElement {
+  return svg('0 0 24 24', 'icon', (ICONS[name] ?? []).map(([t, a]) => [t, { ...a, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }] as SvgSpec));
+}
+
+function star(cx: number, cy: number, r: number): string {
+  const pts: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const a = (Math.PI / 5) * i;
+    const rad = i % 2 === 0 ? r : r * 0.4;
+    pts.push(`${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`);
+  }
+  return pts.join(' ');
+}
+
+/** Dil bayragi (TR, EN/Birlesik Krallik) — satir ici SVG, yazi tipi veya emoji destegine bagli degildir. */
+export function flag(code: 'tr' | 'en'): SVGSVGElement {
+  if (code === 'tr') {
+    return svg('0 0 24 16', 'flag', [
+      ['rect', { width: '24', height: '16', rx: '2', fill: '#e30a17' }],
+      ['circle', { cx: '9', cy: '8', r: '4', fill: '#ffffff' }],
+      ['circle', { cx: '10.2', cy: '8', r: '3.2', fill: '#e30a17' }],
+      ['polygon', { points: star(13.6, 8, 2.1), fill: '#ffffff' }],
+    ]);
+  }
+  return svg('0 0 24 16', 'flag', [
+    ['rect', { width: '24', height: '16', rx: '2', fill: '#012169' }],
+    ['path', { d: 'M0 0L24 16M24 0L0 16', stroke: '#ffffff', 'stroke-width': '3' }],
+    ['path', { d: 'M0 0L24 16M24 0L0 16', stroke: '#c8102e', 'stroke-width': '1.1' }],
+    ['rect', { x: '10', width: '4', height: '16', fill: '#ffffff' }],
+    ['rect', { y: '6', width: '24', height: '4', fill: '#ffffff' }],
+    ['rect', { x: '10.8', width: '2.4', height: '16', fill: '#c8102e' }],
+    ['rect', { y: '6.8', width: '24', height: '2.4', fill: '#c8102e' }],
+  ]);
+}
