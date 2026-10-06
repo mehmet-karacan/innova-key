@@ -4,10 +4,10 @@
     "result": "PASS",
     "command": "git status; git rev-parse HEAD; node -v; npm -v",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/workspace-inventory.txt",
-    "artifactSha256": "d27488e76e94ca88445686fd18fd5fcab1141697917ed5c78692558d6164c713",
-    "recordedAtUtc": "2026-10-06T14:09:32.671Z",
+    "artifactSha256": "4079bf7b2df3629ecc1356fbcbfa114368bca322e8bfe55c20e088ca880f19cd",
+    "recordedAtUtc": "2026-10-06T14:20:55.403Z",
     "notes": "cwd/head/diff envanteri; baskaca proje yazilmadi; AGENTS.md yok"
   },
   {
@@ -15,10 +15,10 @@
     "result": "PASS",
     "command": "npm ls --depth=0; exact surum; lock integrity",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/npm-ls.txt",
     "artifactSha256": "151168b0c427467bd788d3e8369b0fe506769ee92193e0847b18415d36a93665",
-    "recordedAtUtc": "2026-10-06T14:09:33.148Z",
+    "recordedAtUtc": "2026-10-06T14:20:55.855Z",
     "notes": "fake-indexeddb 6.2.5 (Apache-2.0) yalniz dev; hash-wasm integrity registry ile birebir"
   },
   {
@@ -26,10 +26,10 @@
     "result": "PASS",
     "command": "npm view hash-wasm license dist.integrity; npm audit",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/npm-audit.json",
     "artifactSha256": "85a8422b407368df8fbf3b69c015bbabb5ece3a4da6c2b2c9d0f905bca95cf43",
-    "recordedAtUtc": "2026-10-06T14:09:33.657Z",
+    "recordedAtUtc": "2026-10-06T14:20:56.285Z",
     "notes": "surum+integrity+MIT dogrulandi; kaynak commit denetimi YAPILMADI, denetlenmis denmez"
   },
   {
@@ -37,10 +37,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w01-spike.mjs chrome|msedge; vitest manifest.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w01-chrome-154.json",
     "artifactSha256": "14afa0d6c52acd1b1b6cd7e66c55c05065ac3ea1a1eda664c7bc6eb4c4d3a2c2",
-    "recordedAtUtc": "2026-10-06T14:09:34.140Z",
+    "recordedAtUtc": "2026-10-06T14:20:56.667Z",
     "notes": "Chrome 154.0.8037.93 ve Edge 154.0.4258.53 gercek yukleme; izin butcesi manifest testinde; W04 te managed_schema eklendi, izin listesi degismedi"
   },
   {
@@ -48,10 +48,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w01-spike.mjs chrome|msedge (paketli script probe)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w01-chrome-154.json",
     "artifactSha256": "14afa0d6c52acd1b1b6cd7e66c55c05065ac3ea1a1eda664c7bc6eb4c4d3a2c2",
-    "recordedAtUtc": "2026-10-06T14:09:34.622Z",
+    "recordedAtUtc": "2026-10-06T14:20:57.211Z",
     "notes": "eval/new Function/inline/fetch engelli, WASM calisiyor; Edge: w01-edge-154.json"
   },
   {
@@ -59,10 +59,10 @@
     "result": "PASS",
     "command": "docs/DEVELOPMENT.md; npm run build/package/verify",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "docs/DEVELOPMENT.md",
     "artifactSha256": "dbde8d302464342d7db07e256f9769394ea1d99af34faddb6e4625bb71bdbb8e",
-    "recordedAtUtc": "2026-10-06T14:10:39.955Z",
+    "recordedAtUtc": "2026-10-06T14:21:51.867Z",
     "notes": "Windows gelistirme komutlari ve paket yukleme adimlari belgelendi; komutlar (typecheck, lint, test:unit, build, package, repro, sbom, security:scan, mutation, verify) gercekten kosuldu. Son kullanici Node/Java/Docker kurmaz: paket duz dosyalardir (gercek Chrome+Edge'e paketlenmemis olarak yuklenerek dogrulandi). Temiz klon + npm ci denemesi ayri kayitlidir"
   },
   {
@@ -70,10 +70,10 @@
     "result": "PASS",
     "command": "vitest bundle.test.ts; scripts/package.mjs (yasakli dosya listesi); security:scan; budget",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/package/manifest.json",
     "artifactSha256": "ef0e9e374ef1e2635b81fb3bd14e14a3e33d1ba5f71018083b7cafb0ef704c42",
-    "recordedAtUtc": "2026-10-06T14:10:40.395Z",
+    "recordedAtUtc": "2026-10-06T14:21:52.250Z",
     "notes": "content script KDF/WASM/storage.session/crypto.subtle icermez (15 KiB); core WASM icermez; pakette test kancasi (probe/idle-stub/__w0x), fixture, HMR, allowTestHosts:true, localhost uc noktasi, kaynak haritasi yok; ZIP 12 dosya"
   },
   {
@@ -81,10 +81,10 @@
     "result": "PASS",
     "command": "vitest quality-scripts.test.ts; npm run security:scan",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/security/scan.json",
-    "artifactSha256": "ff18106d05ee2a3c7f2658b682dbda485f097cab9e59999b0beb64ebabefd6d8",
-    "recordedAtUtc": "2026-10-06T14:10:40.821Z",
+    "artifactSha256": "83cb76880209967233227c7581beedb3bd9527c0cbbc5a1c29ded77a3c8fd405",
+    "recordedAtUtc": "2026-10-06T14:21:52.700Z",
     "notes": "araç yok=NOT_RUN, zaman asimi/bozuk/bos/JSON-degil/ozetsiz/ag-hatasi=ERROR, acik=FAIL, yalniz basarili sifir acik PASS; tarama betigi pakete konan eval/fetch/ozel anahtari yakalar (yanlis-negatif kontrolu)"
   },
   {
@@ -92,10 +92,10 @@
     "result": "PASS",
     "command": "npm run repro",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/package/repro.json",
     "artifactSha256": "d27f6483185b1f80c1a4b843c8ec2a386b15d67220a9005a386aedff4c9f260a",
-    "recordedAtUtc": "2026-10-06T14:10:41.319Z",
+    "recordedAtUtc": "2026-10-06T14:21:53.142Z",
     "notes": "iki temiz build icerik hash'i ve deterministik ZIP baytlari birebir ayni; ZIP geri okunup manifestle eslesir. Sinir: farkli Node/zlib surumunde sikistirilmis ZIP baytlari degisebilir; asil olcut icerik hash'idir"
   },
   {
@@ -103,10 +103,10 @@
     "result": "PASS",
     "command": "npm run sbom",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/sbom/licenses.json",
     "artifactSha256": "4dda6b0ab9b59183ceba72c77bed724a5c18c6133399b1ac36402b0553be11dd",
-    "recordedAtUtc": "2026-10-06T14:10:41.836Z",
+    "recordedAtUtc": "2026-10-06T14:21:53.750Z",
     "notes": "CycloneDX SBOM; dagitilan tek ucuncu taraf bilesen hash-wasm 4.12.0 (MIT) metafile ile dogrulanir; izin listesi disi lisans yok; lightningcss MPL-2.0 yalniz build/test zinciri ve kayitli istisna (pakete girmez)"
   },
   {
@@ -114,10 +114,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w02-spike.mjs chrome|msedge; npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w02-chrome-154.json",
     "artifactSha256": "e578d53b5ec4a394d0484916766a4598974b2f7fe1b761b4c5618806a49b0fc7",
-    "recordedAtUtc": "2026-10-06T14:09:35.124Z",
+    "recordedAtUtc": "2026-10-06T14:20:57.694Z",
     "notes": "REF-KDF-01/02 paketli WASM + strict CSP; Chrome+Edge; sabit profil"
   },
   {
@@ -125,10 +125,10 @@
     "result": "PASS",
     "command": "vitest aead-independent.test.ts reference.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:42.366Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:54.138Z",
     "notes": "REF-AEAD-01 + OpenSSL (node:crypto) ile 200 rastgele capraz denetim ve Wycheproof stili negatif vektorler (bit/etiket/IV/AAD/anahtar/kisaltma/uzatma/bos). Wycheproof corpus'u INDIRILMEDI (indirme izni); 'Wycheproof kosuldu' iddiasi yapilmaz"
   },
   {
@@ -136,10 +136,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w02-spike.mjs chrome|msedge; npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w02-chrome-154.json",
     "artifactSha256": "e578d53b5ec4a394d0484916766a4598974b2f7fe1b761b4c5618806a49b0fc7",
-    "recordedAtUtc": "2026-10-06T14:09:35.602Z",
+    "recordedAtUtc": "2026-10-06T14:20:58.124Z",
     "notes": "sabit girdilerle zarf SHA-256 eslesti; yalniz round-trip degil"
   },
   {
@@ -147,10 +147,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:36.561Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:20:59.056Z",
     "notes": "CSPRNG; 1000 sealRevision IV tekrari yok (ornek testi, ispat degil)"
   },
   {
@@ -158,10 +158,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:37.066Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:20:59.535Z",
     "notes": "NFC esdegerleri acilir; trim/casefold yok; site parolasi bayt olarak korunur"
   },
   {
@@ -169,10 +169,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:37.627Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:20:59.978Z",
     "notes": "yanlis ana parola AUTH_FAILED; girdi ve slotlar degismez"
   },
   {
@@ -180,10 +180,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:38.120Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:00.434Z",
     "notes": "header degisimi AUTH_FAILED"
   },
   {
@@ -191,10 +191,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:38.634Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:00.889Z",
     "notes": "baska kasanin wrappedKey alani reddedilir"
   },
   {
@@ -202,10 +202,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:39.100Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:01.396Z",
     "notes": "ciphertext/tag/IV/revision bozulmasi reddedilir"
   },
   {
@@ -213,10 +213,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:39.586Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:01.931Z",
     "notes": "bilinmeyen format/cipher/KDF KDF den once reddedilir"
   },
   {
@@ -224,10 +224,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:40.108Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:02.469Z",
     "notes": "saldirgan KDF parametreleri; KDF hic cagrilmaz"
   },
   {
@@ -235,10 +235,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:40.594Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:02.988Z",
     "notes": "canonical JSON/Base64 negatifleri"
   },
   {
@@ -246,10 +246,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:41.078Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:03.455Z",
     "notes": "bayt uzunluklari, 8 MiB, NaN/-0/2^32"
   },
   {
@@ -257,10 +257,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:41.553Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:03.854Z",
     "notes": "KDF hata/kisa cikti KDF_FAILED; fallback yok"
   },
   {
@@ -268,10 +268,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:42.055Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:04.227Z",
     "notes": "4 MiB, 5000 kayit, alan limitleri, UUID, scope (joker host dahil), prototype anahtarlari"
   },
   {
@@ -279,10 +279,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge; static.test.ts, unlock.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:09:56.560Z",
+    "recordedAtUtc": "2026-10-06T14:21:16.424Z",
     "notes": "KDF iptali worker i sonlandirir (gercek tarayici); console/kalici master-KEK yazimi yok (statik); storage.onChanged yalniz policy-chrome.ts te icerige bakmadan. Dinamik log taramasi W09"
   },
   {
@@ -290,10 +290,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w02-spike.mjs chrome|msedge; npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w02-chrome-154.json",
     "artifactSha256": "e578d53b5ec4a394d0484916766a4598974b2f7fe1b761b4c5618806a49b0fc7",
-    "recordedAtUtc": "2026-10-06T14:09:36.068Z",
+    "recordedAtUtc": "2026-10-06T14:20:58.600Z",
     "notes": "CRUD yeniden acilista dogru; gercek IDB dokumunde plaintext yok (Chrome+Edge)"
   },
   {
@@ -301,10 +301,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w05-spike.mjs chrome|msedge; entries.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:15.096Z",
+    "recordedAtUtc": "2026-10-06T14:21:29.822Z",
     "notes": "arama/etiket yalniz bellekte; kilit sonrasi DOM'da kayit yok; kalici plaintext dizin yok (IDB dokumu)"
   },
   {
@@ -312,10 +312,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:42.552Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:04.672Z",
     "notes": "commit ici QuotaExceeded: current+previous ayni"
   },
   {
@@ -323,10 +323,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:43.035Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:05.134Z",
     "notes": "25 paralel mutation serilestirilir; CAS CONFLICT"
   },
   {
@@ -334,10 +334,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w10-spike.mjs chrome|msedge (scripts/accept-package.mjs ile cikarilmis ZIP uzerinde)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w10-chrome-154.json",
     "artifactSha256": "c776d1b5216fd18bd28e8e062bbf06233820bf048ae7779e06a57882b5799409",
-    "recordedAtUtc": "2026-10-06T14:10:48.385Z",
+    "recordedAtUtc": "2026-10-06T14:22:00.062Z",
     "notes": "gercek Browser.crash ile tarayici ani sonlandirildi (yazim sirasinda; onaylanan/gonderilen kayit sayilari kaydedildi), ayni profille yeniden acilista kasa gecerli, corrupt slotu yok, dogru master acar, yarim veri current olmadi (Chrome+Edge). Elektrik kesintisi/disk hatasi/OS cokmesi denenmedi; tek-islem atomikligi birim ve IDB garantisine dayanir"
   },
   {
@@ -345,10 +345,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:43.502Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:05.614Z",
     "notes": "ayni opId retry ALREADY_APPLIED"
   },
   {
@@ -356,10 +356,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:43.957Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:06.073Z",
     "notes": "QuotaExceeded SIMULASYONU; gercek disk kotasi doldurulmadi"
   },
   {
@@ -367,10 +367,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:44.431Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:06.552Z",
     "notes": "sessiz rollback yok; dogrulamali kurtarma; corrupt slotu. W08: kurtarma arayuzu gercek Chrome+Edge te: yanlis parola yazmaz, dogru parola previous i current yapar, bozuk kopya ayri saklanir, kullaniciya son degisiklik kaybi soylenir"
   },
   {
@@ -378,10 +378,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:44.927Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:07.015Z",
     "notes": "iki snapshot bozuk: bos kasa yok, silme yok, ham baytlar okunabilir. W08: gercek tarayicida Kasa okunamiyor ekrani ve harici yedek yolu (geri yukleme calisir)"
   },
   {
@@ -389,10 +389,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:45.404Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:07.482Z",
     "notes": "12 yanlis parola slotlari degistirmez"
   },
   {
@@ -400,10 +400,10 @@
     "result": "PASS",
     "command": "vitest guards-w09.test.ts; node scripts/run-e2e.mjs (w09a-e chrome|msedge)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w09c-chrome-154.json",
     "artifactSha256": "e88e8c5d6a3861529aedd2810ec6be43b4ced4d80538a49461009ab46e4876db",
-    "recordedAtUtc": "2026-10-06T14:10:48.927Z",
+    "recordedAtUtc": "2026-10-06T14:22:00.503Z",
     "notes": "DESTEKLENEN MIGRATION YOK (sema v1 tek surum): 'migration hatasinda eski veri korunur' maddesi bu surumde BOS DOGRU; desteklenmeyen/daha yeni sema guvenli durur (UNSUPPORTED: yazim yok, kurtarma reddi, gercek tarayici Chrome+Edge). Ilk gercek migration eklenirse bu madde yeniden acilmalidir"
   },
   {
@@ -411,10 +411,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w05-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:15.693Z",
+    "recordedAtUtc": "2026-10-06T14:21:30.267Z",
     "notes": "silme dialogu: silinen kayit listeden kalkar; onceki anlik goruntu/yedekte bulunabilecegi uyarisi"
   },
   {
@@ -422,10 +422,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w04-spike.mjs chrome|msedge; site.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w04-chrome-154.json",
     "artifactSha256": "ec76cd043f7e1b2e9095443c0fa7fa1cbf8c20fd13919f51f58a39c79f0daf5e",
-    "recordedAtUtc": "2026-10-06T14:10:03.199Z",
+    "recordedAtUtc": "2026-10-06T14:21:21.198Z",
     "notes": "bozuk cihaz durumu: otomatik doldurma kapanir (policy onayi dahil), kasa parolalari saglam, sahte onay yok, acik sifirlama duzeltir; gercek IDB de cihaz durumu plaintext icermez"
   },
   {
@@ -433,10 +433,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:45.884Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:08.016Z",
     "notes": "lock-vs-commit ikinci kilit denetimi; docs/VAULT-FORMAT.md"
   },
   {
@@ -444,10 +444,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge; session.test.ts (A056)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:09:57.237Z",
+    "recordedAtUtc": "2026-10-06T14:21:16.845Z",
     "notes": "gercek icerik betigi local/session/managed erisemez (Chrome+Edge); TRUSTED_CONTEXTS hatasinda unlock kapanir (birim)"
   },
   {
@@ -455,10 +455,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:09:57.856Z",
+    "recordedAtUtc": "2026-10-06T14:21:17.288Z",
     "notes": "tarayici kapat/ac: session bos, kilitli, kasa kalici (Chrome+Edge)"
   },
   {
@@ -466,10 +466,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:09:58.498Z",
+    "recordedAtUtc": "2026-10-06T14:21:17.657Z",
     "notes": "worker hedefi kapatilip yeniden uyanma + alarm yokken gecerli deadline; CDP bagli oldugundan dogal sonlanma gozlenmedi"
   },
   {
@@ -477,10 +477,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w10-spike.mjs chrome|msedge (scripts/accept-package.mjs ile cikarilmis ZIP uzerinde)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w10-chrome-154.json",
     "artifactSha256": "c776d1b5216fd18bd28e8e062bbf06233820bf048ae7779e06a57882b5799409",
-    "recordedAtUtc": "2026-10-06T14:10:49.710Z",
+    "recordedAtUtc": "2026-10-06T14:22:00.992Z",
     "notes": "Chrome: devre disi birakma -> servis worker kalkti, yeniden etkinlestirme -> oturum kilitli, eski epoch/UI yetkisi gecersiz, gizli islem reddedilir, kasa baytlari saglam, dogru master acar; yeniden yukleme (eski ornek kaldirilip ayni yol/profil/kimlikle yeniden yukleme) ayni sonuclar. Edge: yeniden yukleme dogrulandi; Edge uzanti sayfasinda etkinlestirme anahtari bulunamadi, devre disi adimi ATLANDI (uydurulmadi, w10-edge-154.json info). Gercek magaza/politika guncellemesi denenmedi (ED01/ED03); yerinde dosya degisimi A155'te"
   },
   {
@@ -488,32 +488,32 @@
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge; session.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:09:59.149Z",
+    "recordedAtUtc": "2026-10-06T14:21:18.079Z",
     "notes": "uygulama-ici bosta suresi gercek tarayicida; chrome.idle OS olaylari birimde simule"
   },
   {
     "id": "A046",
-    "result": "BLOCKED_EXTERNAL",
-    "command": "-",
-    "exitCode": null,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
-    "artifactPath": "docs/DELIVERY.md",
-    "artifactSha256": "2974759d29f4b42afb592f1ae077b6fbd9d4b86d74c6257f7e972fcd02f69346",
-    "recordedAtUtc": "2026-10-06T14:10:52.449Z",
-    "notes": "ED01: gercek hedef OS kilit/uyku olayi gercek kurumsal cihazda denenmedi; yalniz simule saat sicramasi (A048)"
+    "result": "PASS",
+    "command": "node tests/e2e/manual/a046-manual.mjs (Chrome 154, Win+L kullanici eylemi)",
+    "exitCode": 0,
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
+    "artifactPath": "artifacts/evidence/a046-chrome-154.json",
+    "artifactSha256": "7af4baa3a8cffc101f6dccae965e93d044813ef9f8f762429ef7176ae397a07d",
+    "recordedAtUtc": "2026-10-06T14:22:10.404Z",
+    "notes": "gercek Windows 11 oturum kilidi: chrome.idle 'locked' olayi alindi, kasa kilitlendi, kilitliyken UI_ENTRY_LIST LOCKED ile reddedildi, oturum anahtari silindi; idle-stub KULLANILMADI. Win+L eylemi kullanici beyanidir. SINIR: gelistirici makinesinde denendi; yonetilen kurumsal cihaz, uyku/hazirda bekletme ve uzak masaustu kilidi denenmedi (A153/A154)"
   },
   {
     "id": "A047",
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:09:59.782Z",
+    "recordedAtUtc": "2026-10-06T14:21:18.556Z",
     "notes": "alarm temizlenip sure dolunca ilk sir istegi reddedilir (Chrome+Edge)"
   },
   {
@@ -521,10 +521,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:46.365Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:08.500Z",
     "notes": "SIMULASYON: saat +2sa sicramasi; gercek sistem uykusu denenmedi (W10)"
   },
   {
@@ -532,10 +532,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:46.861Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:08.964Z",
     "notes": "saat geri sicramasi/tutarsiz deadline fail-closed (simule); tolerans <=60 sn belgeli"
   },
   {
@@ -543,10 +543,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge; session.test.ts; unlock.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:10:00.355Z",
+    "recordedAtUtc": "2026-10-06T14:21:18.949Z",
     "notes": "KDF surerken kilit: eski sonuc STALE_ATTEMPT (gercek tarayici + birim)"
   },
   {
@@ -554,10 +554,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge; unlock.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:10:00.875Z",
+    "recordedAtUtc": "2026-10-06T14:21:19.361Z",
     "notes": "cakisan begin: ilk STALE_ATTEMPT, ikincisi gecerli"
   },
   {
@@ -565,10 +565,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge; session.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:10:01.485Z",
+    "recordedAtUtc": "2026-10-06T14:21:19.759Z",
     "notes": "CORE_LOCKED UI bildirimi; eski epoch STALE_EPOCH. Bekleyen fill sonucu W06 da"
   },
   {
@@ -576,10 +576,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:10:02.051Z",
+    "recordedAtUtc": "2026-10-06T14:21:20.237Z",
     "notes": "gercek CS UI_* mesajlari SENDER_NOT_ALLOWED (W04 mesajlari dahil); mutlak sure uzamaz"
   },
   {
@@ -587,10 +587,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w03-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w03-chrome-154.json",
     "artifactSha256": "d46ecd0cf25872f5ba1aeebd700f8b5335578d5abea5b381faab76c854014d8b",
-    "recordedAtUtc": "2026-10-06T14:10:02.615Z",
+    "recordedAtUtc": "2026-10-06T14:21:20.770Z",
     "notes": "touch ile etkin olsa da mutlak sure dolunca kilit (Chrome+Edge). Ilk gelistirme kosusunda bir kez 0 dokunus basarisiz oldu, sonraki kosularda tekrarlanmadi, nedeni kanitlanmadi"
   },
   {
@@ -598,10 +598,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w05-spike.mjs chrome|msedge; session.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:16.252Z",
+    "recordedAtUtc": "2026-10-06T14:21:30.674Z",
     "notes": "gercek 124 sn: UI disi RPC reveal FRESH_AUTH_REQUIRED, UI ana parola ister (Chrome+Edge). Export/rekey islemleri henuz yok (W08'de ayni kapi)"
   },
   {
@@ -609,10 +609,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:47.321Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:09.437Z",
     "notes": "bootstrap/storage hatasi fail-closed (birim, sahte platform)"
   },
   {
@@ -620,10 +620,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w04-spike.mjs chrome|msedge; url.test.ts; matcher.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w04-chrome-154.json",
     "artifactSha256": "ec76cd043f7e1b2e9095443c0fa7fa1cbf8c20fd13919f51f58a39c79f0daf5e",
-    "recordedAtUtc": "2026-10-06T14:10:03.766Z",
+    "recordedAtUtc": "2026-10-06T14:21:21.669Z",
     "notes": "kok+alt alan bulunur (gercek Chrome+Edge: jenkins.innova.com.tr); kesif tek basina NEEDS_TRUST"
   },
   {
@@ -631,10 +631,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:47.853Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:09.803Z",
     "notes": "evilinnova/innova.com.tr.evil.test vb. 10 sahte suffix kurumsal degil"
   },
   {
@@ -642,10 +642,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:48.472Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:10.213Z",
     "notes": "userinfo reddi; query/fragment/path ve ters egik cizgi tuzaklari; wildcard host kapatildi (testin yakaladigi gercek hata)"
   },
   {
@@ -653,10 +653,10 @@
     "result": "PASS",
     "command": "url.test.ts; node tests/e2e/w04-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:04.319Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:22.098Z",
     "notes": "http/file/data/blob/about/javascript reddi; gercek http sekmesi desteklenmez ya da URL gorunmez. Karisik yabanci action (form) denetimi W06 da"
   },
   {
@@ -664,10 +664,10 @@
     "result": "PASS",
     "command": "url.test.ts; matcher.test.ts; node tests/e2e/w04-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:04.906Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:22.515Z",
     "notes": "443 ile 8443 ayri origin; kurumsal kesif baska portu yetkilendirmez"
   },
   {
@@ -675,10 +675,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:49.031Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:10.604Z",
     "notes": "www/apex/baska subdomain eslesmez; EXACT_PATH birebir"
   },
   {
@@ -686,10 +686,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:49.630Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:10.974Z",
     "notes": "punycode/ASCII esas; Turkce locale hatasi yok; lookalike farkli origin; Unicode+ASCII+karisik betik uyarisi hazir (popup gorsel dogrulamasi W05)"
   },
   {
@@ -697,10 +697,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:50.399Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:11.393Z",
     "notes": "sondaki nokta sessizce duzeltilmez"
   },
   {
@@ -708,10 +708,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:50.945Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:11.785Z",
     "notes": "EXACT_PATH>EXACT_ORIGIN>CORPORATE; vetolu ozel kayittan genele dusulmez"
   },
   {
@@ -719,10 +719,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:51.446Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:12.181Z",
     "notes": "blockedOrigins/disabled/allowExternalSites/global/entry vetolari ozgullukle asilmaz"
   },
   {
@@ -730,10 +730,10 @@
     "result": "PASS",
     "command": "matcher.test.ts; site.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:05.533Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:22.942Z",
     "notes": "esit adaylarda AMBIGUOUS; sira degisse de rastgele secim yok"
   },
   {
@@ -741,10 +741,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:52.415Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:13.002Z",
     "notes": "varsayilan origin+entry+scopeRevision bagli; silme/kapsam degisimi gecersiz"
   },
   {
@@ -752,10 +752,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w04-spike.mjs chrome|msedge; site.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w04-chrome-154.json",
     "artifactSha256": "ec76cd043f7e1b2e9095443c0fa7fa1cbf8c20fd13919f51f58a39c79f0daf5e",
-    "recordedAtUtc": "2026-10-06T14:10:06.160Z",
+    "recordedAtUtc": "2026-10-06T14:21:23.420Z",
     "notes": "gercek tarayici: NEEDS_TRUST -> guven -> tekrar ziyarette FILL; diger subdomain guvensiz. Gercek form doldurma W06"
   },
   {
@@ -763,32 +763,32 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:52.912Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:13.725Z",
     "notes": "yalniz exact HTTPS origin onayi; scope, kayit vetosu, global tercih, blockedOrigins atlanmaz (birim; gercek managed cihaz W10)"
   },
   {
     "id": "A071",
-    "result": "BLOCKED_EXTERNAL",
-    "command": "-",
-    "exitCode": null,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
-    "artifactPath": "docs/DELIVERY.md",
-    "artifactSha256": "2974759d29f4b42afb592f1ae077b6fbd9d4b86d74c6257f7e972fcd02f69346",
-    "recordedAtUtc": "2026-10-06T14:10:53.024Z",
-    "notes": "ED01: izin penceresi otomasyonla yanitlanamaz; gercek 'reddet' akisi insan elinden denenmedi. Izinsiz sitede gozlem/doldurma baslamadigi gercek testte dogrulandi"
+    "result": "PASS",
+    "command": "node tests/e2e/manual/a071-manual.mjs (Chrome 154, Reddet kullanici eylemi)",
+    "exitCode": 0,
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
+    "artifactPath": "artifacts/evidence/a071-chrome-154.json",
+    "artifactSha256": "afae73a8a26087bc20df3073b03e1c6629a4376d954a53a5fd1009d05db41839",
+    "recordedAtUtc": "2026-10-06T14:22:10.932Z",
+    "notes": "gercek izin penceresinde Reddet: tarayici izni yok, dis siteye icerik betigi kayitli degil, kasa ve kayit korundu, otomatik doldurma ve form gozlemi baslamadi, arayuz izin yok durumunu gosterdi, yenilemede izin kendiliginden istenmedi. Reddet tiklamasi kullanici beyanidir. Ayni akista bir denemede yanlislikla Izin Ver secilince izin olustu (gercek akis calisiyor; kanita alinmadi). SINIR: Edge ve yonetilen cihazda denenmedi"
   },
   {
     "id": "A072",
     "result": "PASS",
     "command": "node tests/e2e/w04-spike.mjs chrome|msedge; url.test.ts; static.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w04-chrome-154.json",
     "artifactSha256": "ec76cd043f7e1b2e9095443c0fa7fa1cbf8c20fd13919f51f58a39c79f0daf5e",
-    "recordedAtUtc": "2026-10-06T14:10:06.739Z",
+    "recordedAtUtc": "2026-10-06T14:21:23.853Z",
     "notes": "gercek: yalniz kurumsal grant, https://*/* verilmemis; istenecek desen tek host; request yalniz popup tiklamasinda"
   },
   {
@@ -796,10 +796,10 @@
     "result": "PASS",
     "command": "site.test.ts; node tests/e2e/w04-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:07.382Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:24.473Z",
     "notes": "SIMULASYON (sahte chrome API): izin iptalinde dinamik kayit kalkar, tekrar uzlastirma duplicate uretmez, stale CS mesaji PERMISSION_DENIED; gercek kayit tek ve ISOLATED. Gercek izin iptali elle (W10)"
   },
   {
@@ -807,10 +807,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:53.401Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:14.168Z",
     "notes": "izni kalkan origin guveni silinir; yeniden grant NEEDS_TRUST"
   },
   {
@@ -818,10 +818,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:53.928Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:14.632Z",
     "notes": "incognito not_allowed; opaque/blob/data/file/about/IP/localhost/tek etiket reddi; allowTestHosts uretimde kapali (kaynak+paket)"
   },
   {
@@ -829,10 +829,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:54.437Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:15.096Z",
     "notes": "usernameOverride yalniz kendi kuralinda; ortak parola/baska origin etkilenmez"
   },
   {
@@ -840,10 +840,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:16.876Z",
+    "recordedAtUtc": "2026-10-06T14:21:31.139Z",
     "notes": "CS'nin beyan ettigi origin/frame/entryId yetki vermez: kati sema + core'un tarayicidan cozdugu bilgi (gercek Chrome+Edge)"
   },
   {
@@ -851,10 +851,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:17.428Z",
+    "recordedAtUtc": "2026-10-06T14:21:31.559Z",
     "notes": "gercek icerik betigi UI_* mesajlarini (CRUD, reveal, copy, unlock, kurulum, ayar, kilit, manuel doldurma) gonderemez: SENDER_NOT_ALLOWED"
   },
   {
@@ -862,10 +862,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; static.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:18.011Z",
+    "recordedAtUtc": "2026-10-06T14:21:32.033Z",
     "notes": "teslimde yalniz username/password, tek belgeye; core->CS yalniz opId (parolasiz); runtime broadcast yok (statik); tum kasa cevabi yok"
   },
   {
@@ -873,10 +873,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:18.619Z",
+    "recordedAtUtc": "2026-10-06T14:21:32.500Z",
     "notes": "gezinme sonrasi yeni belge eski opId'yi kullanamaz; teslimde belge kimligi degisimi reddedilir"
   },
   {
@@ -884,10 +884,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:19.233Z",
+    "recordedAtUtc": "2026-10-06T14:21:32.994Z",
     "notes": "arka sekmede doldurma yok; sekme one gelince core bildirimiyle canli belge yeniden degerlendirilir ve dolar (Playwright 'visible' taklidi nedeniyle visibilitychange yerine core bildirimi kullanildi). Prerender/odaksiz pencere birimde"
   },
   {
@@ -895,10 +895,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:19.822Z",
+    "recordedAtUtc": "2026-10-06T14:21:33.526Z",
     "notes": "ayni origin iframe zinciri dolduruldu"
   },
   {
@@ -906,10 +906,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:20.424Z",
+    "recordedAtUtc": "2026-10-06T14:21:33.981Z",
     "notes": "araya giren yabanci origin ata varken ic ice ayni host frame doldurulmaz (FOREIGN_ANCESTOR)"
   },
   {
@@ -917,10 +917,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:21.058Z",
+    "recordedAtUtc": "2026-10-06T14:21:34.357Z",
     "notes": "srcdoc frame'e icerik betigi girmez/doldurulmaz; about:blank/data/blob/eksik belge kimligi birimde reddedilir"
   },
   {
@@ -928,10 +928,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:21.615Z",
+    "recordedAtUtc": "2026-10-06T14:21:34.832Z",
     "notes": "display:none, ekran disi, opacity 0, 1px, disabled, readonly, inert alanlara parola verilmez; gorunurluk teslim oncesi yenilenir (CS)"
   },
   {
@@ -939,10 +939,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:22.190Z",
+    "recordedAtUtc": "2026-10-06T14:21:35.530Z",
     "notes": "OTP, new-password+confirm, odeme/CVV, arama alanlari mevcut parolayla doldurulmaz"
   },
   {
@@ -950,10 +950,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:22.687Z",
+    "recordedAtUtc": "2026-10-06T14:21:36.022Z",
     "notes": "yabanci/HTTP form action ve formaction engellenir; teslimde action yeniden dogrulanir (birim); JS'nin sonraki istegi kanitlanamaz"
   },
   {
@@ -961,10 +961,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:23.156Z",
+    "recordedAtUtc": "2026-10-06T14:21:36.437Z",
     "notes": "dolu alan otomatik ezilmez; acik manuel doldurma (UI_FILL_SELECTED) degistirir"
   },
   {
@@ -972,10 +972,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; static.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:23.635Z",
+    "recordedAtUtc": "2026-10-06T14:21:36.851Z",
     "notes": "gercek React 18 controlled input: deger ve state dogru; MAIN world/eval yok (statik)"
   },
   {
@@ -983,10 +983,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:24.139Z",
+    "recordedAtUtc": "2026-10-06T14:21:37.243Z",
     "notes": "gec render edilen login bulundu; debounce'lu observer, sinirli yeniden deneme (6)"
   },
   {
@@ -994,10 +994,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:24.614Z",
+    "recordedAtUtc": "2026-10-06T14:21:37.626Z",
     "notes": "open shadow root dolduruldu; closed root asilmaz (shadowRoot=null), gerekce docs/FILL.md"
   },
   {
@@ -1005,10 +1005,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:25.095Z",
+    "recordedAtUtc": "2026-10-06T14:21:38.014Z",
     "notes": "kullanici adi -> parola ayni hesapla; origin degisince akis tasinmaz (birim)"
   },
   {
@@ -1016,10 +1016,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:25.586Z",
+    "recordedAtUtc": "2026-10-06T14:21:38.412Z",
     "notes": "sekme degisimi ve geri gezinmede bekleyen islem iptal; GERCEK BFCache geri yuklemesi ayrica dogrulanmadi"
   },
   {
@@ -1027,10 +1027,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; protocol.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:26.112Z",
+    "recordedAtUtc": "2026-10-06T14:21:38.760Z",
     "notes": "bilinmeyen/teknik anahtar, asiri payload, gecersiz adim/surum/requestId/tur reddedilir"
   },
   {
@@ -1038,10 +1038,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge; fill.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:26.648Z",
+    "recordedAtUtc": "2026-10-06T14:21:39.136Z",
     "notes": "opId replay USED; eszamanli ayni frame tek islem (BUSY); testin yakaladigi frame kilidi yarisi duzeltildi"
   },
   {
@@ -1049,10 +1049,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w06-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w06-chrome-154.json",
     "artifactSha256": "f42c8386d528079aaf1d05227a25df991f3138669f7cd69e2d2d57ffdcfa9910",
-    "recordedAtUtc": "2026-10-06T14:10:27.137Z",
+    "recordedAtUtc": "2026-10-06T14:21:39.579Z",
     "notes": "sayfa betigi doldurulan input'u okuyabilir (gosterildi); submit kapali olsa da sir sayfadan gizli degildir (docs/FILL.md)"
   },
   {
@@ -1060,10 +1060,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:27.635Z",
+    "recordedAtUtc": "2026-10-06T14:21:40.010Z",
     "notes": "gonderme sonrasi aday popup'a gelir, onay oncesi kasa degismez, onayla dogru kaynak origin kapsamiyla kaydolur ve parola dogru (gercek Chrome+Edge)"
   },
   {
@@ -1071,10 +1071,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture-rules.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:28.136Z",
+    "recordedAtUtc": "2026-10-06T14:21:40.409Z",
     "notes": "degisen parola UPDATE (hedef belirli), ayni parola/ayni hesap oneri yok, onaydan once kayit degismez, onayla guncellenir"
   },
   {
@@ -1082,10 +1082,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture-rules.test.ts; capture.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:28.651Z",
+    "recordedAtUtc": "2026-10-06T14:21:40.799Z",
     "notes": "ortak kurumsal/belirsiz hedefte otomatik yazma yok; uygun olmayan hedef NOT_ELIGIBLE ve kurumsal kayit degismez; new-password formunda CHANGE ve acik hedef secimi"
   },
   {
@@ -1093,10 +1093,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:29.150Z",
+    "recordedAtUtc": "2026-10-06T14:21:41.218Z",
     "notes": "izinsiz sitede parola yakalanmaz (core canli kapisi); elle ekleme yolu vault.html#yeni ile vardir. Popup aciklama metninin gorsel kontrolu yapilmadi"
   },
   {
@@ -1104,10 +1104,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge; candidates.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:29.626Z",
+    "recordedAtUtc": "2026-10-06T14:21:41.616Z",
     "notes": "sinirlar (120 sn / 5 aday / 128 KiB, sahte saatle) birimde; session deposunda aday sifreli, acik parola yok (gercek tarayici). 120 sn gercek bekleme yapilmadi"
   },
   {
@@ -1115,10 +1115,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:30.082Z",
+    "recordedAtUtc": "2026-10-06T14:21:42.018Z",
     "notes": "kilitliyken aday toplanmaz/kuyruga alinmaz, kilit acilinca eski aday gelmez (gercek Chrome+Edge)"
   },
   {
@@ -1126,10 +1126,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge; static",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:30.578Z",
+    "recordedAtUtc": "2026-10-06T14:21:42.454Z",
     "notes": "submit sinyali kendiliginden kayit yapmaz; kayit karari kullanicidadir; arayuz 'giris basarili mi bilmiyoruz' der. Hatali giris sayfasi gercek servisle denenmedi"
   },
   {
@@ -1137,10 +1137,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:30.988Z",
+    "recordedAtUtc": "2026-10-06T14:21:42.874Z",
     "notes": "baska origin'e gecilse de adayin kaynak origin'i korunur; onayda kaynak baglantisi yeniden dogrulanir (mutasyonla yakalandi)"
   },
   {
@@ -1148,10 +1148,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge; capture-rules.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:31.484Z",
+    "recordedAtUtc": "2026-10-06T14:21:43.277Z",
     "notes": "new-password+tekrar uyusmazsa aday yok; OTP alani yakalanmaz; eski login parolasi kendiliginden ezilmez"
   },
   {
@@ -1159,10 +1159,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge; candidates.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:31.965Z",
+    "recordedAtUtc": "2026-10-06T14:21:43.722Z",
     "notes": "vazgec, onay, kilit, sekme kapanisi ve TTL (birim) adayi siler; depoda kalinti yok. Izin/politika degisiminde temizlik kablolanmistir ama gercek izin iptaliyle denenmedi"
   },
   {
@@ -1170,10 +1170,10 @@
     "result": "PASS",
     "command": "capture.test.ts (mutasyonlu)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:32.441Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:44.222Z",
     "notes": "onay aninda izin/politika/kapsam yeniden dogrulanir; kalkmissa aday silinir. SAHTE platformla; gercek izin iptali veya managed degisim denenmedi (W10)"
   },
   {
@@ -1181,10 +1181,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w07-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w07-chrome-154.json",
     "artifactSha256": "71bcdb4ca0f49d2dfccc4e5c6eeddb8216c96fbb802da9a830db4e0fea15f141",
-    "recordedAtUtc": "2026-10-06T14:10:32.929Z",
+    "recordedAtUtc": "2026-10-06T14:21:44.620Z",
     "notes": "formsuz/izinsiz durumda popup'tan elle ekleme: origin onceden dolu, parola bos, hash temizlenir; gizli izleme ve yazarken yakalama yok"
   },
   {
@@ -1192,10 +1192,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w05-spike.mjs chrome|msedge; entries.test.ts; node tests/e2e/w12-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:58.953Z",
+    "recordedAtUtc": "2026-10-06T14:22:09.911Z",
     "notes": "kurulum: ana parola kosullari/tekrar, 'ayni gorunen harfler ayni kabul edilir' aciklamasi (normalizasyon sade dille), kurtarma yok onayi, yedek yeri (Yedek ve Tasima) bildirimde yazilir; core'a ana parola gelmez (KEK); Turkce ve Ingilizce arayuz, gercek Chrome+Edge"
   },
   {
@@ -1203,10 +1203,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w05-spike.mjs chrome|msedge; entries.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:08.716Z",
+    "recordedAtUtc": "2026-10-06T14:21:25.319Z",
     "notes": "arama/etiket/CRUD/maskeli ayrinti/bos durum/hata; parola alani bos birakmak parolayi silmez (keep/set); eszamanli duzenleme CONFLICT"
   },
   {
@@ -1214,10 +1214,10 @@
     "result": "PASS",
     "command": "generator.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:09.329Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:25.742Z",
     "notes": "CSPRNG; rejection sampling sinirlari deterministik; dagilim testleri (5 sigma)"
   },
   {
@@ -1225,10 +1225,10 @@
     "result": "PASS",
     "command": "generator.test.ts; node tests/e2e/w05-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:09.951Z",
+    "recordedAtUtc": "2026-10-06T14:21:26.218Z",
     "notes": "uzunluk 16-128, kume sartlari, sonuna sabit karakter yok; uretici kayit parolasini kendiliginden degistirmez (gercek tarayici)"
   },
   {
@@ -1236,10 +1236,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w05-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:10.577Z",
+    "recordedAtUtc": "2026-10-06T14:21:26.718Z",
     "notes": "politika kapaliyken UI disi RPC kopyalama POLICY_BLOCKED; kopyalama dugmesi devre disi ve nedeni yazili. Politika acik + izin + gesture yolu gercek yonetilen cihazda denenmedi (W10)"
   },
   {
@@ -1247,10 +1247,10 @@
     "result": "PASS",
     "command": "static.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:11.280Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:27.161Z",
     "notes": "pano okuma/zamanlayicili silme yok, yalniz acik yazma; arayuz kopyanin otomatik silinmedigini soyler"
   },
   {
@@ -1258,10 +1258,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w05-spike.mjs chrome|msedge; static.test.ts; entries.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:11.884Z",
+    "recordedAtUtc": "2026-10-06T14:21:27.630Z",
     "notes": "HTML/script/event metni calismaz, duz metin gorunur (window.__xss tanimsiz); innerHTML/satir ici stil yok (statik); CSP ihlali konsolda yok"
   },
   {
@@ -1269,10 +1269,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w05-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:12.558Z",
+    "recordedAtUtc": "2026-10-06T14:21:28.127Z",
     "notes": "kopyalama politika nedeniyle kapaliyken dugmenin yaninda aciklama; politika yok mesaji. Diger yonetilen secenekler (export/otomatik doldurma kilitleri) gercek yonetilen cihazda denenmedi"
   },
   {
@@ -1280,10 +1280,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w05-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:13.213Z",
+    "recordedAtUtc": "2026-10-06T14:21:28.633Z",
     "notes": "ilk odak Vazgec, odak tuzagi, Escape, Enter yikici eylemi tetiklemez, odak geri doner, yeniden cizimde odak korunur; odak halkasi gorunur"
   },
   {
@@ -1291,10 +1291,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w05-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w05-chrome-154.json",
     "artifactSha256": "5cbf77ea20b725ff65b00ac426396df80014d1e1fa12acbe1a8e82a381806c2f",
-    "recordedAtUtc": "2026-10-06T14:10:13.880Z",
+    "recordedAtUtc": "2026-10-06T14:21:29.001Z",
     "notes": "etiketler/hata iliskisi (aria-describedby, aria-invalid) programatik dogrulandi; parola canli bolgede yok. GERCEK EKRAN OKUYUCU ILE DENENMEDI"
   },
   {
@@ -1302,10 +1302,10 @@
     "result": "PASS",
     "command": "contrast.test.ts; node tests/e2e/w05-spike.mjs chrome|msedge; node tests/e2e/w12-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w12-chrome-154.json",
     "artifactSha256": "0ea0cecddf423641982fe223a477de93b2d3ddda19099073aa7a92fdaf73969f",
-    "recordedAtUtc": "2026-10-06T14:10:57.346Z",
+    "recordedAtUtc": "2026-10-06T14:22:08.503Z",
     "notes": "kontrast belirteclerde olculdu (acik, koyu ve Sistem-koyu; metin>=4.5, bilesen>=3); 320/480/768/1100 px'te tum ekranlarda (Turkce+Ingilizce) yatay tasma YOK (gercek Chrome+Edge, W12); koyu tema Sistem/Acik/Koyu secimleri ve kalicilik gercek tarayicida dogrulandi. %200 zoom dar pencereyle TAKLIT edildi; gercek ekran okuyucu ile denenmedi"
   },
   {
@@ -1313,10 +1313,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w10-spike.mjs chrome|msedge (scripts/accept-package.mjs ile cikarilmis ZIP uzerinde); node tests/e2e/w11-spike.mjs chrome|msedge (cikarilmis ZIP uzerinde); node tests/e2e/w08-spike.mjs chrome|msedge; node tests/e2e/w05-spike.mjs chrome|msedge; node tests/e2e/w06-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w10-chrome-154.json",
     "artifactSha256": "c776d1b5216fd18bd28e8e062bbf06233820bf048ae7779e06a57882b5799409",
-    "recordedAtUtc": "2026-10-06T14:10:50.401Z",
+    "recordedAtUtc": "2026-10-06T14:22:01.481Z",
     "notes": "gercek akista aciklanan durumlar: kilitli (popup), guven gerekiyor, yabanci cerceve/action, bozuk cihaz durumu (popup+ayarlar), kasa okunamiyor/UNSUPPORTED, coklu hesapta secim, izinsiz site. Kota dolu iletisi SIMULE core yanitiyla denendi (gercek disk kotasi doldurulamadi). Denied/stale kullanici metinleri gercek yonetilen ortamda gorsel denenmedi; ekran okuyucu ile denenmedi"
   },
   {
@@ -1324,10 +1324,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:33.487Z",
+    "recordedAtUtc": "2026-10-06T14:21:45.076Z",
     "notes": "gercek indirme: gecerli sifreli kap, baslik/dosyada kullanici adi-site-not duz metin yok, yedek 'Yedegi dogrula' ile gercekten acildi (2 kayit). Tarayici kaydin tamamlandigini/iptalini bildirmez: arayuz bunu soyler"
   },
   {
@@ -1335,10 +1335,10 @@
     "result": "PASS",
     "command": "transfer.test.ts (mutasyonlu); node tests/e2e/w08-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:34.021Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:45.527Z",
     "notes": "politika (baslangic+tamamlanma), eski/baska oturum epoch'u, kilit/clear sonrasi bekleyen akis gecersiz; core'da tek yol. Gercek tarayicida akislar taze oturumla kosuldu; 120 sn dolum bu islemler icin ayrica beklenmedi (kapi W03'te gercek 124 sn ile dogrulandi); yonetilen cihazda politika denenmedi (W10)"
   },
   {
@@ -1346,10 +1346,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:34.494Z",
+    "recordedAtUtc": "2026-10-06T14:21:46.096Z",
     "notes": "ikinci temiz profilde dosya kendi master'iyla acildi: kayitlar, parolalar, notlar, kapsamlar dogru; yeni vaultId/DEK; kasa ana parolasi dosya ana parolasi olur; yeniden export da acildi"
   },
   {
@@ -1357,10 +1357,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts (mutasyonlu)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:35.011Z",
+    "recordedAtUtc": "2026-10-06T14:21:46.653Z",
     "notes": "cihaz guveni, tarayici izinleri ve oturum dosyaya girmez/tasinmaz; yeni profilde otomatik doldurma yeniden guven ister (gercek sayfada bos); degisimde cihaz durumu atomik silinir"
   },
   {
@@ -1368,10 +1368,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts (mutasyonlu)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:35.425Z",
+    "recordedAtUtc": "2026-10-06T14:21:47.082Z",
     "notes": "mevcut kasa varken acik onay olmadan islem baslamaz, risk metni gorunur; eski sifreli kasa onceki anlik goruntude korunur; hata durumunda eski kasa birebir ayni (hash)"
   },
   {
@@ -1379,10 +1379,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:35.924Z",
+    "recordedAtUtc": "2026-10-06T14:21:47.588Z",
     "notes": "yanlis master, bozuk etiket, bozuk dosya, desteklenmeyen surum, asiri boyut ve yazim (QuotaExceeded) hatasi mevcut kasayi/slotlari degistirmez"
   },
   {
@@ -1390,10 +1390,10 @@
     "result": "PASS",
     "command": "transfer.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:36.414Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:48.017Z",
     "notes": "kriptografik olarak gecerli ama bozuk payload'lar (yinelenen kimlik, bilinmeyen alan, joker host, prototype anahtari, 5001 kayit, yanlis sema surumu) reddedilir; kasa degismez, kismi import yok"
   },
   {
@@ -1401,10 +1401,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:36.910Z",
+    "recordedAtUtc": "2026-10-06T14:21:48.488Z",
     "notes": "ayni dosya tekrar replace: kayit cogalmaz, kimlikler benzersiz; merge/sync yok (belge ve arayuz metni)"
   },
   {
@@ -1412,10 +1412,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:37.382Z",
+    "recordedAtUtc": "2026-10-06T14:21:48.928Z",
     "notes": "rekey sonrasi yeni master acar, eski master acmaz, kilitlenir ve kullanici yeniden kilit acar (gercek tarayici); parola degerleri ve cihaz guveni korunur"
   },
   {
@@ -1423,10 +1423,10 @@
     "result": "PASS",
     "command": "transfer.test.ts (mutasyonlu)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:37.732Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:49.449Z",
     "notes": "commit hatasi (QuotaExceeded) ve cihaz durumu CAS cakismasinda eski kasa ve cihaz durumu birebir ayni; kasa+cihaz durumu tek IDB transaction. Gercek tarayicida zorlanmis commit hatasi denenmedi (birim, sahte hata)"
   },
   {
@@ -1434,10 +1434,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts (mutasyonlu)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:38.069Z",
+    "recordedAtUtc": "2026-10-06T14:21:49.996Z",
     "notes": "yeni salt+wrapIv+wrappedKey+DEK, keyEpoch+1; eski oturum DEK'i yeni kasayi acmaz; onceki anlik goruntu birakilmaz; eski oturum kilitle iptal"
   },
   {
@@ -1445,10 +1445,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge; docs/BACKUP-RECOVERY.md",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:38.467Z",
+    "recordedAtUtc": "2026-10-06T14:21:50.485Z",
     "notes": "arayuz: eski dis yedeklerin eski ana parolayla acilmaya devam ettigi ve hedef site parolalarinin otomatik yenilenmedigi yazilir; rekey sonrasi eski yedek dosyasi gercekten halen acilir"
   },
   {
@@ -1456,10 +1456,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge; transfer.test.ts (mutasyonlu)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:38.977Z",
+    "recordedAtUtc": "2026-10-06T14:21:50.975Z",
     "notes": "iki asamali onay: ilk asama silmez, yanlis ifade silmez, vazgec koruyor, dogru ifade siler; yanlis unlock (12 deneme) ve bozuk dosya sifirlama baslatmaz"
   },
   {
@@ -1467,10 +1467,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w08-spike.mjs chrome|msedge; docs/BACKUP-RECOVERY.md",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w08-chrome-154.json",
     "artifactSha256": "82352c77e67b2e4e5f54d4556bca8d61a264c0dbc585031e0bfbd0add4388129",
-    "recordedAtUtc": "2026-10-06T14:10:39.463Z",
+    "recordedAtUtc": "2026-10-06T14:21:51.486Z",
     "notes": "profil kaybi tatbikati iki gercek profille: yeni profilde harici yedekle kurtarma belgeli ve calisir; iki snapshot bozukken harici yedekle toparlanir, bozuk veri 'corrupt' slotunda; aynı profildeki previous harici yedek sayilmaz (belge ve arayuz). Gercek makine/profil kaybi W10"
   },
   {
@@ -1478,10 +1478,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:54.981Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:15.463Z",
     "notes": "tip/aralik/origin kurallari; joker/yol/http/userinfo/IP/sondaki egik cizgi reddi; sema tip-only (gerekce docs/POLICY.md)"
   },
   {
@@ -1489,10 +1489,10 @@
     "result": "PASS",
     "command": "npx vitest run (501 test)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:09:55.643Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:21:15.948Z",
     "notes": "min(TTL); kullanici ust siniri artiramaz; veto onceligi"
   },
   {
@@ -1500,10 +1500,10 @@
     "result": "BLOCKED_EXTERNAL",
     "command": "-",
     "exitCode": null,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "docs/DELIVERY.md",
-    "artifactSha256": "2974759d29f4b42afb592f1ae077b6fbd9d4b86d74c6257f7e972fcd02f69346",
-    "recordedAtUtc": "2026-10-06T14:10:53.622Z",
+    "artifactSha256": "c60708a4a23f2510edfd2e89136dd0b8e47c0a9dd00137584c065594600b8c9f",
+    "recordedAtUtc": "2026-10-06T14:22:04.574Z",
     "notes": "ED01: bozuk/okunamayan policy birimde fail-closed; gercek yonetilen cihazda (GPO/MDM) denenmedi"
   },
   {
@@ -1511,10 +1511,10 @@
     "result": "BLOCKED_EXTERNAL",
     "command": "-",
     "exitCode": null,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "docs/DELIVERY.md",
-    "artifactSha256": "2974759d29f4b42afb592f1ae077b6fbd9d4b86d74c6257f7e972fcd02f69346",
-    "recordedAtUtc": "2026-10-06T14:10:54.137Z",
+    "artifactSha256": "c60708a4a23f2510edfd2e89136dd0b8e47c0a9dd00137584c065594600b8c9f",
+    "recordedAtUtc": "2026-10-06T14:22:05.041Z",
     "notes": "ED01: canli policy sikilasmasi mantigi birimde; gercek managed degisimle onChanged yolu denenmedi"
   },
   {
@@ -1522,10 +1522,10 @@
     "result": "BLOCKED_EXTERNAL",
     "command": "-",
     "exitCode": null,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "docs/DELIVERY.md",
-    "artifactSha256": "2974759d29f4b42afb592f1ae077b6fbd9d4b86d74c6257f7e972fcd02f69346",
-    "recordedAtUtc": "2026-10-06T14:10:54.628Z",
+    "artifactSha256": "c60708a4a23f2510edfd2e89136dd0b8e47c0a9dd00137584c065594600b8c9f",
+    "recordedAtUtc": "2026-10-06T14:22:05.519Z",
     "notes": "ED01: kill switch SessionManager ile birimde; gercek managed disable ile worker kablolamasi denenmedi"
   },
   {
@@ -1533,10 +1533,10 @@
     "result": "PASS",
     "command": "node scripts/run-e2e.mjs (w09a-e chrome|msedge); security:scan",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w09a-chrome-154.json",
     "artifactSha256": "e82527dc967aed2dc6ccb1f1c7b573545a90973c81bb88f0ecffece16b8408d1",
-    "recordedAtUtc": "2026-10-06T14:10:42.832Z",
+    "recordedAtUtc": "2026-10-06T14:21:54.532Z",
     "notes": "gercek tarayici: eklenti kaynakli dis istek yok (tum istekler chrome-extension veya hedef fixture belge gezinmesi); CSP connect-src none: fetch/WebSocket engelli, eval/inline/uzak betik/uzak resim engelli ve aga cikmadi; paket SAST'ta ag API'si yok. Hedef site trafigi ayri siniflandirilir"
   },
   {
@@ -1544,10 +1544,10 @@
     "result": "PASS",
     "command": "node scripts/run-e2e.mjs (w09a-e chrome|msedge); security:scan",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w09a-chrome-154.json",
     "artifactSha256": "e82527dc967aed2dc6ccb1f1c7b573545a90973c81bb88f0ecffece16b8408d1",
-    "recordedAtUtc": "2026-10-06T14:10:43.285Z",
+    "recordedAtUtc": "2026-10-06T14:21:54.912Z",
     "notes": "sentetik isaretci ana parola/yedek parolasi/kullanici adi/parola/not: konsol ve sayfa hatalari, hata mesajlari, popup metni, storage local/session/managed (oturum kaydi yalniz beklenen alanlar, DEK istisnasi belgeli), IndexedDB ham dokumu, web storage, yedek dosyasi, teshis bilgisi icinde YOK. Istisna: hedef sayfanin doldurulan input'u (A096). Trace uretilmedi"
   },
   {
@@ -1555,10 +1555,10 @@
     "result": "BLOCKED_EXTERNAL",
     "command": "-",
     "exitCode": null,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "docs/SECURITY-FINDINGS.md",
     "artifactSha256": "540c1e4e05cd55e68c0b7473e8af0fa1065dc1333317011ce4a9551a97ffeb8f",
-    "recordedAtUtc": "2026-10-06T14:10:55.055Z",
+    "recordedAtUtc": "2026-10-06T14:22:05.958Z",
     "notes": "acik kritik/yuksek bulgu YOK; orta/dusuk kabul kayitlari icin YETKILI ONAY makami yok (ED02); self-approval ile kapatilmaz"
   },
   {
@@ -1566,10 +1566,10 @@
     "result": "PASS",
     "command": "npm run mutation",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/quality/mutation.json",
     "artifactSha256": "3dbef4b446aaf8b78bdfc1df1efa8d2c4dac52cccc947676426c813b9514a51f",
-    "recordedAtUtc": "2026-10-06T14:10:43.798Z",
+    "recordedAtUtc": "2026-10-06T14:21:55.340Z",
     "notes": "31 risk odakli kasitli bozma (deadline, taze dogrulama, epoch, CAS revizyonu, kasa/keyEpoch bagi, origin, eslestirici, politika, doldurma, kaydetme, tasima, format): hepsi ilgili testi dusurdu; ilk kosuda 3 hayatta kalan mutant gercek test boslugu cikti ve kapatildi; dosyalar her seferinde geri yuklenir"
   },
   {
@@ -1577,10 +1577,10 @@
     "result": "PASS",
     "command": "npm run test:unit; scripts/run-e2e.mjs --coverage; npm run coverage:combined; npm run lint",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/coverage/combined.json",
     "artifactSha256": "3624754636818622f089ffeb0f5709399de56f1d0afe66acef4f6460d6c530fe",
-    "recordedAtUtc": "2026-10-06T14:10:44.289Z",
+    "recordedAtUtc": "2026-10-06T14:21:55.773Z",
     "notes": "birim + gercek tarayici (V8 precise coverage, kaynak haritasi) birlesik kapsam esikleri gecti; olculmeyen dosya yok, dislama yok; skip/only/assertionsiz test yok (lint); kritik mantik esikleri dosya bazinda. Kapsam dogruluk kaniti degildir; yalniz yurutme olcusudur"
   },
   {
@@ -1588,10 +1588,10 @@
     "result": "PASS",
     "command": "node scripts/provenance.mjs",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/provenance/provenance.json",
     "artifactSha256": "bf283064dc7ea5ddd9453d6909e21e78b64308f269cb412cc98eff774eea5463",
-    "recordedAtUtc": "2026-10-06T14:10:44.747Z",
+    "recordedAtUtc": "2026-10-06T14:21:56.292Z",
     "notes": "kutuphane surum/sha512/lisans ve referans vektor dosya hash'leri kayitli; hash-wasm kaynak denetimi YAPILMADI; Wycheproof indirilmedi; dokuman incelemesi tam audit diye sunulmaz"
   },
   {
@@ -1599,10 +1599,10 @@
     "result": "PASS",
     "command": "scripts/package.mjs; bundle.test.ts; security:scan; budget",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/security/scan.json",
-    "artifactSha256": "ff18106d05ee2a3c7f2658b682dbda485f097cab9e59999b0beb64ebabefd6d8",
-    "recordedAtUtc": "2026-10-06T14:10:45.257Z",
+    "artifactSha256": "83cb76880209967233227c7581beedb3bd9527c0cbbc5a1c29ded77a3c8fd405",
+    "recordedAtUtc": "2026-10-06T14:21:56.726Z",
     "notes": "dagitilan pakette fixture, test kancasi, ozel anahtar/token (sir taramasi), kaynak haritasi, dev/HMR, localhost, izinsiz uzak URL yok; paket imzasiz ve imzali diye sunulmaz"
   },
   {
@@ -1610,10 +1610,10 @@
     "result": "PASS",
     "command": "npm run budget",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/quality/budgets.json",
     "artifactSha256": "0728b63b4ae29bf25815f752883d136ac397d03e6314747cae950db281ce7e51",
-    "recordedAtUtc": "2026-10-06T14:10:45.736Z",
+    "recordedAtUtc": "2026-10-06T14:21:57.232Z",
     "notes": "ZIP ~88 KiB (<=3 MiB), content script ~15 KiB ham (<=100 KiB), KDF/crypto content script'te yok; gercek build ciktisindan olculdu"
   },
   {
@@ -1621,10 +1621,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w09b-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w09b-chrome-154.json",
     "artifactSha256": "ea6da00820063bbf7cb4ec1ebe315c24bda1311fee97bf83acdaddb7fc161d89",
-    "recordedAtUtc": "2026-10-06T14:10:46.231Z",
+    "recordedAtUtc": "2026-10-06T14:21:57.736Z",
     "notes": "gercek 64 MiB/t3/p4: unlock p95 261/264 ms, 1000 kayit liste p95 34/50 ms, arayuz arama p95 34 ms, form dolumu p95 ~1 sn, hafif sayfada 50 ms ustu gorev yok (agir 1500 girdili sayfada Edge te 3 uzun gorev 52-54 ms RAPORLANDI, eklentisiz taban yok; kesin neden ayristirilmadi); makine ve surum kayitli (i7-1370P, Chrome/Edge 154). Zayif kurumsal cihaz olcumu YAPILMADI (W10); KDF maliyeti dusurulmedi"
   },
   {
@@ -1632,10 +1632,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w09a-spike.mjs chrome|msedge; npm run lint",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w09a-chrome-154.json",
     "artifactSha256": "e82527dc967aed2dc6ccb1f1c7b573545a90973c81bb88f0ecffece16b8408d1",
-    "recordedAtUtc": "2026-10-06T14:10:46.692Z",
+    "recordedAtUtc": "2026-10-06T14:21:58.194Z",
     "notes": "setInterval/periodInMinutes/connect yok (statik); alarmlar tek seferlik; bosta 20 sn arayuz CPU ihmal edilebilir. Servis worker'in dogal uyumasi CDP bagliyken gozlenemez: bu iddia yapilmaz"
   },
   {
@@ -1643,10 +1643,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w09b-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w09b-chrome-154.json",
     "artifactSha256": "ea6da00820063bbf7cb4ec1ebe315c24bda1311fee97bf83acdaddb7fc161d89",
-    "recordedAtUtc": "2026-10-06T14:10:47.104Z",
+    "recordedAtUtc": "2026-10-06T14:21:58.725Z",
     "notes": "1000 ve 5000 kayit (2,5 MB), 5001. kayit LIMIT, payload boyut siniri TOO_LARGE; export/dogrulama/rekey 5000 kayitta calisir; veri kaybi yok. Gercek kota hatasi simule (birim). Gercek bir hatayi yakaladi: >~3,4 MB Base64'te regex yigin tasmasi (F-01), duzeltildi"
   },
   {
@@ -1654,10 +1654,10 @@
     "result": "PASS",
     "command": "node scripts/accept-package.mjs (Chrome 154.0.8037.93 gercek kararli kanal)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/browser-acceptance/report-chrome.json",
     "artifactSha256": "58eb06fad898bbb0bb2f3ee959ce7bf2ccec7deafae24f2d1f1874711d5b9c95",
-    "recordedAtUtc": "2026-10-06T14:10:57.822Z",
+    "recordedAtUtc": "2026-10-06T14:22:09.001Z",
     "notes": "ZIP SHA-256 manifestle eslesti, bagimsiz bsdtar ile cikarildi, icerik hash'i manifestle ayni; W01-W12 gercek tarayici kosulari cikarilmis paket uzerinde PASS; Chromium/Chrome-for-Testing sonucu yerine yazilmadi. Paket UNSIGNED. DURUST NOT: w09c, w09d ve w10 ilk denemede dustu, ikinci denemede gecti (raporda attempts alani; ilk deneme ciktilari .attempt1.json); makine yuku/bellek baskisi gozlendi, w10'daki ilk dusus ise gercek bir hataydi (liste yuklenirken acilan form siliniyordu) ve duzeltildi"
   },
   {
@@ -1665,10 +1665,10 @@
     "result": "PASS",
     "command": "node scripts/accept-package.mjs (Edge 154.0.4258.53 gercek kararli kanal)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/browser-acceptance/report-edge.json",
     "artifactSha256": "85f89c722976335a76a043c037e66f885e42b414a598e7e0e95077f0bb346840",
-    "recordedAtUtc": "2026-10-06T14:10:58.419Z",
+    "recordedAtUtc": "2026-10-06T14:22:09.444Z",
     "notes": "ayni kritik akislar Edge'de ayri kosuldu ve ayri raporlandi (W01-W12), yeniden deneme gerekmedi; Chrome sonucu kopyalanmadi. Edge'de devre disi/etkinlestirme adimi arayuz yetersizligi nedeniyle atlandi (A044 notu). Test araci notu: tarayici '--lang' bayragi Edge'de pencere odagini bozdugundan kullanilmaz"
   },
   {
@@ -1676,10 +1676,10 @@
     "result": "BLOCKED_EXTERNAL",
     "command": "-",
     "exitCode": null,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "docs/DELIVERY.md",
-    "artifactSha256": "2974759d29f4b42afb592f1ae077b6fbd9d4b86d74c6257f7e972fcd02f69346",
-    "recordedAtUtc": "2026-10-06T14:10:55.533Z",
+    "artifactSha256": "c60708a4a23f2510edfd2e89136dd0b8e47c0a9dd00137584c065594600b8c9f",
+    "recordedAtUtc": "2026-10-06T14:22:06.506Z",
     "notes": "ED01: yonetilen Chrome profili/kurulum/policy/guncelleme yoluna erisim yok; uzanti kimligi/yayin erisimi uydurulmadi"
   },
   {
@@ -1687,10 +1687,10 @@
     "result": "BLOCKED_EXTERNAL",
     "command": "-",
     "exitCode": null,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "docs/DELIVERY.md",
-    "artifactSha256": "2974759d29f4b42afb592f1ae077b6fbd9d4b86d74c6257f7e972fcd02f69346",
-    "recordedAtUtc": "2026-10-06T14:10:56.010Z",
+    "artifactSha256": "c60708a4a23f2510edfd2e89136dd0b8e47c0a9dd00137584c065594600b8c9f",
+    "recordedAtUtc": "2026-10-06T14:22:06.971Z",
     "notes": "ED01: yonetilen Edge ortami yok; var olmayan uzanti kimligi veya yayin erisimi uydurulmadi"
   },
   {
@@ -1698,10 +1698,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w09c-spike.mjs chrome|msedge",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w09c-chrome-154.json",
     "artifactSha256": "e88e8c5d6a3861529aedd2810ec6be43b4ced4d80538a49461009ab46e4876db",
-    "recordedAtUtc": "2026-10-06T14:10:47.509Z",
+    "recordedAtUtc": "2026-10-06T14:21:59.177Z",
     "notes": "eski surumde (b8b84f1) gercek arayuzle olusturulan kasa+kayitlar+cihaz guveni, ayni profil/yola yeni build konunca: slot baytlari ayni, oturum kilitli, dogru master acar, kayit/parola/guven korunur, otomatik doldurma calisir. Yerinde dosya degistirme SIMULASYONU; gercek magaza/politika guncellemesi W10"
   },
   {
@@ -1709,10 +1709,10 @@
     "result": "PASS",
     "command": "node tests/e2e/w09c-spike.mjs chrome|msedge; vitest guards-w09.test.ts",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w09c-chrome-154.json",
     "artifactSha256": "e88e8c5d6a3861529aedd2810ec6be43b4ced4d80538a49461009ab46e4876db",
-    "recordedAtUtc": "2026-10-06T14:10:47.927Z",
+    "recordedAtUtc": "2026-10-06T14:21:59.633Z",
     "notes": "daha yeni formatVersion ve daha yeni DB semasi: yazim yok, onceki goruntuye sessiz donus yok, bos kasa kurulmaz, arayuz guvenli donus prosedurunu anlatir, yedekten donus calisir ve yeni biçimli kopya silinmez (docs/COMPATIBILITY.md)"
   },
   {
@@ -1720,10 +1720,10 @@
     "result": "BLOCKED_EXTERNAL",
     "command": "-",
     "exitCode": null,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "docs/SECURITY-FINDINGS.md",
     "artifactSha256": "540c1e4e05cd55e68c0b7473e8af0fa1065dc1333317011ce4a9551a97ffeb8f",
-    "recordedAtUtc": "2026-10-06T14:10:56.428Z",
+    "recordedAtUtc": "2026-10-06T14:22:07.412Z",
     "notes": "ED02: uygulayicidan bagimsiz insan/kurum incelemesi ve gerekli guvenlik onayi yok; /code-review ve /security-review gecisleri bunun yerine gecmez"
   },
   {
@@ -1731,10 +1731,10 @@
     "result": "PASS",
     "command": "vitest docs.test.ts; docs seti",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/vitest-w12.txt",
-    "artifactSha256": "7de2e7cf594aebb0e44256d14211258d4d07c416662947f6c72057ace80c2587",
-    "recordedAtUtc": "2026-10-06T14:10:52.043Z",
+    "artifactSha256": "634fb0d5d51a3eab4315747171ae41989f3beb2a03738449d23d49c196e7a857",
+    "recordedAtUtc": "2026-10-06T14:22:03.119Z",
     "notes": "kullanici, yonetici, olay mudahalesi, yayin, teslim, yedek-kurtarma, guvenlik/izin/kapsam belgeleri mevcut ve test edilir (gercek build/komut/izin listesiyle uyum, yasak ifade yok); DELIVERY.md imza/yayin durumunu BLOCKED_EXTERNAL diye soyler, sahte sertifika/onay iddiasi yok"
   },
   {
@@ -1742,10 +1742,10 @@
     "result": "PASS",
     "command": "npm run handoff:pack; npm run handoff:verify (bsdtar ile temiz dizinde)",
     "exitCode": 0,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/acceptance-handoff-pass1.json",
-    "artifactSha256": "af4f9aa6029750ecc506574b27fd8c0e19f004b6f6e8931bb80664efa23b2e4c",
-    "recordedAtUtc": "2026-10-06T14:11:39.697Z",
+    "artifactSha256": "cdf2d7e7dd4db92edc602d31875109922d1911fb3a07e44756abd3e890c7578b",
+    "recordedAtUtc": "2026-10-06T14:22:36.145Z",
     "notes": "1. gecis: devir paketi temiz dizinde bagimsiz bsdtar ile acildi, tum dosya ve agac hash'leri manifestle eslesti, devir blogu ve kanit dogrulayicilari paket icinden PASS, next_actions tahminsiz okundu (W10/BLOCKED_EXTERNAL). Bu kaydi iceren son paket ayrica dogrulanir (artifacts/handoff/verify.json). Yeni baglamin gercekten model olarak devam etmesi denenmedi: otomatik dogrulama"
   },
   {
@@ -1753,10 +1753,10 @@
     "result": "BLOCKED_EXTERNAL",
     "command": "node tests/e2e/w11-spike.mjs chrome|msedge; npm run acceptance:matrix",
     "exitCode": null,
-    "sourceSha256": "4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189",
+    "sourceSha256": "13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add",
     "artifactPath": "artifacts/evidence/w11-chrome-154.json",
     "artifactSha256": "5439cab98c57da7869d79e0ebbdedd48d0d32f4906ff8a03e5eb65223a21bcb1",
-    "recordedAtUtc": "2026-10-06T14:10:56.887Z",
+    "recordedAtUtc": "2026-10-06T14:22:08.032Z",
     "notes": "W11 uctan uca senaryo Chrome+Edge gercek tarayicida PASS (31 denetim); ancak bagimli dis kapilar (A046, A071, A137-A139, A142, A153, A154, A157) kanitlanamadigi icin nihai kapanis (DONE) ilan EDILMEZ"
   }
 ]

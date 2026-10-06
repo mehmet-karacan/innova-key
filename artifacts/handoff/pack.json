@@ -1,9 +1,9 @@
 {
   "zipFile": "innova-key-handoff.zip",
-  "zipBytes": 2340788,
-  "zipSha256": "446d98b90f7bbf1e74732afda12f5a6145a93262c29d4418829bac9ddaeb7f74",
-  "treeSha256": "09543d2ff8880b69245cdfccce2ab701d675d4663e1a420e8342c1b23e58cfd8",
-  "fileCount": 294,
-  "gitHead": "2ec5abd983cc6562990fc4ab4e648b7f2c6cf302",
+  "zipBytes": 2348057,
+  "zipSha256": "7297b95efccbdf2a717a7b60d2c77b640e1ec9f40dc9cd7571420d647e30964e",
+  "treeSha256": "dcd0aafdc45afd8d6d094bc400a059f724885176fa03beaf99b4d9bcd16ab1d0",
+  "fileCount": 298,
+  "gitHead": "66619554d2c1fcae644d03686ec64aea825661d6",
   "note": "Paket, ayni agac ve ayni git HEAD icin deterministiktir (zaman damgasi yok). MANIFEST.handoff.json paketin icindedir."
 }

@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "hazirlik_kasa_acik_ve_listelenebilir": true,
+    "hazirlik_idle_stub_yok_gercek_idle_active": true,
+    "A046_gercek_isletim_sistemi_kilit_olayi_alindi": true,
+    "A046_kilit_olayindan_sonra_kasa_kilitli": true,
+    "A046_kilitliyken_yeni_sir_islemi_reddedilir": true,
+    "A046_oturum_anahtari_silindi": true
+  },
+  "info": {
+    "browser": "154.0.8037.93",
+    "idleLog": [
+      "locked"
+    ]
+  },
+  "allPassed": true,
+  "manual": {
+    "test": "A046 isletim sistemi ekran kilidi",
+    "how": "Gercek Chrome 154, paketten acilan uzanti, idle-stub YOK. Kasa acikken kullanici Win+L ile Windows 11 oturumunu kilitleyip kendi oturumuyla geri acti.",
+    "attestation": "Win+L eylemi kullanici beyanidir; chrome.idle gercek olayi (locked) ve kasanin kilitlendigi otomatik gozlenmistir. Windows oturum bilgileri otomasyona ulasmaz.",
+    "limits": "Gelistirici Windows 11 makinesinde denendi; yonetilen kurumsal cihazda, uyku/hazirda bekletme ve uzak masaustu kilidinde denenmedi (A153/A154 kapsami).",
+    "command": "node --import ./tests/e2e/lib/locale-hook.mjs tests/e2e/manual/a046-manual.mjs <cikti-dizini> (kontrol: KONTROL.txt olusturulur)",
+    "recordedAtUtc": "2026-10-06T14:19:28.456Z"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "hazirlik_kasa_acik_kayit_var": true,
+    "hazirlik_baslangicta_izin_yok": true,
+    "A071_izin_reddedildi_tarayici_izni_yok": true,
+    "A071_dis_site_icin_icerik_betigi_kayitli_degil": true,
+    "A071_kasa_verisi_kaybolmadi": true,
+    "A071_otomatik_doldurma_baslamadi": true,
+    "A071_izinsiz_sitede_form_gozlenmedi_aday_yok": true,
+    "A071_arayuz_izin_yok_durumunu_gosterir": true,
+    "A071_sayfa_yenilenince_izin_kendiliginden_istenmedi": true
+  },
+  "info": {
+    "browser": "154.0.8037.93"
+  },
+  "allPassed": true,
+  "manual": {
+    "test": "A071 izin reddi",
+    "how": "Gercek Chrome 154, paketten acilan uzanti. Popup > Bu Siteye Izin Ver > Chrome izin penceresinde REDDET (kullanici elle).",
+    "attestation": "Reddetme eylemi kullanici beyanidir (otomasyon izin penceresini goremez); durum kontrolleri otomatik.",
+    "observedEarlierGrantRun": "Ayni akista kullanici yanlislikla IZIN VERDIGINDE tarayici izni olustu ve siteye icerik betigi kaydedildi (gercek izin akisi calisiyor); bu kosu kayda alinmadi.",
+    "command": "node --import ./tests/e2e/lib/locale-hook.mjs tests/e2e/manual/a071-manual.mjs <cikti-dizini> (kontrol: KONTROL.txt olusturulur)",
+    "recordedAtUtc": "2026-10-06T14:17:53.590Z"
+  }
+}

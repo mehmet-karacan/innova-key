@@ -7,7 +7,7 @@ Bu belge **sabit ifadeler** içerir; güncel sayısal sonuçlar her koşuda yeni
 
 | Kapı | Durum |
 |---|---|
-| G-ENGINEERING | Otomatik kanıt, A001–A150 + A158–A159 içinde yalnızca dış ortam/insan gerektiren maddeler açık: A046 (gerçek OS kilidi), A071 (tarayıcı izin penceresi), A137–A139 (gerçek yönetilen politika), A142 (yetkili risk kabulü). Ayrıntı: `docs/ACCEPTANCE-MATRIX.md` |
+| G-ENGINEERING | Otomatik kanıt, A001–A150 + A158–A159 içinde yalnızca dış ortam/insan gerektiren maddeler açık: A137–A139 (gerçek yönetilen politika), A142 (yetkili risk kabulü). A046 (gerçek OS kilidi) ve A071 (tarayıcı izin reddi) 2026-10-06'da kullanıcıyla elle yapılıp kanıtlandı (`docs/BROWSER-ACCEPTANCE.md` §2.2). Ayrıntı: `docs/ACCEPTANCE-MATRIX.md` |
 | G-BROWSER | Gerçek Chrome ve Edge, dağıtılan ZIP'in hash'iyle (A151/A152) ve güncelleme/geri dönüş (A155/A156) kanıtlı |
 | G-RELEASE | **Açık:** A153/A154 (yönetilen cihaz), A157 (bağımsız inceleme + kurumsal onay) |
 | G-DELIVERY | Açık kapılar kapanmadan geçmez (A160) |

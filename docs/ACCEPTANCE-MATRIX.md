@@ -1,15 +1,15 @@
 # Nihai kabul matrisi
 
-Üretici: `npm run acceptance:matrix` (kaynak: `AKTIF_GOREV.md` kataloğu + `artifacts/evidence/index.json`). Kaynak parmak izi: `4ab94d72e852f469…`
+Üretici: `npm run acceptance:matrix` (kaynak: `AKTIF_GOREV.md` kataloğu + `artifacts/evidence/index.json`). Kaynak parmak izi: `13818acf779de66b…`
 
-**Özet:** PASS 150 · NOT_RUN 0 · BLOCKED_EXTERNAL 10 · STALE 0 · FAIL 0 · ERROR 0 (toplam 160)
+**Özet:** PASS 152 · NOT_RUN 0 · BLOCKED_EXTERNAL 8 · STALE 0 · FAIL 0 · ERROR 0 (toplam 160)
 
 | Kapı | Kapsam | Sonuç | PASS olmayanlar |
 |---|---|---|---|
-| G-ENGINEERING | A001-A150 + A158-A159 | GEÇMEDİ (146/152) | A046:BLOCKED_EXTERNAL, A071:BLOCKED_EXTERNAL, A137:BLOCKED_EXTERNAL, A138:BLOCKED_EXTERNAL, A139:BLOCKED_EXTERNAL, A142:BLOCKED_EXTERNAL |
+| G-ENGINEERING | A001-A150 + A158-A159 | GEÇMEDİ (148/152) | A137:BLOCKED_EXTERNAL, A138:BLOCKED_EXTERNAL, A139:BLOCKED_EXTERNAL, A142:BLOCKED_EXTERNAL |
 | G-BROWSER | A151-A152, A155-A156 | GEÇTİ (4/4) | — |
 | G-RELEASE | A153-A154, A157 (+ onceki kapilar) | GEÇMEDİ (0/3) | A153:BLOCKED_EXTERNAL, A154:BLOCKED_EXTERNAL, A157:BLOCKED_EXTERNAL |
-| G-DELIVERY | A160 + tum katalog | GEÇMEDİ (150/160) | A046:BLOCKED_EXTERNAL, A071:BLOCKED_EXTERNAL, A137:BLOCKED_EXTERNAL, A138:BLOCKED_EXTERNAL, A139:BLOCKED_EXTERNAL, A142:BLOCKED_EXTERNAL, A153:BLOCKED_EXTERNAL, A154:BLOCKED_EXTERNAL, A157:BLOCKED_EXTERNAL, A160:BLOCKED_EXTERNAL |
+| G-DELIVERY | A160 + tum katalog | GEÇMEDİ (152/160) | A137:BLOCKED_EXTERNAL, A138:BLOCKED_EXTERNAL, A139:BLOCKED_EXTERNAL, A142:BLOCKED_EXTERNAL, A153:BLOCKED_EXTERNAL, A154:BLOCKED_EXTERNAL, A157:BLOCKED_EXTERNAL, A160:BLOCKED_EXTERNAL |
 
 **Genel durum:** `BLOCKED_EXTERNAL`
 
@@ -60,7 +60,7 @@
 | A043 | Worker idle | PASS | `artifacts/evidence/w03-chrome-154.json` | worker hedefi kapatilip yeniden uyanma + alarm yokken gecerli deadline; CDP bagli oldugundan dogal sonlanma gozlenmedi |
 | A044 | Update/reload/disable | PASS | `artifacts/evidence/w10-chrome-154.json` | Chrome: devre disi birakma -> servis worker kalkti, yeniden etkinlestirme -> oturum kilitli, eski epoch/UI yetkisi gecersiz, gizli islem reddedilir, kasa baytlari saglam, dogru master acar; yeniden yukleme (eski ornek ka |
 | A045 | OS idle | PASS | `artifacts/evidence/w03-chrome-154.json` | uygulama-ici bosta suresi gercek tarayicida; chrome.idle OS olaylari birimde simule |
-| A046 | OS lock | BLOCKED_EXTERNAL | `docs/DELIVERY.md` | ED01: gercek hedef OS kilit/uyku olayi gercek kurumsal cihazda denenmedi; yalniz simule saat sicramasi (A048) |
+| A046 | OS lock | PASS | `artifacts/evidence/a046-chrome-154.json` | gercek Windows 11 oturum kilidi: chrome.idle 'locked' olayi alindi, kasa kilitlendi, kilitliyken UI_ENTRY_LIST LOCKED ile reddedildi, oturum anahtari silindi; idle-stub KULLANILMADI. Win+L eylemi kullanici beyanidir. SIN |
 | A047 | Gecikmiş alarm | PASS | `artifacts/evidence/w03-chrome-154.json` | alarm temizlenip sure dolunca ilk sir istegi reddedilir (Chrome+Edge) |
 | A048 | Sleep/resume | PASS | `artifacts/evidence/vitest-w12.txt` | SIMULASYON: saat +2sa sicramasi; gercek sistem uykusu denenmedi (W10) |
 | A049 | Saat geri sıçraması | PASS | `artifacts/evidence/vitest-w12.txt` | saat geri sicramasi/tutarsiz deadline fail-closed (simule); tolerans <=60 sn belgeli |
@@ -85,7 +85,7 @@
 | A068 | Varsayılan bağlama | PASS | `artifacts/evidence/vitest-w12.txt` | varsayilan origin+entry+scopeRevision bagli; silme/kapsam degisimi gecersiz |
 | A069 | İlk corporate origin | PASS | `artifacts/evidence/w04-chrome-154.json` | gercek tarayici: NEEDS_TRUST -> guven -> tekrar ziyarette FILL; diger subdomain guvensiz. Gercek form doldurma W06 |
 | A070 | Managed allow sınırı | PASS | `artifacts/evidence/vitest-w12.txt` | yalniz exact HTTPS origin onayi; scope, kayit vetosu, global tercih, blockedOrigins atlanmaz (birim; gercek managed cihaz W10) |
-| A071 | İzin reddi | BLOCKED_EXTERNAL | `docs/DELIVERY.md` | ED01: izin penceresi otomasyonla yanitlanamaz; gercek 'reddet' akisi insan elinden denenmedi. Izinsiz sitede gozlem/doldurma baslamadigi gercek testte dogrulandi |
+| A071 | İzin reddi | PASS | `artifacts/evidence/a071-chrome-154.json` | gercek izin penceresinde Reddet: tarayici izni yok, dis siteye icerik betigi kayitli degil, kasa ve kayit korundu, otomatik doldurma ve form gozlemi baslamadi, arayuz izin yok durumunu gosterdi, yenilemede izin kendiligi |
 | A072 | En az host grant | PASS | `artifacts/evidence/w04-chrome-154.json` | gercek: yalniz kurumsal grant, https://*/* verilmemis; istenecek desen tek host; request yalniz popup tiklamasinda |
 | A073 | İzin iptali | PASS | `artifacts/evidence/vitest-w12.txt` | SIMULASYON (sahte chrome API): izin iptalinde dinamik kayit kalkar, tekrar uzlastirma duplicate uretmez, stale CS mesaji PERMISSION_DENIED; gercek kayit tek ve ISOLATED. Gercek izin iptali elle (W10) |
 | A074 | İzin geri verme | PASS | `artifacts/evidence/vitest-w12.txt` | izni kalkan origin guveni silinir; yeniden grant NEEDS_TRUST |

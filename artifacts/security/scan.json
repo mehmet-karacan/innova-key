@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-10-06T14:09:08.550Z",
+  "generatedAtUtc": "2026-10-06T14:20:47.385Z",
   "node": "v24.14.1",
   "overall": "NOT_RUN",
   "results": {
@@ -40,7 +40,7 @@
     },
     "secrets": {
       "result": "PASS",
-      "filesScanned": 251,
+      "filesScanned": 269,
       "patterns": [
         "github-token",
         "github-pat",

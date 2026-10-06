@@ -1185,22 +1185,22 @@ product:
   name_approval: NOT_VERIFIED
 research_date: '2026-10-05'
 checkpoint_sequence: 13
-checkpoint_updated_at_utc: '2026-10-06T14:11:17Z'
+checkpoint_updated_at_utc: '2026-10-06T14:22:14Z'
 overall_state: BLOCKED_EXTERNAL
 current_work_package: W10
 current_action: >-
   Erişilebilir bütün mühendislik işi (W00-W11) tamamlandı ve gerçek Chrome 154 / Edge 154 üzerinde doğrulandı.
-  Kalan kapılar (A046, A071, A137-A139, A142, A153, A154, A157, A160) yalnız dış erişimle kapanabilir: yönetilen cihaz/GPO/MDM,
-  gerçek OS kilit/izin penceresi, yetkili yayın hattı ve uygulayıcıdan bağımsız güvenlik onayı. Bunlar uydurulmadı ve self-approval ile kapatılmadı.
+  A046 (gerçek OS kilidi) ve A071 (izin reddi) kullanıcıyla elle yapılıp kanıtlandı. Kalan kapılar (A137-A139, A142, A153, A154, A157, A160) yalnız dış erişimle kapanabilir: yönetilen cihaz/GPO/MDM,
+  yetkili yayın hattı ve uygulayıcıdan bağımsız güvenlik onayı. Bunlar uydurulmadı ve self-approval ile kapatılmadı.
 workspace:
   actual_project_root: C:\innova\projeler\innova-key
   repository_url: https://github.com/mehmet-karacan/innova-key
   git_branch: main
-  baseline_commit: 2ec5abd983cc6562990fc4ab4e648b7f2c6cf302
-  current_commit: 2ec5abd983cc6562990fc4ab4e648b7f2c6cf302
+  baseline_commit: 66619554d2c1fcae644d03686ec64aea825661d6
+  current_commit: 66619554d2c1fcae644d03686ec64aea825661d6
   checkpoint_commit_note: Bu blogu iceren commit icin 'git log -1 --format=%H -- AKTIF_GOREV.md' kullanilir (current_commit onun ebeveynidir).
   dirty_state: CLEAN_AFTER_CHECKPOINT
-  source_fingerprint_sha256: 4ab94d72e852f469c54cb6407dce5003c4b905eade7563935e94d5d88c898189
+  source_fingerprint_sha256: 13818acf779de66b08d76c6a1da7fbef970b0798396bd55fe66f75f205572add
   spec_fingerprint_sha256: 2b2c94fe21207f556d977d06c12ea5492f5f0532d082cad11fd52ad2baecc0d8
   source_manifest_path: artifacts/package/manifest.json
   carried_source_bundle_path: artifacts/handoff/innova-key-handoff.zip
@@ -1228,18 +1228,18 @@ work_packages:
   W11: BLOCKED_EXTERNAL
 gates:
   G-RESEARCH: DOCUMENT_PREPARED
-  G-ENGINEERING: NOT_PASSED_BLOCKED_EXTERNAL_ITEMS_A046_A071_A137_A138_A139_A142
+  G-ENGINEERING: NOT_PASSED_BLOCKED_EXTERNAL_ITEMS_A137_A138_A139_A142
   G-BROWSER: PASSED_A151_A152_A155_A156
   G-RELEASE: BLOCKED_EXTERNAL_A153_A154_A157
   G-DELIVERY: BLOCKED_EXTERNAL_A160
 acceptance:
   required_total: 160
-  passed: 150
+  passed: 152
   failed: 0
   error: 0
   not_run: 0
   stale: 0
-  blocked_external: 10
+  blocked_external: 8
   evidence_index_path: artifacts/evidence/index.json
   planned_acceptance_path: artifacts/acceptance.json
   matrix_doc_path: docs/ACCEPTANCE-MATRIX.md
@@ -1271,7 +1271,7 @@ open_findings:
     note: Ana parola alani mantigi iki yerde yazilmis (bakim); kabul/atlandi
 active_blockers:
   - id: ED01
-    detail: A046, A071, A137-A139, A153, A154 gercek yonetilen Chrome/Edge cihaz, GPO/MDM ve elle izin penceresi gerektirir
+    detail: A137-A139, A153, A154 gercek yonetilen Chrome/Edge cihaz ve GPO/MDM gerektirir (A046 ve A071 gelistirici makinesinde kullaniciyla yapildi)
   - id: ED02
     detail: A142, A157 yetkili risk kabulu ve uygulayicidan bagimsiz inceleme gerektirir
   - id: ED03
@@ -1281,7 +1281,7 @@ external_dependencies:
     need: Gerçek Chrome ve Edge Windows test ortamı ve managed policy yetkisi
     gate: G-BROWSER/G-RELEASE
     state: NOT_PROVISIONED
-    resume_when_available: W10 prosedürlerini (docs/BROWSER-ACCEPTANCE.md, docs/ADMIN-GUIDE.md) gerçek paket hash'iyle çalıştır ve A046, A071, A137-A139, A153, A154 kanıtlarını kaydet.
+    resume_when_available: W10 prosedürlerini (docs/BROWSER-ACCEPTANCE.md, docs/ADMIN-GUIDE.md) gerçek paket hash'iyle çalıştır ve A137-A139, A153, A154 kanıtlarını kaydet.
   - id: ED02
     need: Uygulayıcıdan bağımsız güvenlik incelemesi ve kurumsal risk kabulü
     gate: G-RELEASE
@@ -1293,12 +1293,12 @@ external_dependencies:
     state: NOT_VERIFIED
     resume_when_available: Onaylı dağıtım parametreleriyle paketi imzala ve policy doğrulamasını tamamla (docs/RELEASE.md); izinsiz yayın yapma.
 remaining_work_in_order:
-  - ED01 erisimi saglandiginda A153/A154/A046/A071/A137-A139 gercek ortamda kosulup kanitlanir
+  - ED01 erisimi saglandiginda A153/A154/A137-A139 gercek ortamda kosulup kanitlanir
   - ED02 saglandiginda A142/A157 gercek referansla kaydedilir
   - ED03 saglandiginda paket imzalanir ve A160 yeniden degerlendirilir
 next_actions:
-  - 'Yeni baglamda once calistir: npm ci; npm run handoff:validate; npm run evidence:validate; npm run acceptance:matrix (beklenen: PASS 150, BLOCKED_EXTERNAL 10).'
-  - 'Dis erisim varsa docs/BROWSER-ACCEPTANCE.md ve docs/ADMIN-GUIDE.md proseduruyle A046/A071/A137-A139/A153/A154 kosulur; sonuc node scripts/record-evidence.mjs ile kaydedilir.'
+  - 'Yeni baglamda once calistir: npm ci; npm run handoff:validate; npm run evidence:validate; npm run acceptance:matrix (beklenen: PASS 152, BLOCKED_EXTERNAL 8).'
+  - 'Dis erisim varsa docs/BROWSER-ACCEPTANCE.md ve docs/ADMIN-GUIDE.md proseduruyle A137-A139/A153/A154 kosulur; sonuc node scripts/record-evidence.mjs ile kaydedilir.'
   - 'Kaynak degisirse npm run verify -- --browser (veya scripts/accept-package.mjs + verify --reuse-browser), kanitlari yenile, acceptance:matrix, handoff:pack, handoff:verify calistir.'
 first_inspection_commands:
   powershell:

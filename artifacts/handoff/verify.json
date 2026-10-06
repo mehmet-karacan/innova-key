@@ -1,7 +1,7 @@
 {
   "zipSha256Matches": true,
   "errors": [],
-  "fileCount": 294,
+  "fileCount": 298,
   "mismatchedFiles": 0,
   "treeSha256Matches": true,
   "handoffValidator": {
@@ -10,17 +10,17 @@
   },
   "evidenceValidator": {
     "exit": 0,
-    "out": "evidence: 160 kayit OK (PASS=150, NOT_RUN=0)"
+    "out": "evidence: 160 kayit OK (PASS=152, NOT_RUN=0)"
   },
   "resume": {
     "overall_state": "BLOCKED_EXTERNAL",
     "current_work_package": "W10",
     "nextActions": [
-      "'Yeni baglamda once calistir: npm ci; npm run handoff:validate; npm run evidence:validate; npm run acceptance:matrix (beklenen: PASS 150, BLOCKED_EXTERNAL 10).'",
-      "'Dis erisim varsa docs/BROWSER-ACCEPTANCE.md ve docs/ADMIN-GUIDE.md proseduruyle A046/A071/A137-A139/A153/A154 kosulur; sonuc node scripts/record-evidence.mjs ile kaydedilir.'",
+      "'Yeni baglamda once calistir: npm ci; npm run handoff:validate; npm run evidence:validate; npm run acceptance:matrix (beklenen: PASS 152, BLOCKED_EXTERNAL 8).'",
+      "'Dis erisim varsa docs/BROWSER-ACCEPTANCE.md ve docs/ADMIN-GUIDE.md proseduruyle A137-A139/A153/A154 kosulur; sonuc node scripts/record-evidence.mjs ile kaydedilir.'",
       "'Kaynak degisirse npm run verify -- --browser (veya scripts/accept-package.mjs + verify --reuse-browser), kanitlari yenile, acceptance:matrix, handoff:pack, handoff:verify calistir.'"
     ]
   },
   "result": "PASS",
-  "verifiedAtUtc": "2026-10-06T14:11:52.796Z"
+  "verifiedAtUtc": "2026-10-06T14:22:48.681Z"
 }

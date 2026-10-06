@@ -13,7 +13,7 @@ Bu depo **yayın yetkisine sahip değildir**: mağaza/dahili yayın hesabı, imz
 - Bağımsız güvenlik/kripto incelemesi ve bulgu kapanışı (A157), kurumsal risk kabulü (`docs/SECURITY-FINDINGS.md` R-01…R-10: YETKILI_ONAY_BEKLIYOR).
 - Ürün adı/marka/lisans onayı; yayın kanalı ve **gerçek** uzantı kimliği (yayın sonrası).
 - Yönetilen Chrome/Edge pilotu (A153/A154) ve politika davranış doğrulaması (A137–A139).
-- Gerçek OS kilit olayı ve izin reddi elle doğrulamaları (A046, A071).
+- (Yapıldı) Gerçek OS kilit olayı (A046) ve izin reddi (A071) elle doğrulamaları: docs/BROWSER-ACCEPTANCE.md §2.2. Yönetilen cihaz/Edge/uyku kapsamı hâlâ dış kapıdır.
 
 ## Sürüm numarası ve geri dönüş
 `manifest.json` ve `package.json` sürümü birlikte artar. Kasa biçimi (`formatVersion`) veya IndexedDB şeması değişirse **önce** uyumluluk testi (`docs/COMPATIBILITY.md`) ve ADR yazılır; eski sürümlerin yeni biçimi açmadığı (yazım yok) korunur.
