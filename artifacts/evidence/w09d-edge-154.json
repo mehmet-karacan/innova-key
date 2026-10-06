@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "hazirlik_unlock": true,
+    "hazirlik_hesaplar": true,
+    "A111_popup_gercek_hedef_kalin_yazi_ve_kurumsal_not": true,
+    "A067_popup_iki_hesapta_secim_gerektirir": true,
+    "popup_hesap_listesi_iki_kayit": true,
+    "popup_elle_ekle_dugmesi_gorunur": true,
+    "popup_kayit_onerisi_bolumu_bos_durum_metni": true,
+    "A108_elle_ekle_vault_sayfasini_acar": true,
+    "popup_tek_hesapta_guven_gerekir": true,
+    "popup_guven_verildi_bildirimi_ve_otomatik_doldurulacak": true,
+    "popup_varsayilan_yap_dugmesi_calisir": true,
+    "popup_guven_sonrasi_sayfa_dolduruldu": true,
+    "popup_kayitta_otomatik_doldurma_kapali_notu": true,
+    "popup_kayitli_hesap_yok": true,
+    "A063_popup_IDN_unicode_ve_ascii_birlikte": true,
+    "A063_popup_karisik_yazi_uyarisi": true,
+    "A071_popup_izinsiz_sitede_adres_gozlenmez_aciklama_gosterir": true,
+    "popup_desteklenmeyen_sayfa_nedeni": true,
+    "A097_popup_aday_karti_kaynak_origin_parola_gizli": true,
+    "A103_popup_basari_iddiasi_yok_uyari_var": true,
+    "popup_secenek_secilmeden_kaydet_uyarir": true,
+    "A106_popup_vazgec_adayi_siler": true,
+    "A097_popup_onayla_kayit_olustu": true,
+    "A098_popup_guncelleme_karti": true,
+    "A098_popup_guncelleme_uygulandi": true,
+    "A120_yabanci_form_action_nedeni_core_tarafindan_kaydedilir": true,
+    "A120_popup_hedef_ve_izin_durumunu_gosterir_reddi_varsa_nedenini": true,
+    "popup_kilitliyken_kilit_mesaji": true,
+    "popup_kasayi_ac_dugmesi_vault_sayfasi_acar": true
+  },
+  "info": {
+    "browser": "154.0.4258.53"
+  },
+  "allPassed": true
+}

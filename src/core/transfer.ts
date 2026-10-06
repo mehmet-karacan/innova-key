@@ -25,7 +25,7 @@ type Pending =
   | { kind: 'export'; id: string; expires: number; salt: Uint8Array; epochId: string; vaultId: string }
   | {
       kind: 'import'; id: string; expires: number; intent: 'verify' | 'replace'; file: Uint8Array; fileSalt: Uint8Array;
-      newSalt: Uint8Array; state: 'EMPTY' | 'OK' | 'RECOVERY_AVAILABLE' | 'BOTH_INVALID'; epochId: string | null;
+      newSalt: Uint8Array; state: 'EMPTY' | 'OK' | 'RECOVERY_AVAILABLE' | 'BOTH_INVALID' | 'UNSUPPORTED'; epochId: string | null;
     }
   | { kind: 'rekey'; id: string; expires: number; salt: Uint8Array; epochId: string; vaultId: string; keyEpoch: number }
   | { kind: 'recover'; id: string; expires: number; salt: Uint8Array }
@@ -185,7 +185,7 @@ export class TransferService {
         made.dek.fill(0);
         await this.d.repo.commit({
           expectedRevision: meta?.revision ?? null, newBytes: made.bytes, opId, allowReplace: true,
-          quarantineCurrent: pend.state === 'RECOVERY_AVAILABLE' || pend.state === 'BOTH_INVALID',
+          quarantineCurrent: pend.state === 'RECOVERY_AVAILABLE' || pend.state === 'BOTH_INVALID' || pend.state === 'UNSUPPORTED',
           deviceState: { kind: 'clear' }, // device trust/tercihler yeni kasada yeniden kurulur (A124)
         });
         return { ok: true, entries: u.payload.entries.length, replaced: pend.state !== 'EMPTY' };

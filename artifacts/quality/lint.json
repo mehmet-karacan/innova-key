@@ -1,0 +1,32 @@
+{
+  "tool": "scripts/lint.mjs",
+  "generatedAtUtc": "2026-10-06T01:16:32.036Z",
+  "srcRules": [
+    "no-eval",
+    "no-new-function",
+    "no-inner-html",
+    "no-document-write",
+    "no-string-timer",
+    "no-network",
+    "no-import-scripts",
+    "no-remote-import",
+    "no-web-storage",
+    "no-console",
+    "no-math-random",
+    "no-polling",
+    "no-debugger",
+    "no-mv2-exec",
+    "no-main-world",
+    "no-eval-like-wasm"
+  ],
+  "testRules": [
+    "no-skip",
+    "no-only",
+    "no-expect-true",
+    "no-self-compare",
+    "no-assertionless-test"
+  ],
+  "testsScanned": 325,
+  "findings": [],
+  "result": "PASS"
+}

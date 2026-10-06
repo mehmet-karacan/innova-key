@@ -1,0 +1,23 @@
+{
+  "generatedAtUtc": "2026-10-06T01:16:53.768Z",
+  "sizes": {
+    "content.js": 15709,
+    "core.js": 147582,
+    "popup.js": 13529,
+    "vault.js": 94017,
+    "kdf.js": 41196
+  },
+  "zipMaxBytes": {
+    "limit": 3145728,
+    "value": 90862,
+    "ok": true
+  },
+  "contentScriptMaxBytes": {
+    "limit": 102400,
+    "value": 15709,
+    "ok": true
+  },
+  "contentScriptHasKdfOrCrypto": false,
+  "packageManifestPresent": true,
+  "result": "PASS"
+}

@@ -18,7 +18,7 @@ const P2 = 'W08-PAROLA-MAGAZA-22';
 const root = mkdtempSync(join(tmpdir(), 'innova-w08-'));
 const mkExt = async (name) => {
   const ext = join(root, name, 'ext');
-  cpSync(resolve('dist/extension'), ext, { recursive: true });
+  cpSync(resolve(process.env['INNOVA_EXT_DIR'] ?? 'dist/extension'), ext, { recursive: true });
   await stubOsIdle(ext);
   await build({ entryPoints: { probe8: 'tests/e2e/w08-probe.ts' }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120', platform: 'browser', logLevel: 'silent' });
   writeFileSync(join(ext, 'probe8.html'), '<!doctype html><meta charset="utf-8"><title>probe8</title><script type="module" src="probe8.js"></script>');

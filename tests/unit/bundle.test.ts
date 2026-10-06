@@ -20,7 +20,7 @@ describe.skipIf(!built)('bundle ayrimi (A007, kismi)', () => {
   it('core WASM/KDF kutuphanesi icermez (profil adi sabiti serbest); kucuk kalir', () => {
     const c = read('core.js');
     expect(c).not.toMatch(/WebAssembly|hash-wasm/i);
-    expect(c.length).toBeLessThan(150_000); // W07 sonrasi ~127 KB (doldurma+kaydetme); hash-wasm girerse WebAssembly kontrolu zaten yakalar
+    expect(c.length).toBeLessThan(200_000); // W08 sonrasi ~145 KB (doldurma+kaydetme+tasima); hash-wasm girerse WebAssembly kontrolu zaten yakalar; ZIP butcesi ayri (budget)
     expect(read('kdf.js')).toMatch(/WebAssembly/); // KDF yalniz kdf worker'inda
   });
 

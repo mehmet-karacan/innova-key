@@ -584,6 +584,7 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
           if (insp.state === 'EMPTY') return { ok: true, state: 'NO_VAULT' };
           if (insp.state === 'RECOVERY_AVAILABLE') return { ok: true, state: 'RECOVERY_REQUIRED' };
           if (insp.state === 'BOTH_INVALID') return { ok: true, state: 'INVALID' };
+          if (insp.state === 'UNSUPPORTED') return { ok: true, state: 'UNSUPPORTED' };
           const st = await sessions.status();
           return { ok: true, state: st.state === 'UNLOCKED' ? 'UNLOCKED' : 'LOCKED', ...(st.epochId ? { epochId: st.epochId } : {}) };
         })(),

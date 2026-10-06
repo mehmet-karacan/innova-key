@@ -134,6 +134,15 @@ const S = (over: Partial<SenderInfo> = {}): SenderInfo => ({ tabId: 7, frameId: 
 const REQ = { step: 'both' as const, actions: [''] };
 
 describe('A077/A079/A095 koordinator: tek kullanimlik, tek belgeye bagli', () => {
+  it('ayni opId eszamanli iki kez teslim edilirse yalniz biri sir alir (atomik tek kullanim)', async () => {
+    const { fc } = env();
+    const r = await fc.request(S(), REQ);
+    if (!r.ok) throw new Error('request');
+    const both = await Promise.all([fc.redeem(S(), r.opId), fc.redeem(S(), r.opId)]);
+    expect(both.filter((x) => x.ok)).toHaveLength(1);
+    expect(JSON.stringify(both.filter((x) => !x.ok))).toContain('USED');
+  });
+
   it('istek -> opId; teslim: yalniz gerekli alanlar, bir kez; ikinci teslim USED', async () => {
     const { fc } = env();
     const r = await fc.request(S(), REQ);

@@ -11,7 +11,7 @@ const channel = process.argv[2] ?? 'chrome';
 const MASTER = 'Sentetik W07 Tarayici Ana Parola 2026';
 const profile = mkdtempSync(join(tmpdir(), 'innova-w07-'));
 const ext = join(profile, 'ext');
-cpSync(resolve('dist/extension'), ext, { recursive: true });
+cpSync(resolve(process.env['INNOVA_EXT_DIR'] ?? 'dist/extension'), ext, { recursive: true });
 await stubOsIdle(ext);
 await build({ entryPoints: { probe7: 'tests/e2e/w07-probe.ts' }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120', platform: 'browser', logLevel: 'silent' });
 writeFileSync(join(ext, 'probe7.html'), '<!doctype html><meta charset="utf-8"><title>probe7</title><script type="module" src="probe7.js"></script>');

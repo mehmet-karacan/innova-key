@@ -2,3 +2,9 @@ github-token.txt
 node_modules/
 dist/
 *.log
+.vitest/
+artifacts/coverage-raw/
+artifacts/coverage/*
+!artifacts/coverage/combined.json
+artifacts/package/metafile-cov.json
+artifacts/coverage-unit/

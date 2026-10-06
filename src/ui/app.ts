@@ -8,10 +8,10 @@ import { $, announce, clear, field, h, openDialog } from './dom';
 import { generatorPanel } from './generator-ui';
 import { KdfCancelled, KdfRunner, type KdfWorkerLike } from './kdf-runner';
 import { masterProblem, MASTER_MIN } from './master';
-import { backupCard, invalidView, recoveryView, setupRestoreLink, type TransferCtx } from './transfer-ui';
+import { backupCard, invalidView, recoveryView, setupRestoreLink, type TransferCtx, unsupportedView } from './transfer-ui';
 import { onCoreLocked, unlockFlow } from './unlock';
 
-type View = 'loading' | 'setup' | 'unlock' | 'vault' | 'blocked' | 'recovery' | 'invalid' | 'bootfail';
+type View = 'loading' | 'setup' | 'unlock' | 'vault' | 'blocked' | 'recovery' | 'invalid' | 'unsupported' | 'bootfail';
 type Tab = 'vault' | 'generator' | 'settings' | 'about';
 
 const S = {
@@ -118,6 +118,7 @@ function render(): void {
     case 'blocked': r.append(viewBlocked()); break;
     case 'recovery': r.append(recoveryView(transferCtx())); break;
     case 'invalid': r.append(invalidView(transferCtx())); break;
+    case 'unsupported': r.append(unsupportedView(transferCtx())); break;
     case 'bootfail': r.append(card('Kasa kapalı tutuluyor', msg('BOOTSTRAP_FAILED'))); break;
   }
   if (activeId) document.getElementById(activeId)?.focus(); // yeniden cizimde klavye odagi kaybolmaz
@@ -151,13 +152,14 @@ async function bootInner(): Promise<void> {
   render();
   const st = await api.vaultState();
   S.notice = null;
-  if (!st.ok) { S.view = 'bootfail'; return render(); }
+  if (!st.ok) { S.view = st.code === 'UNSUPPORTED_SCHEMA' ? 'unsupported' : 'bootfail'; return render(); }
   switch (st.state) {
     case 'BOOTSTRAP_FAILED': S.view = 'bootfail'; break;
     case 'POLICY_BLOCKED': S.view = 'blocked'; S.blockedInfo = { ...(st.disabled !== undefined ? { disabled: st.disabled } : {}), ...(st.policyStatus ? { status: st.policyStatus } : {}), errors: st.errors ?? [] }; break;
     case 'NO_VAULT': S.view = 'setup'; break;
     case 'RECOVERY_REQUIRED': S.view = 'recovery'; break;
     case 'INVALID': S.view = 'invalid'; break;
+    case 'UNSUPPORTED': S.view = 'unsupported'; break;
     case 'UNLOCKED': S.view = 'vault'; S.epochId = st.epochId ?? null; break;
     default: S.view = 'unlock';
   }

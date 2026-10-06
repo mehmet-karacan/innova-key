@@ -82,6 +82,7 @@ export const MESSAGES: Record<string, string> = {
   NOT_AVAILABLE: 'Bu işlem şu anda uygun değil.',
   KDF_FAILED: 'Anahtar türetilemedi; hiçbir şey değiştirilmedi. Tarayıcıyı yeniden başlatıp tekrar deneyin.',
   INVALID_INPUT: 'Girilen değer geçersiz.',
+  UNSUPPORTED_SCHEMA: 'Kasa deposu daha yeni bir sürümle oluşturulmuş; bu sürüm hiçbir şey yazmadı.',
   INTERNAL: 'Beklenmeyen bir hata oluştu. Hiçbir şey değiştirilmedi.',
 };
 export const msg = (code: string | undefined): string => MESSAGES[code ?? 'INTERNAL'] ?? MESSAGES['INTERNAL']!;

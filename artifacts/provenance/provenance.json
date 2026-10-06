@@ -1,0 +1,116 @@
+{
+  "generatedAtUtc": "2026-10-06T01:16:55.939Z",
+  "runtimeLibraries": [
+    {
+      "name": "hash-wasm",
+      "version": "4.12.0",
+      "integrity": "sha512-+/2B2rYLb48I/evdOIhP+K/DD2ca2fgBjp6O+GBEnCDk2e4rpeXIK8GvIyRPjTezgmWn9gmKwkQjjx6BtqDHVQ==",
+      "resolved": "https://registry.npmjs.org/hash-wasm/-/hash-wasm-4.12.0.tgz",
+      "license": "MIT",
+      "declaredExact": true
+    }
+  ],
+  "buildAndTestLibraries": [
+    {
+      "name": "@playwright/test",
+      "version": "1.63.0",
+      "integrity": "sha512-oxMK4vllB9RK5NQ2l1pq1IfOf2AvnEuj/vYGDj0H2nMtmtZpKtCwt/l00GEO6xjGfpBNAvjovvYdCm50dRQkpQ==",
+      "resolved": "https://registry.npmjs.org/@playwright/test/-/test-1.63.0.tgz",
+      "license": "Apache-2.0",
+      "declaredExact": true
+    },
+    {
+      "name": "@types/chrome",
+      "version": "0.3.4",
+      "integrity": "sha512-dcySM5R3WAUVYFjylu6tvI4D03hPKjgAqk+tKZ/tm/vxL4mLgbnSsOEQ3J7V99qP/U3Oo9IORstJLmX2hPaDlA==",
+      "resolved": "https://registry.npmjs.org/@types/chrome/-/chrome-0.3.4.tgz",
+      "license": "MIT",
+      "declaredExact": true
+    },
+    {
+      "name": "@types/node",
+      "version": "24.19.1",
+      "integrity": "sha512-aS3/DG0oM05K0RIXXP+hKjinGG5IgSSVGzswZxW3O0sS3pH4/fycXundUC9XsszgKCk4gHXylTEK6hyFxVxnoQ==",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-24.19.1.tgz",
+      "license": "MIT",
+      "declaredExact": true
+    },
+    {
+      "name": "@vitest/coverage-v8",
+      "version": "5.0.3",
+      "integrity": "sha512-+klsyz7BvT1vCU28Zkfzms1Ia78XD0V41U3FUtRaa3S+vOr/EXvK1O6BvVD7l1RzEjm6SONR2aybOvDDf9u0mQ==",
+      "resolved": "https://registry.npmjs.org/@vitest/coverage-v8/-/coverage-v8-5.0.3.tgz",
+      "license": "MIT",
+      "declaredExact": true
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
+      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+      "license": "MIT",
+      "declaredExact": true
+    },
+    {
+      "name": "fake-indexeddb",
+      "version": "6.2.5",
+      "integrity": "sha512-CGnyrvbhPlWYMngksqrSSUT1BAVP49dZocrHuK0SvtR0D5TMs5wP0o3j7jexDJW01KSadjBp1M/71o/KR3nD1w==",
+      "resolved": "https://registry.npmjs.org/fake-indexeddb/-/fake-indexeddb-6.2.5.tgz",
+      "license": "Apache-2.0",
+      "declaredExact": true
+    },
+    {
+      "name": "react",
+      "version": "18.3.1",
+      "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ==",
+      "resolved": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+      "license": "MIT",
+      "declaredExact": true
+    },
+    {
+      "name": "react-dom",
+      "version": "18.3.1",
+      "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw==",
+      "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+      "license": "MIT",
+      "declaredExact": true
+    },
+    {
+      "name": "typescript",
+      "version": "7.0.2",
+      "integrity": "sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-7.0.2.tgz",
+      "license": "Apache-2.0",
+      "declaredExact": true
+    },
+    {
+      "name": "vitest",
+      "version": "5.0.3",
+      "integrity": "sha512-xMw97S3rjdtj5dkVat7jCsqWBpvchs3RlpQctUqwJD0KkERk40vz2fJ77lDwW/Vzh/pk18eItYAzkodhSes3jQ==",
+      "resolved": "https://registry.npmjs.org/vitest/-/vitest-5.0.3.tgz",
+      "license": "MIT",
+      "declaredExact": true
+    }
+  ],
+  "testVectors": [
+    {
+      "id": "REF-KDF-01/02, REF-AEAD-01, REF-FORMAT-01",
+      "source": "AKTIF_GOREV.md Ek A (bagimsiz kutuphane ciktilariyla uretilmis sentetik girdiler)",
+      "specSha256": "e765add466c187933ec71489d50fb6f8ad452e818d06b1f7e69951c1e552290f",
+      "testFile": "tests/unit/reference.test.ts",
+      "testFileSha256": "56ab4c1a033d294c8227ae8b73bf73d36be98cd8c495d2d8ce10a0818f7896c1"
+    },
+    {
+      "id": "AEAD capraz denetim ve negatif vektorler",
+      "source": "OpenSSL (node:crypto) 3.5.5; node v24.14.1",
+      "testFile": "tests/unit/aead-independent.test.ts",
+      "testFileSha256": "1128f18d0d425f217c85101b0d1456fd30bf64e045303addbfe8cd455341999c",
+      "note": "Wycheproof corpus'u indirilmedi (indirme izni gerekir); bu nedenle \"Wycheproof kosuldu\" iddiasi yapilmaz."
+    }
+  ],
+  "limits": [
+    "Kutuphane surum/butunluk/lisans kaydi package-lock.json (sha512 integrity) ve node_modules/<paket>/package.json uzerindendir.",
+    "hash-wasm kaynak commit denetimi YAPILMADI; dokuman incelemesi ve bagimsiz referans vektorleriyle (REF-KDF-01/02) davranis dogrulamasi yapildi. Tam kaynak audit'i denmez.",
+    "Yazilim bilesenlerinin dogrulugu kanitlanmis degildir; saglanan kanit test sonuclaridir."
+  ]
+}

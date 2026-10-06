@@ -9,7 +9,7 @@ import type { AttemptCode, SessionManager } from './session';
 
 export type BeginResult =
   | { ok: true; attemptId: string; salt: string; mode: 'unlock' | 'reauth' }
-  | { ok: false; code: AttemptCode | 'NO_VAULT' | 'INVALID_VAULT' | 'RECOVERY_REQUIRED' | 'LOCKED' };
+  | { ok: false; code: AttemptCode | 'NO_VAULT' | 'INVALID_VAULT' | 'RECOVERY_REQUIRED' | 'UNSUPPORTED_FORMAT' | 'LOCKED' };
 
 export type CompleteResult =
   | { ok: true; epochId: string }
@@ -42,7 +42,7 @@ export class UnlockService {
       parsed = parseEnvelope(cur.bytes);
     } catch {
       const insp = await this.repo.inspect();
-      return { ok: false, code: insp.state === 'RECOVERY_AVAILABLE' ? 'RECOVERY_REQUIRED' : 'INVALID_VAULT' };
+      return { ok: false, code: insp.state === 'RECOVERY_AVAILABLE' ? 'RECOVERY_REQUIRED' : insp.state === 'UNSUPPORTED' ? 'UNSUPPORTED_FORMAT' : 'INVALID_VAULT' };
     }
     const r = this.sessions.beginUnlock(uiId, mode, { vaultId: parsed.header.vaultId, keyEpoch: parsed.header.keyEpoch });
     if ('code' in r) return { ok: false, code: r.code };

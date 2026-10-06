@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path';
 const channel = process.argv[2] ?? 'chrome';
 const profile = mkdtempSync(join(tmpdir(), 'innova-w02-'));
 const ext = join(profile, 'ext');
-cpSync(resolve('dist/extension'), ext, { recursive: true }); // paket kopyalanir, yalniz probe dosyalari eklenir
+cpSync(resolve(process.env['INNOVA_EXT_DIR'] ?? 'dist/extension'), ext, { recursive: true }); // paket kopyalanir, yalniz probe dosyalari eklenir
 await build({
   entryPoints: { probe2: 'tests/e2e/w02-probe.ts' }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120',
   platform: 'browser', logLevel: 'silent',

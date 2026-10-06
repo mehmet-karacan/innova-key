@@ -10,7 +10,7 @@ const channel = process.argv[2] ?? 'chrome';
 const profile = mkdtempSync(join(tmpdir(), 'innova-w01-'));
 // Paket kopyalanir; yalniz probe.html/probe.js eklenir (manifest ve diger dosyalar degismez).
 const ext = join(profile, 'ext');
-cpSync(resolve('dist/extension'), ext, { recursive: true });
+cpSync(resolve(process.env['INNOVA_EXT_DIR'] ?? 'dist/extension'), ext, { recursive: true });
 await build({ entryPoints: { probe1: 'tests/e2e/w01-probe.ts' }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120', platform: 'browser', logLevel: 'silent' });
 writeFileSync(join(ext, 'probe1.html'), '<!doctype html><meta charset="utf-8"><title>probe1</title><script type="module" src="probe1.js"></script>');
 writeFileSync(join(ext, 'probe.html'), '<!doctype html><meta charset="utf-8"><title>probe</title><script type="module" src="probe.js"></script>');

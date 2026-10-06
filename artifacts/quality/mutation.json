@@ -1,0 +1,329 @@
+{
+  "generatedAtUtc": "2026-10-06T01:18:40.013Z",
+  "node": "v24.14.1",
+  "total": 31,
+  "killed": 31,
+  "survived": [],
+  "errors": [],
+  "result": "PASS",
+  "results": [
+    {
+      "id": "session-deadline",
+      "file": "src/core/session.ts",
+      "desc": "mutlak sure dolumu kilitlemez",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A047/A054 sure doldu: alarm olmasa da reddedilir; mutlak sure uzamaz kullanici surekli etk",
+        "A047/A054 sure doldu: alarm olmasa da reddedilir; mutlak sure uzamaz politika sonradan mut"
+      ],
+      "failedCount": 2
+    },
+    {
+      "id": "session-fresh-auth",
+      "file": "src/core/session.ts",
+      "desc": "taze dogrulama kapisi yok",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A055 taze dogrulama (core guard) FRESH_AUTH_MS sonrasi hassas islem reddedilir; reauth ile"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "session-stale-epoch",
+      "file": "src/core/session.ts",
+      "desc": "eski oturum kimligi kabul edilir",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A045/A046/A053 idle ve OS kilidi; sayfa/CS sure uzatamaz kilit olayi epoch degistirir: esk"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "session-clock-back",
+      "file": "src/core/session.ts",
+      "desc": "saat geri sicramasi fail-closed degil",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A048/A049 uyku-donus ve saat sicramasi saat belirgin geri giderse fail-closed kilit; kucuk",
+        "A048/A049 uyku-donus ve saat sicramasi saat unlock anindan once ise (geri sicrama) kilitle"
+      ],
+      "failedCount": 2
+    },
+    {
+      "id": "session-policy-block",
+      "file": "src/core/session.ts",
+      "desc": "kill switch oturumu kilitlemez",
+      "outcome": "KILLED",
+      "failedTests": [
+        "politika ve bildirim policy kill switch oturumu kapatir"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "repo-cas-revision",
+      "file": "src/vault/repository.ts",
+      "desc": "CAS revizyon kontrolu yok (kor son-yazan-kazanir)",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A030 eszamanli duzenleme iki ayri servis ayni revision uzerine yazarsa kor ezme yerine CON"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "repo-monotonic",
+      "file": "src/vault/repository.ts",
+      "desc": "revizyon geri/atlama kabul edilir",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A030 eszamanli duzenleme revision atlayan veya baska kasanin dosyasini current yapan yazim"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "repo-vault-binding",
+      "file": "src/vault/repository.ts",
+      "desc": "baska kasa/dusuk keyEpoch ile ustune yazilir",
+      "outcome": "KILLED",
+      "failedTests": [
+        "CAS: farkli kasa veya dusuk keyEpoch ile uzerine yazma baska vaultId ardisik revizyon CONF"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "repo-recover-verify",
+      "file": "src/vault/repository.ts",
+      "desc": "dogrulamasiz kurtarma",
+      "outcome": "KILLED",
+      "failedTests": [
+        "kurtarma (A034, A035, A134) yanlis ana parola hicbir sey yazmaz; dogru parola previous'i c",
+        "A034/A035/A036 bozulma ve kurtarma current bozuksa sessiz rollback yok; yalniz dogrulanara"
+      ],
+      "failedCount": 2
+    },
+    {
+      "id": "url-corporate-port",
+      "file": "src/domain/url.ts",
+      "desc": "sahte suffix / farkli port kurumsal sayilir",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A057/A069 kurumsal kesif ve ilk guven sahte suffix / userinfo / http / farkli port kurumsa",
+        "A061 port port ayri origin: 8443 kurali yalniz 8443; kurumsal kayit 8443 icin eslesmez",
+        "A057/A058 kurumsal kesif ve sahte suffix sahte suffix kurumsal degil: https://evilinnova.c"
+      ],
+      "failedCount": 6
+    },
+    {
+      "id": "url-trailing-dot",
+      "file": "src/domain/url.ts",
+      "desc": "sondaki nokta sessizce kabul",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A063/A064 IDN, punycode, locale, trailing dot sondaki nokta sessizce duzeltilmez"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "matcher-ambiguous",
+      "file": "src/domain/matcher.ts",
+      "desc": "belirsizlikte rastgele/ilk hesap secilir",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A067/A068 cok hesap ve varsayilan baglama esit uygun birden cok kayit: ilk/son kullanilan ",
+        "A067/A068 cok hesap ve varsayilan baglama kapsam degisimi / baska origin / silinen kayit v"
+      ],
+      "failedCount": 2
+    },
+    {
+      "id": "matcher-path",
+      "file": "src/domain/matcher.ts",
+      "desc": "EXACT_PATH yolu yok sayar",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A062 dis site tamligi EXACT_PATH yalniz birebir pathname; query/fragment kural parcasi deg",
+        "A065 ozgullak ve genele dusmeme EXACT_PATH > EXACT_ORIGIN > CORPORATE"
+      ],
+      "failedCount": 2
+    },
+    {
+      "id": "policy-clamp",
+      "file": "src/domain/policy.ts",
+      "desc": "politika ust siniri kirpmaz",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A135 managed sema ust sinirin ustu yalniz kirpilir"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "fill-foreign-action",
+      "file": "src/core/fill.ts",
+      "desc": "yabanci form action kabul edilir",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A081 aktiflik ve diger kapilar kilitli, izinsiz, yabanci ata, yabanci action"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "fill-stale-document",
+      "file": "src/core/fill.ts",
+      "desc": "baska belge opId ile sir alir",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A077/A079/A095 koordinator: tek kullanimlik, tek belgeye bagli operationId farkli frame/se"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "fill-single-use",
+      "file": "src/core/fill.ts",
+      "desc": "opId eszamanli iki kez kullanilabilir (atomik tek kullanim yok)",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A077/A079/A095 koordinator: tek kullanimlik, tek belgeye bagli ayni opId eszamanli iki kez"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "capture-live-gate",
+      "file": "src/core/capture.ts",
+      "desc": "izin/zincir kapisi yok",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A100/A102 izin ve kilit izinsiz site: aday yok (gizli izleme yok)",
+        "A100/A102 izin ve kilit arka sekme, yabanci ata zinciri, eksik belge reddedilir"
+      ],
+      "failedCount": 2
+    },
+    {
+      "id": "capture-confirm-permission",
+      "file": "src/core/capture.ts",
+      "desc": "onayda izin yeniden dogrulanmaz",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A107 izin/politika yarisi onay aninda host izni kaldirilmissa yazilmaz ve aday silinir"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "capture-origin-binding",
+      "file": "src/core/capture.ts",
+      "desc": "kaynak origin baglantisi yok",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A104 kaynak baglama aday kaynak origin'ini korur; onay aninda kaynak degisirse reddedilir"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "capture-same-password",
+      "file": "src/domain/capture-rules.ts",
+      "desc": "ayni parola icin gereksiz oneri",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A097/A098/A099 kaydetme-guncelleme karari ayni kullanici adi + ayni parola: oneri YOK (ger"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "transfer-confirm",
+      "file": "src/core/transfer.ts",
+      "desc": "onaysiz kasa degisimi",
+      "outcome": "KILLED",
+      "failedTests": [
+        "import / dogrulama (A123, A125-A128) mevcut kasa varken: acik onay yoksa CONFIRM_REQUIRED "
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "transfer-export-epoch",
+      "file": "src/core/transfer.ts",
+      "desc": "eski oturum export tamamlar",
+      "outcome": "KILLED",
+      "failedTests": [
+        "export (A121, A122, A124) politika izin vermiyorsa baslangicta ve tamamlanmada reddedilir;"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "transfer-export-policy",
+      "file": "src/core/transfer.ts",
+      "desc": "politika degisimi export'u durdurmaz",
+      "outcome": "KILLED",
+      "failedTests": [
+        "export (A121, A122, A124) politika izin vermiyorsa baslangicta ve tamamlanmada reddedilir;"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "transfer-drop-previous",
+      "file": "src/core/transfer.ts",
+      "desc": "rekey sonrasi eski ana parolayla acilan kopya kalir",
+      "outcome": "KILLED",
+      "failedTests": [
+        "rekey (A129-A131) yeni ana parola acar, eskisi acmaz; yeni salt+DEK+IV, keyEpoch+1; onceki"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "transfer-clear-device",
+      "file": "src/core/transfer.ts",
+      "desc": "import sonrasi eski cihaz guveni kalir",
+      "outcome": "KILLED",
+      "failedTests": [
+        "import / dogrulama (A123, A125-A128) degisimde cihaz guveni silinir (yeni kasada yeniden k"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "transfer-reset-phrase",
+      "file": "src/core/transfer.ts",
+      "desc": "ifadesiz sifirlama",
+      "outcome": "KILLED",
+      "failedTests": [
+        "sifirlama (A133) iki asamali: ilk asama tek basina silmez, yanlis ifade silmez ve akisi tu"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "crypto-rekey-salt",
+      "file": "src/vault/crypto.ts",
+      "desc": "rekey ayni tuzu kullanir",
+      "outcome": "KILLED",
+      "failedTests": [
+        "rekey (A129-A131) rekey ayni tuzu yeniden kullanamaz ve eksik/yanlis boyutlu KEK/tuz redde"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "format-canonical",
+      "file": "src/vault/format.ts",
+      "desc": "canonical olmayan baslik kabul",
+      "outcome": "KILLED",
+      "failedTests": [
+        "baslik (protected) canonical denetimi: dis zarf canonical olsa bile bosluk, anahtar sirasi"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "format-profile",
+      "file": "src/vault/format.ts",
+      "desc": "bilinmeyen surum KDF oncesi reddedilmez",
+      "outcome": "KILLED",
+      "failedTests": [
+        "A020/A021/A022/A023 surum, DoS ve canonical parsing bilinmeyen format/sifre/magic reddedil"
+      ],
+      "failedCount": 1
+    },
+    {
+      "id": "unlock-conflict",
+      "file": "src/core/unlock.ts",
+      "desc": "kasa degisince eski deneme gecerli",
+      "outcome": "KILLED",
+      "failedTests": [
+        "UnlockService (ana parola core'a gelmez; yalniz KEK) begin ile complete arasinda rekey olu"
+      ],
+      "failedCount": 1
+    }
+  ]
+}

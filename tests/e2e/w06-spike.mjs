@@ -13,7 +13,7 @@ const U1 = 'servis-kullanici';
 const P1 = 'W06-PAROLA-KURUMSAL-11';
 const profile = mkdtempSync(join(tmpdir(), 'innova-w06-'));
 const ext = join(profile, 'ext');
-cpSync(resolve('dist/extension'), ext, { recursive: true });
+cpSync(resolve(process.env['INNOVA_EXT_DIR'] ?? 'dist/extension'), ext, { recursive: true });
 await stubOsIdle(ext);
 await build({ entryPoints: { probe6: 'tests/e2e/w06-probe.ts' }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120', platform: 'browser', logLevel: 'silent' });
 writeFileSync(join(ext, 'probe6.html'), '<!doctype html><meta charset="utf-8"><title>probe6</title><script type="module" src="probe6.js"></script>');

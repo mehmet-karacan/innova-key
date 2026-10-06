@@ -55,3 +55,14 @@ Bu belge dışarıdan alınmış bir güvenlik sertifikası değildir.
 
 Çözülmüş DEK ve payload işlem süresince bellekte tutulur. JavaScript'te fiziksel zeroization garanti edilmez;
 bu belge böyle bir iddia taşımaz. DEK oturumda `storage.session` (yalnız güvenilir bağlamlar) içinde tutulacaktır (W03).
+
+## W09 ile eklenen kalite ve dayanıklılık kontrolleri
+
+| Tehdit | Uygulanan kontrol | Kanıt | Kalan sınır |
+|---|---|---|---|
+| T11 sızıntı (dinamik) | Sentetik işaretçi ana parola/parola/kullanıcı adı/not ile gerçek Chrome/Edge akışları: konsol, sayfa hataları, hata metinleri, popup, `storage.local/session/managed`, IndexedDB ham dökümü, web storage, yedek dosyası, teşhis bilgisi ve kanıt/artefakt dosyaları taranır; hiçbirinde yok (oturum kaydındaki DEK belgeli istisna) | `tests/e2e/w09a-spike.mjs`, `npm run security:scan` (artefakt sızıntı taraması) | Hedef sayfanın doldurulan input'u (belgeli sınır, A096); trace üretilmedi |
+| Ağ gizliliği | Eklenti kaynaklı dış istek yok (gerçek tarayıcı ağ kaydı); CSP `connect-src 'none'` fetch/WebSocket'i; eval/inline/uzak betik/uzak resim engelli ve aga çıkmaz | W09a (Chrome+Edge) | Hedef siteye giden normal login trafiği ayrı sınıftır; tarayıcı güncelleme trafiği eklentiden değildir |
+| T07/T08 büyük kasa | 1.000/5.000 kayıt ve toplam boyut sınırı ölçüldü; sınır aşımı açık hatayla reddedilir, veri kaybı yok. **Gerçek hata bulundu ve düzeltildi (F-01): çok uzun Base64 regex yığın taşması** | W09b, `bytes-b64.test.ts` | Gerçek disk kotası simüle |
+| T09 geri dönüş | Daha yeni biçim/şema: yazım yok, önceki görüntüye sessiz dönüş yok, yedekten güvenli yol | W09c, `guards-w09.test.ts` | Gerçek mağaza güncellemesi W10 |
+| T05/T13 koruma gerilemesi | 31 kasıtlı bozma (mutasyon) kontrolü: hepsi test düşürür; 3 gerçek test boşluğu kapatıldı (F-04) | `npm run mutation` | Tam mutation testing değil |
+| Tedarik zinciri | Kilitli bağımlılıklar, SBOM + lisans izin listesi, `npm audit`, SAST, sır taraması, deterministik paket | `docs/SUPPLY-CHAIN.md` | Kaynak denetimi yok; imzasız paket |

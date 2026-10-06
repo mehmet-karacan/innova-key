@@ -1,0 +1,96 @@
+{
+  "generatedAtUtc": "2026-10-06T01:18:42.918Z",
+  "node": "v24.14.1",
+  "sourceSha256": "9d6f1855cc6d26b9ffe977daeb40a112e3ea7db04cf056027b4c7295f75f9cfd",
+  "includesBrowser": false,
+  "reusedBrowserResults": true,
+  "result": "PASS",
+  "steps": [
+    {
+      "name": "typecheck",
+      "result": "PASS",
+      "seconds": 1,
+      "tail": ""
+    },
+    {
+      "name": "lint",
+      "result": "PASS",
+      "seconds": 1,
+      "tail": "lint: PASS (0 bulgu, 325 test tarandi)"
+    },
+    {
+      "name": "test:unit (kapsam)",
+      "result": "PASS",
+      "seconds": 17,
+      "tail": "  id: undefined, |   pos: 0 | }"
+    },
+    {
+      "name": "build",
+      "result": "PASS",
+      "seconds": 1,
+      "tail": "  dist\\extension\\popup.js     13.2kb |  | Done in 63ms"
+    },
+    {
+      "name": "repro (A009)",
+      "result": "PASS",
+      "seconds": 1,
+      "tail": "repro: PASS icerik=08421ca612afd8c0 dosya=12"
+    },
+    {
+      "name": "package",
+      "result": "PASS",
+      "seconds": 1,
+      "tail": "package: OK innova-anahtar-0.0.1.zip 90862 bayt zip=8fed051e6c9239d4 icerik=08421ca612afd8c0"
+    },
+    {
+      "name": "budget (A147)",
+      "result": "PASS",
+      "seconds": 1,
+      "tail": "budget: PASS zip=90862 B (<=3145728) content=15709 B (<=102400) kdf/crypto-content=false"
+    },
+    {
+      "name": "sbom (A010)",
+      "result": "PASS",
+      "seconds": 1,
+      "tail": "sbom: PASS bilesen=136 runtime=1 dagitilan=hash-wasm lisans-sorunu=0"
+    },
+    {
+      "name": "provenance (A145)",
+      "result": "PASS",
+      "seconds": 1,
+      "tail": "provenance: PASS runtime=1 build=10"
+    },
+    {
+      "name": "security:scan (A008)",
+      "result": "PASS",
+      "seconds": 4,
+      "tail": "security:scan secrets: PASS | security:scan evidenceLeak: PASS | security:scan toplam: PASS"
+    },
+    {
+      "name": "mutation (A143)",
+      "result": "PASS",
+      "seconds": 100,
+      "tail": "KILLED   format-profile (1 test dustu) | KILLED   unlock-conflict (1 test dustu) | mutation-check: PASS 31/31 yakalandi; hayatta kalan: -; hata: -"
+    },
+    {
+      "name": "test:browser-acceptance (reused)",
+      "result": "PASS",
+      "reused": true,
+      "seconds": 0,
+      "tail": "run-summary finishedAtUtc=2026-10-06T01:08:10.226Z"
+    },
+    {
+      "name": "coverage:combined (A144)",
+      "result": "PASS",
+      "seconds": 2,
+      "tail": "kapsam derlemesi yeniden uretildi: dist/coverage-ext | kapsam: toplam satir 89.9% dal 82.89% | kritik satir 99.11% dal 96.72% | olculmeyen dosya 0 | PASS"
+    },
+    {
+      "name": "handoff:validate",
+      "result": "PASS",
+      "seconds": 1,
+      "tail": "handoff: OK"
+    }
+  ],
+  "externalGates": "Ayri kalir (verify bunlari PASS yapmaz): yonetilen Chrome/Edge cihaz, bagimsiz guvenlik incelemesi, yayin/imza yetkisi."
+}

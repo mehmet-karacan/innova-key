@@ -38,7 +38,7 @@ export interface CommitExtras {
   dropPrevious?: boolean;
   deviceState?: DeviceStateOp;
 }
-export type InspectState = 'EMPTY' | 'OK' | 'RECOVERY_AVAILABLE' | 'BOTH_INVALID';
+export type InspectState = 'EMPTY' | 'OK' | 'RECOVERY_AVAILABLE' | 'BOTH_INVALID' | 'UNSUPPORTED';
 
 function mapError(e: unknown): VaultError {
   if (e instanceof VaultError) return e;
@@ -69,6 +69,17 @@ const reqP = <T>(r: IDBRequest<T>): Promise<T> =>
     r.onsuccess = () => res(r.result);
     r.onerror = () => rej(mapError(r.error));
   });
+
+/** Gecerli mi / daha yeni-desteklenmeyen mi / bozuk mu. Desteklenmeyen biçim bozuk sayilmaz: veri yazilmaz, kurtarma sunulmaz (A156). */
+function classify(bytes: Uint8Array | undefined): 'VALID' | 'UNSUPPORTED' | 'INVALID' {
+  if (!bytes) return 'INVALID';
+  try {
+    parseEnvelope(bytes);
+    return 'VALID';
+  } catch (e) {
+    return e instanceof VaultError && e.code === 'UNSUPPORTED_FORMAT' ? 'UNSUPPORTED' : 'INVALID';
+  }
+}
 
 function validOrNull(bytes: Uint8Array | undefined): ReturnType<typeof parseEnvelope> | null {
   if (!bytes) return null;
@@ -146,7 +157,9 @@ export class VaultRepository {
     const cur = await this.get('current');
     const prev = await this.get('previous');
     if (!cur && !prev) return { state: 'EMPTY' };
-    if (validOrNull(cur?.bytes)) return { state: 'OK' };
+    const k = classify(cur?.bytes);
+    if (k === 'VALID') return { state: 'OK' };
+    if (k === 'UNSUPPORTED') return { state: 'UNSUPPORTED' }; // onceki goruntuye sessiz donus yok: yeni surum verisi kaybolurdu
     return { state: validOrNull(prev?.bytes) ? 'RECOVERY_AVAILABLE' : 'BOTH_INVALID' };
   }
 
@@ -244,7 +257,7 @@ export class VaultRepository {
     const prev = await this.get('previous');
     if (!prev || !validOrNull(prev.bytes)) throw new VaultError('NO_VAULT');
     const insp = await this.inspect();
-    if (insp.state === 'OK') throw new VaultError('CONFLICT'); // gereksiz geri alma yok
+    if (insp.state !== 'RECOVERY_AVAILABLE') throw new VaultError('CONFLICT'); // gereksiz geri alma yok; desteklenmeyen (daha yeni) kasa asla geri alinmaz (A156)
     await verify(prev.bytes); // AUTH_FAILED ise hicbir yazim olmaz
     await new Promise<void>((resolve, reject) => {
       const tx = this.db.transaction(['snapshots'], 'readwrite');

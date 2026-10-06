@@ -45,11 +45,26 @@ export function b64enc(u: Uint8Array): string {
   return btoa(s);
 }
 
-const B64_STD_PADDED = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
+/**
+ * Dolgulu standart Base64 alfabesi icin DOGRUSAL tarama. Onceki surum dev bir duzenli ifade kullaniyordu; birkac MB'lik
+ * (yasal boyutta, < 8 MiB) kasalarda motorun yigin siniri asilip kasa kaydedilemez/acilamaz oluyordu (A150).
+ */
+function isStrictB64Shape(s: string): boolean {
+  const n = s.length;
+  if (n % 4 !== 0) return false;
+  let end = n;
+  if (n > 0 && s.charCodeAt(n - 1) === 61) end = n - (n > 1 && s.charCodeAt(n - 2) === 61 ? 2 : 1); // 1 veya 2 dolgu, yalniz sonda
+  for (let i = 0; i < end; i++) {
+    const c = s.charCodeAt(i);
+    const ok = (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c === 43 || c === 47;
+    if (!ok) return false;
+  }
+  return true;
+}
 
 /** RFC 4648 standart, dolgulu, canonical (artik bitler sifir) Base64; aksi halde INVALID_VAULT. */
 export function b64decStrict(s: string): Uint8Array {
-  if (typeof s !== 'string' || !B64_STD_PADDED.test(s)) throw new VaultError('INVALID_VAULT');
+  if (typeof s !== 'string' || !isStrictB64Shape(s)) throw new VaultError('INVALID_VAULT');
   const bin = atob(s);
   const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);

@@ -1,0 +1,80 @@
+{
+  "name": "İnnova Anahtar",
+  "version": "0.0.1",
+  "manifestVersion": 3,
+  "zip": {
+    "file": "innova-anahtar-0.0.1.zip",
+    "bytes": 90862,
+    "sha256": "8fed051e6c9239d485297e2c50f4dcbe199d6a964e2a604ae6f488400ac8fd2d"
+  },
+  "content": {
+    "sha256": "08421ca612afd8c0d6ccef8a45e675d6eca5129501f254f8cb6cd10efb04f71f",
+    "totalBytes": 328980,
+    "fileCount": 12
+  },
+  "files": [
+    {
+      "path": "assets/innova-logo-beyaz.svg",
+      "size": 2071,
+      "sha256": "f54dae4b9ce53f37f1f34ce8abf8d75f535734629ba1e4c952b56153069e1d87"
+    },
+    {
+      "path": "assets/innova-logo.svg",
+      "size": 2074,
+      "sha256": "e55b6e6b168811442490d1ceca0f937c0c55676c90e9f924b2dba877a0ef3d78"
+    },
+    {
+      "path": "content.js",
+      "size": 15709,
+      "sha256": "df14799b719e395d38a7ecd44d00b32077e30aa495ccf7f2c9ea44684bd1ef49"
+    },
+    {
+      "path": "core.js",
+      "size": 147582,
+      "sha256": "0f5740cfaa1a7a5b1cd37fa7beed64c2fecdbe3ad0ce5d9622dfa87215be8570"
+    },
+    {
+      "path": "kdf.js",
+      "size": 41196,
+      "sha256": "6193c28e19f89e694b578bde5e2ad8f23176007b70248a5a2e8448a45b2d5d6f"
+    },
+    {
+      "path": "managed-schema.json",
+      "size": 1326,
+      "sha256": "c37bea38ce646f5f8ffb183e9c43704b07e7edff4e3bd82bdf8caab48024c571"
+    },
+    {
+      "path": "manifest.json",
+      "size": 1033,
+      "sha256": "3fd87176ac9689026f51bf61a84a406340068f0355555b869590e5afe974a42f"
+    },
+    {
+      "path": "popup.html",
+      "size": 1408,
+      "sha256": "22cf4f1f456ae133a73e5ff36ffe4c3859a8acf82ac38e964f9317f68a94ef7f"
+    },
+    {
+      "path": "popup.js",
+      "size": 13529,
+      "sha256": "3334a244f73e9b5481712687adde74ddbfb0968275ac1895d61679ffefba6086"
+    },
+    {
+      "path": "ui.css",
+      "size": 8695,
+      "sha256": "635327b922820ffeba04ff88f6ec01b2eb15ec6d1f3b4a7eb649d6118191dbf5"
+    },
+    {
+      "path": "vault.html",
+      "size": 340,
+      "sha256": "53086c867d3c83926ae0f18275c9ef5500ec4b8bd0a766f1736df5b53536efd1"
+    },
+    {
+      "path": "vault.js",
+      "size": 94017,
+      "sha256": "0f3235d9c5c815fe418c40b740cd5fca536c690b722dfe94925e05bb75a54844"
+    }
+  ],
+  "signing": "UNSIGNED",
+  "note": "Paket imzasizdir; yayin/imza yetkisi bu depoda yoktur.",
+  "zipDeterminism": "sabit DOS zamani (1980-01-01), sirali girisler, ekstra alan yok; ayni Node/zlib surumunde baytlari ayni. Farkli zlib surumleri sikistirilmis baytlari degistirebilir: karsilastirma icerik hash'i (ZIP ici dosya hash'leri) uzerinden de yapilir."
+}

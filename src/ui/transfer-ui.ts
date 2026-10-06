@@ -396,6 +396,18 @@ export function invalidView(ctx: TransferCtx): HTMLElement {
     h('div', { class: 'row' }, resetBtn));
 }
 
+/** Daha yeni bir surumun kasa biçimi veya depo semasi: bu surum hicbir sey yazmaz. Guvenli geri donus yolu aciklanir (A156). */
+export function unsupportedView(ctx: TransferCtx): HTMLElement {
+  const importBtn = h('button', { type: 'button' }, 'Yedek dosyasından geri yükle…');
+  importBtn.addEventListener('click', () => importDialog(ctx, { hasExisting: true, where: 'recovery' }));
+  return h('section', { class: 'card stack' },
+    h('h1', {}, 'Kasa daha yeni bir sürümle oluşturulmuş'),
+    h('p', {}, 'Bu cihazdaki kasa veya veri deposu, kurulu eklenti sürümünün tanımadığı daha yeni bir biçimde. Eklenti hiçbir şey yazmadı, silmedi veya "önceki anlık görüntü"ye geri dönmedi; verileriniz olduğu gibi duruyor.'),
+    h('p', { class: 'notice warn' }, 'Güvenli yol: eklentinin daha yeni sürümünü yükleyin (eski sürüme dönmek bu kasayı açmaz). Eski sürüme dönmeniz gerekiyorsa önce yeni sürümde "Şifreli yedek al" ile yedek alın, sonra bu sürümde yedekten geri yükleyin.'),
+    h('p', { class: 'hint' }, 'Yedekten geri yükleme, mevcut (desteklenmeyen) kasayı silmez; ayrı bir kopya olarak saklar.'),
+    importBtn);
+}
+
 export function setupRestoreLink(ctx: TransferCtx): HTMLElement {
   const b = h('button', { type: 'button', id: 'btn-restore-setup' }, 'Yedek dosyasından geri yükle…');
   b.addEventListener('click', () => importDialog(ctx, { hasExisting: false, where: 'setup' }));

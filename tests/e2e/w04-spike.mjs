@@ -11,7 +11,7 @@ const channel = process.argv[2] ?? 'chrome';
 const MASTER = 'Sentetik W04 Tarayici Ana Parola 2026';
 const profile = mkdtempSync(join(tmpdir(), 'innova-w04-'));
 const ext = join(profile, 'ext');
-cpSync(resolve('dist/extension'), ext, { recursive: true });
+cpSync(resolve(process.env['INNOVA_EXT_DIR'] ?? 'dist/extension'), ext, { recursive: true });
 await stubOsIdle(ext); // bkz. idle-stub.mjs (gercek OS idle bu testte denenmez)
 await build({ entryPoints: { probe4: 'tests/e2e/w04-probe.ts' }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120', platform: 'browser', logLevel: 'silent' });
 writeFileSync(join(ext, 'probe4.html'), '<!doctype html><meta charset="utf-8"><title>probe4</title><script type="module" src="probe4.js"></script>');

@@ -12,9 +12,24 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
+    "lint": "node scripts/lint.mjs",
     "test": "vitest run",
+    "test:unit": "vitest run --coverage.enabled --coverage.provider=v8 --coverage.include=src/** --coverage.reporter=json --coverage.reportsDirectory=artifacts/coverage-unit",
+    "test:integration": "vitest run tests/unit/vault-repo.test.ts tests/unit/vault-crypto.test.ts tests/unit/transfer.test.ts tests/unit/unlock.test.ts tests/unit/session.test.ts tests/unit/site.test.ts tests/unit/entries.test.ts tests/unit/capture.test.ts tests/unit/fill.test.ts tests/unit/candidates.test.ts",
+    "test:security": "vitest run tests/unit/protocol.test.ts tests/unit/static.test.ts tests/unit/bundle.test.ts tests/unit/guards-w09.test.ts tests/unit/aead-independent.test.ts tests/unit/quality-scripts.test.ts tests/unit/bytes-b64.test.ts tests/unit/reference.test.ts",
+    "test:e2e": "node scripts/run-e2e.mjs chrome",
+    "test:browser-acceptance": "node scripts/run-e2e.mjs",
+    "coverage:combined": "node scripts/coverage.mjs",
+    "security:scan": "node scripts/security-scan.mjs",
+    "sbom": "node scripts/sbom.mjs",
+    "provenance": "node scripts/provenance.mjs",
+    "package": "node scripts/package.mjs",
+    "repro": "node scripts/repro-check.mjs",
+    "mutation": "node scripts/mutation-check.mjs",
+    "verify": "node scripts/verify.mjs",
     "handoff:validate": "node scripts/validate-handoff.mjs",
-    "evidence:validate": "node scripts/validate-evidence.mjs"
+    "evidence:validate": "node scripts/validate-evidence.mjs",
+    "budget": "node scripts/budget-check.mjs"
   },
   "dependencies": {
     "hash-wasm": "4.12.0"
@@ -23,6 +38,7 @@
     "@playwright/test": "1.63.0",
     "@types/chrome": "0.3.4",
     "@types/node": "24.19.1",
+    "@vitest/coverage-v8": "5.0.3",
     "esbuild": "0.28.2",
     "fake-indexeddb": "6.2.5",
     "react": "18.3.1",

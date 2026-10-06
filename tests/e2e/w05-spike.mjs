@@ -14,7 +14,7 @@ const shots = resolve('artifacts/evidence/screens');
 mkdirSync(shots, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), 'innova-w05-'));
 const ext = join(profile, 'ext');
-cpSync(resolve('dist/extension'), ext, { recursive: true });
+cpSync(resolve(process.env['INNOVA_EXT_DIR'] ?? 'dist/extension'), ext, { recursive: true });
 await stubOsIdle(ext); // bkz. idle-stub.mjs
 
 const R = { checks: {}, info: {}, consoleErrors: [] };
@@ -254,6 +254,7 @@ try {
   await up.fill(MASTER);
   await page.getByRole('button', { name: 'Kilidi aç' }).click();
   await page.getByRole('button', { name: 'Kilitle' }).waitFor({ timeout: 30000 });
+  await page.waitForFunction(() => document.querySelectorAll('#entry-list button.item').length >= 1, null, { timeout: 8000 }).catch(() => undefined); // liste cizimi asenkron
   check('dogru_parola_kasayi_acar', (await page.locator('#entry-list button.item').count()) === 1);
   check('acilista_ana_parola_dom_da_yok', !(await page.content()).includes(MASTER));
 

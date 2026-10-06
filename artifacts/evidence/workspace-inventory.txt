@@ -1,25 +1,16 @@
- M artifacts/evidence/build.txt
- M artifacts/evidence/npm-ls.txt
- M artifacts/evidence/screens/chrome-01-kurulum.png
- M artifacts/evidence/screens/chrome-02-bos-kasa.png
+ M .gitignore
+ M artifacts/evidence/index.json
  M artifacts/evidence/screens/chrome-03-kayit-formu.png
  M artifacts/evidence/screens/chrome-04-detay.png
- M artifacts/evidence/screens/chrome-05-silme-dialogu.png
- M artifacts/evidence/screens/chrome-06-ayarlar.png
  M artifacts/evidence/screens/chrome-07-hakkinda.png
  M artifacts/evidence/screens/chrome-09-telefon.png
  M artifacts/evidence/screens/chrome-09-zoom200.png
  M artifacts/evidence/screens/chrome-10-popup.png
- M artifacts/evidence/screens/edge-01-kurulum.png
- M artifacts/evidence/screens/edge-02-bos-kasa.png
  M artifacts/evidence/screens/edge-03-kayit-formu.png
  M artifacts/evidence/screens/edge-04-detay.png
- M artifacts/evidence/screens/edge-05-silme-dialogu.png
- M artifacts/evidence/screens/edge-06-ayarlar.png
- M artifacts/evidence/screens/edge-07-hakkinda.png
- M artifacts/evidence/screens/edge-08-kilitli.png
  M artifacts/evidence/screens/edge-09-telefon.png
  M artifacts/evidence/screens/edge-09-zoom200.png
+ M artifacts/evidence/screens/edge-10-popup.png
  M artifacts/evidence/w01-chrome-154.json
  M artifacts/evidence/w01-edge-154.json
  M artifacts/evidence/w03-chrome-154.json
@@ -27,29 +18,79 @@
  M artifacts/evidence/w04-chrome-154.json
  M artifacts/evidence/w04-edge-154.json
  M artifacts/evidence/workspace-inventory.txt
- M docs/SECURITY.md
  M docs/THREAT-MODEL.md
- M docs/UI.md
+ M package-lock.json
+ M package.json
+ M scripts/build.mjs
+ M src/core/transfer.ts
+ M src/core/unlock.ts
  M src/core/worker.ts
- M src/shared/protocol.ts
  M src/ui/api.ts
  M src/ui/app.ts
- M src/vault/crypto.ts
+ M src/ui/transfer-ui.ts
+ M src/vault/bytes.ts
  M src/vault/repository.ts
+ M tests/e2e/w01-spike.mjs
+ M tests/e2e/w02-spike.mjs
+ M tests/e2e/w03-spike.mjs
+ M tests/e2e/w04-spike.mjs
  M tests/e2e/w05-spike.mjs
- M tests/unit/protocol.test.ts
-?? artifacts/evidence/vitest-w08.txt
-?? artifacts/evidence/w08-chrome-154.json
-?? artifacts/evidence/w08-edge-154.json
-?? docs/BACKUP-RECOVERY.md
-?? src/core/transfer.ts
-?? src/ui/master.ts
-?? src/ui/transfer-ui.ts
-?? tests/e2e/w08-probe.ts
-?? tests/e2e/w08-spike.mjs
-?? tests/unit/transfer.test.ts
+ M tests/e2e/w06-spike.mjs
+ M tests/e2e/w07-spike.mjs
+ M tests/e2e/w08-spike.mjs
+ M tests/unit/bundle.test.ts
+ M tests/unit/fill.test.ts
+?? artifacts/coverage/
+?? artifacts/evidence/run-summary.json
+?? artifacts/evidence/vitest-w09.txt
+?? artifacts/evidence/w09a-chrome-154.json
+?? artifacts/evidence/w09a-edge-154.json
+?? artifacts/evidence/w09b-chrome-154.json
+?? artifacts/evidence/w09b-edge-154.json
+?? artifacts/evidence/w09c-chrome-154.json
+?? artifacts/evidence/w09c-edge-154.json
+?? artifacts/evidence/w09d-chrome-154.json
+?? artifacts/evidence/w09d-edge-154.json
+?? artifacts/evidence/w09e-chrome-154.json
+?? artifacts/evidence/w09e-edge-154.json
+?? artifacts/package/
+?? artifacts/provenance/
+?? artifacts/quality/
+?? artifacts/sbom/
+?? artifacts/security/
+?? artifacts/verify/
+?? docs/COMPATIBILITY.md
+?? docs/DEVELOPMENT.md
+?? docs/PERFORMANCE.md
+?? docs/QUALITY.md
+?? docs/SECURITY-FINDINGS.md
+?? docs/SUPPLY-CHAIN.md
+?? scripts/budget-check.mjs
+?? scripts/coverage.mjs
+?? scripts/lib/
+?? scripts/lint.mjs
+?? scripts/mutation-check.mjs
+?? scripts/package.mjs
+?? scripts/provenance.mjs
+?? scripts/repro-check.mjs
+?? scripts/run-e2e.mjs
+?? scripts/sbom.mjs
+?? scripts/security-scan.mjs
+?? scripts/verify.mjs
+?? tests/e2e/lib/
+?? tests/e2e/w09-probe.ts
+?? tests/e2e/w09a-spike.mjs
+?? tests/e2e/w09b-spike.mjs
+?? tests/e2e/w09c-spike.mjs
+?? tests/e2e/w09d-spike.mjs
+?? tests/e2e/w09e-spike.mjs
+?? tests/unit/aead-independent.test.ts
+?? tests/unit/bytes-b64.test.ts
+?? tests/unit/coverage-gaps-w09.test.ts
+?? tests/unit/guards-w09.test.ts
+?? tests/unit/quality-scripts.test.ts
 ---HEAD---
-b2748cd1d96371c11ebdf2db78a04da888ff527d
+249d46c6b8c03c06308e75d7078b5f225f78682a
 ---node---
 v24.14.1
 11.11.0
