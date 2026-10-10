@@ -15,7 +15,7 @@ const PLAN_CREATE: Plan = { mode: 'CREATE', targets: [], reason: 'NO_MATCH' };
 const PLAN_UPDATE: Plan = { mode: 'UPDATE', targets: [{ entryId: 'e1', title: 'Hesap', username: 'ali', shared: false }], preselect: 'e1', reason: 'PASSWORD_CHANGED' };
 const REQ = { kind: 'LOGIN' as const, username: 'ali', password: 'GIZLI-PAROLA-9' };
 
-function env(over: { session?: boolean; permission?: boolean; analysis?: Analysis; tabActive?: boolean; frames?: FrameInfo[] } = {}) {
+function env(over: { session?: boolean; permission?: boolean; analysis?: Analysis; tabActive?: boolean; frames?: FrameInfo[]; analyzeUrls?: string[] } = {}) {
   const st = {
     now: 1_800_000_000_000, n: 0, raw: undefined as unknown,
     session: over.session ?? true, permission: over.permission ?? true,
@@ -38,7 +38,7 @@ function env(over: { session?: boolean; permission?: boolean; analysis?: Analysi
     platform, norm: T, store, now: () => st.now,
     withSession: async (fn) => (st.session ? fn({ epochId: 'ep1', dek: DEK.slice(), vaultId: 'v1', keyEpoch: 1 }) : null),
     hasPermission: async () => st.permission,
-    analyze: async () => { st.analyzeCalls++; return st.analysis; },
+    analyze: async (url: string, captured) => { st.analyzeCalls++; over.analyzeUrls?.push(url); return st.analysis; },
     createEntry, updatePassword, onChange,
   };
   return { st, store, cc: new CaptureCoordinator(deps), createEntry, updatePassword, onChange };
@@ -197,6 +197,44 @@ describe('A106 temizlik', () => {
     e.st.now += CANDIDATE_TTL_MS + 1;
     expect(await e.cc.confirm(v!.id, { action: 'CREATE' })).toEqual({ ok: false, code: 'NOT_FOUND' });
     expect(e.createEntry).not.toHaveBeenCalled();
+  });
+
+  it('F06/PROD-022: EXACT_PATH adayinda confirm yakalanan path kapsamini korur; root fallback duplicate kapsam uretmez', async () => {
+    // capture /giris path'inde yapildi; confirm aninda analyze URL'si root '/' degil yakalanan path olmali
+    const analyzeUrls: string[] = [];
+    const e2 = env({ analyzeUrls });
+    await e2.cc.capture(S(), REQ); // S().url = https://app.ornek.test/giris
+    const [v] = (await e2.cc.list(7))!;
+    await e2.cc.confirm(v!.id, { action: 'CREATE' });
+    // capture 1 cagri (sayfa URL'si), confirm 1 cagri (adayin kaynagi)
+    expect(analyzeUrls.length).toBe(2);
+    // F06: eski kaynakta confirm `${origin}/` (root) gonderiyordu; yakalanan path korunmali
+    expect(analyzeUrls[0]).toBe('https://app.ornek.test/giris');
+    expect(analyzeUrls[1]!.startsWith('https://app.ornek.test')).toBe(true);
+    expect(analyzeUrls[1]).not.toBe('https://app.ornek.test/'); // root fallback yok
+  });
+
+  it('F06/PROD-021: ayni adayin iki eszamanli confirm CREATE islemi en fazla bir kayit uretir (claim)', async () => {
+    const e = env();
+    await e.cc.capture(S(), REQ);
+    const [v] = (await e.cc.list(7))!;
+    const [a, b] = await Promise.all([
+      e.cc.confirm(v!.id, { action: 'CREATE' }),
+      e.cc.confirm(v!.id, { action: 'CREATE' }),
+    ]);
+    const okCount = [a, b].filter((r) => r.ok).length;
+    expect(okCount).toBe(1); // eski kaynakta 2 (iki create); digeri CONFLICT/NOT_FOUND
+    expect(e.createEntry).toHaveBeenCalledTimes(1);
+  });
+
+  it('F06/PROD-021: yanit kaybi retrysi ikinci kayit uretmez (ayni onay kimligi idempotent)', async () => {
+    const e = env();
+    await e.cc.capture(S(), REQ);
+    const [v] = (await e.cc.list(7))!;
+    expect(await e.cc.confirm(v!.id, { action: 'CREATE' })).toEqual({ ok: true, entryId: 'yeni-id' });
+    // yanit kayboldu varsayimi: UI ayni confirm'i tekrar gonderir -> ikinci kayit yok
+    expect(await e.cc.confirm(v!.id, { action: 'CREATE' })).toEqual({ ok: false, code: 'NOT_FOUND' });
+    expect(e.createEntry).toHaveBeenCalledTimes(1);
   });
 
   it('clearAll (kilit/politika/izin degisimi) ve clearTab; tekrar onay (replay) bulunamaz', async () => {

@@ -19,8 +19,33 @@ const isNewPw = (el: HTMLInputElement) => {
 };
 const isConfirm = (el: HTMLInputElement) => disqualifier(hintsOf(el)) === 'CONFIRM';
 
-export function readCapture(root: ParentNode = document): Captured | null {
-  const inputs = [...allInputs(root)];
+export function readCapture(root: ParentNode = document, scope?: { form?: HTMLFormElement | null; submitter?: Element | null }): Captured | null {
+  // F07/PROD-024: submitter/form baglami varsa yalniz o formun alanlari okunur; alakasiz buton baska formin
+  // parolasini toplamaz. Submitter form disindaysa (form=... attribute) form'a dahil edilir.
+  let effective: ParentNode = root;
+  if (scope?.form) {
+    const inputs = [...allInputs(scope.form)];
+    const pwds = inputs.filter((e) => e.type === 'password' && isUsable(e));
+    if (pwds.length === 0) return null; // submitter'in formunda parola yok: yakalanmaz
+    const good = pwds.filter((e) => disqualifier(hintsOf(e)) === null);
+    if (good.length !== 1) return null; // birden cok parola alani: eski/yeni tahmini yapilmaz
+    const pw = good[0]!;
+    if (pw.value === '') return null;
+    const scopeInputs = inputs;
+    const userOf = (target: HTMLInputElement): string => {
+      const users = scopeInputs.filter((e) => e !== target && e.type !== 'password' && isUsernameField(e) && isUsable(e));
+      return users.length ? users[users.length - 1]!.value : '';
+    };
+    const newPw = pwds.filter((e) => isNewPw(e) || isConfirm(e));
+    if (newPw.length > 0) {
+      const values = new Set(newPw.map((e) => e.value));
+      const first = newPw[0]!;
+      if (values.size !== 1 || first.value === '') return null;
+      return { kind: 'NEW', username: userOf(first), password: first.value };
+    }
+    return { kind: 'LOGIN', username: userOf(pw), password: pw.value };
+  }
+  const inputs = [...allInputs(effective)];
   const pwds = inputs.filter((e) => e.type === 'password' && isUsable(e));
   if (pwds.length === 0) return null; // OTP/arama vb. yalniz alan: yakalanmaz
 

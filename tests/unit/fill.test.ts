@@ -355,3 +355,38 @@ describe('A092 iki adimli login', () => {
     void st;
   });
 });
+
+describe('F09/PROD-032 odak fail-closed ve BUSY cleanup', () => {
+  it('odak bilgisi null (bilinmiyor/hata) otomatik sifre teslimini reddeder (fail-closed)', async () => {
+    expect(await env({ focused: null }).fc.request(S(), REQ)).toEqual({ ok: false, code: 'UNFOCUSED_WINDOW' });
+    // teslimde de ayni: istek sirasinda odakli, teslim aninda bilinmiyor
+    const e = env();
+    const r = await e.fc.request(S(), REQ);
+    if (!r.ok) throw new Error('r');
+    e.st.focused = null;
+    expect(await e.fc.redeem(S(), r.opId)).toEqual({ ok: false, code: 'UNFOCUSED_WINDOW' });
+  });
+
+  it('adaptör exceptionı sonrasi ayni frame BUSY kalmaz; yeni gecerli istek calisir (exception-safe PENDING)', async () => {
+    const e = env();
+    // ilk istekte platform exception'i: PENDING slotu finally ile temizlenir
+    const orig = e.st.frames;
+    const fcAny = e.fc as unknown as { d: FillDeps };
+    const origFrames = fcAny.d.platform.getAllFrames;
+    fcAny.d.platform.getAllFrames = async () => { throw new Error('adaptator coktu'); };
+    const r1 = await e.fc.request(S(), REQ);
+    expect(r1.ok).toBe(false);
+    fcAny.d.platform.getAllFrames = origFrames;
+    void orig;
+    // PENDING slotu exception'da silinmeli: yeni istek BUSY degil
+    const r2 = await e.fc.request(S(), REQ);
+    expect(r2.ok).toBe(true);
+  });
+
+  it('gecici hata sonrasi kuyruk olmez; sonsuz retry yok (MAX_ATTEMPTS core tarafinda CS; core istek sinirlamasi yok ama kuyruk canli)', async () => {
+    const e = env({ session: null }); // gecici LOCKED
+    expect(await e.fc.request(S(), REQ)).toEqual({ ok: false, code: 'LOCKED' });
+    e.st.session = { epochId: 'ep1' };
+    expect((await e.fc.request(S(), REQ)).ok).toBe(true); // kuyruk canli
+  });
+});

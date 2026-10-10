@@ -30,6 +30,8 @@ interface Stored extends CandidateMeta {
 export interface CandidateData {
   kind: 'LOGIN' | 'NEW';
   origin: string;
+  /** F06/PROD-022: yakalanan gercek path (EXACT_PATH kapsami confirm'te korunur; root fallback yok). */
+  path: string;
   username: string;
   password: string;
   plan: Plan;

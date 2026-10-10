@@ -5,7 +5,7 @@ const DEK = new Uint8Array(32).fill(9);
 const DEK2 = new Uint8Array(32).fill(8);
 const AT = { tabId: 7, frameId: 0, documentId: 'doc-1' };
 const data = (over: Partial<CandidateData> = {}): CandidateData => ({
-  kind: 'LOGIN', origin: 'https://gizli-site.ornek.com', username: 'gizli-kullanici', password: 'GIZLI-PAROLA-77',
+  kind: 'LOGIN', origin: 'https://gizli-site.ornek.com', path: '/giris', username: 'gizli-kullanici', password: 'GIZLI-PAROLA-77',
   plan: { mode: 'CREATE', targets: [{ entryId: 'e1', title: 'Gizli Baslik', username: 'x', shared: false }], reason: 'NEW_ACCOUNT' },
   capturedAt: 0, ...over,
 });

@@ -18,6 +18,8 @@ export interface Candidate {
 }
 
 const MIN_BOX = 8; // px: bundan kucuk alanlar yaniltici sayilir
+// F11/PROD-039: tarama butcesi — tek turda gezilen node siniri; saldirganin her mutation'inda tam belge dongusu yok
+export const SCAN_NODE_BUDGET = 1500;
 
 export function hintsOf(el: HTMLInputElement): FieldHints {
   return {
@@ -44,10 +46,13 @@ export function isUsable(el: HTMLInputElement, win: Window = window): boolean {
   return true;
 }
 
-/** Document ve acik shadow root'lar icindeki input'lari dolasir. closed root'a girilemez (gizlilik siniri asilmaz). */
+/** Document ve acik shadow root'lar icindeki input'lari dolasir. closed root'a girilemez (gizlilik siniri asilmaz).
+ *  F11: butce asilirsa tarama durur (sinirli; sonsuz tam-belge dongusu yok). */
 export function* allInputs(root: ParentNode, depth = 0): Generator<HTMLInputElement> {
   if (depth > 6) return;
+  let n = 0;
   for (const el of root.querySelectorAll<HTMLElement>('*')) {
+    if (++n > SCAN_NODE_BUDGET) return; // butce: buyuk sayfada sinirli tarama
     if (el instanceof HTMLInputElement) yield el;
     const sr = (el as Element).shadowRoot; // yalniz open root dondurur
     if (sr) yield* allInputs(sr, depth + 1);

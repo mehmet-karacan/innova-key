@@ -102,7 +102,9 @@ export async function liveChecks(
   if (!tab.active) return { ok: false, code: 'INACTIVE_TAB' };
   if (opts.requireFocus !== false) {
     const focused = await p.isWindowFocused(tab.windowId);
-    if (focused === false) return { ok: false, code: 'UNFOCUSED_WINDOW' };
+    // F09/PROD-032: odak bilgisi HATA/BILINMIYOR (null) otomatik sifre teslimi fail-closed;
+    // yalniz odakli pencere (true) sifre alabilir
+    if (focused !== true) return { ok: false, code: 'UNFOCUSED_WINDOW' };
   }
   if (s.documentLifecycle !== undefined && s.documentLifecycle !== 'active') return { ok: false, code: 'INACTIVE' };
   const frames = await p.getAllFrames(s.tabId);
@@ -154,11 +156,20 @@ export class FillCoordinator {
       this.busy.delete(key);
     }
     this.busy.set(key, 'PENDING');
-    const res = await this.requestInner(s, req, mode, preferredEntryId, key);
-    if (!res.ok && this.busy.get(key) === 'PENDING') this.busy.delete(key);
-    if (!res.ok) this.denials.set(s.tabId, { code: res.code, at: this.d.platform.now() });
-    else this.denials.delete(s.tabId);
-    return res;
+    // F09/PROD-033: adaptör/decide/crypto exception'inda PENDING slotu SAHIBIYLE temizlenir;
+    // baska operasyonun slotu silinmez, kuyruk olmez ve exception INTERNAL ret olarak doner (cokme yok)
+    try {
+      const res = await this.requestInner(s, req, mode, preferredEntryId, key);
+      if (!res.ok && this.busy.get(key) === 'PENDING') this.busy.delete(key);
+      if (!res.ok) this.denials.set(s.tabId, { code: res.code, at: this.d.platform.now() });
+      else this.denials.delete(s.tabId);
+      return res;
+    } catch (e) {
+      this.denials.set(s.tabId, { code: 'INTERNAL', at: this.d.platform.now() });
+      return { ok: false, code: 'INTERNAL' }; // kuyruk canli; finally slotu birakir
+    } finally {
+      if (this.busy.get(key) === 'PENDING') this.busy.delete(key); // exception yolu: slot birakilir
+    }
   }
 
   private async requestInner(s: SenderInfo, req: FillRequest, mode: Mode, preferredEntryId: string | undefined, key: string): Promise<Requested> {

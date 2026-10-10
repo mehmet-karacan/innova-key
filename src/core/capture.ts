@@ -11,7 +11,7 @@ import { type DenyCode, type FillPlatform, liveChecks, type SenderInfo } from '.
 
 export type CaptureDeny =
   | DenyCode
-  | 'INVALID_INPUT' | 'NO_CHANGE' | 'TOO_LARGE' | 'NOT_FOUND' | 'EXISTS' | 'NOT_ELIGIBLE' | 'WRITE_FAILED';
+  | 'INVALID_INPUT' | 'NO_CHANGE' | 'TOO_LARGE' | 'NOT_FOUND' | 'EXISTS' | 'NOT_ELIGIBLE' | 'WRITE_FAILED' | 'CLAIMED';
 
 export interface OpenSessionLite {
   epochId: string;
@@ -81,8 +81,16 @@ export class CaptureCoordinator {
       const an = await this.d.analyze(s.url, { kind: req.kind, username: req.username, password: req.password });
       if (!an.ok) return an;
       if (an.plan.mode === 'NONE') return { ok: false as const, code: 'NO_CHANGE' as const };
+      // F06/PROD-022: yakalanan gercek path korunur (EXACT_PATH kapsami confirm'te aynen kullanilir)
+      let path = '';
+      try {
+        const u = new URL(s.url);
+        path = u.origin === an.origin ? `${u.pathname}${u.search}` : '/';
+      } catch {
+        path = '/';
+      }
       const data: CandidateData = {
-        kind: req.kind, origin: an.origin, username: req.username, password: req.password, plan: an.plan, capturedAt: this.d.now(),
+        kind: req.kind, origin: an.origin, path, username: req.username, password: req.password, plan: an.plan, capturedAt: this.d.now(),
       };
       const r = await this.d.store.add(sess.dek, { tabId: s.tabId, frameId: s.frameId, documentId }, data);
       if (!r.ok) return { ok: false as const, code: r.code };
@@ -114,13 +122,31 @@ export class CaptureCoordinator {
   /**
    * Kullanici onayi. Onay aninda kapilar YENIDEN calisir (A107): host izni, politika, kapsam; eski adayla kisit asilamaz.
    * Hedef, guncel onerideki uygun kayitlardan biri olmali.
+   *
+   * F06/PROD-021/022: aday confirm'e girmeden TEKIL sahiplenilir (claim): ayni aday icin ikinci eszamanli confirm
+   * `CLAIMED` reddedilir; tek kalici etki garanti edilir. Analiz URL'si yakalanan gercek origin+path'tir
+   * (root fallback yok, PROD-022). Basarili onay adayi kalici siler: ayni confirm retry'si `NOT_FOUND`
+   * (ikinci kayit uretmez, PROD-021 yanit kaybi idempotency).
    */
   async confirm(id: string, c: Confirm): Promise<{ ok: true; entryId: string } | { ok: false; code: CaptureDeny }> {
+    if (this.claimed.has(id)) return { ok: false, code: 'CLAIMED' }; // tekil sahiplik: eszamanli ikinci confirm
+    this.claimed.add(id);
+    try {
+      return await this.confirmInner(id, c);
+    } finally {
+      this.claimed.delete(id); // basarili/basarisiz sonrasinda claim birakilir (aday kalici silinir)
+    }
+  }
+
+  private claimed = new Set<string>();
+
+  private async confirmInner(id: string, c: Confirm): Promise<{ ok: true; entryId: string } | { ok: false; code: CaptureDeny }> {
     const res = await this.d.withSession(async (sess): Promise<{ ok: true; entryId: string; tabId: number } | { ok: false; code: CaptureDeny; drop?: { tabId: number } }> => {
       const o = await this.d.store.open(sess.dek, id);
       if (!o) return { ok: false, code: 'NOT_FOUND' };
       const { data, meta } = o;
-      const url = `${data.origin}/`;
+      // F06/PROD-022: yakalanan gercek origin+path (root fallback degil)
+      const url = `${data.origin}${data.path || '/'}`;
       const drop = { tabId: meta.tabId };
       if (!(await this.d.hasPermission(url))) return { ok: false, code: 'NO_PERMISSION', drop };
       const fresh = await this.d.analyze(url, { kind: data.kind, username: data.username, password: data.password });
