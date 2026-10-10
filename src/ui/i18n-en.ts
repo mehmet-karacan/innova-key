@@ -390,6 +390,7 @@ export const EN: Record<string, string> = {
   'Kasa kayıt sınırına ulaştı.': 'The vault reached its entry limit.',
   'Kasa verisi okunamadı. Hiçbir şey değiştirilmedi.': 'The vault data could not be read. Nothing was changed.',
   'Ana parola yanlış veya dosya bozuk.': 'The master password is wrong or the file is damaged.',
+  'Ana parolanız doğru ancak kasa verisi bozulmuş görünüyor. Hiçbir şey değiştirilmedi; önceki anlık görüntüden kurtarma yolunu deneyin.': 'Your master password is correct but the vault data appears to be damaged. Nothing was changed; try the recovery path from the previous snapshot.',
   'İşlem iptal edildi veya süresi doldu. Tekrar deneyin.': 'The action was cancelled or timed out. Try again.',
   'Oturum yenilendi. Tekrar deneyin.': 'The session was renewed. Try again.',
   'Henüz kasa oluşturulmamış.': 'No vault has been created yet.',

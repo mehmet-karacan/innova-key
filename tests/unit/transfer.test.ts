@@ -217,7 +217,8 @@ describe('import / dogrulama (A123, A125-A128)', () => {
     const ct = b64decStrict(String(j['ciphertext']));
     ct[ct.length - 1] = (ct[ct.length - 1]! ^ 1) & 255; // etiket bitini boz
     const tampered = utf8(JSON.stringify({ ...j, ciphertext: b64enc(ct) }));
-    expect(await doImport(c, tampered, FILE_MASTER, 'replace', c.session)).toEqual({ ok: false, code: 'AUTH_FAILED' });
+    // F04: dosya ana parolasi dogru (unwrap OK) ama payload tag bozuk => VAULT_CORRUPT (AUTH_FAILED degil)
+    expect(await doImport(c, tampered, FILE_MASTER, 'replace', c.session)).toEqual({ ok: false, code: 'VAULT_CORRUPT' });
     await slotsEqual(c.repo, before);
 
     expect(await doImport(c, utf8('{"degil":"kasa"}'), FILE_MASTER, 'replace', c.session)).toEqual({ ok: false, code: 'INVALID_VAULT' });
@@ -475,9 +476,14 @@ describe('kurtarma (A034, A035, A134)', () => {
     return c;
   }
 
-  it('current saglamken kurtarma sunulmaz', async () => {
+  it('current saglamken kurtarma baslatilabilir ama complete CONFLICT: gereksiz geri alma yok (F04)', async () => {
     const c = await twoRev();
-    expect(await c.svc.recoverBegin()).toEqual({ ok: false, code: 'NOT_AVAILABLE' });
+    // F04: begin yolu previous saglam oldugu surece acik (current'in kriptografik durumu core'da KEK'siz bilinemez);
+    // complete KEK ile current'i dogrulayip gereksiz geri almayi reddeder
+    const b = await c.svc.recoverBegin();
+    if (!b.ok) throw new Error('begin');
+    expect(await c.svc.recoverComplete(b.recoverId, await kek(MASTER, b.salt))).toEqual({ ok: false, code: 'CONFLICT' });
+    expect((await c.repo.inspect()).state).toBe('OK'); // hicbir sey degismedi
   });
 
   it('yanlis ana parola hicbir sey yazmaz; dogru parola previous\'i current yapar, bozuk current silinmez', async () => {

@@ -13,7 +13,7 @@ export type BeginResult =
 
 export type CompleteResult =
   | { ok: true; epochId: string }
-  | { ok: false; code: AttemptCode | 'AUTH_FAILED' | 'INVALID_VAULT' | 'CONFLICT' };
+  | { ok: false; code: AttemptCode | 'AUTH_FAILED' | 'VAULT_CORRUPT' | 'INVALID_VAULT' | 'CONFLICT' };
 
 /**
  * Core tarafinda unlock: ana parola buraya hic gelmez. UI worker'i KEK uretir; KEK yalniz kayitli, tek kullanimlik
@@ -66,7 +66,9 @@ export class UnlockService {
       u.dek.fill(0);
       return 'epochId' in r ? { ok: true, epochId: r.epochId } : { ok: false, code: r.code };
     } catch (e) {
-      if (e instanceof VaultError && e.code === 'AUTH_FAILED') return { ok: false, code: 'AUTH_FAILED' }; // yazim yok, reset yok
+      // F04: VAULT_CORRUPT (unwrap OK, payload tag/sema bozuk) teshisi kaybolmasin: yanlis parola (AUTH_FAILED)
+      // ile veri bozugu ayirt edilir; ikisi de yazim yapmaz, reset tetiklemez
+      if (e instanceof VaultError && (e.code === 'AUTH_FAILED' || e.code === 'VAULT_CORRUPT')) return { ok: false, code: e.code };
       return { ok: false, code: 'INVALID_VAULT' };
     } finally {
       kek?.fill(0);

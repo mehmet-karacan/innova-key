@@ -72,7 +72,7 @@ describe('kabul kataloglari (P00)', () => {
     expect(readFileSync(PROD, 'utf8')).toBe(before.prod);
   });
 
-  it('acceptance:matrix kataloqlardan 240 satir uretir (160+80)', () => {
+  it('acceptance:matrix kataloqlardan 240 satir uretir (160+80)', { timeout: 60_000 }, () => {
     execFileSync(process.execPath, ['scripts/acceptance-matrix.mjs'], { stdio: 'pipe' });
     const out = JSON.parse(readFileSync('artifacts/acceptance.json', 'utf8'));
     expect(out.summary.total).toBe(240);

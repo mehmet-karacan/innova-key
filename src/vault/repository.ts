@@ -90,6 +90,11 @@ function validOrNull(bytes: Uint8Array | undefined): ReturnType<typeof parseEnve
   }
 }
 
+/** F04: current yapisal olarak gecerli mi (kriptografik durum KEK'siz bilinemez; cagiran dogrular). */
+function curValidFormat(bytes: Uint8Array | undefined): boolean {
+  return !!bytes && !!validOrNull(bytes);
+}
+
 export class VaultRepository {
   private constructor(private readonly db: IDBDatabase) {}
 
@@ -260,30 +265,95 @@ export class VaultRepository {
   /**
    * Acik kullanici kurtarma akisi: yalniz previous, cagiranin verify() ile (tag dogrulamali unlock) onayladigi
    * durumda current olur. Bozuk current silinmez, 'corrupt' slotuna tasinir.
+   *
+   * F03/PROD-012: verify() uzun asenkron bir bekleyistir (KDF). Bu bekleyis sirasinda baska bir gecerli
+   * yazim/rekey/rakip kurtarma current veya previous'i degistirirse, eski kurtarma plani yeni current'i
+   * eski revizyona dondurmustur. Plan kimligi (previous ve current kaydinin bayt/revizyon/vaultId/keyEpoch/
+   * opId) verify ONCESI alinir; yazim transaction'i ICERISINDE ayni kayitlar yeniden okunup birebir
+   * karsilastirilir. Fark varsa CONFLICT ve sifir yazim.
+   *
+   * F04/allowCorruptCurrent: current yapisal olarak gecerli ama kriptografik olarak dogrulanamıyor olabilir
+   * (inspect yalniz yapida bakar, OK der). Cagiran (TransferService.recoverComplete) KEK ile current'in
+   * gercekten acilamadigini dogruladıysa bu bayrakla kurtarma yolu acilir; UNSUPPORTED (daha yeni bicim)
+   * yine de reddedilir (A156) ve previous baytlari birebir dogrulanmadan yazim yapilmaz.
    */
-  async recoverFromPrevious(verify: (previousBytes: Uint8Array) => Promise<void>): Promise<void> {
+  async recoverFromPrevious(
+    verify: (previousBytes: Uint8Array) => Promise<void>,
+    opts: { allowCorruptCurrent?: boolean } = {},
+  ): Promise<void> {
     const prev = await this.get('previous');
     if (!prev || !validOrNull(prev.bytes)) throw new VaultError('NO_VAULT');
+    const parsedPrev = validOrNull(prev.bytes)!;
     const insp = await this.inspect();
-    if (insp.state !== 'RECOVERY_AVAILABLE') throw new VaultError('CONFLICT'); // gereksiz geri alma yok; desteklenmeyen (daha yeni) kasa asla geri alinmaz (A156)
+    const corruptCurrentOk = opts.allowCorruptCurrent === true && insp.state === 'OK' && !!curValidFormat(prev.bytes);
+    if (insp.state !== 'RECOVERY_AVAILABLE' && !corruptCurrentOk) {
+      throw new VaultError('CONFLICT'); // gereksiz geri alma yok; desteklenmeyen (daha yeni) kasa asla geri alinmaz (A156)
+    }
+    // Kurtarma plani kimligi: verify sonrasi transaction'da yeniden okunan kayitlarla karsilastirilir
+    const prevIdentity = { revision: prev.revision, vaultId: parsedPrev.header.vaultId, keyEpoch: parsedPrev.header.keyEpoch };
+    const curPlan = await this.get('current');
+    const curIdentity = curPlan ? { revision: curPlan.revision, vaultId: curPlan.vaultId, keyEpoch: curPlan.keyEpoch, opId: curPlan.opId ?? null } : null;
     await verify(prev.bytes); // AUTH_FAILED ise hicbir yazim olmaz
     await new Promise<void>((resolve, reject) => {
       const tx = this.db.transaction(['snapshots'], 'readwrite');
       const st = tx.objectStore('snapshots');
-      const g = st.get('current');
-      g.onsuccess = () => {
-        const cur = g.result as SnapshotRecord | undefined;
+      let err: VaultError | null = null;
+      let decided = false;
+      let done = 0;
+      let curNow: SnapshotRecord | undefined;
+      let prevNow: SnapshotRecord | undefined;
+      const fail = (e: VaultError) => {
+        if (decided) return;
+        decided = true;
+        err = e;
+        try {
+          tx.abort();
+        } catch {
+          /* zaten sonlanmis */
+        }
+      };
+      const proceed = () => {
+        if (decided) return;
+        if (done < 2) return; // her iki get de tamamlanmali
+        // previous: planin baytlari/revizyonu/kimligi ile birebir ayni olmali
+        const prevOk = !!prevNow && prevNow.revision === prevIdentity.revision &&
+          prevNow.vaultId === prevIdentity.vaultId && prevNow.keyEpoch === prevIdentity.keyEpoch &&
+          equalBytes(prevNow.bytes, prev.bytes);
+        // current: plan anindaki kaydinin (varsa) birebir aynisi olmali; yoksa henuz yok olmali
+        const curOk = curIdentity
+          ? !!curNow && curNow.revision === curIdentity.revision && curNow.vaultId === curIdentity.vaultId &&
+            curNow.keyEpoch === curIdentity.keyEpoch && (curNow.opId ?? null) === curIdentity.opId &&
+            equalBytes(curNow.bytes, curPlan!.bytes)
+          : !curNow;
+        if (!prevOk || !curOk) {
+          fail(new VaultError('CONFLICT')); // durum degisti: eski plan yazamaz, sifir yan etki
+          return;
+        }
+        decided = true;
         const gc = st.get('corrupt');
         gc.onsuccess = () => {
-          if (cur) {
-            if (gc.result) st.put({ ...(gc.result as SnapshotRecord), slot: 'corrupt2' } satisfies SnapshotRecord); // onceki karantina kopyasi ezilmez
-            st.put({ ...cur, slot: 'corrupt' } satisfies SnapshotRecord);
-          }
+          if (gc.result) st.put({ ...(gc.result as SnapshotRecord), slot: 'corrupt2' } satisfies SnapshotRecord); // onceki karantina kopyasi ezilmez
+          if (curNow) st.put({ ...curNow, slot: 'corrupt' } satisfies SnapshotRecord);
+          st.put({ ...prevNow!, slot: 'current', opId: null } satisfies SnapshotRecord);
         };
-        st.put({ ...prev, slot: 'current', opId: null } satisfies SnapshotRecord);
+        gc.onerror = () => fail(mapError(gc.error));
       };
-      tx.oncomplete = () => resolve();
-      tx.onabort = () => reject(mapError(tx.error));
+      const onDone = (r: IDBRequest<unknown>) => {
+        if (r.error) {
+          fail(mapError(r.error));
+          return;
+        }
+        done += 1;
+        proceed();
+      };
+      const g = st.get('current');
+      const gp = st.get('previous');
+      g.onsuccess = () => { curNow = g.result as SnapshotRecord | undefined; onDone(g); };
+      g.onerror = () => onDone(g);
+      gp.onsuccess = () => { prevNow = gp.result as SnapshotRecord | undefined; onDone(gp); };
+      gp.onerror = () => onDone(gp);
+      tx.oncomplete = () => (err ? reject(err) : resolve());
+      tx.onabort = () => reject(err ?? mapError(tx.error));
     });
   }
 

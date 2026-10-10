@@ -17,7 +17,7 @@ export const TRANSFER_TTL_MS = 180_000;
 export const RESET_PHRASE = 'SIL';
 
 export type TransferCode =
-  | 'INVALID_VAULT' | 'UNSUPPORTED_FORMAT' | 'TOO_LARGE' | 'AUTH_FAILED' | 'STALE' | 'CONFLICT' | 'CONFIRM_REQUIRED'
+  | 'INVALID_VAULT' | 'UNSUPPORTED_FORMAT' | 'TOO_LARGE' | 'AUTH_FAILED' | 'VAULT_CORRUPT' | 'STALE' | 'CONFLICT' | 'CONFIRM_REQUIRED'
   | 'POLICY_BLOCKED' | 'LOCKED' | 'WRITE_FAILED' | 'QUOTA' | 'LIMIT' | 'NOT_AVAILABLE' | 'INVALID_INPUT' | 'KDF_FAILED' | 'CANCELLED';
 export type Fail = { ok: false; code: TransferCode };
 
@@ -43,7 +43,7 @@ export interface TransferDeps {
 const mapVault = (e: unknown): TransferCode => {
   if (e instanceof VaultError) {
     switch (e.code) {
-      case 'AUTH_FAILED': case 'INVALID_VAULT': case 'UNSUPPORTED_FORMAT': case 'TOO_LARGE': case 'CONFLICT': case 'QUOTA':
+      case 'AUTH_FAILED': case 'VAULT_CORRUPT': case 'INVALID_VAULT': case 'UNSUPPORTED_FORMAT': case 'TOO_LARGE': case 'CONFLICT': case 'QUOTA':
       case 'LIMIT': case 'INVALID_INPUT': case 'KDF_FAILED':
         return e.code;
       case 'UNSUPPORTED_SCHEMA': return 'UNSUPPORTED_FORMAT';
@@ -290,8 +290,23 @@ export class TransferService {
 
   // ---------------------------------------------------------------- onceki anlik goruntuden kurtarma (A034, A035)
 
+  /**
+   * F04: kurtarma yolu yalniz yapisal RECOVERY_AVAILABLE durumunda degil; current yapisal gecerli ama
+   * kriptografik olarak dogrulanamıyor iken (unlock AUTH_FAILED/VAULT_CORRUPT) de acik kullanici onayiyla
+   * sunulur. Core'da KEK olmadan current'in kriptografik durumu bilinemez; karar complete'te KEK ile dogrulanir:
+   * previous dogru parola ile acilirsa ve current gercekten bozuksa kurtarma ilerler; current saglamsa CONFLICT
+   * (gereksiz geri alma yok); current desteklenmeyen (daha yeni) bicimdeyse A156 koruması korunur.
+   */
   async recoverBegin(): Promise<{ ok: true; recoverId: string; salt: string } | Fail> {
-    if ((await this.d.repo.inspect()).state !== 'RECOVERY_AVAILABLE') return { ok: false, code: 'NOT_AVAILABLE' };
+    const insp = (await this.d.repo.inspect()).state;
+    if (insp === 'RECOVERY_AVAILABLE') return this.recoverBeginPrev();
+    // yapisal OK ama kriptografik dogrulanamıyor olabilir: previous saglam ve previous FARKLI bir kasanin
+    // gecerli goruntusu oldugu surece kurtarma yolu sunulabilir (karar complete'te KEK ile)
+    if (insp !== 'OK') return { ok: false, code: 'NOT_AVAILABLE' };
+    return this.recoverBeginPrev();
+  }
+
+  private async recoverBeginPrev(): Promise<{ ok: true; recoverId: string; salt: string } | Fail> {
     const prev = await this.d.repo.readPrevious();
     if (!prev) return { ok: false, code: 'NOT_AVAILABLE' };
     let parsed;
@@ -315,10 +330,36 @@ export class TransferService {
     try {
       kek = b64decStrict(kekB64);
       const k = kek;
+      // F04: current'in kriptografik durumu KEK ile dogrulanir (yapisal inspect yeterli degil)
+      const cur = await this.d.repo.readCurrent();
+      if (!cur) return { ok: false, code: 'NOT_AVAILABLE' };
+      // Yapisal olarak gecersiz current (utf8 'bozuk'): KEK'siz kriptografik kontrol imkansiz; kurtarma yolu
+      // recoverFromPrevious(RECOVERY_AVAILABLE) sartıyla devam eder, teshis verify'dan gelir (AUTH_FAILED vs OK)
+      const curStructurallyValid = (() => {
+        try {
+          parseEnvelope(cur.bytes);
+          return true;
+        } catch (e) {
+          if (e instanceof VaultError && e.code === 'UNSUPPORTED_FORMAT') throw new VaultError('UNSUPPORTED_FORMAT'); // A156: geri donusturme yok
+          return false;
+        }
+      })();
+      let curOpens = false;
+      if (curStructurallyValid) {
+        try {
+          (await openVaultWithKek(cur.bytes, k)).dek.fill(0);
+          curOpens = true; // current saglam: kurtarma gereksiz
+        } catch {
+          curOpens = false; // current kriptografik bozuk veya baska ana parolaya ait: kurtarma onayli
+        }
+      }
+      if (curOpens) return { ok: false, code: 'CONFLICT' }; // gereksiz geri alma yok; durum 'uygun degil' diye gizlenmez
+      // F04: current acilamadi (yapisal gecersiz veya KEK ile acilamayan gecerli bicim) -> kurtarma yolu
+      // corrupt-current onayli acilir; UNSUPPORTED zaten yukarida reddedildi (A156)
       await this.d.repo.recoverFromPrevious(async (bytes) => {
         if (this.cancelled(gen)) throw new VaultError('CONFLICT'); // verify beklesinde iptal: CAS yazimi baslamaz
         (await openVaultWithKek(bytes, k)).dek.fill(0);
-      });
+      }, { allowCorruptCurrent: true });
       return { ok: true };
     } catch (e) {
       if (e instanceof VaultError && e.code === 'NO_VAULT') return { ok: false, code: 'NOT_AVAILABLE' };

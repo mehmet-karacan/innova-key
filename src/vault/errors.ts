@@ -3,6 +3,7 @@ export type VaultErrorCode =
   | 'UNSUPPORTED_FORMAT'
   | 'UNSUPPORTED_SCHEMA'
   | 'AUTH_FAILED'
+  | 'VAULT_CORRUPT'
   | 'CONFLICT'
   | 'QUOTA'
   | 'TOO_LARGE'

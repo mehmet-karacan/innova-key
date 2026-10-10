@@ -206,7 +206,63 @@ describe('A034/A035/A036 bozulma ve kurtarma', () => {
     expect((await repo.inspect()).state).toBe('OK');
     expect(await code(svc.unlock(MASTER))).toBe('OK');
   });
+
+  // F03 (PROD-012): kurtarma plani verify beklerken current/previous degisiyorsa CAS CONFLICT + sifir yazim
+  it('verify beklerken baska gecerli yazim current degistirirse CONFLICT; yeni current eski revizyona donmez', async () => {
+    const { factory, repo, svc } = await twoRevisions(); // current v3 (rev3), previous v2 (rev2)
+    await corruptCurrent(factory); // current bozuk, previous saglam
+    expect((await repo.inspect()).state).toBe('RECOVERY_AVAILABLE');
+
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const running = repo.recoverFromPrevious(async () => { await gate; }); // verify sinirinda asili
+    await new Promise((r) => setTimeout(r, 10));
+    // Yaristaki islem (import/rekey/CRUD): ayni vault uzerinden gecerli yeni current (rev4)
+    const { openVault, sealRevision } = await import('../../src/vault/crypto');
+    const prev = (await repo.readPrevious())!;
+    const u2 = await openVault(prev.bytes, MASTER, fastKdf);
+    try {
+      const r3 = await sealRevision(u2.parsed, u2.dek, u2.payload);
+      const r4 = await sealRevision(parseEnvelope(r3), u2.dek, u2.payload);
+      expect(await repo.commit({ expectedRevision: 3, newBytes: r4, opId: 'race-writer' })).toBe('COMMITTED');
+    } finally {
+      u2.dek.fill(0);
+    }
+    release();
+    expect(await code(running)).toBe('CONFLICT'); // F03: eski kaynakta burada eski previous current'a yaziliyordu
+    // Sifir recovery yazimi: current yaristaki yeni gecerli kasa (rev4); bozuk veri corrupt slotuna recovery tarafindan tasinmadi
+    const cur = (await repo.readCurrent())!;
+    expect(cur.revision).toBe(4);
+    expect((await repo.inspect()).state).toBe('OK');
+    const raw = await repo.rawSlots();
+    expect(raw.corrupt).toBeUndefined();
+    // kasa yeni masterla (aynisi) acilir, rev4 icerigi korunur
+    const s = await svc.unlock(MASTER);
+    expect((await svc.read(s)).revision).toBe(4);
+  });
+
+  it('verify beklerken rakip recovery tamamlanmissa CONFLICT; current ikinci recoverynin sonucu kalir', async () => {
+    const { factory, repo } = await twoRevisions();
+    await corruptCurrent(factory);
+    expect((await repo.inspect()).state).toBe('RECOVERY_AVAILABLE');
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    const first = repo.recoverFromPrevious(async () => { await gate; }); // verify sinirinda asili
+    await new Promise((r) => setTimeout(r, 10));
+    const { openVault } = await import('../../src/vault/crypto');
+    await repo.recoverFromPrevious(async (b) => { await openVault(b, MASTER, fastKdf); }); // rakip kurtarma basarili
+    release();
+    expect(await code(first)).toBe('CONFLICT');
+    const cur = (await repo.readCurrent())!;
+    expect(cur.revision).toBe(2); // ikinci recoverynin sonucu (v2)
+    expect((await repo.inspect()).state).toBe('OK');
+    const raw = await repo.rawSlots();
+    // F03: ilk planin gec yazimi saglam v2'yi 'corrupt' slotuna tasiyip orijinal bozuk veriyi kaybetmesin
+    expect(Buffer.from(raw.corrupt!).toString()).toBe('bozuk');
+  });
 });
+
+
 
 describe('A037 DB schema', () => {
   it('desteklenmeyen (daha yeni) schema guvenli durur; veri degismez', async () => {

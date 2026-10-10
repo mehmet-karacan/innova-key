@@ -70,6 +70,7 @@ export const MESSAGES: Record<string, string> = {
   LIMIT: 'Kasa kayıt sınırına ulaştı.',
   INVALID_VAULT: 'Kasa verisi okunamadı. Hiçbir şey değiştirilmedi.',
   AUTH_FAILED: 'Ana parola yanlış veya dosya bozuk.',
+  VAULT_CORRUPT: 'Ana parolanız doğru ancak kasa verisi bozulmuş görünüyor. Hiçbir şey değiştirilmedi; önceki anlık görüntüden kurtarma yolunu deneyin.',
   STALE_ATTEMPT: 'İşlem iptal edildi veya süresi doldu. Tekrar deneyin.',
   STALE_EPOCH: 'Oturum yenilendi. Tekrar deneyin.',
   NO_VAULT: 'Henüz kasa oluşturulmamış.',

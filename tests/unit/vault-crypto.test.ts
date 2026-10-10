@@ -105,16 +105,21 @@ describe('A016/A017/A018/A019 kimlik dogrulama ve butunluk', () => {
   });
 
   it('wrappedKey, ciphertext, payloadIv ve revision degisimi reddedilir', async () => {
+    // F04: anahtara bagli bozulma (wrappedKey tag) => AUTH_FAILED; kasa icerigine bagli bozulma
+    // (ciphertext/payloadIv/revision) => VAULT_CORRUPT (unwrap basarili: parola dogru, veri bozuk)
     const { parsed } = await fresh();
     const flip = (b: Uint8Array, i = 0) => Uint8Array.from(b, (v, k) => (k === i ? v ^ 1 : v));
-    const cases = [
-      serializeEnvelope({ ...parsed, wrappedKey: flip(parsed.wrappedKey, 47) }), // tag
+    const authFailed = [
+      serializeEnvelope({ ...parsed, wrappedKey: flip(parsed.wrappedKey, 47) }), // wrap tag: anahtar dogrulanamaz
+    ];
+    const vaultCorrupt = [
       serializeEnvelope({ ...parsed, ciphertext: flip(parsed.ciphertext, 0) }),
       serializeEnvelope({ ...parsed, ciphertext: flip(parsed.ciphertext, parsed.ciphertext.length - 1) }), // tag
       serializeEnvelope({ ...parsed, payloadIv: flip(parsed.payloadIv) }),
-      serializeEnvelope({ ...parsed, revision: parsed.revision + 1 }),
+      serializeEnvelope({ ...parsed, revision: parsed.revision + 1 }), // aadData bagli: unwrap OK, payload FAIL
     ];
-    for (const c of cases) expect(await code(openVault(c, MASTER, fastKdf))).toBe('AUTH_FAILED');
+    for (const c of authFailed) expect(await code(openVault(c, MASTER, fastKdf))).toBe('AUTH_FAILED');
+    for (const c of vaultCorrupt) expect(await code(openVault(c, MASTER, fastKdf))).toBe('VAULT_CORRUPT');
   });
 });
 

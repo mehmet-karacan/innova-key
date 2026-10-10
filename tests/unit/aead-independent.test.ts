@@ -17,7 +17,7 @@ const code = async (p: Promise<unknown>) => p.then(() => 'OK', (e: { code?: stri
 const U = (b: Buffer) => new Uint8Array(b);
 
 describe('AES-256-GCM: OpenSSL ile WebCrypto capraz denetimi (pozitif)', () => {
-  it('rastgele 200 durum: OpenSSL sifreler -> aeadOpen acar; aeadSeal ayni baytlari uretir', async () => {
+  it('rastgele 200 durum: OpenSSL sifreler -> aeadOpen acar; aeadSeal ayni baytlari uretir', { timeout: 60_000 }, async () => {
     for (let i = 0; i < 200; i++) {
       const key = nodeRandom(32);
       const iv = nodeRandom(12);

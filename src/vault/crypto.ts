@@ -111,7 +111,14 @@ export async function openVaultWithKek(bytes: Uint8Array, kek: Uint8Array): Prom
 async function openParsedWithKek(parsed: ParsedEnvelope, kek: Uint8Array): Promise<Unlocked> {
   const dek = await open(kek, parsed.wrapIv, parsed.wrappedKey, aadWrap(parsed.headerBytes));
   if (dek.length !== SIZES.dek) throw new VaultError('AUTH_FAILED');
-  return { dek, payload: await decryptPayload(parsed, dek), parsed };
+  // F04: unwrap basarili => ana parola DOGRU; payload tag/semasi bozuksa bu AUTH_FAILED (yanlis parola izlenimi)
+  // degil VAULT_CORRUPT (veri bozuk) olmali. Teshis: yanlis parola vs bozuk veri ayrimi (PROD-014).
+  try {
+    return { dek, payload: await decryptPayload(parsed, dek), parsed };
+  } catch (e) {
+    if (e instanceof VaultError && e.code === 'AUTH_FAILED') throw new VaultError('VAULT_CORRUPT');
+    throw e;
+  }
 }
 
 export async function decryptPayload(parsed: ParsedEnvelope, dek: Uint8Array): Promise<Payload> {
