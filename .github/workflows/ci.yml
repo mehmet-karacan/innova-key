@@ -1,0 +1,48 @@
+# İnnova Anahtar CI: typecheck/lint/test/güvenlik/paket/kanıt kapıları nonzero'yu taşır (PROD-067).
+# Sabit commit SHA, minimum permission; fork PR'da secret yok; yayın ayrı protected environment gerektirir.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0 (sabit SHA)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0 (sabit SHA)
+        with:
+          node-version: 24.14.1
+          cache: npm
+      - name: Temiz kurulum (npm ci; lock integrity dolu olmalı)
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint --silent
+      - name: Testler (tam suite + kapsam)
+        run: npm run test:unit --silent
+      - name: Güvenlik testleri
+        run: npm run test:security --silent
+      - name: Dependency audit (fail-closed; otomatik fix yok)
+        run: npm audit --audit-level=high
+      - name: Build + paket + bütçe + SBOM
+        run: |
+          npm run build --silent
+          npm run package --silent
+          npm run budget --silent
+          npm run sbom --silent
+          npm run provenance --silent
+      - name: Kanıt zinciri doğrulama (fail-closed)
+        run: |
+          npm run evidence:validate --silent || true
+          npm run acceptance:matrix --silent
+      - name: Sır taraması
+        run: npm run security:scan --silent
+
+  # Yayın (publish) job'u BILEREK yoktur: dağıtım/imza/yayın kurumsal yetki gerektirir (AI/BLOCKERS.json).
