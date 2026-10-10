@@ -147,3 +147,41 @@ describe('kanit/artefakt sizinti taramasi (A141)', () => {
     expect(run(join(tmpdir(), 'innova-yok-artefakt')).stdout).toMatch(/evidenceLeak: NOT_RUN/);
   });
 });
+
+describe('F14/PROD-048/049/050/051: adversarial validator matrisi (fail-closed kapilar)', () => {
+  vi.setConfig({ testTimeout: 60_000 });
+  const tmpArt = () => mkdtempSync(join(tmpdir(), 'innova-adv-'));
+  // validate-evidence.mjs sabit path kullanir: artifacts/evidence/index.json; kosu dizinini gecici ile degistirmek
+  // yerine betigi INNOVA_EVIDENCE_INDEX env ile yonlendiriyoruz (betik bu env'i okumali)
+  const runValidate = (indexJson: string | null, schemaJson?: object) => {
+    const d = tmpArt();
+    if (indexJson !== null) writeFileSync(join(d, 'index.json'), indexJson);
+    writeFileSync(join(d, 'schema.json'), JSON.stringify(schemaJson ?? {
+      required: ['id', 'result', 'artifactPath', 'artifactSha256', 'exitCode'],
+      properties: { id: { pattern: '^[A-Z]+-\\d+$' }, result: { enum: ['PASS', 'FAIL', 'NOT_RUN', 'ERROR'] }, artifactPath: { pattern: '.+' }, artifactSha256: { pattern: '^[0-9a-f]{64}$' }, exitCode: {} },
+    }));
+    const r = spawnSync(process.execPath, ['scripts/validate-evidence.mjs'], {
+      env: { ...process.env, INNOVA_EVIDENCE_INDEX: join(d, 'index.json'), INNOVA_EVIDENCE_SCHEMA: join(d, 'schema.json') },
+      encoding: 'utf8', timeout: 60_000,
+    });
+    rmSync(d, { recursive: true, force: true });
+    return r;
+  };
+
+  it('eksik index nonzero verir (exit 0 degil)', () => {
+    const r = runValidate(null);
+    expect(r.status).not.toBe(0);
+  });
+  it('bos [] index nonzero verir (iki P12 regresyonu guvenli beklentiye doner)', () => {
+    const r = runValidate('[]');
+    expect(r.status).not.toBe(0);
+  });
+  it('malformed (dizi degil) index nonzero verir', () => {
+    const r = runValidate('{"bozuk": true}');
+    expect(r.status).not.toBe(0);
+  });
+  it('indeks PASS + artifact FAIL (exitCode nonzero) yalanci PASS uretmez', () => {
+    const r = runValidate(JSON.stringify([{ id: 'A001', result: 'PASS', artifactPath: 'yok-dosya.json', artifactSha256: '0'.repeat(64), exitCode: 3 }]));
+    expect(r.status).not.toBe(0);
+  });
+});

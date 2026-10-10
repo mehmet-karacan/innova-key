@@ -1,14 +1,24 @@
 // artifacts/evidence/index.json kayitlarini schema.json ile ve dosya hash'leriyle karsilastirir.
+// F14/PROD-048/049: fail-closed — eksik indeks ve bos [] indeks nonzero verir; PASS sayilmaz.
+// INNOVA_EVIDENCE_INDEX / INNOVA_EVIDENCE_SCHEMA env'leri test/denetimde yonlendirme icin (varsayilan sabit repo path).
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 
-const idx = 'artifacts/evidence/index.json';
+const idx = process.env.INNOVA_EVIDENCE_INDEX ?? 'artifacts/evidence/index.json';
 if (!existsSync(idx)) {
-  console.log('evidence: index.json henuz yok (NOT_RUN); PASS sayilmaz');
-  process.exit(0);
+  console.error(`evidence: ${idx} henuz yok (NOT_RUN); bu bir release gate gecisi degil`);
+  process.exit(1);
 }
-const schema = JSON.parse(readFileSync('artifacts/evidence/schema.json', 'utf8'));
+const schema = JSON.parse(readFileSync(process.env.INNOVA_EVIDENCE_SCHEMA ?? 'artifacts/evidence/schema.json', 'utf8'));
 const records = JSON.parse(readFileSync(idx, 'utf8'));
+if (!Array.isArray(records)) {
+  console.error('evidence: index.json dizi degil (malformed)');
+  process.exit(1);
+}
+if (records.length === 0) {
+  console.error('evidence: index bos [] — hic kanit kaydi yok; release gate gecisi degil');
+  process.exit(1);
+}
 const errors = [];
 const seen = new Set();
 

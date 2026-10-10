@@ -49,11 +49,14 @@ steps.push(run('security:scan (A008)', 'npm', ['run', 'security:scan', '--silent
 if (!flag('--skip-mutation')) steps.push(run('mutation (A143)', 'npm', ['run', 'mutation', '--silent'], { timeout: 1_800_000 }));
 if (flag('--reuse-browser')) {
   // Tarayici e2e zinciri uzun surer; son tam kosunun sonucu (artifacts/evidence/run-summary.json) KOSULMADAN OZETLENIR ve acikca "reused" isaretlenir.
-  // Not: o kosu daha eski bir kaynak hash'ine ait olabilir; reused adimlar kaynak baglantisi dogrulanmis sayilmaz.
+  // F14/PROD-051: o kosunun kaynak hash'i GUNCEL kaynakla dogrulanir; farkliysa STALE (PASS uretmez, release gate'i geciremez).
   const rs = existsSync('artifacts/evidence/run-summary.json') ? JSON.parse(readFileSync('artifacts/evidence/run-summary.json', 'utf8')) : null;
-  const ok = !!rs && Object.keys(rs.browsers ?? {}).length > 0 && Object.values(rs.browsers).every((x) => x.result === 'PASS');
-  console.log(`${ok ? 'PASS ' : 'FAIL '} test:browser-acceptance (reused: ${rs?.finishedAtUtc ?? 'kayit yok'})`);
-  steps.push({ name: 'test:browser-acceptance (reused)', result: ok ? 'PASS' : 'FAIL', reused: true, seconds: 0, tail: rs ? `run-summary finishedAtUtc=${rs.finishedAtUtc}` : 'run-summary yok' });
+  const srcNow = existsSync('artifacts/evidence/run-summary.sourceSha256') ? readFileSync('artifacts/evidence/run-summary.sourceSha256', 'utf8').trim() : rs?.sourceSha256 ?? null;
+  const sourceMatch = !!srcNow && srcNow === src;
+  const browsersOk = !!rs && Object.keys(rs.browsers ?? {}).length > 0 && Object.values(rs.browsers).every((x) => x.result === 'PASS');
+  const state = !rs ? 'FAIL' : !browsersOk ? 'FAIL' : sourceMatch ? 'PASS' : 'STALE';
+  console.log(`${state.padEnd(5)} test:browser-acceptance (reused: ${rs?.finishedAtUtc ?? 'kayit yok'}${sourceMatch ? '' : '; kaynak hash uymuyor -> STALE'})`);
+  steps.push({ name: 'test:browser-acceptance (reused)', result: state === 'PASS' ? 'PASS' : 'FAIL', reused: true, stale: state === 'STALE', seconds: 0, tail: rs ? `run-summary finishedAtUtc=${rs.finishedAtUtc}; sourceMatch=${sourceMatch}` : 'run-summary yok' });
 }
 if (flag('--browser')) {
   steps.push(run('test:browser-acceptance', 'npm', ['run', 'test:browser-acceptance', '--silent'], { timeout: 7_200_000 }));
