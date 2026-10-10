@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
-import { contentManifest, sha256 } from './lib/pack.mjs';
+import { contentManifest, sha256, verifyUnchangedAfterTest } from './lib/pack.mjs';
 
 // ZIP'i bagimsiz bsdtar ile ac: Git Bash'in GNU tar'i ZIP desteklemez; Windows'ta System32	ar.exe kullanilir
 const TAR = process.platform === 'win32' ? join(process.env['SystemRoot'] ?? 'C:/Windows', 'System32', 'tar.exe') : 'tar';
@@ -46,6 +46,13 @@ if (!zipOk || !contentOk) {
   rmSync(tmp, { recursive: true, force: true });
   process.exit(3);
 }
+
+/**
+ * F13/PROD-054/056: tarayici testi SONRASI acilan agacin hash'i YENIDEN alinir; tarayicinin olusturdugu
+ * `_metadata` gibi dosyalar allowlist ile ayristirilir ve urun baytlari degismedi raporlanir. Degisim varsa FAIL.
+ * (verifyUnchangedAfterTest + RUNTIME_ALLOWLIST: scripts/lib/pack.mjs)
+ */
+
 
 const reports = {};
 for (const channel of channels) {

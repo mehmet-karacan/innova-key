@@ -111,3 +111,26 @@ export function readZipEntries(zip) {
 
 const inflate = (b) => inflateRawSync(b);
 export const fileSize = (p) => statSync(p).size;
+
+/**
+ * F13/PROD-054/056: tarayici testi SONRASI acilan agacin hash'i YENIDEN alinir; tarayicinin olusturdugu
+ * `_metadata` gibi dosyalar allowlist ile ayristirilir ve urun baytlari degismedi raporlanir. Degisim varsa FAIL.
+ */
+export const RUNTIME_ALLOWLIST = ['_metadata'];
+export function verifyUnchangedAfterTest(extDir, before) {
+  const after = contentManifest(extDir);
+  const extra = after.files.map((f) => f.path).filter((p) => !before.files.some((b) => b.path === p));
+  const foreign = extra.filter((p) => !RUNTIME_ALLOWLIST.some((a) => p.startsWith(`${a}/`)));
+  const productChanged = after.files
+    .filter((f) => !RUNTIME_ALLOWLIST.some((a) => f.path.startsWith(`${a}/`)))
+    .some((f) => { const b = before.files.find((x) => x.path === f.path); return !b || b.sha256 !== f.sha256; });
+  return { extractedContentSha256After: after.contentSha256, extraFiles: extra, foreignExtraFiles: foreign, productBytesChanged: productChanged, unchanged: !productChanged && foreign.length === 0 };
+}
+
+/** Negatif kontrol yardimcisi: tek bayt degistirilen pakette dogrulamanin durmasini kanitlar (PROD-056). */
+export function tamperOneByte(buf) {
+  const t = Buffer.from(buf);
+  // ZIP sikistirilmis veri: ilk lokal dosya basligindan sonra bir bayt
+  t[40] = (t[40] ?? 0) ^ 0xff;
+  return t;
+}

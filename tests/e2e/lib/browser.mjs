@@ -8,14 +8,17 @@ import { stubOsIdle } from '../idle-stub.mjs';
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const APP = 'https://app.innova.com.tr';
 
-/** srcDir: dist/extension veya paketten acilmis dizin (INNOVA_EXT_DIR ile degistirilebilir). */
-export async function prepareExt(root, name, { srcDir = process.env['INNOVA_EXT_DIR'] ?? 'dist/extension', probe = 'tests/e2e/w09-probe.ts', probeName = 'probe9' } = {}) {
+/** srcDir: dist/extension veya paketten acilmis dizin (INNOVA_EXT_DIR ile degistirilebilir).
+ *  F13/PROD-057: instrumented ayrimi — probe:false ile paket kabulune probe/HTML eklenmez, urun baytlari degismez. */
+export async function prepareExt(root, name, { srcDir = process.env['INNOVA_EXT_DIR'] ?? 'dist/extension', probe = 'tests/e2e/w09-probe.ts', probeName = 'probe9', withProbe = true, withIdleStub = true } = {}) {
   const ext = join(root, name, 'ext');
   mkdirSync(join(root, name), { recursive: true });
   cpSync(resolve(srcDir), ext, { recursive: true });
-  await stubOsIdle(ext);
-  await build({ entryPoints: { [probeName]: probe }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120', platform: 'browser', logLevel: 'silent' });
-  writeFileSync(join(ext, `${probeName}.html`), `<!doctype html><meta charset="utf-8"><title>${probeName}</title><script type="module" src="${probeName}.js"></script>`);
+  if (withIdleStub) await stubOsIdle(ext);
+  if (withProbe) {
+    await build({ entryPoints: { [probeName]: probe }, outdir: ext, bundle: true, format: 'esm', target: 'chrome120', platform: 'browser', logLevel: 'silent' });
+    writeFileSync(join(ext, `${probeName}.html`), `<!doctype html><meta charset="utf-8"><title>${probeName}</title><script type="module" src="${probeName}.js"></script>`);
+  }
   return ext;
 }
 
