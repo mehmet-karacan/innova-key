@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "taskId": "INNOVA-KEY-PROD-20261010-R1",
-  "checkpointId": "R1-0002",
-  "previousCheckpointId": "REVIEW-0001",
+  "checkpointId": "R1-0003",
+  "previousCheckpointId": "R1-0002",
   "phase": "IMPLEMENTATION",
   "releaseStatus": "BLOCKED_INTERNAL",
   "source": {
@@ -18,7 +18,9 @@
     "gitRemote": "https://github.com/mehmet-karacan/innova-key.git",
     "gitStatusVerified": true,
     "zipVsGit": "300/300 dosya ayni; tek fark artifacts/evidence/workspace-inventory.txt (uretilen envanter); node_modules/dist/coverage git'de, zip'te yok (beklenen). github-token.txt git'i takip etmiyor (.git/info/exclude).",
-    "productCodeModified": false
+    "productCodeModified": true,
+    "changedFilesP00": ["AKTIF_GOREV.md", "docs/archive/AKTIF_GOREV_V1.md", "spec/acceptance-v1.json", "spec/acceptance-prod.json", "scripts/export-acceptance-catalogs.mjs", "scripts/acceptance-matrix.mjs", "tests/unit/catalogs.test.ts", "AI/*", "artifacts/runs/baseline-20261010/*"],
+    "changedFilesP01": ["src/core/session.ts", "src/core/transfer.ts", "src/core/worker.ts", "src/vault/service.ts", "src/core/entries.ts", "src/core/site.ts", "tests/unit/operation-lease.test.ts", "tests/unit/quality-scripts.test.ts"]
   },
   "review": {
     "sourceReviewCompleted": true,
@@ -38,29 +40,34 @@
     "legacyPassesAreCurrentByDefault": false
   },
   "implementation": {
-    "P00": "IN_PROGRESS", "P01": "TODO", "P02": "TODO", "P03": "TODO",
+    "P00": "DONE", "P01": "DONE", "P02": "IN_PROGRESS", "P03": "TODO",
     "P04": "TODO", "P05": "TODO", "P06": "TODO", "P07": "TODO",
     "P08": "TODO", "P09": "TODO", "P10": "TODO"
   },
   "currentRunId": null,
   "currentSourceSha256": null,
   "currentPayloadSha256": null,
-  "currentTestsVerified": [],
+  "currentTestsVerified": [
+    "tests/unit/operation-lease.test.ts (11/11)",
+    "tests/unit/catalogs.test.ts (6/6)",
+    "tam suite 518/518 (P01 sonu)"
+  ],
   "productionApprovals": [],
   "baseline": {
     "toolchain": { "node": "v24.14.1", "npm": "11.11.0", "typescript": "7.0.2", "vitest": "5.0.3", "esbuild": "0.28.2", "playwright": "1.63.0" },
     "typecheck": "PASS (tsc --noEmit)",
-    "testSuite": "497 passed / 4 failed (501); 4 hata paralel yukaltiminda KDF agir testleri nedeniyle timeout; serbest calistirilinda 52/52 gecti (bytes-b64, generator, transfer). Tekrarlanabilirlik: yuk altiminda flaky timeout riski NOTED.",
-    "testLog": "artifacts/runs/baseline-20261010/test-run.log"
+    "testSuiteP00": "497 passed / 4 failed (501); 4 hata yuk-timeout (baseline). Log: artifacts/runs/baseline-20261010/test-run.log",
+    "testSuiteP01": "518 passed / 0 failed (518) — F01/F02/F05 regresyonlari (tests/unit/operation-lease.test.ts, 11 test) dahil; typecheck PASS",
+    "qualityScriptsTimeoutFix": "tests/unit/quality-scripts.test.ts SAST testine 60s timeout eklendi (child process npm audit cagrisi; assertion degismedi)"
   },
   "reviewEnvironmentLimits": [
     "npm.ps1 execution policy nedeniyle npm.cmd kullanilir (policy degistirilmedi)",
     "Yonetilmis Chromium politikasi navigation tabanli IDB probe'u blokluyor (gercek IDB yarisi testleri P02'de fake-indexeddb + sinirli gercek IDB ile kurulacak)"
   ],
   "nextAction": {
-    "workPackage": "P01",
-    "action": "F01/F02 regresyonlarini once mevcut worker/servis wiring ile yeniden uret: tests/unit'e barrier kontrollu guard-lock yarisi ve transfer clear/iptal testlerini ekle (once FAIL olmali).",
-    "then": "Lifecycle lease kontrati: operationId/sessionEpoch/lockGeneration ile senkron iptal; src/core/session.ts + src/core/worker.ts + src/core/transfer.ts."
+    "workPackage": "P02",
+    "action": "F03 recovery CAS: recoverFromPrevious verify beklerken current/previous degisiminde CONFLICT + sifir recovery yazimi. Gercek IndexedDB (fake-indexeddb) yarisi; once FAIL olan regresyonu ekle.",
+    "then": "F04 AEAD hasari akisi (inspect/verify ayrimi) + F16 key/quarantine/device-state yasiem dongusu; P02 kabul: kriptografik before/after snapshot hash, conflict sayilari."
   },
   "secretsStoredInCheckpoint": false
 }

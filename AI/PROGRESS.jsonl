@@ -4,3 +4,4 @@
 {"ts":"2026-10-10T00:00:00Z","actor":"opencode/Qwen3.8-27B-IT","checkpoint":"R1-0002","prev":"R1-0002","event":"CATALOG","detail":"spec/acceptance-v1.json(160)+acceptance-prod.json(80) uretildi; acceptance-matrix.mjs JSON'a baglandi; 152 STALE/8 BLOCKED/80 NOT_RUN"}
 {"ts":"2026-10-10T00:00:00Z","actor":"opencode/Qwen3.8-27B-IT","checkpoint":"R1-0002","prev":"R1-0002","event":"TEST","detail":"typecheck PASS; npm test 497/501 (4 yuk-timeout); log artifacts/runs/baseline-20261010/test-run.log"}
 {"ts":"2026-10-10T00:00:00Z","actor":"opencode/Qwen3.8-27B-IT","checkpoint":"R1-0002","prev":"R1-0002","event":"NEXT","detail":"P01-01 F01 guard-lock yarisi regresyonu (once FAIL)"}
+{"ts":"2026-10-10T01:00:00Z","actor":"opencode/Qwen3.8-27B-IT","checkpoint":"R1-0003","prev":"R1-0002","event":"P01_DONE","detail":"F01/F02/F05 kapandi; operation-lease 11/11 once FAIL sonra PASS; tam suite 518/518; typecheck PASS; commit atildi"}

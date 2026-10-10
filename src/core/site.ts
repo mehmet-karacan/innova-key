@@ -12,6 +12,8 @@ export interface SiteDeps {
   policy: PolicyState;
   session: TrustSession;
   normalize?: NormalizeOptions;
+  /** Lease: mutasyon (trust yazimi) karar noktasinda kilit/epoch dogrulamasi (F05). */
+  lease?: () => Promise<boolean>;
 }
 
 export interface SiteView {
@@ -29,7 +31,7 @@ export async function resolveSite(deps: SiteDeps, url: string): Promise<SiteView
   if (secretOpsBlocked(deps.policy)) {
     return { result: { kind: 'POLICY_BLOCKED', reason: 'DISABLED' }, deviceStatus: 'OK', autoFillDisabled: true };
   }
-  const { payload } = await deps.svc.read({ dek: deps.session.dek, vaultId: deps.session.vaultId, keyEpoch: deps.session.keyEpoch });
+  const { payload } = await deps.svc.read({ dek: deps.session.dek, vaultId: deps.session.vaultId, keyEpoch: deps.session.keyEpoch }, deps.lease);
   const dev = await deps.trust.load(deps.session);
   const corrupt = dev.status === 'CORRUPT';
   const result = matchSite(url, {
@@ -53,6 +55,7 @@ export async function trustOrigin(deps: SiteDeps, url: string, entryId: string, 
   if (r.kind !== 'MATCH') return 'NOT_ELIGIBLE';
   const cand = r.candidates.find((c) => c.entryId === entryId);
   if (!cand || !cand.entryAutoFill) return 'NOT_ELIGIBLE';
+  if (deps.lease && !(await deps.lease())) throw new VaultError('LOCKED');
   await deps.trust.update(deps.session, (st) => {
     let next = addTrust(st, { origin: r.origin, entryId, scopeRevision: cand.scopeRevision, source: 'USER' });
     if (makeDefault) next = setPreferred(next, r.origin, entryId, cand.scopeRevision);
@@ -68,6 +71,7 @@ export async function setDefaultAccount(deps: SiteDeps, url: string, entryId: st
   if (r.kind !== 'MATCH') return 'NOT_ELIGIBLE';
   const cand = r.candidates.find((c) => c.entryId === entryId);
   if (!cand) return 'NOT_ELIGIBLE';
+  if (deps.lease && !(await deps.lease())) throw new VaultError('LOCKED');
   await deps.trust.update(deps.session, (st) => setPreferred(st, r.origin, entryId, cand.scopeRevision));
   return 'OK';
 }
@@ -77,7 +81,7 @@ export async function setDefaultAccount(deps: SiteDeps, url: string, entryId: st
  * onay kendiliginden canlanmaz (kullanici yeniden guven verir). Kilitliyken calisamaz; bir sonraki acilista/cozumde uygulanir.
  */
 export async function pruneUnpermitted(
-  deps: Pick<SiteDeps, 'trust' | 'session'>,
+  deps: Pick<SiteDeps, 'trust' | 'session'> & { lease?: () => Promise<boolean> },
   hasPermission: (origin: string) => Promise<boolean>,
 ): Promise<number> {
   const cur = await deps.trust.load(deps.session);
@@ -86,6 +90,7 @@ export async function pruneUnpermitted(
   const dead = new Set<string>();
   for (const o of origins) if (!(await hasPermission(o))) dead.add(o);
   if (dead.size === 0) return 0;
+  if (deps.lease && !(await deps.lease())) throw new VaultError('LOCKED');
   await deps.trust.update(deps.session, (st) => ({
     trusts: st.trusts.filter((t) => !dead.has(t.origin)),
     preferred: st.preferred.filter((p) => !dead.has(p.origin)),

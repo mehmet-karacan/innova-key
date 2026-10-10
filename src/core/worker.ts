@@ -45,20 +45,30 @@ const getRepo = () => (repoPromise ??= VaultRepository.open());
 const unlockService = async () => new UnlockService(await getRepo(), sessions);
 // Core hicbir zaman KDF calistirmaz (Argon2id UI worker'inda); bu yuzden WASM paketi core'a girmez.
 const noKdf = { derive: async (): Promise<Uint8Array> => { throw new VaultError('KDF_FAILED'); } };
+// Tek koordinator (F05): worker omru boyunca AYNI VaultService/DeviceTrustStore instanslari.
+// Boylece tum CRUD/trust mutation'lari AYNI serialization kuyrugundan gecer;
+// deps() her cagrida yeni instance uretmesi, farkli kuyruklarda ayni repo'ya sessiz ezme yaratiyordu.
+let depsCache: { svc: VaultService; trust: DeviceTrustStore } | null = null;
 const deps = async () => {
-  const repo = await getRepo();
-  return { svc: new VaultService(repo, noKdf), trust: new DeviceTrustStore(repo) };
+  depsCache ??= { svc: new VaultService(await getRepo(), noKdf), trust: new DeviceTrustStore(await getRepo()) };
+  return depsCache;
 };
 
-async function withOpenSession<T>(fn: (s: import('./session').OpenSession) => Promise<T>): Promise<T | null> {
-  const g = await sessions.guard();
+async function withOpenSession<T>(fn: (s: import('./session').OpenSession, lease: () => Promise<boolean>) => Promise<T>, fresh = false): Promise<T | null> {
+  const g = await sessions.guard({ fresh });
   if (!g.ok) return null;
+  const lease = leaseGuard(lockGen);
   try {
-    return await fn(g.session);
+    return await fn(g.session, lease);
   } finally {
     release(g.session);
   }
 }
+
+/** Lease guard (F01/F02/F05): bu anin kilit nesli + gecerli acik oturum.
+ *  Mutasyonlar ve sir teslimi (reveal/copy) commit/sir karari noktasinda bunu cagirir;
+ *  kilit/rekey/import/epoch degisiminde eski istek yazamaz/sir donemez. */
+const leaseGuard = (g0: number): (() => Promise<boolean>) => async () => (lockGen === g0 && (await sessions.guard()).ok);
 
 // ---- Tasima / yedek / rekey / kurtarma / sifirlama (W08) ----
 let transferRef: TransferService | null = null;
@@ -77,9 +87,9 @@ const fillCoordinator: FillCoordinator = new FillCoordinator({
   session: async () => withOpenSession(async (s) => ({ epochId: s.epochId })),
   hasPermission: hasHostPermission,
   decide: async (url, mode, preferred) =>
-    (await withOpenSession(async (session): Promise<SiteDecision> => {
+    (await withOpenSession(async (session, lease): Promise<SiteDecision> => {
       const d = await deps();
-      const view = await resolveSite({ ...d, policy: await readPolicy(), session }, url);
+      const view = await resolveSite({ ...d, policy: await readPolicy(), session, lease }, url);
       const r = view.result;
       if (r.kind === 'UNSUPPORTED') return deny('UNSUPPORTED');
       if (r.kind === 'POLICY_BLOCKED') return deny('POLICY_BLOCKED');
@@ -98,14 +108,16 @@ const fillCoordinator: FillCoordinator = new FillCoordinator({
       return deny(a.decision);
     })) ?? deny('LOCKED'),
   credentials: async (entryId, url) =>
-    withOpenSession(async (session) => {
+    withOpenSession(async (session, lease) => {
       const d = await deps();
-      const view = await resolveSite({ ...d, policy: await readPolicy(), session }, url);
+      const view = await resolveSite({ ...d, policy: await readPolicy(), session, lease }, url);
       if (view.result.kind !== 'MATCH') return null;
       const cand = view.result.manualCandidates.find((c) => c.entryId === entryId);
       if (!cand) return null;
-      const e = (await d.svc.read(session)).payload.entries.find((x) => x.id === entryId);
-      return e ? { username: cand.username, password: e.password, scopeRevision: e.scopeRevision } : null;
+      const e = (await d.svc.read(session, lease)).payload.entries.find((x) => x.id === entryId);
+      if (!e) return null;
+      if (!(await lease())) return null; // sir karari noktasinda son kontrol: kilittir/epoch degistiyse sir gitmez
+      return { username: cand.username, password: e.password, scopeRevision: e.scopeRevision };
     }),
 });
 
@@ -136,20 +148,21 @@ const captureCoordinator: CaptureCoordinator = new CaptureCoordinator({
   withSession: (fn) => withOpenSession(fn),
   hasPermission: hasHostPermission,
   analyze: async (url, captured): Promise<Analysis> =>
-    (await withOpenSession(async (session): Promise<Analysis> => {
+    (await withOpenSession(async (session, lease): Promise<Analysis> => {
       const d = await deps();
-      const view = await resolveSite({ ...d, policy: await readPolicy(), session }, url);
+      const view = await resolveSite({ ...d, policy: await readPolicy(), session, lease }, url);
       const r = view.result;
       if (r.kind === 'UNSUPPORTED') return { ok: false, code: 'UNSUPPORTED' };
       if (r.kind === 'POLICY_BLOCKED') return { ok: false, code: 'POLICY_BLOCKED' };
       if (r.kind === 'DENIED_ORIGIN') return { ok: false, code: 'DENIED_ORIGIN' };
       const n = normalizeUrl(url);
       if (!n.ok) return { ok: false, code: 'UNSUPPORTED' };
-      const { payload } = await d.svc.read(session);
+      const { payload } = await d.svc.read(session, lease);
       return { ok: true, origin: n.url.origin, plan: planCapture(payload.entries, r.kind === 'MATCH' ? r.manualCandidates : [], captured) };
     })) ?? { ok: false, code: 'LOCKED' },
-  createEntry: async (s, a) => addCapturedEntry((await deps()).svc, s, a, { opId: crypto.randomUUID() }),
-  updatePassword: async (s, entryId, password) => setEntryPassword((await deps()).svc, s, entryId, password, { opId: crypto.randomUUID() }),
+  // F05: capture mutasyonlari ayni lease kontratinda; kilit/epoch degisirse commit yapmaz
+  createEntry: async (s, a) => addCapturedEntry((await deps()).svc, s, a, { opId: crypto.randomUUID(), guard: leaseGuard(lockGen) }),
+  updatePassword: async (s, entryId, password) => setEntryPassword((await deps()).svc, s, entryId, password, { opId: crypto.randomUUID(), guard: leaseGuard(lockGen) }),
   onChange: (tabId) => {
     void refreshBadge(tabId);
     void chrome.alarms.create(CAND_ALARM, { when: Date.now() + CANDIDATE_TTL_MS + 1000 }); // TTL sonrasi rozet/depo temizligi
@@ -183,9 +196,10 @@ const onPermissionChange = () =>
     .then(async () => {
       const g = await sessions.guard();
       if (!g.ok) return;
+      const lease = leaseGuard(lockGen);
       try {
         const d = await deps();
-        await pruneUnpermitted({ trust: d.trust, session: g.session }, (origin) => hasHostPermission(`${origin}/`));
+        await pruneUnpermitted({ trust: d.trust, session: g.session, lease }, (origin) => hasHostPermission(`${origin}/`));
       } finally {
         release(g.session);
       }
@@ -290,19 +304,16 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
     );
   }
 
-  /** Istek basladigindan beri kilit olduysa false doner (commit oncesi kontrol). */
-  const lockedCheck = () => {
-    const g0 = lockGen;
-    return () => lockGen === g0;
-  };
-
-  /** Acik oturum + (isteniyorsa) taze dogrulama; UI etkinligi sayilir. */
-  const withSession = async <T>(fresh: boolean, fn: (s: import('./session').OpenSession) => Promise<T>) => {
+  /** Acik oturum + (isteniyorsa) taze dogrulama; UI etkinligi sayilir.
+   *  fn'e lease guard iletilir: mutasyon/sir karar noktasinda kilit/epoch yeniden denetlenir. */
+  const withSession = async <T>(fresh: boolean, fn: (s: import('./session').OpenSession, lease: () => Promise<boolean>) => Promise<T>) => {
     await ready;
+    const g0 = lockGen;
     const g = await sessions.guard({ activity: true, fresh });
     if (!g.ok) return { ok: false, code: g.code };
+    const lease = leaseGuard(g0);
     try {
-      return await fn(g.session);
+      return await fn(g.session, lease);
     } finally {
       release(g.session);
     }
@@ -363,9 +374,9 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
       return respond(
         tabUrl(payload['tabId']).then(async (url) => {
           if (!url) return { ok: false, code: 'NO_TAB_ACCESS' };
-          return withSession(false, async (session) => {
+          return withSession(false, async (session, lease) => {
             const d = await deps();
-            const view = await resolveSite({ ...d, policy: await readPolicy(), session }, url);
+            const view = await resolveSite({ ...d, policy: await readPolicy(), session, lease }, url);
             const r = view.result;
             const granted = await hasHostPermission(url);
             // Parola/not hic donmez; yalniz secim icin gereken alanlar
@@ -387,8 +398,8 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
         tabUrl(payload['tabId']).then(async (url) => {
           if (!url) return { ok: false, code: 'NO_TAB_ACCESS' };
           if (!(await hasHostPermission(url))) return { ok: false, code: 'NO_PERMISSION' }; // once tarayici izni
-          return withSession(false, async (session) => {
-            const d = { ...(await deps()), policy: await readPolicy(), session };
+          return withSession(false, async (session, lease) => {
+            const d = { ...(await deps()), policy: await readPolicy(), session, lease };
             const r = msg.type === 'UI_TRUST_ORIGIN' ? await trustOrigin(d, url, entryId, payload['makeDefault'] === true) : await setDefaultAccount(d, url, entryId);
             return r === 'OK' ? { ok: true } : { ok: false, code: r };
           });
@@ -475,10 +486,9 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
         sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
         return false;
       }
-      return respond(withSession(true, async (s) => {
-        const guard = lockedCheck();
+      return respond(withSession(true, async (s, lease) => {
         const d = await deps();
-        return (await getTransfer()).exportComplete(s, id, kek, async () => (await d.svc.read(s, guard)).payload, guard);
+        return (await getTransfer()).exportComplete(s, id, kek, async () => (await d.svc.read(s, lease)).payload, lease);
       }));
     }
     case 'UI_IMPORT_BEGIN': {
@@ -568,7 +578,8 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
     }
     case 'UI_RESET_TRUST':
       // Acik kullanici islemi; taze dogrulama ister
-      return respond(withSession(true, async (session) => {
+      return respond(withSession(true, async (session, lease) => {
+        if (!(await lease())) return { ok: false, code: 'LOCKED' }; // trust sifirlama: commit sinirinda lease
         await (await deps()).trust.reset(session);
         return { ok: true };
       }));
@@ -606,15 +617,15 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
       return respond(ready.then(() => unlockService()).then((u) => u.completeSetup(attemptId, kek)));
     }
     case 'UI_ENTRY_LIST':
-      return respond(withSession(false, async (s) => ({ ok: true, ...(await listEntries((await deps()).svc, s, lockedCheck())) })));
+      return respond(withSession(false, async (s, lease) => ({ ok: true, ...(await listEntries((await deps()).svc, s, lease)) })));
     case 'UI_ENTRY_GET': {
       const id = str(payload['id'], 64);
       if (!id) {
         sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
         return false;
       }
-      return respond(withSession(false, async (s) => {
-        const e = await getEntry((await deps()).svc, s, id, lockedCheck());
+      return respond(withSession(false, async (s, lease) => {
+        const e = await getEntry((await deps()).svc, s, id, lease);
         return e ? { ok: true, entry: e } : { ok: false, code: 'NOT_FOUND' };
       }));
     }
@@ -625,9 +636,9 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
         sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
         return false;
       }
-      return respond(withSession(false, async (s) => {
+      return respond(withSession(false, async (s, lease) => {
         try {
-          const r = await saveEntry((await deps()).svc, s, input, { opId, guard: lockedCheck() });
+          const r = await saveEntry((await deps()).svc, s, input, { opId, guard: lease });
           return { ok: true, ...r };
         } catch (e) {
           if (e instanceof EntryValidationError) return { ok: false, code: 'INVALID_ENTRY', errors: e.errors };
@@ -642,9 +653,9 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
         sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
         return false;
       }
-      return respond(withSession(false, async (s) => {
+      return respond(withSession(false, async (s, lease) => {
         const d = await deps();
-        await deleteEntry(d.svc, s, id, { opId, guard: lockedCheck() });
+        await deleteEntry(d.svc, s, id, { opId, guard: lease });
         // Silinen hesabin cihaz guvenleri de temizlenir (best-effort; kapsam degisimi zaten revizyonla gecersiz)
         const dev = await d.trust.load(s);
         if (dev.status === 'OK') {
@@ -669,8 +680,8 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
           if (!(await chrome.permissions.contains({ permissions: ['clipboardWrite'] }))) return { ok: false, code: 'NO_CLIPBOARD_PERMISSION' };
         }
         // Reveal ve kopyalama son 120 sn icinde ana parola dogrulamasi ister (FRESH_AUTH_MS)
-        return withSession(true, async (s) => {
-          const pw = await revealPassword((await deps()).svc, s, id, lockedCheck());
+        return withSession(true, async (s, lease) => {
+          const pw = await revealPassword((await deps()).svc, s, id, lease); // sir karari noktasinda lease
           return pw === null ? { ok: false, code: 'NOT_FOUND' } : { ok: true, password: pw };
         });
       })());
@@ -709,8 +720,8 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
       return respond((async () => {
         await ready;
         if (af !== undefined) {
-          const r = await withSession(false, async (s) => {
-            await setAutoFillPreference((await deps()).svc, s, af as boolean, { opId: msg.requestId, guard: lockedCheck() });
+          const r = await withSession(false, async (s, lease) => {
+            await setAutoFillPreference((await deps()).svc, s, af as boolean, { opId: msg.requestId, guard: lease });
             return { ok: true };
           });
           if (!(r as { ok: boolean }).ok) return r;
@@ -722,9 +733,9 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
       })());
     }
     case 'UI_TRUST_LIST':
-      return respond(withSession(false, async (s) => {
+      return respond(withSession(false, async (s, lease) => {
         const d = await deps();
-        const [dev, list] = await Promise.all([d.trust.load(s), listEntries(d.svc, s, lockedCheck())]);
+        const [dev, list] = await Promise.all([d.trust.load(s), listEntries(d.svc, s, lease)]);
         const titles = new Map(list.entries.map((e) => [e.id, e] as const));
         return {
           ok: true, deviceStatus: dev.status,
@@ -741,7 +752,8 @@ chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
         sendResponse({ ok: false, code: 'INVALID_MESSAGE' });
         return false;
       }
-      return respond(withSession(false, async (s) => {
+      return respond(withSession(false, async (s, lease) => {
+        if (!(await lease())) return { ok: false, code: 'LOCKED' }; // trust mutasyonu: commit sinirinda lease
         await (await deps()).trust.update(s, (st) => ({
           trusts: st.trusts.filter((t) => !(t.origin === origin && t.entryId === entryId)),
           preferred: st.preferred.filter((p) => !(p.origin === origin && p.entryId === entryId)),

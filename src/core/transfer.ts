@@ -18,7 +18,7 @@ export const RESET_PHRASE = 'SIL';
 
 export type TransferCode =
   | 'INVALID_VAULT' | 'UNSUPPORTED_FORMAT' | 'TOO_LARGE' | 'AUTH_FAILED' | 'STALE' | 'CONFLICT' | 'CONFIRM_REQUIRED'
-  | 'POLICY_BLOCKED' | 'LOCKED' | 'WRITE_FAILED' | 'QUOTA' | 'LIMIT' | 'NOT_AVAILABLE' | 'INVALID_INPUT' | 'KDF_FAILED';
+  | 'POLICY_BLOCKED' | 'LOCKED' | 'WRITE_FAILED' | 'QUOTA' | 'LIMIT' | 'NOT_AVAILABLE' | 'INVALID_INPUT' | 'KDF_FAILED' | 'CANCELLED';
 export type Fail = { ok: false; code: TransferCode };
 
 type Pending =
@@ -55,15 +55,24 @@ const mapVault = (e: unknown): TransferCode => {
 
 export class TransferService {
   private pending: Pending | null = null;
+  /** Iptal nesli: clear() her cagrida artar. Takas edilmis (calismaya baslamis) islemler her asenkron
+   *  sinirda kendi nesillerini karsilar; degistiyseler commit/sir teslimi yapmadan CANCELLED doner (F02). */
+  private cancelGen = 0;
 
   constructor(private readonly d: TransferDeps) {}
 
   private rng = (n: number): Uint8Array => (this.d.rng ?? randomBytes)(n);
   private id = (): string => (this.d.randomId ? this.d.randomId() : Array.from(this.rng(16), (b) => b.toString(16).padStart(2, '0')).join(''));
 
-  /** Kilit, baslangic, yeni kasa: bekleyen tum akislar gecersiz (A122: eski yetkiyle islem tamamlanmaz). */
+  /** Kilit, baslangic, yeni kasa: bekleyen ve CALISMAKTA OLAN tum akislar gecersiz (A122, F02).
+   *  Commit edilmis bir is geri alinamaz; bu sadece HENUZ commit olmamislari durdurur. */
   clear(): void {
     this.pending = null;
+    this.cancelGen++;
+  }
+
+  private cancelled(gen: number): boolean {
+    return gen !== this.cancelGen;
   }
 
   private take<K extends Pending['kind']>(kind: K, id: string): Extract<Pending, { kind: K }> | null {
@@ -101,20 +110,23 @@ export class TransferService {
    * Cihaz guveni, tarayici izinleri ve oturum dosyaya GIRMEZ (yalniz kasa icerigi).
    */
   async exportComplete(
-    s: OpenSession, id: string, kekB64: string, readPayload: () => Promise<unknown>, guard: () => boolean,
+    s: OpenSession, id: string, kekB64: string, readPayload: () => Promise<unknown>, guard: () => boolean | Promise<boolean>,
   ): Promise<{ ok: true; bytes: string; entries: number } | Fail> {
     const p = this.take('export', id);
     if (!p || p.epochId !== s.epochId || p.vaultId !== s.vaultId) return { ok: false, code: 'STALE' };
     this.pending = null;
+    const gen = this.cancelGen;
     if (!(await this.d.exportAllowed())) return { ok: false, code: 'POLICY_BLOCKED' }; // yetki tamamlanma aninda yeniden
     let kek: Uint8Array | null = null;
     try {
       kek = b64decStrict(kekB64);
       const payload = await readPayload();
-      if (!guard()) return { ok: false, code: 'LOCKED' };
+      if (!(await guard())) return { ok: false, code: 'LOCKED' };
+      if (this.cancelled(gen)) return { ok: false, code: 'CANCELLED' };
       const { bytes, dek } = await createVaultWithKek({ kek, salt: p.salt, payload, rng: this.rng, vaultId: crypto.randomUUID() });
       dek.fill(0);
-      if (!guard()) return { ok: false, code: 'LOCKED' };
+      if (!(await guard())) return { ok: false, code: 'LOCKED' };
+      if (this.cancelled(gen)) return { ok: false, code: 'CANCELLED' }; // dosya (sifreli) sir: iptal sonrasinda donmez
       const entries = (payload as { entries: unknown[] }).entries.length;
       return { ok: true, bytes: b64enc(bytes), entries };
     } catch (e) {
@@ -174,21 +186,25 @@ export class TransferService {
       return { ok: false, code: 'STALE' };
     }
     this.pending = null; // tek kullanim
+    const gen = this.cancelGen;
     let kekFile: Uint8Array | null = null;
     let kekNew: Uint8Array | null = null;
     try {
       kekFile = b64decStrict(p.kekFile);
       const u = await openVaultWithKek(pend.file, kekFile); // yanlis ana parola/bozuk tag/sema ihlali: yazim yok
       try {
+        if (this.cancelled(gen)) return { ok: false, code: 'CANCELLED' }; // KDF beklesinde clear/lock
         if (pend.intent === 'verify') return { ok: true, entries: u.payload.entries.length, replaced: false };
         if (typeof p.kekNew !== 'string') return { ok: false, code: 'INVALID_INPUT' };
         kekNew = b64decStrict(p.kekNew);
         const now = await this.d.repo.inspect();
         const meta = await this.d.repo.currentMeta();
+        if (this.cancelled(gen)) return { ok: false, code: 'CANCELLED' }; // yazim karari oncesi son kontrol
         if (now.state !== pend.state) return { ok: false, code: 'CONFLICT' }; // begin ile complete arasinda durum degisti
         // Yeni kasa: yeni vaultId + yeni salt + yeni DEK (dosyanin DEK'i yerel kasaya tasinmaz)
         const made = await createVaultWithKek({ kek: kekNew, salt: pend.newSalt, payload: u.payload, rng: this.rng, vaultId: crypto.randomUUID() });
         made.dek.fill(0);
+        if (this.cancelled(gen)) return { ok: false, code: 'CANCELLED' }; // commit oncesi mutlak son kontrol
         await this.d.repo.commit({
           expectedRevision: meta?.revision ?? null, newBytes: made.bytes, opId, allowReplace: true,
           quarantineCurrent: pend.state === 'RECOVERY_AVAILABLE' || pend.state === 'BOTH_INVALID' || pend.state === 'UNSUPPORTED',
@@ -231,18 +247,22 @@ export class TransferService {
     const p = this.take('rekey', id);
     if (!p || p.epochId !== s.epochId || p.vaultId !== s.vaultId || p.keyEpoch !== s.keyEpoch) return { ok: false, code: 'STALE' };
     this.pending = null;
+    const gen = this.cancelGen;
     let kek: Uint8Array | null = null;
     let newDek: Uint8Array | null = null;
     try {
       kek = b64decStrict(kekB64);
       const cur = await this.d.repo.readCurrent();
+      if (this.cancelled(gen)) return { ok: false, code: 'CANCELLED' }; // okuma beklesinde clear/lock
       if (!cur) return { ok: false, code: 'INVALID_VAULT' };
       const cp = parseEnvelope(cur.bytes);
       if (cp.header.vaultId !== s.vaultId || cp.header.keyEpoch !== s.keyEpoch) return { ok: false, code: 'CONFLICT' };
       await openWithDek(cur.bytes, s.dek); // oturum anahtari gercekten bu kasayi aciyor mu
       const r = await rekeyVaultWithKek({ bytes: cur.bytes, dek: s.dek, kek, salt: p.salt, rng: this.rng });
       newDek = r.dek;
+      if (this.cancelled(gen)) return { ok: false, code: 'CANCELLED' }; // kripto beklesinde clear/lock
       const op = await this.resealDeviceState(s, { vaultId: r.vaultId, keyEpoch: r.keyEpoch }, r.dek);
+      if (this.cancelled(gen)) return { ok: false, code: 'CANCELLED' }; // commit karari oncesi son kontrol
       await this.d.repo.commit({
         expectedRevision: cur.revision, newBytes: r.bytes, opId, dropPrevious: true, ...(op ? { deviceState: op } : {}),
       });
@@ -290,11 +310,13 @@ export class TransferService {
     const p = this.take('recover', id);
     if (!p) return { ok: false, code: 'STALE' };
     this.pending = null;
+    const gen = this.cancelGen;
     let kek: Uint8Array | null = null;
     try {
       kek = b64decStrict(kekB64);
       const k = kek;
       await this.d.repo.recoverFromPrevious(async (bytes) => {
+        if (this.cancelled(gen)) throw new VaultError('CONFLICT'); // verify beklesinde iptal: CAS yazimi baslamaz
         (await openVaultWithKek(bytes, k)).dek.fill(0);
       });
       return { ok: true };

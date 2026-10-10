@@ -50,25 +50,25 @@ const summary = (e: Entry): EntrySummary => ({
 const detail = (e: Entry): EntryDetail => ({ ...summary(e), notes: e.notes, createdAt: e.createdAt });
 
 /** Parola ve not icermeyen liste (arama/etiket UI'da yalniz bellekte, kilitte temizlenir). */
-export async function listEntries(svc: VaultService, s: Session, guard?: () => boolean): Promise<{ entries: EntrySummary[]; revision: number }> {
+export async function listEntries(svc: VaultService, s: Session, guard?: () => boolean | Promise<boolean>): Promise<{ entries: EntrySummary[]; revision: number }> {
   const { payload, revision } = await svc.read(s, guard);
   return { entries: payload.entries.map(summary), revision };
 }
 
-export async function getEntry(svc: VaultService, s: Session, id: string, guard?: () => boolean): Promise<EntryDetail | null> {
+export async function getEntry(svc: VaultService, s: Session, id: string, guard?: () => boolean | Promise<boolean>): Promise<EntryDetail | null> {
   const { payload } = await svc.read(s, guard);
   const e = payload.entries.find((x) => x.id === id);
   return e ? detail(e) : null;
 }
 
 /** Yalniz taze dogrulama sonrasi (cagiran worker `fresh:true` guard'i uygular) parolayi dondurur. */
-export async function revealPassword(svc: VaultService, s: Session, id: string, guard?: () => boolean): Promise<string | null> {
+export async function revealPassword(svc: VaultService, s: Session, id: string, guard?: () => boolean | Promise<boolean>): Promise<string | null> {
   const { payload } = await svc.read(s, guard);
   return payload.entries.find((x) => x.id === id)?.password ?? null;
 }
 
 export async function saveEntry(
-  svc: VaultService, s: Session, input: EntryInput, opts: { opId: string; guard?: () => boolean; now?: () => Date },
+  svc: VaultService, s: Session, input: EntryInput, opts: { opId: string; guard?: () => boolean | Promise<boolean>; now?: () => Date },
 ): Promise<{ id: string; created: boolean }> {
   const isNew = input.id === undefined;
   const fields: EntryFields = {
@@ -109,14 +109,14 @@ export async function saveEntry(
   return { id, created: isNew };
 }
 
-export async function deleteEntry(svc: VaultService, s: Session, id: string, opts: { opId: string; guard?: () => boolean }): Promise<void> {
+export async function deleteEntry(svc: VaultService, s: Session, id: string, opts: { opId: string; guard?: () => boolean | Promise<boolean> }): Promise<void> {
   await svc.mutate(s, (p) => {
     if (!p.entries.some((e) => e.id === id)) throw new VaultError('NOT_FOUND');
     return { ...p, entries: p.entries.filter((e) => e.id !== id) };
   }, opts);
 }
 
-export async function setAutoFillPreference(svc: VaultService, s: Session, enabled: boolean, opts: { opId: string; guard?: () => boolean }): Promise<void> {
+export async function setAutoFillPreference(svc: VaultService, s: Session, enabled: boolean, opts: { opId: string; guard?: () => boolean | Promise<boolean> }): Promise<void> {
   await svc.mutate(s, (p) => ({ ...p, preferences: { ...p.preferences, autoFillEnabled: enabled } }), opts);
 }
 
@@ -165,7 +165,7 @@ export function parseEntryInput(raw: unknown): EntryInput | null {
 
 /** Onaylanan yakalama: kaynak origin'e EXACT_ORIGIN kapsamli yeni kayit. */
 export async function addCapturedEntry(
-  svc: VaultService, s: Session, a: { origin: string; username: string; password: string; title: string }, opts: { opId: string; guard?: () => boolean; now?: () => Date },
+  svc: VaultService, s: Session, a: { origin: string; username: string; password: string; title: string }, opts: { opId: string; guard?: () => boolean | Promise<boolean>; now?: () => Date },
 ): Promise<{ id: string }> {
   const r = await saveEntry(svc, s, {
     title: a.title, username: a.username, notes: '', tags: [], autoFillEnabled: true,
@@ -176,7 +176,7 @@ export async function addCapturedEntry(
 
 /** Onaylanan guncelleme: yalniz parola ve updatedAt degisir; kapsam/kullanici adi/scopeRevision ayni kalir. */
 export async function setEntryPassword(
-  svc: VaultService, s: Session, entryId: string, password: string, opts: { opId: string; guard?: () => boolean; now?: () => Date },
+  svc: VaultService, s: Session, entryId: string, password: string, opts: { opId: string; guard?: () => boolean | Promise<boolean>; now?: () => Date },
 ): Promise<void> {
   const errs = validateEntryFields({ title: 'x', username: '', password, notes: '', tags: [], scopes: [{ type: 'CORPORATE_INNOVA' }] }, false);
   if (errs.some((x) => x.field === 'password')) throw new EntryValidationError(errs);

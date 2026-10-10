@@ -282,8 +282,12 @@ export class SessionManager {
     return this.serial(async () => {
       const nr = this.notReady();
       if (nr) return { ok: false as const, code: nr };
+      // Operation lease: bekletilen (asenkron) her kontrol sirasinda kilit/epoch nesli degisirse
+      // sir teslim etmeden don. Kilit, ilk await ONCESI senkron gen++ yaptigindan burada yakalanir.
+      const gen0 = this.gen;
       const rec = await this.readRecord();
       if (!rec) return { ok: false as const, code: 'LOCKED' as const };
+      if (gen0 !== this.gen) return { ok: false as const, code: 'LOCKED' as const };
       const now = this.p.now();
 
       const reason = await this.expiryReason(rec, now);
@@ -291,16 +295,21 @@ export class SessionManager {
         await this.lockInner(reason);
         return { ok: false as const, code: 'LOCKED' as const };
       }
+      if (gen0 !== this.gen) return { ok: false as const, code: 'LOCKED' as const };
       const lim = await this.o.limits();
+      if (gen0 !== this.gen) return { ok: false as const, code: 'LOCKED' as const };
       const os = await this.p.osIdleState(Math.max(MIN_LIMITS.idleSeconds, Math.min(rec.idleMs / 1000, lim.idleSeconds)));
+      if (gen0 !== this.gen) return { ok: false as const, code: 'LOCKED' as const }; // OS/politika beklesinde kilit
       if (os !== 'active') {
         await this.lockInner(os === 'locked' ? 'OS_LOCK' : 'IDLE');
         return { ok: false as const, code: 'LOCKED' as const };
       }
       if (await this.o.policyBlocked?.()) {
+        if (gen0 !== this.gen) return { ok: false as const, code: 'LOCKED' as const };
         await this.lockInner('POLICY');
         return { ok: false as const, code: 'POLICY_BLOCKED' as const };
       }
+      if (gen0 !== this.gen) return { ok: false as const, code: 'LOCKED' as const };
       if (req.epochId !== undefined && req.epochId !== rec.epochId) return { ok: false as const, code: 'STALE_EPOCH' as const };
       if (req.fresh && now - rec.lastAuth > FRESH_AUTH_MS) return { ok: false as const, code: 'FRESH_AUTH_REQUIRED' as const };
 
@@ -313,6 +322,8 @@ export class SessionManager {
         await this.p.setSession(next);
         if (req.activity) await this.reschedule(next);
       }
+      // Sir donusunden HEMEN ONCE son lease kontrolu: yazim asiminda kilit geldiyse DEK kopyasi donmez
+      if (gen0 !== this.gen) return { ok: false as const, code: 'LOCKED' as const };
       return { ok: true as const, session: { dek: b64decStrict(rec.dek), vaultId: rec.vaultId, keyEpoch: rec.keyEpoch, epochId: rec.epochId } };
     });
   }

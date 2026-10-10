@@ -1,6 +1,6 @@
 # Nihai kabul matrisi
 
-Üretici: `npm run acceptance:matrix` (kaynak: `spec/acceptance-v1.json` 160 + `spec/acceptance-prod.json` 80 + `artifacts/evidence/index.json`). Kaynak parmak izi: `2507f5b4f0b99a41…`
+Üretici: `npm run acceptance:matrix` (kaynak: `spec/acceptance-v1.json` 160 + `spec/acceptance-prod.json` 80 + `artifacts/evidence/index.json`). Kaynak parmak izi: `bc37300ebdbc9f48…`
 
 **Özet:** PASS 0 · NOT_RUN 80 · BLOCKED_EXTERNAL 8 · STALE 152 · FAIL 0 · ERROR 0 (toplam 240)
 

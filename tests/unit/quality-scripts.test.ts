@@ -123,7 +123,7 @@ describe('guvenlik tarama betigi yanlis-negatif kontrolu (A143, A008)', () => {
     const rules = rep.results.sast.findings.map((f: { rule: string }) => f.rule);
     expect(rules).toEqual(expect.arrayContaining(['eval', 'network-fetch', 'remote-url-literal']));
     rmSync(d, { recursive: true, force: true });
-  });
+  }, 60_000); // child process (node + npm audit + tarama) yalniz 5 sn varsayilani asabilir
 });
 
 describe('kanit/artefakt sizinti taramasi (A141)', () => {

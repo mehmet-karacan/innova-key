@@ -14,8 +14,9 @@ export interface Session {
 export interface MutateOptions {
   /** Islem kimligi: commit sonrasi cevap kaybolursa ayni opId ile retry duplicate uretmez. */
   opId: string;
-  /** Kilit/epoch denetimi; encrypt sonrasi ve commit oncesi cagrilir (false => LOCKED, commit yok). */
-  guard?: () => boolean;
+  /** Kilit/epoch denetimi; encrypt sonrasi ve commit oncesi cagrilir (false => LOCKED, commit yok).
+   *  Asenkron da olabilir: lease baglami (oturum nesli + kilit nesli) commit karar noktasinda dogrulanir (F01/F05). */
+  guard?: () => boolean | Promise<boolean>;
 }
 
 /** Tek yazici: tum mutation'lar bu siraya girer (Promise zinciri). */
@@ -53,13 +54,13 @@ export class VaultService {
     return { dek: u.dek, vaultId: u.parsed.header.vaultId, keyEpoch: u.parsed.header.keyEpoch };
   }
 
-  async read(session: Session, guard?: () => boolean): Promise<{ payload: Payload; revision: number }> {
-    if (guard && !guard()) throw new VaultError('LOCKED');
+  async read(session: Session, guard?: () => boolean | Promise<boolean>): Promise<{ payload: Payload; revision: number }> {
+    if (guard && !(await guard())) throw new VaultError('LOCKED');
     const cur = await this.repo.readCurrent();
     if (!cur) throw new VaultError('NO_VAULT');
     const { payload, parsed } = await openWithDek(cur.bytes, session.dek);
     this.assertSession(session, parsed.header.vaultId, parsed.header.keyEpoch);
-    if (guard && !guard()) throw new VaultError('LOCKED'); // kilitten sonra plaintext donmez
+    if (guard && !(await guard())) throw new VaultError('LOCKED'); // kilitten sonra plaintext donmez
     return { payload, revision: parsed.revision };
   }
 
@@ -70,7 +71,7 @@ export class VaultService {
   mutate(session: Session, fn: (p: Payload) => Payload, opts: MutateOptions): Promise<CommitStatus> {
     return this.exclusive(async () => {
       const guard = opts.guard ?? (() => true);
-      if (!guard()) throw new VaultError('LOCKED');
+      if (!(await guard())) throw new VaultError('LOCKED');
       const cur = await this.repo.readCurrent();
       if (!cur) throw new VaultError('NO_VAULT');
       if (cur.opId === opts.opId) return 'ALREADY_APPLIED';
@@ -78,7 +79,7 @@ export class VaultService {
       this.assertSession(session, parsed.header.vaultId, parsed.header.keyEpoch);
       const next = fn(structuredClone(payload));
       const bytes = await sealRevision(parsed, session.dek, next, this.rng); // IDB transaction disinda
-      if (!guard()) throw new VaultError('LOCKED'); // prepare -> encrypt -> commit arasi kilit
+      if (!(await guard())) throw new VaultError('LOCKED'); // prepare -> encrypt -> commit arasi kilit/epoch degisimi
       return this.repo.commit({ expectedRevision: cur.revision, newBytes: bytes, opId: opts.opId });
     });
   }

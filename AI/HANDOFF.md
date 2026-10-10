@@ -1,6 +1,6 @@
 # İnnova Anahtar — Aktif Görev Devri
 
-**Görev:** INNOVA-KEY-PROD-20261010-R1 · **Durum:** BLOCKED_INTERNAL · **Checkpoint:** R1-0002
+**Görev:** INNOVA-KEY-PROD-20261010-R1 · **Durum:** BLOCKED_INTERNAL · **Checkpoint:** R1-0003
 **Otorite:** Kök `AKTIF_GOREV.md` (sha256 `740304c6…c8c1b`). Eski görev: `docs/archive/AKTIF_GOREV_V1.md` (arşiv, hash `8141a61c…`).
 
 ## Başlangıç protokolü
@@ -10,10 +10,17 @@
 4. `nextAction`'daki adımdan devam et; DONE kabul etmeden önce kanıtı (artifact + exit code) doğrula.
 
 ## Son gerçek durum (2026-10-10)
-- **P00 neredeyse tamam:** ZIP↔Git fark raporu `artifacts/runs/baseline-20261010/zip-git-diff.json` (300/300 aynı; tek fark üretilen envanter dosyası). Kataloglar `spec/acceptance-v1.json` (160) + `spec/acceptance-prod.json` (80) üretildi; `scripts/acceptance-matrix.mjs` JSON kataloğa bağlı (artık aktif görev metnine bağlı değil).
-- **Baseline:** `npm run typecheck` PASS. `npm test`: 497 passed / 4 failed — 4 hata paralel yük altında KDF ağır testleri yüzünden timeout (bireysel çalıştırmada 52/52 geçti). Log: `artifacts/runs/baseline-20261010/test-run.log`.
-- **Matris:** `npm run acceptance:matrix` → 152 STALE (kaynak parmak izi değişti, eski kanıt yeni kaynak için geçerli değil), 8 BLOCKED_EXTERNAL, 80 PROD NOT_RUN. Bu dürüst başlangıç durumudur; eski PASS'lar otomatik güncel sayılmaz.
+- **P00 DONE:** ZIP↔Git fark raporu `artifacts/runs/baseline-20261010/zip-git-diff.json` (300/300 aynı; tek fark üretilen envanter dosyası). Kataloglar `spec/acceptance-v1.json` (160) + `spec/acceptance-prod.json` (80) üretildi; `scripts/acceptance-matrix.mjs` JSON kataloğa bağlı. Katalog testi `tests/unit/catalogs.test.ts` 6/6.
+- **P01 DONE:** F01/F02/F05 kapatıldı. Önce `tests/unit/operation-lease.test.ts` (11 test) mevcut kaynakta 11/11 FAIL (bulgular yeniden üretildi), sonra düzeltme. Değişenler:
+  - `src/core/session.ts` — `guardInner` her async sinirda (osIdleState/policyBlocked/setSession öncesi ve **sir donusunden hemen once**) `gen` karsilama; kilit/epoch degisiminde DEK kopyasi donmez.
+  - `src/core/transfer.ts` — `cancelGen` iptal nesli; `clear()` hem pending hem calisan islemi iptal eder; rekey/import/export/recover her asenkron sinirda + commit karari oncesi kontrol (yeni `CANCELLED` kodu).
+  - `src/core/worker.ts` — `depsCache` tek `VaultService`/`DeviceTrustStore` (F05 tek koordinator); `leaseGuard(lockGen)`; `withSession`/`withOpenSession` `lease` parametresi; CRUD/reveal/copy/capture/trust yollari lease ile commit sinirina bagli.
+  - `src/vault/service.ts` — `mutate`/`read` guard async destekli (`() => boolean | Promise<boolean>`).
+  - `src/core/entries.ts`, `src/core/site.ts` — guard/lease imza guncellemeleri.
+- **Test durumu:** `npm test` → **518/518 PASS**, `npm run typecheck` PASS. (Baseline 497/501'deki 4 yuk-timeout: 3'ü kendiliginden gecti; 1'i `quality-scripts` SAST testine 60s timeout eklendi — assertion degismedi, child process `npm audit` cagrisi.)
+- **Matris:** `npm run acceptance:matrix` → kaynak degistigi icin 152 STALE, 8 BLOCKED_EXTERNAL, 80 PROD NOT_RUN. Eski PASS'lar otomatik guncel sayilamaz; P10'da yeniden hesaplanir.
 - **Dikkat:** `github-token.txt` kök dizinde ama git takip etmiyor (`.git/info/exclude`). Asla commit/stage yapma; dokunma.
+- **Bilinçli kapsam daraltması:** P01-04'te "araya baska commit girmis opId retry" (PROD-020) P01'de tam kapatilmadi; `cur.opId` yalniz SON op'i tutuyor. Bu, kalici idempotency kaydi gerektirdiginden P02/DB tarafina (PROD-020) birakildi; P01 anlik opId retry'ini (ALREADY_APPLIED) kapiyor.
 
 ## Değiştirilmiş dosyalar (bu oturum)
 `AKTIF_GOREV.md` (yeni), `docs/archive/AKTIF_GOREV_V1.md`, `spec/acceptance-{v1,prod}.json`, `scripts/export-acceptance-catalogs.mjs`, `scripts/acceptance-matrix.mjs`, `AI/*`, `artifacts/runs/baseline-20261010/*`, `docs/ACCEPTANCE-MATRIX.md`, `artifacts/acceptance.json`.
@@ -27,7 +34,7 @@ node scripts/export-acceptance-catalogs.mjs
 ```
 
 ## TEK sonraki somut eylem
-**P01-01:** `tests/unit/session.test.ts` (veya yeni `tests/unit/session-cancellation.test.ts`) içine F01 regresyonunu ekle: `guard()` OS/politika bekleyişindeyken `lock()` iste → bekleyen guard'ın `ok:true` + oturum anahtarı kopyası döndürdüğünü gösteren barrier kontrollü senaryo. Test önce FAIL olmalı (bulgunun mevcut kaynakta yaşadığının kanıtı). Sonra F02 için `transfer.test.ts` rekey/replace-import `clear()` regresyonları (P01-02).
+**P02-01 (F03 recovery CAS):** `tests/unit/vault-repo.test.ts` (veya yeni `tests/unit/recovery-race.test.ts`) içine `recoverFromPrevious` verify beklerken current/previous degisim senaryosunu ekle: verify askida iken baska bir yazim current'i degistirsin, verify tamamlansin, `recoverComplete` → CONFLICT + sifir recovery yazimi. Once FAIL olmali (mevcut kaynak `repository.ts:264-286` verify beklerken current/previous'i yeniden okumuyor/karsilastirmiyor). Sonra `recoverFromPrevious`'e verify sonrasi transaction icerisinde yeniden-okuma + atomik CAS ekle (F03).
 
 ## Sınırlar
 - Gerçek kullanıcı kasası/şifre yok; tüm testler sentetik. Sır log/kanıt/checkpoint'e girmez.
