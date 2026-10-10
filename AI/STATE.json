@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "taskId": "INNOVA-KEY-PROD-20261010-R1",
+  "checkpointId": "R1-0002",
+  "previousCheckpointId": "REVIEW-0001",
+  "phase": "IMPLEMENTATION",
+  "releaseStatus": "BLOCKED_INTERNAL",
+  "source": {
+    "kind": "USER_UPLOADED_ZIP",
+    "archive": "innova-key-main.zip",
+    "archiveBytes": 2355354,
+    "archiveSha256": "3a1c75237ee4201afd2541a505fa948050161089d61025f16ab4e129d0abe213",
+    "fileCount": 300,
+    "baselineTaskSha256": "8141a61cbd25b2c0a31efff38e0d542dbfb3870ad9a7a8c725b67a3a2326d058",
+    "activeTaskSha256": "740304c69b02b166df85c17d72bb7806e4f25cb0936b593ab525a882335c8c1b",
+    "gitHead": "0848d796e94fa693b1102f8b117a705cf3ba39ef",
+    "gitBranch": "main",
+    "gitRemote": "https://github.com/mehmet-karacan/innova-key.git",
+    "gitStatusVerified": true,
+    "zipVsGit": "300/300 dosya ayni; tek fark artifacts/evidence/workspace-inventory.txt (uretilen envanter); node_modules/dist/coverage git'de, zip'te yok (beklenen). github-token.txt git'i takip etmiyor (.git/info/exclude).",
+    "productCodeModified": false
+  },
+  "review": {
+    "sourceReviewCompleted": true,
+    "findings": ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F10", "F11", "F12", "F13", "F14", "F15", "F16"],
+    "focusedUnexpectedBehaviorCasesConfirmed": 11,
+    "findingsFixedByThisReview": 0,
+    "fullProjectTests": "NOT_RUN",
+    "unalteredChromePackageAcceptance": "NOT_RUN",
+    "unalteredEdgePackageAcceptance": "NOT_RUN",
+    "realIndexedDbRecoveryRace": "NOT_RUN",
+    "independentSecurityApproval": "NOT_RUN"
+  },
+  "requirements": {
+    "legacyCatalog": "spec/acceptance-v1.json (160, A001-A160)",
+    "prodCatalog": "spec/acceptance-prod.json (80, PROD-001-PROD-080)",
+    "catalogMigrationRequired": false,
+    "legacyPassesAreCurrentByDefault": false
+  },
+  "implementation": {
+    "P00": "IN_PROGRESS", "P01": "TODO", "P02": "TODO", "P03": "TODO",
+    "P04": "TODO", "P05": "TODO", "P06": "TODO", "P07": "TODO",
+    "P08": "TODO", "P09": "TODO", "P10": "TODO"
+  },
+  "currentRunId": null,
+  "currentSourceSha256": null,
+  "currentPayloadSha256": null,
+  "currentTestsVerified": [],
+  "productionApprovals": [],
+  "baseline": {
+    "toolchain": { "node": "v24.14.1", "npm": "11.11.0", "typescript": "7.0.2", "vitest": "5.0.3", "esbuild": "0.28.2", "playwright": "1.63.0" },
+    "typecheck": "PASS (tsc --noEmit)",
+    "testSuite": "497 passed / 4 failed (501); 4 hata paralel yukaltiminda KDF agir testleri nedeniyle timeout; serbest calistirilinda 52/52 gecti (bytes-b64, generator, transfer). Tekrarlanabilirlik: yuk altiminda flaky timeout riski NOTED.",
+    "testLog": "artifacts/runs/baseline-20261010/test-run.log"
+  },
+  "reviewEnvironmentLimits": [
+    "npm.ps1 execution policy nedeniyle npm.cmd kullanilir (policy degistirilmedi)",
+    "Yonetilmis Chromium politikasi navigation tabanli IDB probe'u blokluyor (gercek IDB yarisi testleri P02'de fake-indexeddb + sinirli gercek IDB ile kurulacak)"
+  ],
+  "nextAction": {
+    "workPackage": "P01",
+    "action": "F01/F02 regresyonlarini once mevcut worker/servis wiring ile yeniden uret: tests/unit'e barrier kontrollu guard-lock yarisi ve transfer clear/iptal testlerini ekle (once FAIL olmali).",
+    "then": "Lifecycle lease kontrati: operationId/sessionEpoch/lockGeneration ile senkron iptal; src/core/session.ts + src/core/worker.ts + src/core/transfer.ts."
+  },
+  "secretsStoredInCheckpoint": false
+}

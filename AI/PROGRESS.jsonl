@@ -1,0 +1,6 @@
+{"ts":"2026-10-10T00:00:00Z","actor":"opencode/Qwen3.8-27B-IT","checkpoint":"R1-0001","prev":null,"event":"TASK_ACCEPTED","detail":"AKTIF_GOREV (3).md okundu; P00 baslatildi"}
+{"ts":"2026-10-10T00:00:00Z","actor":"opencode/Qwen3.8-27B-IT","checkpoint":"R1-0001","prev":"R1-0001","event":"BASELINE","detail":"git HEAD 0848d79 main, remote github.com/mehmet-karacan/innova-key; zip 300 dosya 3a1c7523; 300/300 ayni, tek fark artifacts/evidence/workspace-inventory.txt"}
+{"ts":"2026-10-10T00:00:00Z","actor":"opencode/Qwen3.8-27B-IT","checkpoint":"R1-0002","prev":"R1-0001","event":"ARCHIVE","detail":"Eski gorev docs/archive/AKTIF_GOREV_V1.md (8141a61c); yeni gorev AKTIF_GOREV.md (740304c6)"}
+{"ts":"2026-10-10T00:00:00Z","actor":"opencode/Qwen3.8-27B-IT","checkpoint":"R1-0002","prev":"R1-0002","event":"CATALOG","detail":"spec/acceptance-v1.json(160)+acceptance-prod.json(80) uretildi; acceptance-matrix.mjs JSON'a baglandi; 152 STALE/8 BLOCKED/80 NOT_RUN"}
+{"ts":"2026-10-10T00:00:00Z","actor":"opencode/Qwen3.8-27B-IT","checkpoint":"R1-0002","prev":"R1-0002","event":"TEST","detail":"typecheck PASS; npm test 497/501 (4 yuk-timeout); log artifacts/runs/baseline-20261010/test-run.log"}
+{"ts":"2026-10-10T00:00:00Z","actor":"opencode/Qwen3.8-27B-IT","checkpoint":"R1-0002","prev":"R1-0002","event":"NEXT","detail":"P01-01 F01 guard-lock yarisi regresyonu (once FAIL)"}

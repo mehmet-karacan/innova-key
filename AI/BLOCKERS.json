@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "updatedAtUtc": "2026-10-10T00:00:00Z",
+  "blockers": [
+    {
+      "id": "BK-001",
+      "kind": "EXTERNAL_AUTHORITY",
+      "title": "Managed Chrome/Edge cihazı ve politika yetkisi",
+      "affects": ["P09", "PROD-069", "PROD-070", "A137", "A138", "A139", "A153", "A154"],
+      "reason": "Yönetilen tarayıcı kurulumu, ExtensionInstallForcelist/ExtensionSettings politikası ve gerçek cihazda doğrulama IT yetkisi gerektirir; model erişemez.",
+      "neededAction": "IT yöneticisi: test cihazına eklentiyi policy ile kurup senaryoları çalıştırıp kanıt (rapor + policy dump) üretmeli.",
+      "evidenceWaitingFor": null,
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "BK-002",
+      "kind": "EXTERNAL_AUTHORITY",
+      "title": "Stable extension identity, imza ve dağıtım kanalı",
+      "affects": ["P09", "PROD-071", "A153", "A154", "A157"],
+      "reason": "Google/Microsoft store hesapları, keypair ve update kanalı kurumca sağlanmalı; imzasız dağıtım prod sayılmaz.",
+      "neededAction": "Ürün sahibi: yayınlama hesabı + imza sahipliği + kanal seçimi (store/enterprise self-host) onayı.",
+      "evidenceWaitingFor": null,
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "BK-003",
+      "kind": "EXTERNAL_AUTHORITY",
+      "title": "Bağımsız güvenlik/kripto incelemesi ve kurumsal risk/yayın onayı",
+      "affects": ["P09", "P10", "PROD-074", "PROD-075", "A157"],
+      "reason": "Uygulayıcıdan ayrı inceleme; model self-approve yapamaz.",
+      "neededAction": "Yetkili inceleme kuruluşu/kişi + ürün/risk onayı; rapor artifact'ına bağlanmalı.",
+      "evidenceWaitingFor": null,
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "BK-004",
+      "kind": "ENVIRONMENT",
+      "title": "npm.ps1 execution policy (npm alias engeli)",
+      "affects": ["P00", "P08"],
+      "reason": "PowerShell execution policy imzalanmamış npm.ps1'i engelliyor.",
+      "neededAction": "npm.cmd kullanımı (applied, policy değiştirilmedi). Kalıcı çözüm için kurum IT policy güncellemesi (opsiyonel).",
+      "evidenceWaitingFor": null,
+      "status": "MITIGATED"
+    },
+    {
+      "id": "BK-005",
+      "kind": "ENVIRONMENT",
+      "title": "Navigation-tabanlı gerçek IDB probe'ları tarayıcı yönetimi tarafından engelli",
+      "affects": ["P02"],
+      "reason": "Yönetilmiş Chromium policy navigation'a ERR_BLOCKED_BY_ADMINISTRATOR veriyor; gerçek IndexedDB yarış testleri P02'de fake-indexeddb + mümkünse gerçek Chrome headless ile kurulacak.",
+      "neededAction": "P02'de gerçek IDB testi için uygun ortam; yoksa fake-indexeddb kanıtı + BLOCKED_ENVIRONMENT etiketi.",
+      "evidenceWaitingFor": null,
+      "status": "OPEN"
+    }
+  ]
+}

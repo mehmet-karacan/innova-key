@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "taskId": "INNOVA-KEY-PROD-20261010-R1",
+  "updatedAtUtc": "2026-10-10T00:00:00Z",
+  "workPackages": [
+    { "id": "P00", "status": "IN_PROGRESS", "tasks": [
+      { "id": "P00-01", "title": "Git/HEAD/remote/zip baseline envanteri", "findingIds": [], "criterionIds": ["PROD-001"], "status": "DONE", "changedFiles": ["artifacts/runs/baseline-20261010/"], "testsRun": "zip-vs-git hash karsilastirma (300 dosya)", "evidence": "artifacts/runs/baseline-20261010/zip-git-diff.json", "blockers": [], "nextAction": null },
+      { "id": "P00-02", "title": "Eski gorev arsivi + yeni gorev konumu", "findingIds": [], "criterionIds": ["PROD-002"], "status": "DONE", "changedFiles": ["docs/archive/AKTIF_GOREV_V1.md", "AKTIF_GOREV.md"], "testsRun": "hash dogrulama", "evidence": "STATE.json source.baselineTaskSha256/activeTaskSha256", "blockers": [], "nextAction": null },
+      { "id": "P00-03", "title": "Surlu kataloglar: spec/acceptance-v1.json + spec/acceptance-prod.json + uretiici betik", "findingIds": ["F14"], "criterionIds": ["PROD-002"], "status": "DONE", "changedFiles": ["scripts/export-acceptance-catalogs.mjs", "spec/acceptance-v1.json", "spec/acceptance-prod.json", "scripts/acceptance-matrix.mjs"], "testsRun": "node scripts/export-acceptance-catalogs.mjs (160+80); acceptance:matrix", "evidence": "artifacts/acceptance.json", "blockers": [], "nextAction": "parser/validator unit testi (P00-06)" },
+      { "id": "P00-04", "title": "Toolchain uyumu + baseline test sonucu", "findingIds": [], "criterionIds": ["PROD-003"], "status": "DONE", "changedFiles": ["artifacts/runs/baseline-20261010/test-run.log"], "testsRun": "npm run typecheck (PASS); npm test (497/501, 4 yuk-timeout)", "evidence": "artifacts/runs/baseline-20261010/test-run.log", "blockers": [], "nextAction": null },
+      { "id": "P00-05", "title": "AI/ checkpoint dosyalari (STATE, TASKS, HANDOFF, DECISIONS, PROGRESS, BLOCKERS)", "findingIds": [], "criterionIds": ["PROD-001", "PROD-078"], "status": "IN_PROGRESS", "changedFiles": ["AI/"], "testsRun": null, "evidence": null, "blockers": [], "nextAction": "P01 baslangicinda tamamla" },
+      { "id": "P00-06", "title": "Katalog parser/validator unit testi (once test)", "findingIds": ["F14"], "criterionIds": ["PROD-002", "PROD-049"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": "tests/unit/catalogs.test.ts: idempotent cikti, 160/80 sayi, tekrar/unknown ID, bozuk dosya fail" }
+    ]},
+    { "id": "P01", "status": "TODO", "tasks": [
+      { "id": "P01-01", "title": "F01 guard-lock yarisi regresyonu (once FAIL)", "findingIds": ["F01"], "criterionIds": ["PROD-004", "PROD-005"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": "session.test.ts barrier senaryolari" },
+      { "id": "P01-02", "title": "F02 transfer clear/iptal regresyonu (once FAIL)", "findingIds": ["F02"], "criterionIds": ["PROD-006", "PROD-007", "PROD-008", "PROD-009"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": "transfer.test.ts rekey/replace-import clear senaryolari" },
+      { "id": "P01-03", "title": "Lifecycle lease kontrati + senkron iptal (session/worker/transfer)", "findingIds": ["F01", "F02"], "criterionIds": ["PROD-004", "PROD-005", "PROD-009"], "status": "TODO", "dependencies": ["P01-01", "P01-02"], "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null },
+      { "id": "P01-04", "title": "Tek koordinator: worker deps() tek instance, tum handler'lar ortak kuyruk", "findingIds": ["F05"], "criterionIds": ["PROD-010", "PROD-011", "PROD-020"], "status": "TODO", "dependencies": ["P01-03"], "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null },
+      { "id": "P01-05", "title": "F12 core taraf: UI epoch/sequence guard'lari (app.ts/api.ts)", "findingIds": ["F12"], "criterionIds": ["PROD-041", "PROD-042", "PROD-043"], "status": "TODO", "dependencies": ["P01-03"], "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null }
+    ]},
+    { "id": "P02", "status": "TODO", "tasks": [
+      { "id": "P02-01", "title": "F03 recovery CAS (verify beklerken current/previous degisimi)", "findingIds": ["F03"], "criterionIds": ["PROD-012", "PROD-013", "PROD-017"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": "vault-repo.test.ts fake-indexeddb yarisi" },
+      { "id": "P02-02", "title": "F04 AEAD hasari akisi (inspect/verify ayrimi, recovery yolu)", "findingIds": ["F04"], "criterionIds": ["PROD-014", "PROD-015", "PROD-016"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null },
+      { "id": "P02-03", "title": "F16 key/quarantine/device-state yasiem dongusu + quota/abort dayanikliligi", "findingIds": ["F16"], "criterionIds": ["PROD-017", "PROD-018", "PROD-019"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null }
+    ]},
+    { "id": "P03", "status": "TODO", "tasks": [
+      { "id": "P03-01", "title": "F06 candidate claim/confirm idempotency + path koruma", "findingIds": ["F06"], "criterionIds": ["PROD-021", "PROD-022"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null },
+      { "id": "P03-02", "title": "F07 submitter/form baglamli capture + kilitli preflight + dedup/cleanup", "findingIds": ["F07"], "criterionIds": ["PROD-023", "PROD-024", "PROD-025", "PROD-026"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null },
+      { "id": "P03-03", "title": "Ortak hesap kapsam etkisi UI acikligi", "findingIds": ["F06"], "criterionIds": ["PROD-027"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null }
+    ]},
+    { "id": "P04", "status": "TODO", "tasks": [
+      { "id": "P04-01", "title": "F08 DOM reentrancy/action/shadow/origin sabitligi", "findingIds": ["F08"], "criterionIds": ["PROD-028", "PROD-029", "PROD-030", "PROD-031", "PROD-040"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null },
+      { "id": "P04-02", "title": "F09 odak fail-closed + BUSY cleanup", "findingIds": ["F09"], "criterionIds": ["PROD-032", "PROD-033"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null },
+      { "id": "P04-03", "title": "F10 cok hesapli iki adim fill + frame hedefi", "findingIds": ["F10"], "criterionIds": ["PROD-034", "PROD-035", "PROD-036"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null },
+      { "id": "P04-04", "title": "F11 SPA/BFCache/tarama butcesi", "findingIds": ["F11"], "criterionIds": ["PROD-037", "PROD-038", "PROD-039"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null }
+    ]},
+    { "id": "P05", "status": "TODO", "tasks": [
+      { "id": "P05-01", "title": "F12 UI late response guard'larinin tamamlandigi kismi test + aksesibilita/zoom/klavye", "findingIds": ["F12"], "criterionIds": ["PROD-041", "PROD-042", "PROD-043", "PROD-044", "PROD-045", "PROD-046"], "status": "TODO", "dependencies": ["P01-05"], "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null }
+    ]},
+    { "id": "P06", "status": "TODO", "tasks": [
+      { "id": "P06-01", "title": "F14 tek run-manifest + schema dogrulama + fail-closed validator", "findingIds": ["F14"], "criterionIds": ["PROD-047", "PROD-048", "PROD-049", "PROD-050", "PROD-051", "PROD-052", "PROD-053"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null },
+      { "id": "P06-02", "title": "Validator adversarial test matrisi", "findingIds": ["F14"], "criterionIds": ["PROD-048", "PROD-050"], "status": "TODO", "dependencies": ["P06-01"], "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null }
+    ]},
+    { "id": "P07", "status": "TODO", "tasks": [
+      { "id": "P07-01", "title": "F13 unchanged-artifact kabul (before/after hash, negatif tek bayt)", "findingIds": ["F13"], "criterionIds": ["PROD-054", "PROD-055", "PROD-056", "PROD-057"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null },
+      { "id": "P07-02", "title": "Coverage ozdesligi + kritik kapsam esikleri + mutation genisletme", "findingIds": ["F13", "F14"], "criterionIds": ["PROD-058", "PROD-059", "PROD-060"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null }
+    ]},
+    { "id": "P08", "status": "TODO", "tasks": [
+      { "id": "P08-01", "title": "F15 paket/notice/ikon/CI + KAT + supply chain", "findingIds": ["F15"], "criterionIds": ["PROD-062", "PROD-063", "PROD-064", "PROD-065", "PROD-066", "PROD-067", "PROD-068"], "status": "TODO", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null }
+    ]},
+    { "id": "P09", "status": "TODO", "tasks": [
+      { "id": "P09-01", "title": "Dis kapilar: managed pilot, imza, bağımsız inceleme, kurum onayı", "findingIds": ["F15"], "criterionIds": ["PROD-069", "PROD-070", "PROD-071", "PROD-072", "PROD-073", "PROD-074", "PROD-075", "PROD-076"], "status": "BLOCKED_EXTERNAL", "changedFiles": [], "testsRun": null, "evidence": null, "blockers": ["BK-001", "BK-002", "BK-003"], "nextAction": "Dis eylem listesi BLOCKERS.json'da" }
+    ]},
+    { "id": "P10", "status": "TODO", "tasks": [
+      { "id": "P10-01", "title": "Son kapi: tam matris, PRODUCTION-READINESS.html/JSON, handoff", "findingIds": [], "criterionIds": ["PROD-077", "PROD-078", "PROD-079", "PROD-080"], "status": "TODO", "dependencies": ["P01-05", "P02-03", "P03-03", "P04-04", "P05-01", "P06-02", "P07-02", "P08-01"], "changedFiles": [], "testsRun": null, "evidence": null, "blockers": [], "nextAction": null }
+    ]}
+  ]
+}

@@ -1,0 +1,810 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "acceptance-prod",
+  "sourceTaskId": "INNOVA-KEY-PROD-20261010-R1",
+  "sourceFile": "AKTIF_GOREV.md",
+  "sourceSha256": "740304c69b02b166df85c17d72bb7806e4f25cb0936b593ab525a882335c8c1b",
+  "count": 80,
+  "items": [
+    {
+      "id": "PROD-001",
+      "title": "ZIP/HEAD ayrımı",
+      "criterion": "Kaynak envanteri gerçek dosya hashlerinden üretilir; doğrulanmamış Git HEAD null/UNKNOWN kalır. Kullanıcı değişiklikleri kaybolmaz.",
+      "workPackage": "P00",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-002",
+      "title": "Katalog korunumu",
+      "criterion": "Eski 160 ID birebir korunur; PROD kataloğu ayrıdır. Aktif görev metni değişince gereksinim/test kümesi kendiliğinden değişmez.",
+      "workPackage": "P00",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-003",
+      "title": "Toolchain",
+      "criterion": "Exact Node/npm/TS/lock uyumu kayıtlıdır; kurulamayan araç NOT_RUN/BLOCKED_ENVIRONMENT, eski log güncel PASS değildir.",
+      "workPackage": "P00",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-004",
+      "title": "Guard/lock yarışı",
+      "criterion": "Guard her await sonrası lease kontrol eder; kilit isteği eski guard’ın anahtar/oturum teslimini engeller. P01 regresyonu güvenli beklentiyle geçer.",
+      "workPackage": "P01",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-005",
+      "title": "Senkron iptal",
+      "criterion": "İptal generation ilk await öncesi değişir; gecikmiş onLock callback veya sonradan oluşturulmuş guard eski epoch’u geçerli kılamaz.",
+      "workPackage": "P01",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-006",
+      "title": "Rekey iptali",
+      "criterion": "Rekey crypto/read aşamasındayken clear/lock/policy revoke: henüz commit edilmemiş işlem sıfır mutation; P02 regresyonu.",
+      "workPackage": "P01",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-007",
+      "title": "Import iptali",
+      "criterion": "Replace-import sırasında clear/lock/UI iptali: current/previous/deviceState değişmez; P03 regresyonu.",
+      "workPackage": "P01",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-008",
+      "title": "Diğer yan etkiler",
+      "criterion": "Export/CRUD/capture/trust/recovery/reset aynı cancellation kontratındadır; hiçbir hassas yol unutulmuş optional guard ile açık kalmaz.",
+      "workPackage": "P01",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-009",
+      "title": "Commit sonrası gerçek",
+      "criterion": "Commit tamamlandıktan sonraki iptal/yanıt kaybı duplicate veya yalancı rollback üretmez; applied sonucu doğru raporlanır.",
+      "workPackage": "P01",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-010",
+      "title": "Tek koordinatör",
+      "criterion": "Worker wiring’de mutation kuyruğu ortaktır; farklı UI/handler/new service instance yarışı kontrol altındadır ve deadlock yoktur.",
+      "workPackage": "P01",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-011",
+      "title": "Yeniden başlatma",
+      "criterion": "Worker kapanışı/restart sırasında lease/pending/sonuçlar güvenle doğrulanır; sıfırdan yanlış kasa yaratılmaz, eski yetki canlanmaz.",
+      "workPackage": "P01",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-012",
+      "title": "Recovery CAS",
+      "criterion": "Verify beklerken current veya previous değişirse CONFLICT ve sıfır recovery yazımı; gerçek IndexedDB test kanıtı vardır.",
+      "workPackage": "P02",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-013",
+      "title": "Kimlik bağı",
+      "criterion": "Aynı revision fakat farklı vaultId/keyEpoch/hash recovery/commit eşleşmesi sayılmaz.",
+      "workPackage": "P02",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-014",
+      "title": "AEAD hasarı",
+      "criterion": "Geçerli formatlı bozuk ciphertext/tag ile yanlış parola ve bütünlük/kurtarma akışları doğru ayrılır; sağlam previous doğrulanabilir.",
+      "workPackage": "P02",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-015",
+      "title": "Yanlış master",
+      "criterion": "Yanlış ana parola sıfır kalıcı değişiklik yapar, hiçbir otomatik recovery/reset tetiklemez.",
+      "workPackage": "P02",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-016",
+      "title": "İleri format",
+      "criterion": "Desteklenmeyen yeni format/schema korunur; downgrade veya eski previous’a sessiz geçiş yoktur.",
+      "workPackage": "P02",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-017",
+      "title": "Kurtarma atomikliği",
+      "criterion": "Current/previous/quarantine/device state sözleşmesi testlidir; yarım import/rekey/recovery ve yanlış anahtarlı trust kalmaz.",
+      "workPackage": "P02",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-018",
+      "title": "Quota/abort",
+      "criterion": "Gerçek IDB transaction abort/quota/blocked/versionchange testlerinde eski sağlam veri korunur, retry anlaşılırdır.",
+      "workPackage": "P02",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-019",
+      "title": "Eski kopyalar",
+      "criterion": "Rekey sonrası previous/quarantine/harici yedek davranışı ölçülüp belgelenir; kanıtlanmamış secure erase/revocation iddiası yoktur.",
+      "workPackage": "P02",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-020",
+      "title": "İdempotency",
+      "criterion": "Yanıt kaybı, araya başka mutation girmesi ve worker restart altında aynı onay en fazla bir kalıcı etki yapar.",
+      "workPackage": "P02",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-021",
+      "title": "Tek aday tek kayıt",
+      "criterion": "Eşzamanlı iki candidate confirm iki kayıt üretmez; P05 güvenli beklentiyle geçer; claim hata/retry durumları testlidir.",
+      "workPackage": "P03",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-022",
+      "title": "Kaynak path",
+      "criterion": "EXACT_PATH /login adayının confirm/update işlemi doğru path kapsamında kalır; root fallback ile duplicate yaratılmaz.",
+      "workPackage": "P03",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-023",
+      "title": "Onay yeniden doğrulama",
+      "criterion": "TTL/session/permission/policy/scope değişmiş candidate kaydedilmez; eski hedefin üzerine yanlış parola yazılmaz.",
+      "workPackage": "P03",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-024",
+      "title": "Submitter bağlamı",
+      "criterion": "Alakasız button/role=button/Enter yanlış formu capture etmez; gerçek submitter ve associated form dikkate alınır.",
+      "workPackage": "P03",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-025",
+      "title": "Kilitli capture",
+      "criterion": "Kilit/izin/politika sinyali secret read öncesi ve core’da kontrol edilir; kilitli aday biriktirme ve tuş kaydı yoktur.",
+      "workPackage": "P03",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-026",
+      "title": "Dedup/cleanup",
+      "criterion": "Click+submit/Enter/transport throw/navigation ile lastSent ve geçici sırlar sınırlı ömürlüdür, finally temizlenir.",
+      "workPackage": "P03",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-027",
+      "title": "Ortak hesap",
+      "criterion": "Ortak kurumsal şifre güncellemesinin kapsam etkisi açık; otomatik hedef tahminiyle yanlış hesabı güncelleme yoktur.",
+      "workPackage": "P03",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-028",
+      "title": "DOM reentrancy",
+      "criterion": "Username input/change sonrası password alanı text/OTP/hidden/detached/başka forma dönüşürse kalan sır yazılmaz; P09 regresyonu.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-029",
+      "title": "Bütün action hedefleri",
+      "criterion": "İkinci/sonraki ve dışarıdaki form-associated submitter dahil bütün etkili action kontrolleri; P10 regresyonu.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-030",
+      "title": "Shadow host",
+      "criterion": "Open-shadow host inert/opacity/visibility zinciri hesaba katılır; P11 regresyonu. Closed shadow için bypass yoktur.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-031",
+      "title": "Origin/path sabitliği",
+      "criterion": "Request/redeem/fill hedef kimliği aynıdır; aynı-doc history path değişimi ve navigation yarışında eski token dolduramaz.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-032",
+      "title": "Odak fail-closed",
+      "criterion": "Odak API hatası/null otomatik izin değildir; P04 regresyonu. Background veya odaksız belgeye sır gitmez.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-033",
+      "title": "Exception-safe BUSY",
+      "criterion": "Adaptör/decide/crypto exception’ında pending slot doğru sahibiyle temizlenir; P06 sonrası yeni geçerli istek çalışabilir.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-034",
+      "title": "Seçilmiş hesap devamı",
+      "criterion": "İki adımlı girişte username seçilen hesabın password’üyle devam eder; farklı default hesaba geçmez.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-035",
+      "title": "Belge geçişi",
+      "criterion": "Same-origin izinli login devamı güvenli flow ile çalışır; cross-origin/expiry/lock/rekey flow’u geçersiz yapar.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-036",
+      "title": "Iframe manuel seçim",
+      "criterion": "Same-origin iframe’de çok hesap manuel seçimi doğru frame/document’a gider; cross-origin iframe reddi korunur.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-037",
+      "title": "Unlock/izin sonrası",
+      "criterion": "Kilitli sayfa aç → vault unlock veya açık site izni/trust onayı → reload olmadan uygun doldurma; eski handled kararı engellemez.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-038",
+      "title": "BFCache/SPA",
+      "criterion": "BFCache dönüşünde observer tekil yeniden bağlanır; gecikmeli SPA formu bulunur; listeners/timers çoğalmaz.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-039",
+      "title": "Tarama bütçesi",
+      "criterion": "Yoğun mutation/no-login/büyük sayfada ölçülen bounded tarama vardır; attempts dolsa bile gizli tam-belge döngüsü sürmez.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-040",
+      "title": "Doldurma sınırları",
+      "criterion": "OTP/new-password/card/ambiguous/prefilled/user-edited alan ve foreign action güvenlik kuralları manuel/otomatikte bozulmaz; submit yoktur.",
+      "workPackage": "P04",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-041",
+      "title": "Geç liste/get cevabı",
+      "criterion": "Lock/selection change sonrası gecikmiş metadata/detail sonucu eski view/state’e yazılmaz.",
+      "workPackage": "P05",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-042",
+      "title": "Geç reveal/copy cevabı",
+      "criterion": "Lock/policy/epoch change sonrası gecikmiş password cevabı ne gösterilir ne state’te tutulur ne clipboard’a yazılır.",
+      "workPackage": "P05",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-043",
+      "title": "Geç export/dialog",
+      "criterion": "İptal/lock sonrası gecikmiş export sonucu download başlatmaz; KDF worker ve dialog secret referansları temizlenir.",
+      "workPackage": "P05",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-044",
+      "title": "Fresh-auth ve izin",
+      "criterion": "Reveal/copy/export/rekey gibi mevcut taze doğrulama/clipboard izinleri korunur; checkbox/UI tek başına yetki değildir.",
+      "workPackage": "P05",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-045",
+      "title": "Kullanılabilirlik",
+      "criterion": "Türkçe hata/işlem sonucu, keyboard-only, focus return, ekran okuyucu, 200% zoom ve popup boyutları doğrulanır.",
+      "workPackage": "P05",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-046",
+      "title": "Veri kayıpsız hata UI",
+      "criterion": "Conflict/hasar/unsupported/quota boş kasa veya başarılı işlem diye gösterilmez; kullanıcı yedek/kurtarma yolunu bulur.",
+      "workPackage": "P05",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-047",
+      "title": "Tek run kimliği",
+      "criterion": "Kaynak+lock+toolchain+test inventory+bundle+map+artifact hashleri tek manifest sözleşmesiyle bağlanır; null hash kabul edilmez.",
+      "workPackage": "P06",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-048",
+      "title": "Eksik/boş kanıt",
+      "criterion": "Missing ve [] indeks required doğrulamada nonzero verir; iki P12 regresyonu güvenli beklentiyle geçer.",
+      "workPackage": "P06",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-049",
+      "title": "Schema ve tamlık",
+      "criterion": "Yanlış tür/duplicate/unknown/missing required ID/path traversal/bozuk JSON release gate’i geçemez.",
+      "workPackage": "P06",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-050",
+      "title": "Artifact iç gerçeği",
+      "criterion": "İndeks PASS fakat child exit nonzero/rapor FAIL/artifact yok/hash farklı ise kapı FAIL; yalnız beyana güvenilmez.",
+      "workPackage": "P06",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-051",
+      "title": "Stale/partial/reuse",
+      "criterion": "Eski source, --only veya eksik browser sonucu güncel tam PASS’a birleşmez; reuse ayrı tarihsel statüdür.",
+      "workPackage": "P06",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-052",
+      "title": "Retry şeffaflığı",
+      "criterion": "Bütün test attempt sonuçları tutulur; gizli retry ile flaky ilk hatalar kaybolmaz; required flaky düzeltme/karar açık.",
+      "workPackage": "P06",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-053",
+      "title": "Durum önceliği",
+      "criterion": "İç FAIL/ERROR/NOT_RUN/STALE varken external blocker veya approval genel sonucu üretim hazır yapamaz.",
+      "workPackage": "P06",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-054",
+      "title": "Untouched Chrome",
+      "criterion": "Üretim JS/manifest değiştirilmeden gerçek Chrome’da tam release-acceptance; before/after payload hashleri aynı.",
+      "workPackage": "P07",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-055",
+      "title": "Untouched Edge",
+      "criterion": "Aynı sürüm adayı gerçek Edge’de ayrı tam kabul kanıtı üretir; Chromium sonucu yerine sayılmaz.",
+      "workPackage": "P07",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-056",
+      "title": "Paket bozma testi",
+      "criterion": "Extract sonrası tek bayt değiştirme/probe ekleme/core rebuild halinde paket kabulü başlamaz veya FAIL olur.",
+      "workPackage": "P07",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-057",
+      "title": "İzolasyon ayrımı",
+      "criterion": "Stub/coverage/white-box testleri açıkça etiketlidir; hiçbirisi untouched/managed/real OS acceptance diye raporlanmaz.",
+      "workPackage": "P07",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-058",
+      "title": "Coverage özdeşliği",
+      "criterion": "Raw V8 bundle/map/source hash uyuşmazsa birleşik coverage hesaplanmaz; eski map’le yeni kaynak PASS olamaz.",
+      "workPackage": "P07",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-059",
+      "title": "Kritik integration kapsamı",
+      "criterion": "Worker routing ve gerçek content güvenlik yolları kritik kapsamda; %85/%80 toplam ve %95/%90 kritik altına düşmez.",
+      "workPackage": "P07",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-060",
+      "title": "Mutation kalitesi",
+      "criterion": "Mevcut 31 kasıtlı bozma kontrolü korunur; yeni lease/CAS/candidate/DOM/evidence kusurlarını yakalayan anlamlı testler vardır.",
+      "workPackage": "P07",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-061",
+      "title": "Gerçek lifecycle",
+      "criterion": "Gerçek OS idle/lock, browser restart/disable/enable/update, worker termination testleri doğru ortam ve paketle kayıtlıdır.",
+      "workPackage": "P07",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-062",
+      "title": "Gerçek kripto",
+      "criterion": "Gerçek KDF/WASM + WebCrypto bağımsız referanslar ve negatif AEAD/format testleri geçer; crypto mock’u bağımsız kanıt sayılmaz.",
+      "workPackage": "P08",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-063",
+      "title": "Kalıcı sır yok",
+      "criterion": "Sentetik secret-canary ile persistent storage/log/telemetry/bundle/handoff sızıntı denetimi; yalnız şifreli kasa kalıcıdır.",
+      "workPackage": "P08",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-064",
+      "title": "Supply chain",
+      "criterion": "Lock/metafile/SBOM/notice/scan gerçek dağıtım bileşenlerini kapsar; erişilemeyen scanner temiz sonuç göstermez.",
+      "workPackage": "P08",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-065",
+      "title": "Paket allowlist",
+      "criterion": "Sır/debug/test helper/source-map/gerçek fixture yok; gereken lisans bildirimleri ve onaylı ikonlar payload’da mevcut.",
+      "workPackage": "P08",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-066",
+      "title": "Tekrarlanabilir build",
+      "criterion": "İki temiz derleme normalize edilen onaylı koşullarda aynı payload hash’i üretir; signing timestamp ayrı açıklanır.",
+      "workPackage": "P08",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-067",
+      "title": "CI",
+      "criterion": "Typecheck/test/security/package/kanıt kapıları CI’da nonzero’yu taşır; protected publish ve minimum permission ayarlıdır.",
+      "workPackage": "P08",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-068",
+      "title": "Kurulum komutları",
+      "criterion": "Temiz Windows/cmd veya Git Bash ile belgeli kurulum/doğrulama; .ps1 zorunluluğu ve security-policy bypass yoktur.",
+      "workPackage": "P08",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-069",
+      "title": "Managed Chrome",
+      "criterion": "Gerçek yönetilen Chrome’da politika/install/update/permission/kill switch senaryoları IT kanıtıyla geçer.",
+      "workPackage": "P09",
+      "required": true,
+      "externalApproval": true,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-070",
+      "title": "Managed Edge",
+      "criterion": "Gerçek yönetilen Edge’de aynı kapsam ayrı doğrulanır; eksik registry/policy testini mock ile kapatma yoktur.",
+      "workPackage": "P09",
+      "required": true,
+      "externalApproval": true,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-071",
+      "title": "Kimlik/imza/kanal",
+      "criterion": "Stable extension identity, onaylı imza/yayın hesabı ve update kanalı aynı payload ile bağlı; unsigned dağıtım prod sayılmaz.",
+      "workPackage": "P09",
+      "required": true,
+      "externalApproval": true,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-072",
+      "title": "Taşınabilir yedek",
+      "criterion": "İki temiz profilde encrypted export/restore doğru kayıtları getirir; cihaz güveni/izinleri sessiz genişlemez.",
+      "workPackage": "P09",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-073",
+      "title": "Yükseltme/geri dönüş",
+      "criterion": "Sürüm yükseltme veri kayıpsız; downgrade schema ve güvenlik açısından sınırlandırılmış; kaldırmadan önce yedek uyarısı vardır.",
+      "workPackage": "P09",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-074",
+      "title": "Bağımsız inceleme",
+      "criterion": "Güvenlik/kripto raporu gerçek yetkili incelemeci ve artifact kapsamına bağlı; modelin öz-onayı yerine geçmez.",
+      "workPackage": "P09",
+      "required": true,
+      "externalApproval": true,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-075",
+      "title": "Kurum onayı",
+      "criterion": "IT, ürün/risk ve gereken marka/lisans onayları gerçek kişi/tarih/koşul/payload kimliğiyle kayıtlı.",
+      "workPackage": "P09",
+      "required": true,
+      "externalApproval": true,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-076",
+      "title": "Operasyon rehberi",
+      "criterion": "USER/ADMIN/BACKUP/RECOVERY/INCIDENT/RELEASE belgeleri yapılan davranışla uyumlu; offline revoke/secure erase iddiası yoktur.",
+      "workPackage": "P09",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-077",
+      "title": "Tam matris",
+      "criterion": "160 legacy ve tüm PROD maddeleri güncel kanıttan hesaplanır; eksik hiçbir required madde sessiz düşürülmez.",
+      "workPackage": "P10",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-078",
+      "title": "Handoff restore",
+      "criterion": "Yeni model temiz dizinde kaynak+durum+artifact hashlerini doğrulayıp checkpoint’in next action’ından devam edebilir.",
+      "workPackage": "P10",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-079",
+      "title": "Son rapor",
+      "criterion": "HTML/JSON aynı makine-verisinden üretilir; açık risk/gerçek test kapsamı/ortam/kod ve payload hashleri/insan onayı görünür.",
+      "workPackage": "P10",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    },
+    {
+      "id": "PROD-080",
+      "title": "Dürüst teslim",
+      "criterion": "PRODUCTION_APPROVED ve DONE yalnız tam kapılarla; aksi halde çalışan mühendislik çıktısı ve somut blocker’lar doğru statüyle teslim edilir.",
+      "workPackage": "P10",
+      "required": true,
+      "externalApproval": false,
+      "supersededBy": null,
+      "clarifiedBy": null
+    }
+  ]
+}
