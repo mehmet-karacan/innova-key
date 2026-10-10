@@ -33,6 +33,7 @@ const S = {
   revealed: null as { id: string; value: string; timer: number } | null,
   blockedInfo: null as { disabled?: boolean; status?: string; errors?: string[] } | null,
   prefill: null as { origin: string; title: string } | null, // popup'tan elle hesap ekleme (yalniz origin tasinir)
+  uiEpoch: 0, // F12/PROD-041/042: UI yasm nesli; kilit/vault degisimi gecikmiş cevaplari atılır
 };
 
 const runner = new KdfRunner(() => new Worker(new URL('kdf.js', import.meta.url), { type: 'module' }) as unknown as KdfWorkerLike);
@@ -159,6 +160,7 @@ function wipeSession(): void {
   S.query = '';
   S.tags.clear();
   S.epochId = null;
+  S.uiEpoch++; // F12/PROD-041/042: gecikmis cevaplar eski state'e yazilmaz
 }
 
 function render(): void {
@@ -334,8 +336,8 @@ function viewUnlock(): HTMLElement {
     }
     if (r.code === 'CANCELLED') return undefined;
     err.hidden = false;
-    // Yanlis parola ile bozuk dosya kesin ayrilamaz: tek belirsiz mesaj
-    err.textContent = r.code === 'AUTH_FAILED' ? msg('AUTH_FAILED') : msg(r.code);
+    // F04: VAULT_CORRUPT teshisi net (parola dogru, veri bozuk); AUTH_FAILED yanlis parola/bozuk dosya belirsizligi korur
+    err.textContent = msg(r.code);
     pw.select();
     return undefined;
   });
@@ -370,9 +372,11 @@ async function enterVault(): Promise<void> {
 const renderUnlessEditing = (): void => { if (!S.editing) render(); };
 
 async function loadList(): Promise<void> {
+  const ep = S.uiEpoch; // F12: bu kosunun yasm baglami
   S.listState = 'loading';
   renderUnlessEditing();
   const r = await api.list();
+  if (ep !== S.uiEpoch) return; // gecikmis cevap: kilit/vault degisimi sonrasi eski state'e yazilmaz
   if (!r.ok) {
     if (r.code === 'LOCKED') return lockedUi('Oturum süresi doldu veya kasa kilitlendi.');
     S.listState = 'error';
@@ -466,6 +470,7 @@ function refreshList(): void {
 let detailSeq = 0;
 async function refreshDetail(focus = false): Promise<void> {
   const seq = ++detailSeq; // eszamanli cagrilarda yalniz sonuncu cizer (panel cogalmaz)
+  const ep = S.uiEpoch; // F12: yasm baglami
   const box = $('#detail');
   if (!box) return;
   const activeId = document.activeElement && box.contains(document.activeElement) ? document.activeElement.id : '';
@@ -475,6 +480,7 @@ async function refreshDetail(focus = false): Promise<void> {
     return;
   }
   const r = await api.get(S.selectedId);
+  if (ep !== S.uiEpoch) return; // gecikmis cevap: kilit sonrasi eski view'a yazilmaz (PROD-041)
   if (seq !== detailSeq || !box.isConnected) return; // eski cagri: yeni cizim zaten yapildi / panel degisti
   clear(box);
   if (!r.ok) {
@@ -507,9 +513,11 @@ function detailView(e: EntryDetail): HTMLElement {
 
   const reveal = h('button', { type: 'button', id: 'btn-reveal', 'aria-pressed': revealed ? 'true' : 'false' }, revealed ? 'Gizle' : 'Göster');
   reveal.addEventListener('click', async () => {
+    const ep = S.uiEpoch; // F12: yasm baglami
     if (revealed) { maskRevealed(); return void refreshDetail(); }
     const r = await withFresh(() => api.reveal(e.id));
     if (!r) return;
+    if (ep !== S.uiEpoch) return; // kilit/rekey sonrasi gecikmiş sifre gosterilmez (PROD-042)
     if (!r.ok) { status.textContent = msg(r.code); return; }
     maskRevealed();
     S.revealed = { id: e.id, value: r.password, timer: window.setTimeout(() => { maskRevealed(); void refreshDetail(); announce('Parola otomatik olarak gizlendi.'); }, 30_000) };
@@ -521,14 +529,17 @@ function detailView(e: EntryDetail): HTMLElement {
   const copyAllowed = pol?.policy.allowClipboardCopy === true;
   const copy = h('button', { type: 'button', id: 'btn-copy', 'aria-disabled': copyAllowed ? undefined : 'true', 'aria-describedby': copyAllowed ? undefined : 'copy-neden' }, 'Kopyala');
   copy.addEventListener('click', async () => {
+    const ep = S.uiEpoch; // F12: yasm baglami
     if (!copyAllowed) return;
     if (!pol?.clipboardPermission) {
       const ok = await chrome.permissions.request({ permissions: ['clipboardWrite'] }).catch(() => false); // kullanıcı hareketi içinde, yalnız bu izin
       if (!ok) { status.textContent = 'Panoya yazma izni verilmedi.'; return; }
+      if (ep !== S.uiEpoch) return; // izin dialogu sirasinda kilit olursa sifre istenmez
       S.policy = (await api.policy()) as unknown as PolicyInfo;
     }
     const r = await withFresh(() => api.copy(e.id));
     if (!r) return;
+    if (ep !== S.uiEpoch) return; // kilit/policy/epoch degisimi sonrasi clipboard'a sifre yazilmaz (PROD-042)
     if (!r.ok) { status.textContent = msg(r.code); return; }
     try {
       await navigator.clipboard.writeText(r.password);
