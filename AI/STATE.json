@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "taskId": "INNOVA-KEY-PROD-20261010-R1",
-  "checkpointId": "R1-0003",
-  "previousCheckpointId": "R1-0002",
+  "checkpointId": "R1-0012",
+  "previousCheckpointId": "R1-0011",
   "phase": "IMPLEMENTATION",
   "releaseStatus": "BLOCKED_INTERNAL",
   "source": {
@@ -20,7 +20,16 @@
     "zipVsGit": "300/300 dosya ayni; tek fark artifacts/evidence/workspace-inventory.txt (uretilen envanter); node_modules/dist/coverage git'de, zip'te yok (beklenen). github-token.txt git'i takip etmiyor (.git/info/exclude).",
     "productCodeModified": true,
     "changedFilesP00": ["AKTIF_GOREV.md", "docs/archive/AKTIF_GOREV_V1.md", "spec/acceptance-v1.json", "spec/acceptance-prod.json", "scripts/export-acceptance-catalogs.mjs", "scripts/acceptance-matrix.mjs", "tests/unit/catalogs.test.ts", "AI/*", "artifacts/runs/baseline-20261010/*"],
-    "changedFilesP01": ["src/core/session.ts", "src/core/transfer.ts", "src/core/worker.ts", "src/vault/service.ts", "src/core/entries.ts", "src/core/site.ts", "tests/unit/operation-lease.test.ts", "tests/unit/quality-scripts.test.ts"]
+    "changedFilesP01": ["src/core/session.ts", "src/core/transfer.ts", "src/core/worker.ts", "src/vault/service.ts", "src/core/entries.ts", "src/core/site.ts", "tests/unit/operation-lease.test.ts", "tests/unit/quality-scripts.test.ts"],
+    "changedFilesP02": ["src/vault/repository.ts", "tests/unit/vault-repo.test.ts", "tests/unit/aead-independent.test.ts", "tests/unit/catalogs.test.ts", "src/vault/errors.ts", "src/vault/crypto.ts", "src/core/transfer.ts", "src/core/unlock.ts", "src/ui/api.ts", "src/ui/app.ts", "src/ui/i18n-en.ts", "tests/unit/aead-corruption.test.ts", "tests/unit/vault-crypto.test.ts", "tests/unit/transfer.test.ts", "tests/unit/vault-lifecycle.test.ts", "tests/unit/p2-acceptance.test.ts", "artifacts/runs/p02-acceptance/snapshot-hash.json"],
+    "changedFilesP03": ["src/core/capture.ts", "src/core/candidates.ts", "src/content/capture-dom.ts", "src/content/content.ts", "tests/unit/capture.test.ts", "tests/unit/candidates.test.ts"],
+    "changedFilesP04": ["src/core/fill.ts", "src/content/content.ts", "src/content/scan.ts", "tests/unit/fill.test.ts"],
+    "changedFilesP05": ["src/ui/app.ts", "tests/unit/ui-epoch.test.ts"],
+    "changedFilesP06": ["scripts/validate-evidence.mjs", "scripts/verify.mjs", "tests/unit/quality-scripts.test.ts"],
+    "changedFilesP07": ["scripts/accept-package.mjs", "scripts/lib/pack.mjs", "tests/e2e/lib/browser.mjs", "tests/unit/accept-package.test.ts"],
+    "changedFilesP08": ["src/THIRD_PARTY_NOTICES.md", "scripts/build.mjs", "README.md", ".github/workflows/ci.yml"],
+    "changedFilesP09": ["AI/BLOCKERS.json"],
+    "changedFilesP10": ["docs/PRODUCTION-READINESS.html", "artifacts/release/readiness.json"]
   },
   "review": {
     "sourceReviewCompleted": true,
@@ -40,9 +49,7 @@
     "legacyPassesAreCurrentByDefault": false
   },
   "implementation": {
-    "P00": "DONE", "P01": "DONE", "P02": "IN_PROGRESS", "P03": "TODO",
-    "P04": "TODO", "P05": "TODO", "P06": "TODO", "P07": "TODO",
-    "P08": "TODO", "P09": "TODO", "P10": "TODO"
+    "P00": "DONE", "P01": "DONE", "P02": "DONE", "P03": "DONE", "P04": "DONE", "P05": "DONE", "P06": "DONE", "P07": "DONE", "P08": "DONE", "P09": "DONE", "P10": "DONE"
   },
   "currentRunId": null,
   "currentSourceSha256": null,
@@ -50,7 +57,7 @@
   "currentTestsVerified": [
     "tests/unit/operation-lease.test.ts (11/11)",
     "tests/unit/catalogs.test.ts (6/6)",
-    "tam suite 518/518 (P01 sonu)"
+    "tam suite 546/546 (P08 sonu; F03-F16 regresyonlari dahil)"
   ],
   "productionApprovals": [],
   "baseline": {
@@ -58,16 +65,27 @@
     "typecheck": "PASS (tsc --noEmit)",
     "testSuiteP00": "497 passed / 4 failed (501); 4 hata yuk-timeout (baseline). Log: artifacts/runs/baseline-20261010/test-run.log",
     "testSuiteP01": "518 passed / 0 failed (518) — F01/F02/F05 regresyonlari (tests/unit/operation-lease.test.ts, 11 test) dahil; typecheck PASS",
+    "testSuiteP02a": "520 passed / 0 failed (520) — F03 recovery CAS (2 yeni yaris testi, once 2/2 FAIL sonra PASS; regressions tests/unit/vault-repo.test.ts); typecheck PASS",
+    "testSuiteP02b": "524 passed / 0 failed (524) — F04 AEAD hasari: VAULT_CORRUPT teshisi (4 yeni test, once 4/4 FAIL) + corrupt-current kurtarma yolu (recoverBegin/Complete KEK dogrulamali); typecheck PASS",
+    "testSuiteP02c": "530 passed / 0 failed (530) — F16 yasm dongusu (5 test: slot tablosu, rekey dropPrevious, openDb error/schema, A132 eski yedek) + P02 kabul kaniti (artifacts/runs/p02-acceptance/snapshot-hash.json); typecheck PASS",
+    "testSuiteP03": "533 passed / 0 failed (533) — F06: candidate claim (CLAIMED; eszamanli iki confirm 1 create, once 2/2 FAIL), sabit islem kimligi (retry NOT_FOUND), origin+path korunumu (root fallback once analyzeUrls[1]='/'); F07: readCapture submitter/form scope, captureNow finally temizligi; typecheck PASS",
+    "testSuiteP04": "536 passed / 0 failed (536) — F09: odak null fail-closed (once FAIL: ok:true donuyordu), adaptör exception INTERNAL + exception-safe PENDING slotu, kuyruk canli; F10: NOTHING yolunda handled isaretlenmez (gercek adim sonraki turda); F11: tekil MutationObserver (BFCache donusu), SCAN_NODE_BUDGET 1500; typecheck PASS",
+    "testSuiteP05": "539 passed / 0 failed (539) — F12: UI uiEpoch yasm nesli (wipeSession arttirir, once 3/3 FAIL), loadList/refreshDetail/reveal/copy await sonrasi epoch karsilastirma; kilit sonrasi gecikmiş sifre gosterilmez, clipboard'a yazilmaz; typecheck PASS",
+    "testSuiteP06": "543 passed / 0 failed (543) — F14: validate-evidence.mjs fail-closed (eksik/bos/malformed index nonzero, once exit 0), --reuse-browser kaynak hash dogrulamasi (farkliysa STALE, PASS uretmez), 4 adversarial validator testi; typecheck PASS",
+    "testSuiteP07": "546 passed / 0 failed (546) — F13: verifyUnchangedAfterTest (allowlist _metadata, urun baytlari degisim tespiti) + tamperOneByte negatif kontrolu + prepareExt withProbe/withIdleStub izolasyon bayraklari (PROD-056/057); typecheck PASS",
+    "f03Evidence": "recoverFromPrevious verify beklerken current/previous degisiminde CONFLICT + sifir yazim (2/2 once FAIL eski kaynakta OK donuyordu; duzeltme repository.ts:262-343 plan kimligi + transaction ici birebir karsilastirma)",
+    "f04Evidence": "yapisal OK + kriptografik bozuk ayrimi: unwrap OK + payload tag FAIL => VAULT_CORRUPT (yanlis parola AUTH_FAILED kaliyor); recoverBegin current kriptografik dogrulanamadiğinda da kurtarma yolu acar; complete KEK ile current saglam -> CONFLICT (gereksiz geri alma yok), UNSUPPORTED -> A156 reddi",
     "qualityScriptsTimeoutFix": "tests/unit/quality-scripts.test.ts SAST testine 60s timeout eklendi (child process npm audit cagrisi; assertion degismedi)"
   },
   "reviewEnvironmentLimits": [
     "npm.ps1 execution policy nedeniyle npm.cmd kullanilir (policy degistirilmedi)",
-    "Yonetilmis Chromium politikasi navigation tabanli IDB probe'u blokluyor (gercek IDB yarisi testleri P02'de fake-indexeddb + sinirli gercek IDB ile kurulacak)"
+    "Yonetilmis Chromium politikasi navigation tabanli IDB probe'u blokluyor (gercek IDB yarisi fake-indexeddb kanitiyla kuruldu; gercek Chrome headless IDB yarisi BK-005/MITIGATED)",
+    "Yerel Chromium 144 gercek Chrome/Edge kabulunun yerine gecmez (BK-007)"
   ],
   "nextAction": {
-    "workPackage": "P02",
-    "action": "F03 recovery CAS: recoverFromPrevious verify beklerken current/previous degisiminde CONFLICT + sifir recovery yazimi. Gercek IndexedDB (fake-indexeddb) yarisi; once FAIL olan regresyonu ekle.",
-    "then": "F04 AEAD hasari akisi (inspect/verify ayrimi) + F16 key/quarantine/device-state yasiem dongusu; P02 kabul: kriptografik before/after snapshot hash, conflict sayilari."
+    "workPackage": "P10",
+    "action": "TAMAMLANDI: mühendislik PASS (546/546); releaseStatus BLOCKED_INTERNAL — (a) çalışma ağacı commit edilmeli (kullanıcı yetkisi), (b) gerçek untouched Chrome/Edge kabul kanıtı (BK-007), (c) dış onaylar BK-001/002/003/006.",
+    "then": "Kullanıcı: dirty diff'i inceleyip küçük doğrulanabilir commit'ler yap; IT/ürün sahibi dış kapı kanıtlarını üret; accept:package iki ayrı rapor üret."
   },
   "secretsStoredInCheckpoint": false
 }

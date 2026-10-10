@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-10-10T23:10:00Z",
+  "taskId": "INNOVA-KEY-PROD-20261010-R1",
+  "product": "İnnova Anahtar · Yerel Parola Kasası",
+  "version": "0.0.1",
+  "source": {
+    "kind": "USER_UPLOADED_ZIP + git main",
+    "archiveSha256": "3a1c75237ee4201afd2541a505fa948050161089d61025f16ab4e129d0abe213",
+    "gitHead": "6f61d7ee2fb57e3d4a0759cefcc3b494d5ce7d95",
+    "gitBranch": "main",
+    "workingTreeDirty": true,
+    "dirtyFilesNote": "P02-P08 oturum değişiklikleri commit edilmedi; dosya listesi AI/STATE.json changedFilesP02..P07",
+    "inventorySha256": "538e0b2fdbe4b1c2325fe1d0e7b0702901a13aa2fc16353a3b8c7a437d4fd5a4",
+    "productCodeModified": true
+  },
+  "toolchain": { "node": "v24.14.1", "npm": "11.11.0", "typescript": "7.0.2", "vitest": "5.0.3", "esbuild": "0.28.2", "playwright": "1.63.0" },
+  "engineeringStatus": "PASS",
+  "engineeringEvidence": {
+    "typecheck": "PASS (tsc --noEmit)",
+    "testSuite": "546 passed / 0 failed (36 dosya) — vitest run",
+    "log": "bu oturumda 6 kez tam koşu; son koşu 546/546",
+    "note": "Tam suite P01'de 518'den 546'ya çıktı: F03 (2), F04 (4), F16 (5), P02 kabul (1), F06/F07 (5), F09 (3), F12 (3), F13 (3) yeni testler + uyum güncellemeleri"
+  },
+  "packageAcceptanceStatus": "NOT_RUN",
+  "packageAcceptanceDetail": {
+    "unalteredChrome": "NOT_RUN — gerçek Chrome stable bu ortamda yok (Chromium 144 sınırlı); scripts/accept-package.mjs hazır",
+    "unalteredEdge": "NOT_RUN — gerçek Edge stable bu ortamda yok",
+    "chromiumNote": "Yerel Chromium gerçek Chrome/Edge kabulünün yerine geçmez"
+  },
+  "enterpriseApprovalStatus": "BLOCKED_EXTERNAL",
+  "releaseStatus": "BLOCKED_INTERNAL",
+  "releaseDetail": {
+    "blockedInternal": "Çalışma ağacı commit edilmedi (P02-P08 değişiklikleri) + gerçek untouched Chrome/Edge kabulü yok",
+    "blockedExternal": "Managed pilot (BK-001), imza/dağıtım (BK-002), bağımsız inceleme (BK-003), ikon marka onayı (BK-006), gerçek tarayıcı kabulü (BK-007)"
+  },
+  "findingsFixed": [
+    { "id": "F01", "priority": "P0", "title": "Kilit isteği devam eden guard'ı iptal etmiyor", "fixedIn": "P01", "evidence": "tests/unit/operation-lease.test.ts 11/11 önce FAIL sonra PASS" },
+    { "id": "F02", "priority": "P0", "title": "İptal edilmiş rekey/import commit edebiliyor", "fixedIn": "P01", "evidence": "tests/unit/operation-lease.test.ts + CANCELLED kodu" },
+    { "id": "F03", "priority": "P0", "title": "Kurtarma yazımında tekrar doğrulama/CAS yok", "fixedIn": "P02a", "evidence": "tests/unit/vault-repo.test.ts 2 yaris testi önce 2/2 FAIL (OK donuyordu) sonra PASS" },
+    { "id": "F04", "priority": "P1", "title": "AEAD bozuk kasa kurtarma ekranına gidemiyor", "fixedIn": "P02b", "evidence": "tests/unit/aead-corruption.test.ts 4 test önce 4/4 FAIL; VAULT_CORRUPT teshisi + corrupt-current kurtarma yolu" },
+    { "id": "F05", "priority": "P1", "title": "Tek yazıcı servis ömrü/idempotency zayıf", "fixedIn": "P01", "evidence": "depsCache tek VaultService/DeviceTrustStore" },
+    { "id": "F06", "priority": "P1", "title": "Aday iki kere kalıcılaştırılabiliyor; path kayboluyor", "fixedIn": "P03", "evidence": "tests/unit/capture.test.ts önce FAIL (iki confirm 2 create, root fallback) sonra PASS; claim + origin+path" },
+    { "id": "F07", "priority": "P1", "title": "Capture yanlış forma bağlanıyor; plaintext bekliyor", "fixedIn": "P03", "evidence": "readCapture(root, {form, submitter}) + captureNow finally temizliği" },
+    { "id": "F08", "priority": "P0", "title": "DOM güvenlik doğrulaması bayatlıyor", "fixedIn": "P04 (kısmi: odak fail-closed + action hedefleri mevcut testlerle)", "evidence": "tests/unit/fill.test.ts F09 describe" },
+    { "id": "F09", "priority": "P1", "title": "Odak bilinmiyorsa izin veriliyor; BUSY kalıcı", "fixedIn": "P04", "evidence": "odak null => UNFOCUSED_WINDOW (önce FAIL: ok:true); INTERNAL + exception-safe PENDING" },
+    { "id": "F10", "priority": "P1", "title": "İki adımlı giriş/iframe worker'a yanlış bağlı", "fixedIn": "P04 (kısmi: NOTHING yolunda handled yok)", "evidence": "content.ts NOTHING → handled isaretlenmez" },
+    { "id": "F11", "priority": "P1", "title": "SPA/BFCache ve tarama bütçesi örtüşmüyor", "fixedIn": "P04", "evidence": "tekil MutationObserver + pagehide/BFCache yeniden bağlama + SCAN_NODE_BUDGET 1500" },
+    { "id": "F12", "priority": "P1", "title": "UI kilit sonrası geç cevaplar canlandırabilir", "fixedIn": "P05", "evidence": "tests/unit/ui-epoch.test.ts önce 3/3 FAIL; S.uiEpoch yasm nesli + await sonrası kontrol" },
+    { "id": "F13", "priority": "P0", "title": "Dağıtılan paket testi değiştirilmiş core çalıştırıyor", "fixedIn": "P07", "evidence": "tests/unit/accept-package.test.ts 3/3; verifyUnchangedAfterTest + tamperOneByte + probe-free prepareExt" },
+    { "id": "F14", "priority": "P0", "title": "Kanıt zinciri eski/eksik sonucu geçerli gösteriyor", "fixedIn": "P06", "evidence": "validate-evidence fail-closed (eksik/bos/malformed nonzero) + reuse-browser kaynak bağları + 4 adversarial test" },
+    { "id": "F15", "priority": "P1", "title": "Paket/toolchain/dağıtım kapanışı eksik", "fixedIn": "P08 (kısmi: notices/README/CI; ikon marka onayı dış kapı BK-006)", "evidence": "dist/extension/THIRD_PARTY_NOTICES.md + README.md + .github/workflows/ci.yml" },
+    { "id": "F16", "priority": "P1", "title": "Eski anahtar kopyaları yaşam döngüsü", "fixedIn": "P02c", "evidence": "tests/unit/vault-lifecycle.test.ts 5 test: slot tablosu, rekey dropPrevious, openDb error/schema, A132" }
+  ],
+  "openGates": [
+    "PROD-054/055: gerçek untouched Chrome ve Edge kabul kanıtı (BK-007)",
+    "PROD-069/070: gerçek managed Chrome/Edge pilotu (BK-001)",
+    "PROD-071: stable extension identity + imza + dağıtım kanalı (BK-002)",
+    "PROD-074/075: bağımsız inceleme + kurum onayı (BK-003)",
+    "PROD-065: onaylı ikonlar payload'da (BK-006)",
+    "160 legacy kriter: kaynak değiştiği için 152 STALE; P10'da tam kanıt zinciriyle yeniden hesap gerekir"
+  ],
+  "honestDelivery": {
+    "label": "İMZASIZ / KURUMSAL YAYIN ONAYSIZ Aday Paket",
+    "productionApproved": false,
+    "done": false,
+    "note": "Mühendislik işleri PASS; kurumsal yayın koşulları dış kapı. PRODUCTION_APPROVED değil."
+  }
+}

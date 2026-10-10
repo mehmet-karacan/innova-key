@@ -1,0 +1,56 @@
+{
+  "extensionId": "jhnmdpkdhbmmdolkjgdjlmncocofbpkl",
+  "browserVersion": "155.0.8059.40",
+  "ping": {
+    "ok": true,
+    "requestId": "557b7103-38c1-482e-8655-23849dd8ce67"
+  },
+  "sessionProbe": {
+    "requestId": "d84472ff-875d-4a43-9d81-3f789bd4f522",
+    "ok": true,
+    "probe": "w01-ok"
+  },
+  "kdfHex": "52a0f53e933f562e76e8c17ea43935d466cb31a150b26a245355ae62c8c0f210",
+  "kdfMatchesRef": true,
+  "swUrl": "chrome-extension://jhnmdpkdhbmmdolkjgdjlmncocofbpkl/core.js",
+  "sessionAccessFromPage": "NO_CHROME_STORAGE_IN_PAGE",
+  "csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';",
+  "cspNegatives": {
+    "inlineScript": "BLOCKED",
+    "violations": [
+      "script-src-elem"
+    ],
+    "packagedScriptProbe": {
+      "eval": "BLOCKED:EvalError",
+      "newFunction": "BLOCKED:EvalError",
+      "wasm": "true",
+      "wasmCompile": "OK",
+      "fetch": "BLOCKED:TypeError"
+    }
+  },
+  "contentScript": {
+    "hello": {
+      "documentId": "07A588098165122EECB788F7D7DD256C",
+      "ok": true,
+      "requestId": "80607261-257d-4b58-9ba7-5ee5a83f17e5"
+    },
+    "sessionProbeFromCs": {
+      "code": "SENDER_NOT_ALLOWED",
+      "ok": false
+    },
+    "sessionRead": "ERR: Access to storage is not allowed from this context.",
+    "uiPingFromCs": {
+      "code": "SENDER_NOT_ALLOWED",
+      "ok": false
+    }
+  },
+  "pingAfterSwRestart": {
+    "ok": true,
+    "requestId": "c61cf889-efdf-4fad-982a-37f7138fabb3"
+  },
+  "sessionAfterSwRestart": {
+    "requestId": "c9aee902-01b9-451d-b5c1-0240ea87c79e",
+    "ok": true,
+    "probe": "w01-ok"
+  }
+}

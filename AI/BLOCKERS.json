@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-10-10T00:00:00Z",
+  "updatedAtUtc": "2026-10-10T23:05:00Z",
   "blockers": [
     {
       "id": "BK-001",
@@ -47,10 +47,30 @@
       "kind": "ENVIRONMENT",
       "title": "Navigation-tabanlı gerçek IDB probe'ları tarayıcı yönetimi tarafından engelli",
       "affects": ["P02"],
-      "reason": "Yönetilmiş Chromium policy navigation'a ERR_BLOCKED_BY_ADMINISTRATOR veriyor; gerçek IndexedDB yarış testleri P02'de fake-indexeddb + mümkünse gerçek Chrome headless ile kurulacak.",
-      "neededAction": "P02'de gerçek IDB testi için uygun ortam; yoksa fake-indexeddb kanıtı + BLOCKED_ENVIRONMENT etiketi.",
+      "reason": "Yönetilmiş Chromium policy navigation'a ERR_BLOCKED_BY_ADMINISTRATOR veriyor; gerçek IndexedDB yarış testleri fake-indexeddb kanıtıyla kuruldu (tests/unit/vault-repo.test.ts, vault-lifecycle.test.ts); gerçek Chrome headless IDB yarışı ayrıca istenir.",
+      "neededAction": "Gerçek Chrome/Edge headless IndexedDB yarış testi kanıtı (managed pilot kapsamında).",
       "evidenceWaitingFor": null,
-      "status": "OPEN"
+      "status": "MITIGATED"
+    },
+    {
+      "id": "BK-006",
+      "kind": "EXTERNAL_AUTHORITY",
+      "title": "Ürün ikonları marka/lisans onayı (manifest icons tanımı yok)",
+      "affects": ["P08", "P09", "PROD-065", "A147"],
+      "reason": "İnnova logosu resmi kurumsal kimlik setinden değiştirilmeden kopyalandı (src/assets/innova-logo.svg); ürün ikonu (16/32/48/128 px PNG) üretimi ve manifest'e `icons` tanımı marka onayı gerektirir; model onay veremez (görev §2.9).",
+      "neededAction": "Marka/lisans sahibi: onaylı ikon seti (PNG 16/32/48/128) sağlanmalı; sonra manifest.json `action.default_icon` + `icons` alanları eklenip paket yenilenmeli.",
+      "evidenceWaitingFor": null,
+      "status": "BLOCKED_EXTERNAL"
+    },
+    {
+      "id": "BK-007",
+      "kind": "EXTERNAL_AUTHORITY",
+      "title": "Gerçek untouched Chrome/Edge paket kabulü (yerel ortam Chromium ile sınırlı)",
+      "affects": ["P07", "P10", "PROD-054", "PROD-055", "A151", "A152"],
+      "reason": "Yerel ortamda yalnız Chromium 144 kurulu; gerçek Chrome stable ve Edge stable kabulü yerine geçmez; kabul senaryoları hazır (scripts/accept-package.mjs untouched bayt doğrulaması ile) fakat gerçek tarayıcı kanıtı bu ortamda üretilmedi.",
+      "neededAction": "Gerçek Chrome/Edge stable kurulu cihazda `npm.cmd run accept:package` koşup iki ayrı rapor üretmek.",
+      "evidenceWaitingFor": null,
+      "status": "BLOCKED_EXTERNAL"
     }
   ]
 }

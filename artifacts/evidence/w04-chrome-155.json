@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "A072_yalniz_kurumsal_host_grant": true,
+    "A072_genis_kume_grant_yok": true,
+    "A071_dis_site_izni_yok": true,
+    "kurumsal_host_izni_var": true,
+    "managed_politika_yok_bos_nesne": true,
+    "A073_kurumsal_kayit_var_tek": true,
+    "A057_kurumsal_tanindi": true,
+    "UI_SITE_INFO_baslik_kullanmaz": true,
+    "A071_izinsiz_dis_sitenin_URLsi_uzantiya_gorunmez": true,
+    "kilitliyken_hesap_listesi_yok": true,
+    "gecersiz_sekme_NO_TAB_ACCESS": true,
+    "tabId_tipi_dogrulanir": true,
+    "unlock_ok": true,
+    "A057_69_kesif_otomatik_doldurmaz_NEEDS_TRUST": true,
+    "UI_SITE_STATUS_parola_icermez": true,
+    "A069_guven_verildi": true,
+    "A069_tekrar_ziyarette_FILL": true,
+    "A069_diger_subdomain_hala_guvensiz": true,
+    "A071_izinsiz_dis_site_guven_yok": true,
+    "A071_izinsiz_dis_site_gozlem_yok": true,
+    "A060_http_desteklenmez_ya_da_erisim_yok": true,
+    "A061_port_8443_kurumsal_degil": true,
+    "A073_izinli_CS_HELLO_kabul": true,
+    "CS_yeni_UI_mesajlari_reddedilir": true,
+    "A039_cihaz_durumunda_plaintext_origin_yok": true,
+    "guvenleri_sifirla_taze_auth_ile": true,
+    "sifirlama_sonrasi_NEEDS_TRUST": true,
+    "kilit_sonrasi_site_durumu_LOCKED": true,
+    "kilit_sonrasi_site_bilgisi_hala_sirsiz_calisir": true,
+    "popup_render_hatasiz": true,
+    "popup_desteklenmeyen_sayfada_https_degil_mesaji": true
+  },
+  "info": {
+    "browserVersion": "155.0.8059.40",
+    "perms": {
+      "granted": [
+        "https://*.innova.com.tr/*"
+      ],
+      "broad": false,
+      "ext": false,
+      "jenkins": true
+    },
+    "managed": {
+      "ok": true,
+      "v": {}
+    },
+    "regs": [
+      {
+        "id": "innova-cs-82ea5061",
+        "matches": [
+          "https://*.innova.com.tr/*"
+        ],
+        "js": [
+          "content.js"
+        ],
+        "world": "ISOLATED",
+        "allFrames": true
+      }
+    ],
+    "tabIds": {
+      "jenkins": 774736618,
+      "jira": 774736619,
+      "dis": 774736620
+    },
+    "popupText": "Bu sayfa HTTPS değil; parola verilmez."
+  },
+  "allPassed": true
+}

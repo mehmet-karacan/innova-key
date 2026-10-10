@@ -56,7 +56,7 @@
   ],
   "outputs": {
     "core.js": {
-      "bytes": 148321,
+      "bytes": 156582,
       "inputs": [
         "src/core/candidates.ts",
         "src/core/capture.ts",
@@ -92,7 +92,7 @@
       ]
     },
     "popup.js": {
-      "bytes": 68545,
+      "bytes": 68891,
       "inputs": [
         "src/shared/protocol.ts",
         "src/ui/i18n-en.ts",
@@ -104,7 +104,7 @@
       ]
     },
     "vault.js": {
-      "bytes": 156883,
+      "bytes": 157779,
       "inputs": [
         "src/domain/entry-form.ts",
         "src/domain/generator.ts",
@@ -137,7 +137,7 @@
       ]
     },
     "content.js": {
-      "bytes": 15709,
+      "bytes": 17703,
       "inputs": [
         "src/content/capture-dom.ts",
         "src/content/content.ts",

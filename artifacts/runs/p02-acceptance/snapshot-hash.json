@@ -1,0 +1,20 @@
+{
+  "generatedAtUtc": "2026-10-10T20:01:32.404Z",
+  "toolchain": "v24.14.1",
+  "snapshotHashes": {
+    "before": {
+      "current": "6accfbc9b5605619c95380e39ba6b8e6af0fa011ef4d73243c30c86342f03933",
+      "previous": "9c4fd9a3ac3ba3418ba2a624ea865b16b86698bda227874c22f7b9a43244acd1"
+    },
+    "after": {
+      "current": "6accfbc9b5605619c95380e39ba6b8e6af0fa011ef4d73243c30c86342f03933",
+      "previous": "9c4fd9a3ac3ba3418ba2a624ea865b16b86698bda227874c22f7b9a43244acd1"
+    }
+  },
+  "vaultContentHash": "3b23faf0f40b160965c92927d2c09de991a25486c3d3d27063cd72874c158027",
+  "conflicts": {
+    "recoveryCasTestExpected": "CONFLICT",
+    "recoveryCasResult": "tests/unit/vault-repo.test.ts 2/2 PASS"
+  },
+  "note": "Sentetik test verisi; gercek kullanici kasasi degil. P02 kabul: PROD-012/013/014/019 test kanitlari."
+}

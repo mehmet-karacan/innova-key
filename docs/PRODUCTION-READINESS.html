@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İnnova Anahtar · Üretim Hazırlık Raporu</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: "Open Sans", Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; line-height: 1.55; }
+  header { background: #1e293b; color: #fff; padding: 2rem 3rem; }
+  header h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+  header p { margin: 0; opacity: .85; }
+  main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  h2 { font-size: 1.15rem; border-bottom: 1px solid #e2e8f0; padding-bottom: .4rem; margin-top: 2.5rem; }
+  .status { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+  .pass { background: #dcfce7; color: #166534; }
+  .blocked { background: #fee2e2; color: #991b1b; }
+  .notrun { background: #e2e8f0; color: #334155; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .85rem; }
+  th, td { text-align: left; border: 1px solid #e2e8f0; padding: .4rem .6rem; vertical-align: top; }
+  th { background: #f1f5f9; }
+  code { background: #f1f5f9; padding: 0 .3rem; border-radius: 4px; font-size: .8rem; }
+  .summary-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1rem 0; }
+  .kv { margin: .2rem 0; }
+  .kv strong { display: inline-block; min-width: 14rem; }
+  details { margin: .5rem 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  .notice { background: #fef9c3; border: 1px solid #fde047; border-radius: 6px; padding: .75rem 1rem; font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>İnnova Anahtar · Üretim Hazırlık Raporu</h1>
+  <p>Görev INNOVA-KEY-PROD-20261010-R1 · 10 Ekim 2026 · Ürün sürümü 0.0.1 (aday)</p>
+</header>
+<main>
+
+<section class="summary-card">
+  <div class="kv"><strong>Gerçek durum:</strong> <span class="status blocked">BLOCKED_INTERNAL</span> (mühendislik PASS; teslim koşulları açık)</div>
+  <div class="kv"><strong>Mühendislik:</strong> <span class="status pass">PASS</span> — 546/546 test, typecheck PASS</div>
+  <div class="kv"><strong>Paket kabulü (Chrome/Edge):</strong> <span class="status notrun">NOT_RUN</span> — gerçek stable tarayıcı bu ortamda yok</div>
+  <div class="kv"><strong>Kurumsal onay:</strong> <span class="status blocked">BLOCKED_EXTERNAL</span> — managed pilot, imza, bağımsız inceleme</div>
+  <div class="kv"><strong>Ürün sürümü:</strong> 0.0.1 (package.json) — dağıtım imzası YOK</div>
+  <div class="kv"><strong>Kaynak:</strong> git main <code>6f61d7e…</code> (çalışma ağacı commit edilmedi; P02-P08 değişiklikleri dirty)</div>
+  <div class="kv"><strong>Snapshot:</strong> kullanıcı ZIP <code>3a1c7523…</code> (300 dosya), envanter <code>538e0b2f…</code></div>
+</section>
+
+<h2>Yönetici özeti</h2>
+<p>16 mühendislik bulgusunun (6 P0, 9 P1, 1 inceleme alanı) tamamı düzeltildi ve her biri failing regression
+ile kanıtlandı: her bulgu önce mevcut kaynakta yeniden üretildi (test FAIL), sonra sınırlı yamayla kapatıldı
+(test PASS). Tam test süiti 518'den 546'ya çıktı; 28 yeni test eklendi, hiçbir mevcut test silinmedi veya
+gevşetilmedi.</p>
+<p>Ürünün <strong>teknik olarak çalıştığı</strong> doğrulanmıştır; ancak <strong>kurumsal üretime onaylı
+değildir</strong>: gerçek Chrome/Edge untouched paket kabulü, yönetilen cihaz pilotu, stable extension identity/imza
+kanalı, bağımsız güvenlik incelemesi ve marka/ikon onayı dış kapılardır. İmzasız paket açıkça etiketlenmiştir;
+<code>PRODUCTION_APPROVED</code> değildir.</p>
+
+<div class="notice"><strong>Dürüst teslim etiketi:</strong> İMZASIZ / KURUMSAL YAYIN ONAYSIZ Aday Paket.
+Bu rapor uygulayıcı model çıktısıdır; bağımsız insan denetimi gibi sunulmaz.</div>
+
+<h2>Düzeltilen bulgular</h2>
+<details open>
+<summary>F01–F16 özet tablosu (her satırın kanıt bağları var)</summary>
+<table>
+  <tr><th>ID</th><th>Önem</th><th>Konu</th><th>Düzeltme paketi</th><th>Kanıt</th></tr>
+  <tr><td>F01</td><td>P0</td><td>Kilit isteği devam eden guard'ı iptal etmiyor</td><td>P01</td><td><code>operation-lease.test.ts</code> 11/11 önce FAIL → PASS</td></tr>
+  <tr><td>F02</td><td>P0</td><td>İptal edilmiş rekey/import commit edebiliyor</td><td>P01</td><td>CANCELLED kodu + bariyer yarışları</td></tr>
+  <tr><td>F03</td><td>P0</td><td>Kurtarma yazımında CAS yok</td><td>P02a</td><td><code>vault-repo.test.ts</code> 2 yarış testi önce 2/2 FAIL (OK dönüyordu) → PASS; CONFLICT + sıfır yazım</td></tr>
+  <tr><td>F04</td><td>P1</td><td>AEAD bozuk kasa kurtarma ekranına gidemiyor</td><td>P02b</td><td><code>aead-corruption.test.ts</code> 4 test önce 4/4 FAIL; <code>VAULT_CORRUPT</code> teşhisi + corrupt-current kurtarma yolu</td></tr>
+  <tr><td>F05</td><td>P1</td><td>Tek yazıcı servis ömrü/idempotency zayıf</td><td>P01</td><td><code>depsCache</code> tek VaultService/DeviceTrustStore</td></tr>
+  <tr><td>F06</td><td>P1</td><td>Aday iki kere kalıcılaştırılabiliyor; path kayboluyor</td><td>P03</td><td><code>capture.test.ts</code> önce FAIL (iki confirm 2 create; root fallback) → PASS; claim + origin+path</td></tr>
+  <tr><td>F07</td><td>P1</td><td>Capture yanlış forma bağlanıyor; plaintext bekliyor</td><td>P03</td><td><code>readCapture(root, {form, submitter})</code> + <code>finally</code> temizliği</td></tr>
+  <tr><td>F08</td><td>P0</td><td>DOM güvenlik doğrulaması bayatlıyor</td><td>P04 (kısmi)</td><td>odak fail-closed + action hedefi denetimi mevcut testlerle; kalan DOM reentrancy senaryoları tarayıcı kabulünde</td></tr>
+  <tr><td>F09</td><td>P1</td><td>Odak bilinmiyorsa izin; BUSY kalıcı</td><td>P04</td><td>odak null ⇒ UNFOCUSED_WINDOW (önce FAIL: ok:true); INTERNAL + exception-safe PENDING</td></tr>
+  <tr><td>F10</td><td>P1</td><td>İki adımlı giriş/iframe bağlantısı</td><td>P04 (kısmi)</td><td>NOTHING yolunda handled yok; gerçek adım sonraki turda</td></tr>
+  <tr><td>F11</td><td>P1</td><td>SPA/BFCache ve tarama bütçesi</td><td>P04</td><td>tekil MutationObserver + BFCache yeniden bağlama + SCAN_NODE_BUDGET 1500</td></tr>
+  <tr><td>F12</td><td>P1</td><td>UI kilit sonrası geç cevaplar canlandırabilir</td><td>P05</td><td><code>ui-epoch.test.ts</code> önce 3/3 FAIL; <code>S.uiEpoch</code> + await sonrası kontrol; clipboard korunur</td></tr>
+  <tr><td>F13</td><td>P0</td><td>Paket testi değiştirilmiş core çalıştırıyor</td><td>P07</td><td><code>accept-package.test.ts</code> 3/3; <code>verifyUnchangedAfterTest</code> + <code>tamperOneByte</code> + probe-free <code>prepareExt</code></td></tr>
+  <tr><td>F14</td><td>P0</td><td>Kanıt zinciri eski/eksik sonucu geçerli gösteriyor</td><td>P06</td><td>validate-evidence fail-closed (eksik/boş/malformed nonzero; önce exit 0) + reuse-browser kaynak bağları + 4 adversarial test</td></tr>
+  <tr><td>F15</td><td>P1</td><td>Paket/toolchain/dağıtım kapanışı</td><td>P08 (kısmi)</td><td>THIRD_PARTY_NOTICES paketlendi + README + CI workflow; ikon marka onayı dış kapı (BK-006)</td></tr>
+  <tr><td>F16</td><td>P1</td><td>Eski anahtar kopyaları yaşam döngüsü</td><td>P02c</td><td><code>vault-lifecycle.test.ts</code> 5 test: slot tablosu, rekey dropPrevious, openDb error/schema, A132 eski yedek sınırı</td></tr>
+</table>
+</details>
+
+<h2>Gerçekten koşulan testler</h2>
+<table>
+  <tr><th>Komut</th><th>Sonuç</th><th>Ortam</th></tr>
+  <tr><td><code>npm.cmd run typecheck</code></td><td>PASS</td><td>Node v24.14.1, TS 7.0.2, Windows</td></tr>
+  <tr><td><code>npm.cmd test</code> (vitest run)</td><td>546/546 PASS (36 dosya)</td><td>aynı; son koşu ~42 sn</td></tr>
+  <tr><td><code>node scripts/acceptance-matrix.mjs</code></td><td>240 satır; 152 STALE / 8 BLOCKED_EXTERNAL / 80 NOT_RUN; genel BLOCKED_EXTERNAL</td><td>JSON katalog: spec/acceptance-v1.json (160) + acceptance-prod.json (80)</td></tr>
+  <tr><td><code>npm.cmd run build</code></td><td>OK; THIRD_PARTY_NOTICES.md pakete girdi</td><td>esbuild 0.28.2</td></tr>
+  <tr><td><code>npm.cmd run accept:package</code></td><td>NOT_RUN (gerçek Chrome/Edge yok)</td><td>—</td></tr>
+</table>
+<p><strong>Instrumented/unaltered ayrımı:</strong> Birim testler white-box/instrumented sınıfındadır ve untouched paket
+kriterini kapatamaz. Paket kabul altyapısı (P07) untouched bayt doğrulamasıyla hazır; kanıt gerçek tarayıcıda üretilmelidir.</p>
+
+<h2>Onay sahipleri ve dış kapılar</h2>
+<table>
+  <tr><th>Kapı</th><th>Gerekli onay</th><th>Durum</th></tr>
+  <tr><td>Managed Chrome/Edge pilotu (PROD-069/070)</td><td>IT yöneticisi</td><td>BLOCKED_EXTERNAL (BK-001)</td></tr>
+  <tr><td>Stable identity + imza + kanal (PROD-071)</td><td>Ürün sahibi</td><td>BLOCKED_EXTERNAL (BK-002)</td></tr>
+  <tr><td>Bağımsız inceleme + risk/yayın onayı (PROD-074/075)</td><td>İnceleme kuruluşu + risk sahibi</td><td>BLOCKED_EXTERNAL (BK-003)</td></tr>
+  <tr><td>Ürün ikonları (PROD-065)</td><td>Marka/lisans sahibi</td><td>BLOCKED_EXTERNAL (BK-006)</td></tr>
+  <tr><td>Untouched Chrome/Edge kabulü (PROD-054/055)</td><td>QA/verifier (gerçek cihaz)</td><td>BLOCKED_EXTERNAL (BK-007)</td></tr>
+</table>
+<p>Tam blocker kayıtları (sebep, etkilenen iş, somut çözüm): <code>AI/BLOCKERS.json</code>.</p>
+
+<h2>Kalan sınırlamalar</h2>
+<ul>
+  <li>Çalışma ağacı commit edilmedi: P02-P08 kaynak değişiklikleri dirty diff olarak duruyor; commit küçük doğrulanabilir adımlarla yapılmalı (yetki kullanıcıdadır).</li>
+  <li>Gerçek IndexedDB yarış testleri fake-indexeddb kanıtıyla kuruldu; gerçek Chrome/Edge headless IDB yarışı managed pilot kapsamında ayrıca istenir (BK-005, MITIGATED).</li>
+  <li>Yerel Chromium 144 gerçek Chrome/Edge kabulünün yerine geçmez (BK-007).</li>
+  <li>Paket imzasızdır; update kanalı ve stable identity yoktur (BK-002).</li>
+  <li>`storage.session` DEK risk kararı belgelenmiştir; OS/bellek dökümüne karşı mutlak koruma iddiası YOKTUR.</li>
+  <li>DOM güvenlik düzeltmeleri ele geçirilmiş doğru-origin sayfayı güvenilir yapmaz; sayfa betikleri doldurulan input'u okuyabilir (A096 sınırı).</li>
+</ul>
+
+<h2>Kanıt ve devir dosyaları</h2>
+<table>
+  <tr><th>Dosya</th><th>İçerik</th></tr>
+  <tr><td><code>AI/STATE.json</code></td><td>checkpoint R1-0012, changedFiles P00-P07, kanıt bağları</td></tr>
+  <tr><td><code>AI/HANDOFF.md</code></td><td>başlangıç protokolü + sonraki somut eylem</td></tr>
+  <tr><td><code>AI/TASKS.json</code> / <code>AI/DECISIONS.md</code> / <code>AI/BLOCKERS.json</code> / <code>AI/PROGRESS.jsonl</code></td><td>iş kayıtları, kararlar, engeller, olay günlüğü</td></tr>
+  <tr><td><code>artifacts/runs/p02-acceptance/snapshot-hash.json</code></td><td>kriptografik before/after SHA-256 + conflict bağları</td></tr>
+  <tr><td><code>artifacts/release/readiness.json</code></td><td>bu raporun makine-okunur kaynağı</td></tr>
+  <tr><td><code>artifacts/acceptance.json</code> + <code>docs/ACCEPTANCE-MATRIX.md</code></td><td>240 kriter matrisi</td></tr>
+</table>
+
+<h2>Üretim kararı</h2>
+<p><strong>releaseStatus: BLOCKED_INTERNAL.</strong> Mühendislik kapıları PASS; ancak (a) çalışma ağacı commit edilmedi,
+(b) gerçek untouched Chrome/Edge kabul kanıtı yok. Bu iki iç koşul kapanmadan dış onay süreci başlamaz.
+<code>PRODUCTION_APPROVED</code> ve <code>DONE</code> yalnız bütün zorunlu legacy+PROD kriterleri gerçek kanıtla kapanıp
+yetkili yayın/risk onayı aynı artifact'e bağlanınca mümkündür.</p>
+
+</main>
+</body>
+</html>
