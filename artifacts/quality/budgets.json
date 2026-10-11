@@ -1,20 +1,20 @@
 {
-  "generatedAtUtc": "2026-10-06T14:05:24.989Z",
+  "generatedAtUtc": "2026-10-11T11:52:30.861Z",
   "sizes": {
-    "content.js": 15709,
-    "core.js": 148321,
-    "popup.js": 68545,
-    "vault.js": 156883,
+    "content.js": 17666,
+    "core.js": 156582,
+    "popup.js": 68891,
+    "vault.js": 157850,
     "kdf.js": 41196
   },
   "zipMaxBytes": {
     "limit": 3145728,
-    "value": 126716,
+    "value": 131228,
     "ok": true
   },
   "contentScriptMaxBytes": {
     "limit": 102400,
-    "value": 15709,
+    "value": 17666,
     "ok": true
   },
   "contentScriptHasKdfOrCrypto": false,

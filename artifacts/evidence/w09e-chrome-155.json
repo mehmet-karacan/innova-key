@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "A109_kurulum_bos_form_parola_ve_onay_hatalari": true,
+    "A109_kurulum_kisa_parola_sayaci": true,
+    "A109_kurulum_tekrar_uyusmuyor": true,
+    "A109_kurulum_parolayi_goster_secenegi": true,
+    "A109_kurulum_tamam_bildirim_yedek_yeri": true,
+    "A110_duzenleyici_bos_alan_hatalari": true,
+    "A110_duzenleyici_gecersiz_kapsam_adresi_hatasi": true,
+    "A110_kapsam_satiri_silinir": true,
+    "A112_uretici_gecersiz_uzunluk_hatasi": true,
+    "A112_uretici_kume_secilmezse_hata": true,
+    "A112_uretici_uzunluk_ve_belirsiz_karakter_dislama": true,
+    "A112_uretilen_deger_alana_yerlesir": true,
+    "A110_kayit_olustu_ve_listede": true,
+    "A115_html_notu_duz_metin_calismaz": true,
+    "A110_arama_eslesme_yok_metni": true,
+    "A110_etiket_suzgeci_tek_kayit": true,
+    "A110_etiket_suzgeci_kalkinca_iki_kayit": true,
+    "A113_goster_parolayi_gosterir_degeri_duyurmaz": true,
+    "A113_gizle_maskeler": true,
+    "A113_kopyala_politika_kapaliyken_islem_yok_aciklama_var": true,
+    "A117_dialog_escape_kapatir_silmez": true,
+    "A117_vazgec_silmez": true,
+    "A038_silinen_kayit_listeden_kalkar": true,
+    "A112_uretici_sekmesi_deger_uretir_kopya_kapali_aciklamasi": true,
+    "A116_ayarlar_politika_yok_metni": true,
+    "hazirlik_guven_olustu": true,
+    "A116_guven_tablosu_gercek_origin_gosterir": true,
+    "A074_guven_kaldirildi": true,
+    "A074_guven_sifirlama_diyalogu_calisir": true,
+    "A141_teshis_bilgisi_redakte": true,
+    "A052_kilit_bos_parola_hatasi": true,
+    "A052_kilit_parolayi_goster": true,
+    "A016_kilit_yanlis_parola_belirsiz_mesaj": true,
+    "A052_dogru_parola_acar_kayit_korundu": true
+  },
+  "info": {
+    "browser": "155.0.8059.40"
+  },
+  "allPassed": true
+}

@@ -4,15 +4,20 @@
   "manifestVersion": 3,
   "zip": {
     "file": "innova-anahtar-0.0.1.zip",
-    "bytes": 126716,
-    "sha256": "109b3e105d558348421b0b2b516ec8544c01b2464b06a4581516980e329e739c"
+    "bytes": 131228,
+    "sha256": "83ad6cd41f8d8167c382bbc4907a156cc980343197f9cf00b6ef2eab59a5185b"
   },
   "content": {
-    "sha256": "9e88109ca3353e904625ffe535eba55b174a3a4907e3f5c184875c091cb95f3d",
-    "totalBytes": 454571,
-    "fileCount": 12
+    "sha256": "c861a993b98a75f8bdcab297868ffa67a57d8defd0043163fad2e3a4ec4e6a2a",
+    "totalBytes": 468116,
+    "fileCount": 13
   },
   "files": [
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size": 2014,
+      "sha256": "d38c693d932544ae969c0f80004f74f0eeebbc1cb675732641749f5d9f07d157"
+    },
     {
       "path": "assets/innova-logo-beyaz.svg",
       "size": 2071,
@@ -25,13 +30,13 @@
     },
     {
       "path": "content.js",
-      "size": 15709,
-      "sha256": "df14799b719e395d38a7ecd44d00b32077e30aa495ccf7f2c9ea44684bd1ef49"
+      "size": 17666,
+      "sha256": "6fd409e2a10c94d14ebd72a33ee683b273277fb55ae108cc94133d8785fa2103"
     },
     {
       "path": "core.js",
-      "size": 148321,
-      "sha256": "cbc2e3b171b4692ce196ef7c419814b76692d394c956a38e241f3efe7d69dbb4"
+      "size": 156582,
+      "sha256": "54c5db7988de6abc0a22eb2590f2030dde796b6ac2c7be60c543a34d39437299"
     },
     {
       "path": "kdf.js",
@@ -55,8 +60,8 @@
     },
     {
       "path": "popup.js",
-      "size": 68545,
-      "sha256": "f013670929ff37dc890651eadc291f3d49c16d9b56fbb265826d046b5f30f257"
+      "size": 68891,
+      "sha256": "79d4c82c91a0d2bd2bd061a6bc54abad0daf611aeed4e1cfa9ab7940649778d9"
     },
     {
       "path": "ui.css",
@@ -70,8 +75,8 @@
     },
     {
       "path": "vault.js",
-      "size": 156883,
-      "sha256": "b0c1dbbd478e25eb16ae75aa6d4c82b2396f6b0dc726b7e0980a627d2ea2f5fc"
+      "size": 157850,
+      "sha256": "f83998d068f6303516fe8c0eaa179cc2490f5bd09a6b5056314c350c0ab5c8a8"
     }
   ],
   "signing": "UNSIGNED",

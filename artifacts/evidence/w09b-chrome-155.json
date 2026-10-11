@@ -1,0 +1,164 @@
+{
+  "checks": {
+    "A148_1000_kayit_tohumlandi": true,
+    "A148_unlock_p95_3sn_altinda_hedef_2sn_civari": true,
+    "A148_1000_kayit_liste_p95_200ms_alti": true,
+    "A148_arayuz_arama_p95_200ms_alti": true,
+    "hazirlik_kilit_acik": true,
+    "hazirlik_guven_verildi": true,
+    "A148_form_dolumu_p95_5sn_alti": true,
+    "A148_hafif_sayfada_50ms_ustu_ana_thread_gorevi_yok": true,
+    "A150_5000_kayit_tohumlandi": true,
+    "A150_5000_kayit_acilis_ve_liste_calisir_veri_kaybi_yok": true,
+    "A150_5000_kayit_export_calisir": true,
+    "A150_5000_kayit_yedek_dogrulama_acar": true,
+    "A150_5001_kayit_reddedilir": true,
+    "A150_limit_asiminda_veri_kaybi_yok_kasa_ayni": true,
+    "A150_5000_kayit_rekey_calisir": true,
+    "A150_rekey_sonrasi_yeni_parolayla_5000_kayit": true,
+    "A150_boyut_siniri_yakininda_kasa_olustu": true,
+    "hazirlik_buyuk_kasa_acik": true,
+    "A150_toplam_boyut_siniri_acik_hatayla_reddedilir": true,
+    "A150_boyut_siniri_sonrasi_veri_kaybi_yok": true,
+    "A150_boyut_siniri_sonrasi_kasa_gecerli": true
+  },
+  "info": {
+    "browser": "155.0.8059.40",
+    "machine": {
+      "platform": "win32 10.0.26300",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-1370P",
+      "cores": 20,
+      "memGiB": 31
+    },
+    "seed1000": {
+      "createMs": 255,
+      "mutateMs": 86,
+      "fileBytes": 499728,
+      "revision": 2
+    },
+    "unlock": {
+      "ms": [
+        393,
+        366,
+        353,
+        365,
+        402,
+        445,
+        577,
+        518,
+        425,
+        365,
+        390,
+        352
+      ],
+      "n": 12,
+      "p50": 390,
+      "p95": 577,
+      "max": 577,
+      "min": 352,
+      "note": "KDF worker + core dogrulama + oturum yazimi; gercek Argon2id 64 MiB/t3/p4; ilk kosu soguk olabilir"
+    },
+    "unlockMeetsTarget2s": true,
+    "list1000": {
+      "count": 1000,
+      "n": 30,
+      "p50": 54,
+      "p95": 61,
+      "max": 63,
+      "min": 45,
+      "heap": 10260732
+    },
+    "uiSearch1000": {
+      "n": 30,
+      "p50": 33,
+      "p95": 83,
+      "max": 83,
+      "finalRows": 1000
+    },
+    "formFillLatency": {
+      "n": 5,
+      "p50": 615,
+      "p95": 617,
+      "max": 617,
+      "note": "sayfa gezinmesi basindan alanin dolmasina (100 ms sorgu cozunurlugu, yonlendirme/route dahil)"
+    },
+    "longTasks": {
+      "light": [],
+      "heavy": [
+        52,
+        61,
+        55,
+        60
+      ]
+    },
+    "heavyPageLongTasksOver50": [
+      52,
+      61,
+      55,
+      60
+    ],
+    "seed5000": {
+      "createMs": 280,
+      "mutateMs": 381,
+      "fileBytes": 2519400,
+      "revision": 2
+    },
+    "unlock5000": {
+      "ms": [
+        856,
+        818,
+        798,
+        952,
+        944
+      ],
+      "n": 5,
+      "p50": 856,
+      "p95": 952,
+      "max": 952,
+      "min": 798
+    },
+    "list5000": {
+      "count": 5000,
+      "n": 10,
+      "p50": 264,
+      "p95": 277,
+      "max": 277,
+      "min": 250,
+      "heap": 10089053
+    },
+    "export5000": {
+      "ms": 731,
+      "b64Length": 3359200
+    },
+    "verify5000": {
+      "ok": true,
+      "ms": 920,
+      "entries": 5000
+    },
+    "overLimit": {
+      "requestId": "344f697a-fd21-48d1-89ae-a4df3fc1119d",
+      "ok": false,
+      "code": "LIMIT"
+    },
+    "rekey5000": {
+      "ok": true,
+      "ms": 1220
+    },
+    "heapAfter5000": 47112480,
+    "seedBig": {
+      "createMs": 284,
+      "mutateMs": 628,
+      "fileBytes": 5240044,
+      "revision": 2
+    },
+    "sizeLimit": {
+      "accepted": 16,
+      "firstFail": {
+        "requestId": "d4204ed1-b6f8-450c-9f54-5023c3118d03",
+        "ok": false,
+        "code": "TOO_LARGE"
+      }
+    }
+  },
+  "allPassed": true
+}

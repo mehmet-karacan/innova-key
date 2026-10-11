@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "A155_eski_build_gercekten_eski_W08_oncesi": true,
+    "hazirlik_eski_surumde_iki_kayit": true,
+    "hazirlik_eski_surumde_cihaz_guveni": true,
+    "A155_ayni_uzanti_kimligi_yeni_build_ayni_yol": true,
+    "A155_guncelleme_kasa_baytlarina_dokunmadi": true,
+    "A155_session_kilitli_baslar": true,
+    "A155_yanlis_master_acmaz": true,
+    "A155_dogru_master_ile_acilir_iki_kayit_ayni": true,
+    "A155_parola_degeri_korundu": true,
+    "A155_not_etiket_kapsam_korundu": true,
+    "A155_cihaz_guveni_korundu": true,
+    "A155_yeni_surumde_eski_guven_ile_otomatik_doldurma_calisir": true,
+    "A155_yeni_surum_eski_kasaya_yazabilir": true,
+    "A156_daha_yeni_bicim_UNSUPPORTED_durumu": true,
+    "A156_arayuz_guvenli_geri_donus_prosedurunu_anlatir": true,
+    "A156_kilit_acma_desteklenmeyen_biçim_kodu_ile_durur": true,
+    "A156_bos_kasa_kurulumu_reddedilir": true,
+    "A156_onceki_goruntuye_sessiz_donus_sunulmaz": true,
+    "A156_hicbir_sey_yazilmadi_slotlar_ayni": true,
+    "A156_yedekten_geri_donus_calisir_yeni_biçimli_kopya_ayri_saklanir": true,
+    "A156_geri_donus_sonrasi_kayitlar_yedekteki_halde": true,
+    "A156_sema_99_probe_deposu_da_acamaz": true,
+    "A156_sema_99_cekirdek_UNSUPPORTED_SCHEMA_bildirir": true,
+    "A156_sema_99_arayuz_guvenli_durur": true,
+    "A156_sema_99_veri_depo_degismedi": true
+  },
+  "info": {
+    "oldCommit": "b8b84f1",
+    "versions": {
+      "old": "0.0.1",
+      "new": "0.0.1"
+    },
+    "browser": "155.0.8059.40"
+  },
+  "allPassed": true
+}

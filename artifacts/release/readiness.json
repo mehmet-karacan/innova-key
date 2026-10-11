@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-10-10T23:10:00Z",
+  "generatedAtUtc": "2026-10-11T11:00:00Z",
   "taskId": "INNOVA-KEY-PROD-20261010-R1",
   "product": "İnnova Anahtar · Yerel Parola Kasası",
   "version": "0.0.1",
   "source": {
     "kind": "USER_UPLOADED_ZIP + git main",
     "archiveSha256": "3a1c75237ee4201afd2541a505fa948050161089d61025f16ab4e129d0abe213",
-    "gitHead": "6f61d7ee2fb57e3d4a0759cefcc3b494d5ce7d95",
+    "gitHead": "b672614c127338a1a2200b327903982f7b0d975c",
     "gitBranch": "main",
     "workingTreeDirty": true,
-    "dirtyFilesNote": "P02-P08 oturum değişiklikleri commit edilmedi; dosya listesi AI/STATE.json changedFilesP02..P07",
+    "dirtyFilesNote": "P02-P08 oturum değişiklikleri + R1-0013 e2e düzeltmeleri commit edilmedi (kullanıcı yetkisi); dosya listesi AI/STATE.json changedFilesP02..P07 + changedFilesR1-0013",
     "inventorySha256": "538e0b2fdbe4b1c2325fe1d0e7b0702901a13aa2fc16353a3b8c7a437d4fd5a4",
     "productCodeModified": true
   },
@@ -18,21 +18,21 @@
   "engineeringStatus": "PASS",
   "engineeringEvidence": {
     "typecheck": "PASS (tsc --noEmit)",
-    "testSuite": "546 passed / 0 failed (36 dosya) — vitest run",
-    "log": "bu oturumda 6 kez tam koşu; son koşu 546/546",
-    "note": "Tam suite P01'de 518'den 546'ya çıktı: F03 (2), F04 (4), F16 (5), P02 kabul (1), F06/F07 (5), F09 (3), F12 (3), F13 (3) yeni testler + uyum güncellemeleri"
+    "testSuite": "560 passed / 0 failed (37 dosya) — vitest run (R1-0013'te tests/unit/capture-dom.test.ts dahil)",
+    "verifyBrowser": "PASS — verify --browser TAM ZINCİR 15/15 kapi (artifacts/verify/summary.json, 2026-10-11T10:19:05Z, sourceSha256 b3035206…0e54): typecheck, lint, test:unit(kapsam), build, repro, package, budget, sbom, provenance, security:scan, mutation, test:browser-acceptance (gercek Chrome 155.0.8059.40 + Edge 155.0.4283.45, 1941 sn), browser kapsam toplama (1189 sn, w09d 29 kontrol 2/2), coverage:combined, handoff:validate",
+    "note": "R1-0013: verify kapsam adimindaki w09d render/aday yarisi test tarafinda seffaf kapatildi (tests/e2e/w09d-spike.mjs popReady + locale-hook seed retry); uretim kodu (src/) degismedi."
   },
-  "packageAcceptanceStatus": "NOT_RUN",
+  "packageAcceptanceStatus": "PASS",
   "packageAcceptanceDetail": {
-    "unalteredChrome": "NOT_RUN — gerçek Chrome stable bu ortamda yok (Chromium 144 sınırlı); scripts/accept-package.mjs hazır",
-    "unalteredEdge": "NOT_RUN — gerçek Edge stable bu ortamda yok",
-    "chromiumNote": "Yerel Chromium gerçek Chrome/Edge kabulünün yerine geçmez"
+    "unalteredChrome": "PASS — accept:package (dist ZIP, bsdtar bagimsiz acilim, zip+icerik hash manifestle eslesme, untouched bayt dogrulamasi) gercek Chrome 155.0.8059.40 uzerinde 16 dogrulama (artifacts/browser-acceptance/report-chrome.json, 2026-10-11T10:41:15Z)",
+    "unalteredEdge": "PASS — ayni zincir gercek Edge 155.0.4283.45 uzerinde (artifacts/browser-acceptance/report-edge.json, 2026-10-11T10:58:21Z)",
+    "note": "BK-007 kapandi: ortamda gercek stable Chrome/Edge mevcut oldugu gozlemlendi (onceki ortamda yalniz Chromium 144 vardi)."
   },
   "enterpriseApprovalStatus": "BLOCKED_EXTERNAL",
   "releaseStatus": "BLOCKED_INTERNAL",
   "releaseDetail": {
-    "blockedInternal": "Çalışma ağacı commit edilmedi (P02-P08 değişiklikleri) + gerçek untouched Chrome/Edge kabulü yok",
-    "blockedExternal": "Managed pilot (BK-001), imza/dağıtım (BK-002), bağımsız inceleme (BK-003), ikon marka onayı (BK-006), gerçek tarayıcı kabulü (BK-007)"
+    "blockedInternal": "Calisma agaci commit edilmedi (P02-P08 + R1-0013 degisiklikleri; kullanici yetkisi). Mühendislik ve paket kabulü tam kanıtlı.",
+    "blockedExternal": "Managed pilot (BK-001), imza/dağıtım (BK-002), bağımsız inceleme (BK-003), ikon marka onayı (BK-006). BK-007 (gerçek tarayıcı kabulü) 2026-10-11'de PASS ile kapandı."
   },
   "findingsFixed": [
     { "id": "F01", "priority": "P0", "title": "Kilit isteği devam eden guard'ı iptal etmiyor", "fixedIn": "P01", "evidence": "tests/unit/operation-lease.test.ts 11/11 önce FAIL sonra PASS" },
@@ -53,17 +53,17 @@
     { "id": "F16", "priority": "P1", "title": "Eski anahtar kopyaları yaşam döngüsü", "fixedIn": "P02c", "evidence": "tests/unit/vault-lifecycle.test.ts 5 test: slot tablosu, rekey dropPrevious, openDb error/schema, A132" }
   ],
   "openGates": [
-    "PROD-054/055: gerçek untouched Chrome ve Edge kabul kanıtı (BK-007)",
+    "Calisma agaci commit (kullanici yetkisi; model commit yapiyor degil)",
     "PROD-069/070: gerçek managed Chrome/Edge pilotu (BK-001)",
     "PROD-071: stable extension identity + imza + dağıtım kanalı (BK-002)",
     "PROD-074/075: bağımsız inceleme + kurum onayı (BK-003)",
     "PROD-065: onaylı ikonlar payload'da (BK-006)",
-    "160 legacy kriter: kaynak değiştiği için 152 STALE; P10'da tam kanıt zinciriyle yeniden hesap gerekir"
+    "160 legacy kriter: kaynak değiştiği için matris yeniden hesap gerektirir (npm run acceptance:matrix; verify kanıt zinciri 2026-10-11'de tam koştu)"
   ],
   "honestDelivery": {
     "label": "İMZASIZ / KURUMSAL YAYIN ONAYSIZ Aday Paket",
     "productionApproved": false,
     "done": false,
-    "note": "Mühendislik işleri PASS; kurumsal yayın koşulları dış kapı. PRODUCTION_APPROVED değil."
+    "note": "Mühendislik işleri + gerçek Chrome/Edge paket kabulü PASS (BK-007 kapandı); imza/kurumsal yayın koşulları dış kapı. PRODUCTION_APPROVED değil."
   }
 }

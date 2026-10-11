@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-10-06T14:05:27.806Z",
+  "generatedAtUtc": "2026-10-11T11:52:33.390Z",
   "runtimeLibraries": [
     {
       "name": "hash-wasm",
@@ -96,7 +96,7 @@
     {
       "id": "REF-KDF-01/02, REF-AEAD-01, REF-FORMAT-01",
       "source": "AKTIF_GOREV.md Ek A (bagimsiz kutuphane ciktilariyla uretilmis sentetik girdiler)",
-      "specSha256": "b87c67581afd3c4b188d32896375b8d8b56b983f7b1732f51819a8cab1d02582",
+      "specSha256": "740304c69b02b166df85c17d72bb7806e4f25cb0936b593ab525a882335c8c1b",
       "testFile": "tests/unit/reference.test.ts",
       "testFileSha256": "56ab4c1a033d294c8227ae8b73bf73d36be98cd8c495d2d8ce10a0818f7896c1"
     },
@@ -104,7 +104,7 @@
       "id": "AEAD capraz denetim ve negatif vektorler",
       "source": "OpenSSL (node:crypto) 3.5.5; node v24.14.1",
       "testFile": "tests/unit/aead-independent.test.ts",
-      "testFileSha256": "1128f18d0d425f217c85101b0d1456fd30bf64e045303addbfe8cd455341999c",
+      "testFileSha256": "9e50b80ef5bb552140b3a2750efc51c2bf88c07fb73bb1456ab3fb69f0aaca14",
       "note": "Wycheproof corpus'u indirilmedi (indirme izni gerekir); bu nedenle \"Wycheproof kosuldu\" iddiasi yapilmaz."
     }
   ],

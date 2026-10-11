@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "W11_kurulum_ve_master_ile_kasa_olustu": true,
+    "W11_baslangicta_hicbir_site_guvenilir_degil": true,
+    "W11_dort_kayit_olustu": true,
+    "W11_guven_yokken_ilk_ziyarette_doldurma_yok": true,
+    "W11_popup_guven_gerektigini_soyler": true,
+    "W11_popup_guven_dugmesi_calisir": true,
+    "W11_guvenden_sonra_sonraki_ziyarette_otomatik_doldu": true,
+    "W11_baska_kurumsal_alt_alan_guvensiz_doldurulmaz": true,
+    "W11_yabanci_site_asla_doldurulmaz": true,
+    "W11_ozel_origin_hesabi_kapsama_ozel_kullanici_adiyla_doldu": true,
+    "W11_dis_site_elle_ekleme_origin_onceden_dolu": true,
+    "W11_dis_site_izin_yokken_doldurma_yok": true,
+    "W11_cok_hesapta_rastgele_doldurma_yok": true,
+    "W11_kullanici_secince_secilen_hesapla_dolar": true,
+    "W11_bosta_sure_dolunca_kasa_kilitlenir": true,
+    "W11_kilitliyken_gizli_islem_reddedilir": true,
+    "W11_kilitliyken_guvenilen_sitede_bile_doldurma_yok": true,
+    "W11_export_dosyasi_olustu": true,
+    "W11_ikinci_profil_temiz": true,
+    "W11_baska_profilde_bes_kayit_geldi": true,
+    "W11_yeni_profilde_guven_tasinmadi": true,
+    "W11_yeni_profilde_ilk_ziyarette_doldurma_yok_yeniden_guven_gerekir": true,
+    "W11_yeni_origin_guveninden_sonra_dolar": true,
+    "W11_rekey_sonrasi_eski_parola_yeni_kasayi_acmaz": true,
+    "W11_rekey_sonrasi_yeni_parola_acar_kayitlar_ayni": true,
+    "W11_rekey_sonrasi_cihaz_guveni_korundu": true,
+    "W11_konsol_ve_hatalarda_isaretci_sir_yok": true,
+    "W11_storage_local_session_isaretci_yok_yalniz_oturum_kaydi": true,
+    "W11_IndexedDB_ham_dokumde_isaretci_yok": true,
+    "W11_eklenti_kaynakli_dis_ag_istegi_yok": true,
+    "W11_yabanci_siteye_veri_gonderilmedi": true
+  },
+  "info": {
+    "browser": "155.0.8059.40"
+  },
+  "allPassed": true
+}

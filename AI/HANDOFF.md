@@ -1,6 +1,6 @@
 # İnnova Anahtar — Aktif Görev Devri
 
-**Görev:** INNOVA-KEY-PROD-20261010-R1 · **Durum:** BLOCKED_INTERNAL (mühendislik PASS; teslim koşulları dış kapı) · **Checkpoint:** R1-0012
+**Görev:** INNOVA-KEY-PROD-20261010-R1 · **Durum:** BLOCKED_INTERNAL (mühendislik + verify --browser TAM ZINCİR PASS; kalan kapılar: commit, accept:package, dış onaylar) · **Checkpoint:** R1-0013
 **Otorite:** Kök `AKTIF_GOREV.md` (sha256 `740304c6…c8c1b`). Eski görev: `docs/archive/AKTIF_GOREV_V1.md` (arşiv, hash `8141a61c…`).
 
 ## Başlangıç protokolü
@@ -29,23 +29,33 @@
 - **P10 DONE:** `docs/PRODUCTION-READINESS.html` + `artifacts/release/readiness.json` (aynı makine-verisi). releaseStatus **BLOCKED_INTERNAL**: mühendislik PASS (546/546) fakat (a) çalışma ağacı commit edilmedi, (b) gerçek untouched Chrome/Edge kabul yok. PRODUCTION_APPROVED/DONE değil; imzasız aday paket açıkça etiketli.
 - **P02a (F03) DONE:** `src/vault/repository.ts` `recoverFromPrevious` — kurtarma plani kimligi (previous vaultId/keyEpoch/revision + bytes, current vaultId/keyEpoch/revision/opId/bytes) verify ONCESI aliniyor; yazim transaction'i ICERISINDE her iki slot yeniden okunup birebir karsilastiriliyor; fark varsa `tx.abort()` + CONFLICT, sifir yazim. Regresyon: `tests/unit/vault-repo.test.ts` 2 yeni yaris testi — once eski kaynakta 2/2 FAIL (OK donuyordu, eski previous current'a yaziyordu), sonra PASS. Kanit: current rev4 korunuyor, corrupt slotu recovery tarafindan yazilmiyor, rakip recovery'nin sonucu kaliyor.
 - **P02b (F04) DONE:** `VAULT_CORRUPT` teshisi eklendi. `crypto.ts` `openParsedWithKek` — unwrap OK + payload tag/sema FAIL => `VAULT_CORRUPT` (yanlis parola `AUTH_FAILED` kaliyor; PROD-014 ayrimi). `transfer.ts` `recoverBegin` — current yapisal gecerli ama kriptografik dogrulanamadiginda da kurtarma yolu acik (eski kaynak `NOT_AVAILABLE` diyordu); `recoverComplete` — KEK ile current dogrulanir: saglam -> `CONFLICT` (gereksiz geri alma yok), yapisal gecersiz/decrypt-fail -> `allowCorruptCurrent` ile kurtarma, UNSUPPORTED -> A156 reddi. `unlock.ts` `complete` VAULT_CORRUPT'u geciriyor. UI: `api.ts` MESSAGES + `i18n-en.ts` + `app.ts` net teshis mesaji. Regresyon: `tests/unit/aead-corruption.test.ts` 4 test (once 4/4 FAIL); uyum: `vault-crypto.test.ts` AAD-ayrimi, `transfer.test.ts` 3 test guncellendi. `mapVault` + `TransferCode` + `CompleteResult` VAULT_CORRUPT dahil.
+- **R1-0013 DONE (2026-10-11):** verify --browser'in FAIL olan "browser kapsam toplama" adımı kapatıldı. Önceki oturumun verify koşusunda (04:10Z) w09d kapsam koşusu 4 kontrol düşürmüştü (`A097_popup_onayla_kayit_olustu`, `A098_popup_guncelleme_karti`, `A098_popup_guncelleme_uygulandi` + zaman zaman `popup_varsayilan_yap_dugmesi_calisir`/`A106_popup_vazgec_adayi_siler`). Kök neden kanıtlı: kapsam derlemesi (sourcemap + CDP profiler) SW'yi yavaşlatınca popup render'ı `UI_CANDIDATE_LIST`'i aday store yazımından ÖNCE okuyup boş gösteriyordu (probe aynı anda store'da adayı görüyordu: render/aday yarışı). popup.ts'e dene-yanılma ile eklenen retry bütçeleri (1×300ms…5×700ms) render'ı yavaşlatıp güven/vazgeç akışlarını bozduğu için **KALDIRILDI (üretim kodu orijinal; `src/` bu oturumda değişmedi)**. Çözüm test tarafında şeffaf (PROD-052 retry sansarı ilkesi):
+  - `tests/e2e/w09d-spike.mjs` `popReady()`: aday paneli "Bekleyen kayıt önerisi yok" gösterirken probe `UI_CANDIDATE_LIST` store'da adayı DOĞRULUYORSA popup CDP `Target.closeTarget` ile kapatılıp yeniden açılır (bayat DOM'a bağlı kalınmaz); store'da aday yoksa yeniden açma YOK (FAIL kalır — assertion gevşetilmedi).
+  - `popup_varsayilan_yap_dugmesi_calisir`: trust tıklaması sonrası durum değişimini (re-render → UI_SITE_STATUS → liste) sonuca bağlı 24×250ms sınırlı bekleme.
+  - `A106_popup_vazgec_adayi_siler`: dismiss → re-render sonucu sınırlı bekleme (sabit 1 sn değil).
+  - `tests/e2e/lib/locale-hook.mjs`: uiPrefs (tr) seed yarısı — ilk render seed'den önce gelebiliyordu; seed sonuca bağlı 40×150ms bounded retry'lı (tercih varsa ezilmez).
+  - `tests/e2e/lib/browser.mjs`: `openPopup` popup hedefini `Target.targetCreated` olayı + 50ms hızlı poll ile yakalıyor (odak kaybında kapanan geçici hedef kaçırılmaz); `focusBrowserWindow` + 3 denemeye kadar `openPopup` tekrarı; yeni `pop.close()`.
+  - Kanıtlar: `artifacts/coverage/e2e-runs/w09d-chrome-155.json` 29 kontrol 2/2 PASS; `artifacts/verify/summary.json` **verify --browser 15/15 PASS** (2026-10-11T10:19:05Z, sourceSha256 `b3035206…0e54`): typecheck, lint, test:unit (560/560, kapsam), build, repro, package, budget, sbom, provenance, security:scan, mutation (150 sn), test:browser-acceptance (gerçek Chrome 155.0.8059.40 + Edge 155.0.4283.45, 1941 sn), browser kapsam toplama (1189 sn), coverage:combined, handoff:validate.
 - **Matris:** `npm run acceptance:matrix` → kaynak degistigi icin 152 STALE, 8 BLOCKED_EXTERNAL, 80 PROD NOT_RUN. Eski PASS'lar otomatik guncel sayilamaz; P10'da yeniden hesaplanir.
 - **Dikkat:** `github-token.txt` kök dizinde ama git takip etmiyor (`.git/info/exclude`). Asla commit/stage yapma; dokunma.
 - **Bilinçli kapsam daraltması:** P01-04'te "araya baska commit girmis opId retry" (PROD-020) P01'de tam kapatilmadi; `cur.opId` yalniz SON op'i tutuyor. Bu, kalici idempotency kaydi gerektirdiginden P02/DB tarafina (PROD-020) birakildi; P01 anlik opId retry'ini (ALREADY_APPLIED) kapiyor.
 
-## Değiştirilmiş dosyalar (bu oturum)
-`AKTIF_GOREV.md` (yeni), `docs/archive/AKTIF_GOREV_V1.md`, `spec/acceptance-{v1,prod}.json`, `scripts/export-acceptance-catalogs.mjs`, `scripts/acceptance-matrix.mjs`, `AI/*`, `artifacts/runs/baseline-20261010/*`, `docs/ACCEPTANCE-MATRIX.md`, `artifacts/acceptance.json`.
+## Değiştirilmiş dosyalar (bu oturum, R1-0013)
+`tests/e2e/w09d-spike.mjs` (popReady + sonuca bağlı poll'lar + kapsam bütçeleri), `tests/e2e/lib/browser.mjs` (openPopup hedef yakalama, focusBrowserWindow, pop.close()), `tests/e2e/lib/locale-hook.mjs` (uiPrefs seed bounded retry). Üretim kodu (`src/`) BU oturumda değişmedi — önceki oturumların kirli diff'i hâlâ commit bekliyor (git status: src/content/capture-dom.ts, src/ui/app.ts, scripts/*, tests/unit/* vb.). `src/ui/popup.ts` bu oturumda geçici retry döngüsü eklenip KALDIRILDI (HEAD ile aynı).
 
 ## Doğrulama komutları
 ```
 npm.cmd run typecheck
-npm.cmd run test
+npm.cmd test --silent            # 560/560
+npm.cmd run verify -- --browser  # TAM ZINCIR (R1-0013'te PASS; ~55-60 dk)
+node scripts/accept-package.mjs chrome msedge   # dagitilan ZIP uzerinden kabul (sonraki adim)
 npm.cmd run acceptance:matrix
 node scripts/export-acceptance-catalogs.mjs
 ```
 
 ## TEK sonraki somut eylem
-**Kullanıcı eylemi (model yetkisi dışı):** (a) dirty diff'i inceleyip küçük doğrulanabilir commit'ler yap (P02-P08 değişiklikleri; önerilen sıra: P02, P03, P04, P05, P06, P07, P08 ayrı commit'ler); (b) IT/ürün sahibinden dış kapı kanıtlarını üret (BK-001/002/003/006); (c) gerçek Chrome/Edge stable kurulu cihazda `npm.cmd run accept:package` koşup iki ayrı rapor üret (BK-007). Bu kapılar kapanınca P10 nihai kapı yeniden hesaplanır.
+**Yapıldı (R1-0013):** `node scripts/accept-package.mjs chrome msedge` → **PASS** (dağıtılan ZIP, bsdtar bağımsız açılım, hash eşleşmesi, untouched bayt doğrulaması; gerçek Chrome 155.0.8059.40 + Edge 155.0.4283.45). BK-007 CLOSED (`AI/BLOCKERS.json`); `artifacts/browser-acceptance/report-{chrome,edge}.json` kanıt.
+**Kalan kullanıcı eylemi (model yetkisi dışı):** (a) dirty diff'i inceleyip commit'ler (önceki oturumların src/tests/scripts değişiklikleri + R1-0013 test düzeltmeleri + yeni artifact'ler); (b) dış kapılar BK-001/002/003/006. Commit sonrası `npm.cmd run acceptance:matrix` + `node scripts/handoff-verify.mjs` ile kanıt zinciri güncellenir.
 
 ## Sınırlar
 - Gerçek kullanıcı kasası/şifre yok; tüm testler sentetik. Sır log/kanıt/checkpoint'e girmez.

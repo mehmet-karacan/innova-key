@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "W12_tarayici_dili_turkce_ise_arayuz_turkce": true,
+    "W12_dil_dugmesinde_bayrak_ve_kod": true,
+    "W12_tema_varsayilan_sistem": true,
+    "W12_tema_sistem_koyu_iken_koyu_gorunur": true,
+    "W12_acik_secimi_sistem_koyu_olsa_da_acik": true,
+    "W12_koyu_secimi_sistem_acik_olsa_da_koyu": true,
+    "W12_tema_tercihi_kaydedildi_yalniz_dil_ve_tema": true,
+    "W12_tema_yeniden_acilista_korunur": true,
+    "W12_koyu_temada_baslik_acik_renkli": true,
+    "W12_dil_menusu_iki_bayrakli_secenek": true,
+    "W12_ingilizce_gezinme_cevrildi": true,
+    "W12_ingilizce_sayfa_basligi_ve_aciklamasi": true,
+    "W12_ingilizce_dugme_ve_etiketler": true,
+    "W12_kullanici_verisi_ceviriden_etkilenmez": true,
+    "W12_ayrinti_ingilizce_etiketler_kullanici_verisi_ayni": true,
+    "W12_uretici_ingilizce": true,
+    "W12_ayarlar_ingilizce_yedek_bolumu": true,
+    "W12_dil_tercihi_kaydedildi": true,
+    "W12_dil_tercihi_yeniden_acilista_korunur": true,
+    "W12_dil_degisince_kasa_acik_kalir": true,
+    "W12_popup_ingilizce_tercihi_izler": true,
+    "W12_hicbir_ekran_hicbir_genislikte_yatay_tasmaz": true,
+    "W12_genis_ekranda_sol_menu_icerigin_solunda": true,
+    "W12_dar_ekranda_menu_iki_satirda_iki_sutun": true,
+    "W12_liste_yuklenirken_acilan_form_yazilanlari_kaybetmez": true,
+    "W12_tarayici_dili_ingilizce_ise_varsayilan_ingilizce": true,
+    "W12_desteklenmeyen_tarayici_dili_ingilizceye_duser": true
+  },
+  "info": {
+    "browser": "155.0.8059.40"
+  },
+  "allPassed": true
+}

@@ -104,7 +104,7 @@
       ]
     },
     "vault.js": {
-      "bytes": 157779,
+      "bytes": 157850,
       "inputs": [
         "src/domain/entry-form.ts",
         "src/domain/generator.ts",
@@ -137,7 +137,7 @@
       ]
     },
     "content.js": {
-      "bytes": 17703,
+      "bytes": 17666,
       "inputs": [
         "src/content/capture-dom.ts",
         "src/content/content.ts",

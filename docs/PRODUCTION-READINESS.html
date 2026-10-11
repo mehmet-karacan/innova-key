@@ -31,29 +31,32 @@
 <body>
 <header>
   <h1>İnnova Anahtar · Üretim Hazırlık Raporu</h1>
-  <p>Görev INNOVA-KEY-PROD-20261010-R1 · 10 Ekim 2026 · Ürün sürümü 0.0.1 (aday)</p>
+  <p>Görev INNOVA-KEY-PROD-20261010-R1 · 11 Ekim 2026 (R1-0013) · Ürün sürümü 0.0.1 (aday)</p>
 </header>
 <main>
 
 <section class="summary-card">
-  <div class="kv"><strong>Gerçek durum:</strong> <span class="status blocked">BLOCKED_INTERNAL</span> (mühendislik PASS; teslim koşulları açık)</div>
-  <div class="kv"><strong>Mühendislik:</strong> <span class="status pass">PASS</span> — 546/546 test, typecheck PASS</div>
-  <div class="kv"><strong>Paket kabulü (Chrome/Edge):</strong> <span class="status notrun">NOT_RUN</span> — gerçek stable tarayıcı bu ortamda yok</div>
-  <div class="kv"><strong>Kurumsal onay:</strong> <span class="status blocked">BLOCKED_EXTERNAL</span> — managed pilot, imza, bağımsız inceleme</div>
+  <div class="kv"><strong>Gerçek durum:</strong> <span class="status blocked">BLOCKED_INTERNAL</span> (mühendislik + gerçek tarayıcı kabulü PASS; commit + dış onaylar açık)</div>
+  <div class="kv"><strong>Mühendislik:</strong> <span class="status pass">PASS</span> — 560/560 test, typecheck PASS, <code>verify --browser</code> TAM ZİNCİR 15/15 PASS</div>
+  <div class="kv"><strong>Paket kabulü (Chrome/Edge):</strong> <span class="status pass">PASS</span> — <code>accept:package</code> gerçek Chrome 155.0.8059.40 + Edge 155.0.4283.45 (untouched ZIP, bsdtar bağımsız açılım)</div>
+  <div class="kv"><strong>Kurumsal onay:</strong> <span class="status blocked">BLOCKED_EXTERNAL</span> — managed pilot, imza, bağımsız inceleme, ikon</div>
   <div class="kv"><strong>Ürün sürümü:</strong> 0.0.1 (package.json) — dağıtım imzası YOK</div>
-  <div class="kv"><strong>Kaynak:</strong> git main <code>6f61d7e…</code> (çalışma ağacı commit edilmedi; P02-P08 değişiklikleri dirty)</div>
+  <div class="kv"><strong>Kaynak:</strong> git main <code>b672614…</code> (çalışma ağacı commit edilmedi; P02-P08 + R1-0013 e2e düzeltmeleri dirty)</div>
   <div class="kv"><strong>Snapshot:</strong> kullanıcı ZIP <code>3a1c7523…</code> (300 dosya), envanter <code>538e0b2f…</code></div>
 </section>
 
 <h2>Yönetici özeti</h2>
 <p>16 mühendislik bulgusunun (6 P0, 9 P1, 1 inceleme alanı) tamamı düzeltildi ve her biri failing regression
 ile kanıtlandı: her bulgu önce mevcut kaynakta yeniden üretildi (test FAIL), sonra sınırlı yamayla kapatıldı
-(test PASS). Tam test süiti 518'den 546'ya çıktı; 28 yeni test eklendi, hiçbir mevcut test silinmedi veya
-gevşetilmedi.</p>
-<p>Ürünün <strong>teknik olarak çalıştığı</strong> doğrulanmıştır; ancak <strong>kurumsal üretime onaylı
-değildir</strong>: gerçek Chrome/Edge untouched paket kabulü, yönetilen cihaz pilotu, stable extension identity/imza
-kanalı, bağımsız güvenlik incelemesi ve marka/ikon onayı dış kapılardır. İmzasız paket açıkça etiketlenmiştir;
-<code>PRODUCTION_APPROVED</code> değildir.</p>
+(test PASS). Tam test süiti 518'den 560'a çıktı; hiçbir mevcut test silinmedi veya gevşetilmedi.
+11 Ekim'de (R1-0013) <code>verify --browser</code> TAM ZİNCİR ilk kez PASS: 15/15 kapı, içinde gerçek
+Chrome 155 + Edge 155'te 32 spike e2e ve kapsam koşusu (1189 sn). Kapsam koşusundaki tek düşen adımdaki
+w09d render/aday yarışı test tarafında şeffaf kapatıldı (üretim kodu değişmedi).</p>
+<p>Ürünün <strong>teknik olarak çalıştığı</strong> ve <strong>dağıtılan paketin gerçek stable tarayıcılarda
+untouched koşulduğu</strong> doğrulanmıştır (BK-007 kapandı); ancak <strong>kurumsal üretime onaylı
+değildir</strong>: çalışma ağacı commit'i (kullanıcı yetkisi), yönetilen cihaz pilotu, stable extension
+identity/imza kanalı, bağımsız güvenlik incelemesi ve marka/ikon onayı dış kapılardır. İmzasız paket
+açıkça etiketlenmiştir; <code>PRODUCTION_APPROVED</code> değildir.</p>
 
 <div class="notice"><strong>Dürüst teslim etiketi:</strong> İMZASIZ / KURUMSAL YAYIN ONAYSIZ Aday Paket.
 Bu rapor uygulayıcı model çıktısıdır; bağımsız insan denetimi gibi sunulmaz.</div>
@@ -86,13 +89,16 @@ Bu rapor uygulayıcı model çıktısıdır; bağımsız insan denetimi gibi sun
 <table>
   <tr><th>Komut</th><th>Sonuç</th><th>Ortam</th></tr>
   <tr><td><code>npm.cmd run typecheck</code></td><td>PASS</td><td>Node v24.14.1, TS 7.0.2, Windows</td></tr>
-  <tr><td><code>npm.cmd test</code> (vitest run)</td><td>546/546 PASS (36 dosya)</td><td>aynı; son koşu ~42 sn</td></tr>
-  <tr><td><code>node scripts/acceptance-matrix.mjs</code></td><td>240 satır; 152 STALE / 8 BLOCKED_EXTERNAL / 80 NOT_RUN; genel BLOCKED_EXTERNAL</td><td>JSON katalog: spec/acceptance-v1.json (160) + acceptance-prod.json (80)</td></tr>
+  <tr><td><code>npm.cmd test</code> (vitest run)</td><td>560/560 PASS (37 dosya)</td><td>aynı; ~27 sn</td></tr>
+  <tr><td><code>npm.cmd run verify -- --browser</code></td><td>PASS (15/15 kapı; 2026-10-11T10:19:05Z, sourceSha256 <code>b3035206…</code>)</td><td>lint, kapsamlı unit, build, repro, package, budget, sbom, provenance, security:scan, mutation, test:browser-acceptance (1941 sn), browser kapsam (1189 sn), coverage:combined, handoff:validate</td></tr>
+  <tr><td><code>node scripts/accept-package.mjs chrome msedge</code></td><td>PASS — 2 tarayıcı × 16 doğrulama; ZIP hash + bağımsız (bsdtar) açılım içeriği manifestle eşleşti; test sonrası bayt değişimi yok</td><td>gerçek Chrome 155.0.8059.40 (10:41:15Z) + Edge 155.0.4283.45 (10:58:21Z); rapor <code>artifacts/browser-acceptance/report-{chrome,edge}.json</code></td></tr>
+  <tr><td><code>node scripts/acceptance-matrix.mjs</code></td><td>240 satır; 152 STALE / 8 BLOCKED_EXTERNAL / 80 NOT_RUN (kaynak değiştiği için yeniden hesap gerekir)</td><td>JSON katalog: spec/acceptance-v1.json (160) + acceptance-prod.json (80)</td></tr>
   <tr><td><code>npm.cmd run build</code></td><td>OK; THIRD_PARTY_NOTICES.md pakete girdi</td><td>esbuild 0.28.2</td></tr>
-  <tr><td><code>npm.cmd run accept:package</code></td><td>NOT_RUN (gerçek Chrome/Edge yok)</td><td>—</td></tr>
 </table>
 <p><strong>Instrumented/unaltered ayrımı:</strong> Birim testler white-box/instrumented sınıfındadır ve untouched paket
-kriterini kapatamaz. Paket kabul altyapısı (P07) untouched bayt doğrulamasıyla hazır; kanıt gerçek tarayıcıda üretilmelidir.</p>
+kriterini kapatamaz. <code>accept:package</code> 11 Ekim'de (R1-0013) dağıtılan ZIP üzerinde bsdtar ile bağımsız
+açılım + hash eşleşmesi + untouched bayt doğrulamasıyla koşularak bu ayrımı gerçek stable tarayıcılarda kanıtladı
+(BK-007 kapandı).</p>
 
 <h2>Onay sahipleri ve dış kapılar</h2>
 <table>
@@ -101,15 +107,14 @@ kriterini kapatamaz. Paket kabul altyapısı (P07) untouched bayt doğrulamasıy
   <tr><td>Stable identity + imza + kanal (PROD-071)</td><td>Ürün sahibi</td><td>BLOCKED_EXTERNAL (BK-002)</td></tr>
   <tr><td>Bağımsız inceleme + risk/yayın onayı (PROD-074/075)</td><td>İnceleme kuruluşu + risk sahibi</td><td>BLOCKED_EXTERNAL (BK-003)</td></tr>
   <tr><td>Ürün ikonları (PROD-065)</td><td>Marka/lisans sahibi</td><td>BLOCKED_EXTERNAL (BK-006)</td></tr>
-  <tr><td>Untouched Chrome/Edge kabulü (PROD-054/055)</td><td>QA/verifier (gerçek cihaz)</td><td>BLOCKED_EXTERNAL (BK-007)</td></tr>
+  <tr><td>Untouched Chrome/Edge kabulü (PROD-054/055)</td><td>QA/verifier (gerçek cihaz)</td><td>PASS (BK-007 kapandı, 11 Ekim — <code>accept:package</code> raporları)</td></tr>
 </table>
 <p>Tam blocker kayıtları (sebep, etkilenen iş, somut çözüm): <code>AI/BLOCKERS.json</code>.</p>
 
 <h2>Kalan sınırlamalar</h2>
 <ul>
-  <li>Çalışma ağacı commit edilmedi: P02-P08 kaynak değişiklikleri dirty diff olarak duruyor; commit küçük doğrulanabilir adımlarla yapılmalı (yetki kullanıcıdadır).</li>
+  <li>Çalışma ağacı commit edilmedi: P02-P08 kaynak değişiklikleri + R1-0013 e2e düzeltmeleri dirty diff olarak duruyor; commit küçük doğrulanabilir adımlarla yapılmalı (yetki kullanıcıdadır).</li>
   <li>Gerçek IndexedDB yarış testleri fake-indexeddb kanıtıyla kuruldu; gerçek Chrome/Edge headless IDB yarışı managed pilot kapsamında ayrıca istenir (BK-005, MITIGATED).</li>
-  <li>Yerel Chromium 144 gerçek Chrome/Edge kabulünün yerine geçmez (BK-007).</li>
   <li>Paket imzasızdır; update kanalı ve stable identity yoktur (BK-002).</li>
   <li>`storage.session` DEK risk kararı belgelenmiştir; OS/bellek dökümüne karşı mutlak koruma iddiası YOKTUR.</li>
   <li>DOM güvenlik düzeltmeleri ele geçirilmiş doğru-origin sayfayı güvenilir yapmaz; sayfa betikleri doldurulan input'u okuyabilir (A096 sınırı).</li>
@@ -118,19 +123,23 @@ kriterini kapatamaz. Paket kabul altyapısı (P07) untouched bayt doğrulamasıy
 <h2>Kanıt ve devir dosyaları</h2>
 <table>
   <tr><th>Dosya</th><th>İçerik</th></tr>
-  <tr><td><code>AI/STATE.json</code></td><td>checkpoint R1-0012, changedFiles P00-P07, kanıt bağları</td></tr>
+  <tr><td><code>AI/STATE.json</code></td><td>checkpoint R1-0013, changedFiles P00-P07 + R1-0013, kanıt bağları</td></tr>
   <tr><td><code>AI/HANDOFF.md</code></td><td>başlangıç protokolü + sonraki somut eylem</td></tr>
-  <tr><td><code>AI/TASKS.json</code> / <code>AI/DECISIONS.md</code> / <code>AI/BLOCKERS.json</code> / <code>AI/PROGRESS.jsonl</code></td><td>iş kayıtları, kararlar, engeller, olay günlüğü</td></tr>
+  <tr><td><code>AI/TASKS.json</code> / <code>AI/DECISIONS.md</code> / <code>AI/BLOCKERS.json</code> / <code>AI/PROGRESS.jsonl</code></td><td>iş kayıtları, kararlar, engeller (BK-007 CLOSED), olay günlüğü</td></tr>
+  <tr><td><code>artifacts/verify/summary.json</code></td><td>verify --browser 15/15 PASS kanıtı (sourceSha256 bağlı)</td></tr>
+  <tr><td><code>artifacts/browser-acceptance/report-{chrome,edge}.json</code></td><td>accept:package untouched ZIP kabul raporları (gerçek Chrome/Edge 155)</td></tr>
+  <tr><td><code>artifacts/evidence/run-summary.json</code> + <code>artifacts/coverage/e2e-runs/</code></td><td>32 spike e2e + kapsam koşu kanıtları</td></tr>
   <tr><td><code>artifacts/runs/p02-acceptance/snapshot-hash.json</code></td><td>kriptografik before/after SHA-256 + conflict bağları</td></tr>
   <tr><td><code>artifacts/release/readiness.json</code></td><td>bu raporun makine-okunur kaynağı</td></tr>
   <tr><td><code>artifacts/acceptance.json</code> + <code>docs/ACCEPTANCE-MATRIX.md</code></td><td>240 kriter matrisi</td></tr>
 </table>
 
 <h2>Üretim kararı</h2>
-<p><strong>releaseStatus: BLOCKED_INTERNAL.</strong> Mühendislik kapıları PASS; ancak (a) çalışma ağacı commit edilmedi,
-(b) gerçek untouched Chrome/Edge kabul kanıtı yok. Bu iki iç koşul kapanmadan dış onay süreci başlamaz.
-<code>PRODUCTION_APPROVED</code> ve <code>DONE</code> yalnız bütün zorunlu legacy+PROD kriterleri gerçek kanıtla kapanıp
-yetkili yayın/risk onayı aynı artifact'e bağlanınca mümkündür.</p>
+<p><strong>releaseStatus: BLOCKED_INTERNAL.</strong> Mühendislik kapıları ve gerçek Chrome/Edge paket kabulü PASS;
+kalan iç koşul (a) çalışma ağacının commit edilmesi (kullanıcı yetkisi). Dış onay süreçleri: managed pilot
+(BK-001), imza/kanal (BK-002), bağımsız inceleme (BK-003), ikon (BK-006). <code>PRODUCTION_APPROVED</code> ve
+<code>DONE</code> yalnız bütün zorunlu legacy+PROD kriterleri gerçek kanıtla kapanıp yetkili yayın/risk onayı aynı
+artifact'e bağlanınca mümkündür.</p>
 
 </main>
 </body>

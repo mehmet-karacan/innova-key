@@ -1,52 +1,52 @@
 {
-  "generatedAtUtc": "2026-10-06T14:08:16.186Z",
+  "generatedAtUtc": "2026-10-11T12:42:09.820Z",
   "node": "v24.14.1",
-  "sourceSha256": "39704feacd6a4b19b1e300fa08c0212e4349ec98aa5968fc8b60454f14759473",
-  "includesBrowser": false,
-  "reusedBrowserResults": true,
+  "sourceSha256": "5e5441c07b91522bd7bc5092d9abd128131b05711674c8b187c1d435dd56ae2f",
+  "includesBrowser": true,
+  "reusedBrowserResults": false,
   "result": "PASS",
   "steps": [
     {
       "name": "typecheck",
       "result": "PASS",
-      "seconds": 4,
+      "seconds": 2,
       "tail": ""
     },
     {
       "name": "lint",
       "result": "PASS",
-      "seconds": 2,
-      "tail": "lint: PASS (0 bulgu, 344 test tarandi)"
+      "seconds": 1,
+      "tail": "lint: PASS (0 bulgu, 399 test tarandi)"
     },
     {
       "name": "test:unit (kapsam)",
       "result": "PASS",
-      "seconds": 34,
+      "seconds": 29,
       "tail": "  id: undefined, |   pos: 0 | }"
     },
     {
       "name": "build",
       "result": "PASS",
       "seconds": 2,
-      "tail": "  dist\\extension\\content.js   15.3kb |  | Done in 106ms"
+      "tail": "  dist\\extension\\content.js   17.3kb |  | Done in 76ms"
     },
     {
       "name": "repro (A009)",
       "result": "PASS",
-      "seconds": 2,
-      "tail": "repro: PASS icerik=9e88109ca3353e90 dosya=12"
+      "seconds": 3,
+      "tail": "repro: PASS icerik=c861a993b98a75f8 dosya=13"
     },
     {
       "name": "package",
       "result": "PASS",
       "seconds": 1,
-      "tail": "package: OK innova-anahtar-0.0.1.zip 126716 bayt zip=109b3e105d558348 icerik=9e88109ca3353e90"
+      "tail": "package: OK innova-anahtar-0.0.1.zip 131228 bayt zip=83ad6cd41f8d8167 icerik=c861a993b98a75f8"
     },
     {
       "name": "budget (A147)",
       "result": "PASS",
       "seconds": 1,
-      "tail": "budget: PASS zip=126716 B (<=3145728) content=15709 B (<=102400) kdf/crypto-content=false"
+      "tail": "budget: PASS zip=131228 B (<=3145728) content=17666 B (<=102400) kdf/crypto-content=false"
     },
     {
       "name": "sbom (A010)",
@@ -63,33 +63,38 @@
     {
       "name": "security:scan (A008)",
       "result": "PASS",
-      "seconds": 7,
+      "seconds": 5,
       "tail": "security:scan secrets: PASS | security:scan evidenceLeak: PASS | security:scan toplam: PASS"
     },
     {
       "name": "mutation (A143)",
       "result": "PASS",
-      "seconds": 157,
+      "seconds": 131,
       "tail": "KILLED   format-profile (1 test dustu) | KILLED   unlock-conflict (1 test dustu) | mutation-check: PASS 31/31 yakalandi; hayatta kalan: -; hata: -"
     },
     {
-      "name": "test:browser-acceptance (reused)",
+      "name": "test:browser-acceptance",
       "result": "PASS",
-      "reused": true,
-      "seconds": 0,
-      "tail": "run-summary finishedAtUtc=2026-10-06T14:04:36.821Z"
+      "seconds": 1771,
+      "tail": "msedge w11: PASS (31 kontrol) | msedge w12: PASS (27 kontrol) | test:browser-acceptance: PASS"
+    },
+    {
+      "name": "browser kapsam toplama",
+      "result": "PASS",
+      "seconds": 1066,
+      "tail": "chrome w12: PASS (27 kontrol) | test:browser-acceptance: PASS | ham kapsam: artifacts/coverage-raw (birlestirme: npm run coverage:combined)"
     },
     {
       "name": "coverage:combined (A144)",
       "result": "PASS",
-      "seconds": 3,
-      "tail": "kapsam derlemesi yeniden uretildi: dist/coverage-ext | kapsam: toplam satir 92.06% dal 85.26% | kritik satir 99.05% dal 96.9% | olculmeyen dosya 0 | PASS"
+      "seconds": 2,
+      "tail": "kapsam: toplam satir 91.73% dal 84.28% | kritik satir 99.17% dal 96.73% | olculmeyen dosya 0 | PASS"
     },
     {
       "name": "handoff:validate",
       "result": "PASS",
       "seconds": 1,
-      "tail": "handoff: OK"
+      "tail": "handoff: OK (R1-0013, BLOCKED_INTERNAL, P10)"
     }
   ],
   "externalGates": "Ayri kalir (verify bunlari PASS yapmaz): yonetilen Chrome/Edge cihaz, bagimsiz guvenlik incelemesi, yayin/imza yetkisi."

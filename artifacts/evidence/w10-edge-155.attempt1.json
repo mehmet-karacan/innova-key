@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "hazirlik_unlock": true,
+    "A044_oncesi_oturum_acik_epoch_var": true,
+    "A044_yeniden_etkinlestirme_sonrasi_dogru_parola_acar": true,
+    "A044_yeni_oturum_yeni_epoch": true,
+    "A044_runtime_reload_sonrasi_oturum_kilitli_eski_epoch_gecersiz": true,
+    "A044_yeniden_yukleme_ayni_uzanti_kimligi": true,
+    "A044_yeniden_yukleme_sonrasi_oturum_kilitli": true,
+    "A044_yeniden_yukleme_sonrasi_gizli_islem_reddedilir": true,
+    "A044_yeniden_yukleme_sonrasi_eski_epoch_ui_yetkisi_gecersiz": true,
+    "A044_yeniden_yukleme_kasa_baytlari_saglam": true,
+    "A044_yeniden_yukleme_sonrasi_dogru_parola_acar": true
+  },
+  "info": {
+    "browser": "155.0.4283.45",
+    "toggledDisable": false,
+    "disableEnableSkipped": "msedge: uzanti sayfasinda etkinlestirme anahtari bulunamadi; devre disi birakma dogrulamasi ATLANDI (sonuc uydurulmaz)",
+    "afterReloadProbe": "ACIK"
+  },
+  "error": "Error: unlock NO_VAULT\n    at file:///C:/innova/projeler/innova-key/tests/e2e/w10-spike.mjs:127:24",
+  "allPassed": false
+}

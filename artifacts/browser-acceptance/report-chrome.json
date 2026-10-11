@@ -2,21 +2,21 @@
   "result": "PASS",
   "browser": {
     "channel": "chrome",
-    "version": "154.0.8037.93",
+    "version": "155.0.8059.40",
     "os": "win32 10.0.26300",
     "note": "Kurulu kararli kanal (Playwright channel: chrome); Chromium/baska tarayici sonucu yerine yazilmaz"
   },
   "artifact": {
     "zip": "innova-anahtar-0.0.1.zip",
-    "zipBytes": 126716,
-    "zipSha256": "109b3e105d558348421b0b2b516ec8544c01b2464b06a4581516980e329e739c",
-    "manifestZipSha256": "109b3e105d558348421b0b2b516ec8544c01b2464b06a4581516980e329e739c",
+    "zipBytes": 131228,
+    "zipSha256": "83ad6cd41f8d8167c382bbc4907a156cc980343197f9cf00b6ef2eab59a5185b",
+    "manifestZipSha256": "83ad6cd41f8d8167c382bbc4907a156cc980343197f9cf00b6ef2eab59a5185b",
     "zipHashMatchesManifest": true,
     "extractedWith": "tar (bsdtar, bagimsiz arac)",
-    "extractedContentSha256": "9e88109ca3353e904625ffe535eba55b174a3a4907e3f5c184875c091cb95f3d",
-    "manifestContentSha256": "9e88109ca3353e904625ffe535eba55b174a3a4907e3f5c184875c091cb95f3d",
+    "extractedContentSha256": "c861a993b98a75f8bdcab297868ffa67a57d8defd0043163fad2e3a4ec4e6a2a",
+    "manifestContentSha256": "c861a993b98a75f8bdcab297868ffa67a57d8defd0043163fad2e3a4ec4e6a2a",
     "contentHashMatchesManifest": true,
-    "fileCount": 12,
+    "fileCount": 13,
     "version": "0.0.1",
     "signing": "UNSIGNED"
   },
@@ -63,31 +63,11 @@
     },
     "w09c": {
       "result": "PASS",
-      "checks": 25,
-      "attempts": [
-        {
-          "attempt": 1,
-          "result": "FAIL"
-        },
-        {
-          "attempt": 2,
-          "result": "PASS"
-        }
-      ]
+      "checks": 25
     },
     "w09d": {
       "result": "PASS",
-      "checks": 29,
-      "attempts": [
-        {
-          "attempt": 1,
-          "result": "FAIL"
-        },
-        {
-          "attempt": 2,
-          "result": "PASS"
-        }
-      ]
+      "checks": 29
     },
     "w09e": {
       "result": "PASS",
@@ -99,7 +79,7 @@
       "attempts": [
         {
           "attempt": 1,
-          "result": "FAIL"
+          "result": "ERROR"
         },
         {
           "attempt": 2,
@@ -116,5 +96,5 @@
       "checks": 27
     }
   },
-  "finishedAtUtc": "2026-10-06T13:46:15.806Z"
+  "finishedAtUtc": "2026-10-11T10:41:15.005Z"
 }

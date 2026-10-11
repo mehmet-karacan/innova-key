@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "hazirlik_unlock": true,
+    "hazirlik_hesaplar": true
+  },
+  "info": {
+    "browser": "155.0.4283.45"
+  },
+  "error": "Error: popup hedefi bulunamadi\n    at openPopup (file:///C:/innova/projeler/innova-key/tests/e2e/lib/browser.mjs:105:22)\n    at async popupOn (file:///C:/innova/projeler/innova-key/tests/e2e/w09d-spike.mjs:69:88)\n    at async file:///C:/innova/projeler/innova-key/tests/e2e/w09d-spike.mjs:73:25",
+  "allPassed": false
+}

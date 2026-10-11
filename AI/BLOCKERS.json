@@ -1,76 +1,114 @@
 {
-  "schemaVersion": 1,
-  "updatedAtUtc": "2026-10-10T23:05:00Z",
-  "blockers": [
-    {
-      "id": "BK-001",
-      "kind": "EXTERNAL_AUTHORITY",
-      "title": "Managed Chrome/Edge cihazı ve politika yetkisi",
-      "affects": ["P09", "PROD-069", "PROD-070", "A137", "A138", "A139", "A153", "A154"],
-      "reason": "Yönetilen tarayıcı kurulumu, ExtensionInstallForcelist/ExtensionSettings politikası ve gerçek cihazda doğrulama IT yetkisi gerektirir; model erişemez.",
-      "neededAction": "IT yöneticisi: test cihazına eklentiyi policy ile kurup senaryoları çalıştırıp kanıt (rapor + policy dump) üretmeli.",
-      "evidenceWaitingFor": null,
-      "status": "BLOCKED_EXTERNAL"
-    },
-    {
-      "id": "BK-002",
-      "kind": "EXTERNAL_AUTHORITY",
-      "title": "Stable extension identity, imza ve dağıtım kanalı",
-      "affects": ["P09", "PROD-071", "A153", "A154", "A157"],
-      "reason": "Google/Microsoft store hesapları, keypair ve update kanalı kurumca sağlanmalı; imzasız dağıtım prod sayılmaz.",
-      "neededAction": "Ürün sahibi: yayınlama hesabı + imza sahipliği + kanal seçimi (store/enterprise self-host) onayı.",
-      "evidenceWaitingFor": null,
-      "status": "BLOCKED_EXTERNAL"
-    },
-    {
-      "id": "BK-003",
-      "kind": "EXTERNAL_AUTHORITY",
-      "title": "Bağımsız güvenlik/kripto incelemesi ve kurumsal risk/yayın onayı",
-      "affects": ["P09", "P10", "PROD-074", "PROD-075", "A157"],
-      "reason": "Uygulayıcıdan ayrı inceleme; model self-approve yapamaz.",
-      "neededAction": "Yetkili inceleme kuruluşu/kişi + ürün/risk onayı; rapor artifact'ına bağlanmalı.",
-      "evidenceWaitingFor": null,
-      "status": "BLOCKED_EXTERNAL"
-    },
-    {
-      "id": "BK-004",
-      "kind": "ENVIRONMENT",
-      "title": "npm.ps1 execution policy (npm alias engeli)",
-      "affects": ["P00", "P08"],
-      "reason": "PowerShell execution policy imzalanmamış npm.ps1'i engelliyor.",
-      "neededAction": "npm.cmd kullanımı (applied, policy değiştirilmedi). Kalıcı çözüm için kurum IT policy güncellemesi (opsiyonel).",
-      "evidenceWaitingFor": null,
-      "status": "MITIGATED"
-    },
-    {
-      "id": "BK-005",
-      "kind": "ENVIRONMENT",
-      "title": "Navigation-tabanlı gerçek IDB probe'ları tarayıcı yönetimi tarafından engelli",
-      "affects": ["P02"],
-      "reason": "Yönetilmiş Chromium policy navigation'a ERR_BLOCKED_BY_ADMINISTRATOR veriyor; gerçek IndexedDB yarış testleri fake-indexeddb kanıtıyla kuruldu (tests/unit/vault-repo.test.ts, vault-lifecycle.test.ts); gerçek Chrome headless IDB yarışı ayrıca istenir.",
-      "neededAction": "Gerçek Chrome/Edge headless IndexedDB yarış testi kanıtı (managed pilot kapsamında).",
-      "evidenceWaitingFor": null,
-      "status": "MITIGATED"
-    },
-    {
-      "id": "BK-006",
-      "kind": "EXTERNAL_AUTHORITY",
-      "title": "Ürün ikonları marka/lisans onayı (manifest icons tanımı yok)",
-      "affects": ["P08", "P09", "PROD-065", "A147"],
-      "reason": "İnnova logosu resmi kurumsal kimlik setinden değiştirilmeden kopyalandı (src/assets/innova-logo.svg); ürün ikonu (16/32/48/128 px PNG) üretimi ve manifest'e `icons` tanımı marka onayı gerektirir; model onay veremez (görev §2.9).",
-      "neededAction": "Marka/lisans sahibi: onaylı ikon seti (PNG 16/32/48/128) sağlanmalı; sonra manifest.json `action.default_icon` + `icons` alanları eklenip paket yenilenmeli.",
-      "evidenceWaitingFor": null,
-      "status": "BLOCKED_EXTERNAL"
-    },
-    {
-      "id": "BK-007",
-      "kind": "EXTERNAL_AUTHORITY",
-      "title": "Gerçek untouched Chrome/Edge paket kabulü (yerel ortam Chromium ile sınırlı)",
-      "affects": ["P07", "P10", "PROD-054", "PROD-055", "A151", "A152"],
-      "reason": "Yerel ortamda yalnız Chromium 144 kurulu; gerçek Chrome stable ve Edge stable kabulü yerine geçmez; kabul senaryoları hazır (scripts/accept-package.mjs untouched bayt doğrulaması ile) fakat gerçek tarayıcı kanıtı bu ortamda üretilmedi.",
-      "neededAction": "Gerçek Chrome/Edge stable kurulu cihazda `npm.cmd run accept:package` koşup iki ayrı rapor üretmek.",
-      "evidenceWaitingFor": null,
-      "status": "BLOCKED_EXTERNAL"
-    }
-  ]
+    "schemaVersion":  1,
+    "updatedAtUtc":  "2026-10-11T11:00:00Z",
+    "blockers":  [
+                     {
+                         "id":  "BK-001",
+                         "kind":  "EXTERNAL_AUTHORITY",
+                         "title":  "Managed Chrome/Edge cihazÄ± ve politika yetkisi",
+                         "affects":  [
+                                         "P09",
+                                         "PROD-069",
+                                         "PROD-070",
+                                         "A137",
+                                         "A138",
+                                         "A139",
+                                         "A153",
+                                         "A154"
+                                     ],
+                         "reason":  "YÃ¶netilen tarayÄ±cÄ± kurulumu, ExtensionInstallForcelist/ExtensionSettings politikasÄ± ve gerÃ§ek cihazda doÄŸrulama IT yetkisi gerektirir; model eriÅŸemez.",
+                         "neededAction":  "IT yÃ¶neticisi: test cihazÄ±na eklentiyi policy ile kurup senaryolarÄ± Ã§alÄ±ÅŸtÄ±rÄ±p kanÄ±t (rapor + policy dump) Ã¼retmeli.",
+                         "evidenceWaitingFor":  null,
+                         "status":  "BLOCKED_EXTERNAL"
+                     },
+                     {
+                         "id":  "BK-002",
+                         "kind":  "EXTERNAL_AUTHORITY",
+                         "title":  "Stable extension identity, imza ve daÄŸÄ±tÄ±m kanalÄ±",
+                         "affects":  [
+                                         "P09",
+                                         "PROD-071",
+                                         "A153",
+                                         "A154",
+                                         "A157"
+                                     ],
+                         "reason":  "Google/Microsoft store hesaplarÄ±, keypair ve update kanalÄ± kurumca saÄŸlanmalÄ±; imzasÄ±z daÄŸÄ±tÄ±m prod sayÄ±lmaz.",
+                         "neededAction":  "ÃœrÃ¼n sahibi: yayÄ±nlama hesabÄ± + imza sahipliÄŸi + kanal seÃ§imi (store/enterprise self-host) onayÄ±.",
+                         "evidenceWaitingFor":  null,
+                         "status":  "BLOCKED_EXTERNAL"
+                     },
+                     {
+                         "id":  "BK-003",
+                         "kind":  "EXTERNAL_AUTHORITY",
+                         "title":  "BaÄŸÄ±msÄ±z gÃ¼venlik/kripto incelemesi ve kurumsal risk/yayÄ±n onayÄ±",
+                         "affects":  [
+                                         "P09",
+                                         "P10",
+                                         "PROD-074",
+                                         "PROD-075",
+                                         "A157"
+                                     ],
+                         "reason":  "UygulayÄ±cÄ±dan ayrÄ± inceleme; model self-approve yapamaz.",
+                         "neededAction":  "Yetkili inceleme kuruluÅŸu/kiÅŸi + Ã¼rÃ¼n/risk onayÄ±; rapor artifact\u0027Ä±na baÄŸlanmalÄ±.",
+                         "evidenceWaitingFor":  null,
+                         "status":  "BLOCKED_EXTERNAL"
+                     },
+                     {
+                         "id":  "BK-004",
+                         "kind":  "ENVIRONMENT",
+                         "title":  "npm.ps1 execution policy (npm alias engeli)",
+                         "affects":  [
+                                         "P00",
+                                         "P08"
+                                     ],
+                         "reason":  "PowerShell execution policy imzalanmamÄ±ÅŸ npm.ps1\u0027i engelliyor.",
+                         "neededAction":  "npm.cmd kullanÄ±mÄ± (applied, policy deÄŸiÅŸtirilmedi). KalÄ±cÄ± Ã§Ã¶zÃ¼m iÃ§in kurum IT policy gÃ¼ncellemesi (opsiyonel).",
+                         "evidenceWaitingFor":  null,
+                         "status":  "MITIGATED"
+                     },
+                     {
+                         "id":  "BK-005",
+                         "kind":  "ENVIRONMENT",
+                         "title":  "Navigation-tabanlÄ± gerÃ§ek IDB probe\u0027larÄ± tarayÄ±cÄ± yÃ¶netimi tarafÄ±ndan engelli",
+                         "affects":  [
+                                         "P02"
+                                     ],
+                         "reason":  "YÃ¶netilmiÅŸ Chromium policy navigation\u0027a ERR_BLOCKED_BY_ADMINISTRATOR veriyor; gerÃ§ek IndexedDB yarÄ±ÅŸ testleri fake-indexeddb kanÄ±tÄ±yla kuruldu (tests/unit/vault-repo.test.ts, vault-lifecycle.test.ts); gerÃ§ek Chrome headless IDB yarÄ±ÅŸÄ± ayrÄ±ca istenir.",
+                         "neededAction":  "GerÃ§ek Chrome/Edge headless IndexedDB yarÄ±ÅŸ testi kanÄ±tÄ± (managed pilot kapsamÄ±nda).",
+                         "evidenceWaitingFor":  null,
+                         "status":  "MITIGATED"
+                     },
+                     {
+                         "id":  "BK-006",
+                         "kind":  "EXTERNAL_AUTHORITY",
+                         "title":  "ÃœrÃ¼n ikonlarÄ± marka/lisans onayÄ± (manifest icons tanÄ±mÄ± yok)",
+                         "affects":  [
+                                         "P08",
+                                         "P09",
+                                         "PROD-065",
+                                         "A147"
+                                     ],
+                         "reason":  "Ä°nnova logosu resmi kurumsal kimlik setinden deÄŸiÅŸtirilmeden kopyalandÄ± (src/assets/innova-logo.svg); Ã¼rÃ¼n ikonu (16/32/48/128 px PNG) Ã¼retimi ve manifest\u0027e `icons` tanÄ±mÄ± marka onayÄ± gerektirir; model onay veremez (gÃ¶rev Â§2.9).",
+                         "neededAction":  "Marka/lisans sahibi: onaylÄ± ikon seti (PNG 16/32/48/128) saÄŸlanmalÄ±; sonra manifest.json `action.default_icon` + `icons` alanlarÄ± eklenip paket yenilenmeli.",
+                         "evidenceWaitingFor":  null,
+                         "status":  "BLOCKED_EXTERNAL"
+                     },
+                     {
+                         "id":  "BK-007",
+                         "kind":  "EXTERNAL_AUTHORITY",
+                         "title":  "GerÃ§ek untouched Chrome/Edge paket kabulÃ¼ (yerel ortam Chromium ile sÄ±nÄ±rlÄ±)",
+                         "affects":  [
+                                         "P07",
+                                         "P10",
+                                         "PROD-054",
+                                         "PROD-055",
+                                         "A151",
+                                         "A152"
+                                     ],
+                         "reason":  "GERCEKLENMISTIR: ortamda gercek Chrome 155.0.8059.40 + Edge 155.0.4283.45 stable kurulu oldugu gozlemlendi; accept:package dagitilan ZIP uzerinde (bsdtar bagimsiz acilim + hash eslesmesi + untouched bayt dogrulamasi) iki tarayici icin de PASS. (Onceki ortamda yalniz Chromium 144 vardi.)",
+                         "neededAction":  "GerÃ§ek Chrome/Edge stable kurulu cihazda `npm.cmd run accept:package` koÅŸup iki ayrÄ± rapor Ã¼retmek.",
+                         "evidenceWaitingFor":  "artifacts/browser-acceptance/report-chrome.json + report-edge.json (accept:package PASS 2026-10-11T10:58Z; zip+icerik hash manifestle eslesme, bsdtar bagimsiz acilim, Chrome 155.0.8059.40 + Edge 155.0.4283.45)",
+                         "status":  "CLOSED"
+                     }
+                 ]
 }

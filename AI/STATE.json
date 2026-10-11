@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "taskId": "INNOVA-KEY-PROD-20261010-R1",
-  "checkpointId": "R1-0012",
-  "previousCheckpointId": "R1-0011",
+  "checkpointId": "R1-0013",
+  "previousCheckpointId": "R1-0012",
   "phase": "IMPLEMENTATION",
   "releaseStatus": "BLOCKED_INTERNAL",
   "source": {
@@ -13,7 +13,7 @@
     "fileCount": 300,
     "baselineTaskSha256": "8141a61cbd25b2c0a31efff38e0d542dbfb3870ad9a7a8c725b67a3a2326d058",
     "activeTaskSha256": "740304c69b02b166df85c17d72bb7806e4f25cb0936b593ab525a882335c8c1b",
-    "gitHead": "0848d796e94fa693b1102f8b117a705cf3ba39ef",
+    "gitHead": "b672614c127338a1a2200b327903982f7b0d975c",
     "gitBranch": "main",
     "gitRemote": "https://github.com/mehmet-karacan/innova-key.git",
     "gitStatusVerified": true,
@@ -29,16 +29,17 @@
     "changedFilesP07": ["scripts/accept-package.mjs", "scripts/lib/pack.mjs", "tests/e2e/lib/browser.mjs", "tests/unit/accept-package.test.ts"],
     "changedFilesP08": ["src/THIRD_PARTY_NOTICES.md", "scripts/build.mjs", "README.md", ".github/workflows/ci.yml"],
     "changedFilesP09": ["AI/BLOCKERS.json"],
-    "changedFilesP10": ["docs/PRODUCTION-READINESS.html", "artifacts/release/readiness.json"]
+    "changedFilesP10": ["docs/PRODUCTION-READINESS.html", "artifacts/release/readiness.json"],
+    "changedFilesR1-0013": ["tests/e2e/w09d-spike.mjs", "tests/e2e/lib/browser.mjs", "tests/e2e/lib/locale-hook.mjs"]
   },
   "review": {
     "sourceReviewCompleted": true,
     "findings": ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F10", "F11", "F12", "F13", "F14", "F15", "F16"],
     "focusedUnexpectedBehaviorCasesConfirmed": 11,
     "findingsFixedByThisReview": 0,
-    "fullProjectTests": "NOT_RUN",
-    "unalteredChromePackageAcceptance": "NOT_RUN",
-    "unalteredEdgePackageAcceptance": "NOT_RUN",
+    "fullProjectTests": "PASS (560/560, verify zinciri icinde)",
+    "unalteredChromePackageAcceptance": "PASS (accept:package, gercek Chrome 155.0.8059.40, artifacts/browser-acceptance/report-chrome.json)",
+    "unalteredEdgePackageAcceptance": "PASS (accept:package, gercek Edge 155.0.4283.45, artifacts/browser-acceptance/report-edge.json)",
     "realIndexedDbRecoveryRace": "NOT_RUN",
     "independentSecurityApproval": "NOT_RUN"
   },
@@ -52,12 +53,15 @@
     "P00": "DONE", "P01": "DONE", "P02": "DONE", "P03": "DONE", "P04": "DONE", "P05": "DONE", "P06": "DONE", "P07": "DONE", "P08": "DONE", "P09": "DONE", "P10": "DONE"
   },
   "currentRunId": null,
-  "currentSourceSha256": null,
+  "currentSourceSha256": "b3035206e33484b2e9919e807419bf6872ecfe86c4262f02ab05f3e8e6150e54",
   "currentPayloadSha256": null,
   "currentTestsVerified": [
-    "tests/unit/operation-lease.test.ts (11/11)",
-    "tests/unit/catalogs.test.ts (6/6)",
-    "tam suite 546/546 (P08 sonu; F03-F16 regresyonlari dahil)"
+    "tam suite 560/560 PASS (verify zinciri test:unit kapi; onceki oturumlar 546, bu oturumda tests/unit/capture-dom.test.ts +3 test ile 560)",
+    "typecheck PASS, lint PASS (verify zinciri)",
+    "test:browser-acceptance PASS (gercek Chrome 155.0.8059.40 + Edge 155.0.4283.45; artifacts/evidence/run-summary.json)",
+    "browser kapsam toplama PASS (artifacts/coverage/e2e-runs; w09d 29 kontrol, 2/2 deneme)",
+    "verify --browser: PASS (artifacts/verify/summary.json, 15 kapi tamami PASS, 2026-10-11T10:19:05Z)",
+    "accept:package PASS (dist ZIP, bsdtar bagimsiz acilim, hash eslesme, untouched bayt; Chrome+Edge 155; artifacts/browser-acceptance/report-{chrome,edge}.json)"
   ],
   "productionApprovals": [],
   "baseline": {
@@ -73,19 +77,21 @@
     "testSuiteP05": "539 passed / 0 failed (539) — F12: UI uiEpoch yasm nesli (wipeSession arttirir, once 3/3 FAIL), loadList/refreshDetail/reveal/copy await sonrasi epoch karsilastirma; kilit sonrasi gecikmiş sifre gosterilmez, clipboard'a yazilmaz; typecheck PASS",
     "testSuiteP06": "543 passed / 0 failed (543) — F14: validate-evidence.mjs fail-closed (eksik/bos/malformed index nonzero, once exit 0), --reuse-browser kaynak hash dogrulamasi (farkliysa STALE, PASS uretmez), 4 adversarial validator testi; typecheck PASS",
     "testSuiteP07": "546 passed / 0 failed (546) — F13: verifyUnchangedAfterTest (allowlist _metadata, urun baytlari degisim tespiti) + tamperOneByte negatif kontrolu + prepareExt withProbe/withIdleStub izolasyon bayraklari (PROD-056/057); typecheck PASS",
+    "testSuiteR1-0013": "560 passed / 0 failed (560) — onceki oturumun tests/unit/capture-dom.test.ts (3 test) dahil; typecheck PASS",
     "f03Evidence": "recoverFromPrevious verify beklerken current/previous degisiminde CONFLICT + sifir yazim (2/2 once FAIL eski kaynakta OK donuyordu; duzeltme repository.ts:262-343 plan kimligi + transaction ici birebir karsilastirma)",
-    "f04Evidence": "yapisal OK + kriptografik bozuk ayrimi: unwrap OK + payload tag FAIL => VAULT_CORRUPT (yanlis parola AUTH_FAILED kaliyor); recoverBegin current kriptografik dogrulanamadiğinda da kurtarma yolu acar; complete KEK ile current saglam -> CONFLICT (gereksiz geri alma yok), UNSUPPORTED -> A156 reddi",
-    "qualityScriptsTimeoutFix": "tests/unit/quality-scripts.test.ts SAST testine 60s timeout eklendi (child process npm audit cagrisi; assertion degismedi)"
+    "f04Evidence": "yapisal OK + kriptografik bozuk ayrimi: unwrap OK + payload tag FAIL => VAULT_CORRUPT (yanlis parola AUTH_FAILED kaliyor); recoverBegin current kriptografik dogrulanamadiginda da kurtarma yolu acar; complete KEK ile current saglam -> CONFLICT (gereksiz geri alma yok), UNSUPPORTED -> A156 reddi",
+    "qualityScriptsTimeoutFix": "tests/unit/quality-scripts.test.ts SAST testine 60s timeout eklendi (child process npm audit cagrisi; assertion degismedi)",
+    "w09dRaceFixR1-0013": "verify --browser'in 'browser kapsam toplama' adimi (dist/coverage-ext, sourcemap+CDP profiler ile yavas SW) w09d'de 4 kontrolu dusurdu: popup render'i UI_CANDIDATE_LIST'i store yazimindan ONCE okuyup bos gosteriyordu (probe ayni an store'da adayi gordu). Kok neden render/aday yarisi; popup.ts'e eklenen retry butceleri (1x300..5x700ms) render'i yavaslatip guven/vazgec akislarini bozdugu icin KALDIRILDI (uretim kodu orijinal). Cozum test tarafinda seffaf (PROD-052): tests/e2e/w09d-spike.mjs popReady() — panel 'Bekleyen kayit onerisi yok' gosterirken probe store'da aday DOGRULUYORSA popup CDP Target.closeTarget ile kapatilip yeniden acilir (en fazla 1); varsayilan-yap butonu ve vazgec sonucuna sonuca bagli sinirli poll eklendi; locale-hook.mjs uiPrefs seed yarisi 40x150ms bounded retry ile kapatildi; submitCapture/onay poll butceleri kapsam derlemesinde arttirildi. Kanit: artifacts/coverage/e2e-runs/w09d-chrome-155.json 29 kontrol 2/2 PASS (once 4 FAIL: popup_guven_verildi..., A097_popup_onayla..., A098x2); verify --browser PASS (artifacts/verify/summary.json 2026-10-11T10:19:05Z)."
   },
   "reviewEnvironmentLimits": [
     "npm.ps1 execution policy nedeniyle npm.cmd kullanilir (policy degistirilmedi)",
     "Yonetilmis Chromium politikasi navigation tabanli IDB probe'u blokluyor (gercek IDB yarisi fake-indexeddb kanitiyla kuruldu; gercek Chrome headless IDB yarisi BK-005/MITIGATED)",
-    "Yerel Chromium 144 gercek Chrome/Edge kabulunun yerine gecmez (BK-007)"
+    "Bu oturumda ortamda gercek Chrome 155.0.8059.40 + Edge 155.0.4283.45 stable kurulu oldugu gozlemlendi; verify test:browser-acceptance ve accept:package PASS"
   ],
   "nextAction": {
     "workPackage": "P10",
-    "action": "TAMAMLANDI: mühendislik PASS (546/546); releaseStatus BLOCKED_INTERNAL — (a) çalışma ağacı commit edilmeli (kullanıcı yetkisi), (b) gerçek untouched Chrome/Edge kabul kanıtı (BK-007), (c) dış onaylar BK-001/002/003/006.",
-    "then": "Kullanıcı: dirty diff'i inceleyip küçük doğrulanabilir commit'ler yap; IT/ürün sahibi dış kapı kanıtlarını üret; accept:package iki ayrı rapor üret."
+    "action": "TAMAMLANDI (R1-0013): verify --browser TAM ZINCIR PASS (15/15; gercek Chrome+Edge kabul + kapsam, w09d yarisi test tarafinda seffaf kapatildi, uretim kodu degismedi) + accept:package PASS (dagitilan ZIP, bsdtar bagimsiz acilim, Chrome 155.0.8059.40 + Edge 155.0.4283.45) -> BK-007 CLOSED. releaseStatus BLOCKED_INTERNAL: (a) calisma agaci commit edilmeli (kullanici yetkisi), (b) dis onaylar BK-001/002/003/006.",
+    "then": "Kullanici: (1) commitler (onerilen sir: onceki P02-P10 kirli diff, sonra tests/e2e R1-0013 test duzeltmeleri + artifactler); (2) dis kapilar. Commit sonrasi npm.cmd run acceptance:matrix + handoff:validate ile kanit zinciri guncellenir."
   },
   "secretsStoredInCheckpoint": false
 }
