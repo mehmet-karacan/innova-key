@@ -38,13 +38,15 @@ res.handoffValidator = { exit: hv.status, out: (hv.stdout + hv.stderr).trim().sl
 res.evidenceValidator = { exit: ev.status, out: (ev.stdout + ev.stderr).trim().slice(0, 200) };
 if (hv.status !== 0) res.errors.push('devir blogu dogrulayicisi basarisiz');
 if (ev.status !== 0) res.errors.push('kanit dogrulayicisi basarisiz');
-// devam adimi: blok gercekten okunur ve bos degildir
-const md = existsSync(join(dir, 'AKTIF_GOREV.md')) ? readFileSync(join(dir, 'AKTIF_GOREV.md'), 'utf8') : '';
-const blk = md.match(/<!-- HANDOFF:BEGIN -->\s*```yaml\r?\n([\s\S]*?)```\s*<!-- HANDOFF:END -->/)?.[1] ?? '';
-const field = (k) => blk.match(new RegExp(`^${k}: (.+)$`, 'm'))?.[1]?.trim();
-const nextActions = [...(blk.match(/^next_actions:\r?\n((?:  - .+\r?\n?)+)/m)?.[1] ?? '').matchAll(/^  - (.+)$/gm)].map((m) => m[1]);
-res.resume = { overall_state: field('overall_state'), current_work_package: field('current_work_package'), nextActions };
-if (!res.resume.overall_state || nextActions.length === 0) res.errors.push('devam adimi (next_actions) okunamadi');
+// devam adimi: tek guncel durum AI/STATE.json'dir (PROD gorev §8); V1 devir blogu arşivde kalir
+const stPath = join(dir, 'AI', 'STATE.json');
+let st = null;
+if (existsSync(stPath)) { try { st = JSON.parse(readFileSync(stPath, 'utf8')); } catch { st = null; } }
+if (!st) res.errors.push('devam adimi (AI/STATE.json) okunamadi');
+else {
+  res.resume = { overall_state: st.releaseStatus, current_work_package: st.nextAction?.workPackage ?? null, nextActions: [st.nextAction?.action ?? ''] };
+  if (!res.resume.overall_state || !res.resume.current_work_package || !res.resume.nextActions[0]) res.errors.push('devam adimi (next_actions) okunamadi');
+}
 res.result = res.errors.length === 0 && res.zipSha256Matches ? 'PASS' : 'FAIL';
 res.verifiedAtUtc = new Date().toISOString();
 rmSync(dir, { recursive: true, force: true });

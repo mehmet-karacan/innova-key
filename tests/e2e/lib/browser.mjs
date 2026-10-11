@@ -77,16 +77,53 @@ export const machine = async () => {
  * Gercek eylem (action) acilir penceresini acar ve ham CDP ile DOM'unu surer. Playwright bu hedefi Page olarak gostermez.
  * Popup, odak kaybinda kapanir: islemleri hizli yapin; kapanmadan once kapsam anlik goruntusu alinir.
  */
+/** OS penceresini CDP ile on plana cek (mevcut sinirlari ayni degerle tekrar set etme; popup odağini korur). */
+export const focusBrowserWindow = async (cdp) => {
+  try {
+    const { targetInfos } = await cdp.send('Target.getTargets');
+    const page = targetInfos.find((t) => t.type === 'page') ?? targetInfos[0];
+    if (!page) return;
+    const { windowId } = await cdp.send('Browser.getWindowForTarget', { targetId: page.targetId });
+    const { bounds } = await cdp.send('Browser.getWindowBounds', { windowId });
+    const w = bounds; // ayni sinirlar: CDP pencereyi on plana (focus) getirir
+    await cdp.send('Browser.setWindowBounds', { windowId, bounds: w }).catch(() => {});
+  } catch { /* pencere odaklanamazsa devam; alici yeniden dener */ }
+};
+
+/**
+ * Popup hedefini bulur. Popup oda kaybinda ANINDA kapanir (kod yorumu): 100ms poll ile gecici hedef
+ * kacirilanabilir. Cözüm: Target.targetCreated/targetDestroyed OLAYLARI ile yakala + 50ms hizli poll;
+ * her denemede önce OS penceresi on plana alinir (focus kaybini onler), 3 denemeye kadar openPopup tekrarlanir.
+ */
+const findPopupTarget = async (cdp, swk) => {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await focusBrowserWindow(cdp);
+    let found = null;
+    let gotCreate = false;
+    const onCreate = ({ targetInfo }) => { if (!found && targetInfo.url.endsWith('/popup.html')) { found = targetInfo; gotCreate = true; } };
+    cdp.on('Target.targetCreated', onCreate);
+    const poll = (async () => {
+      for (let i = 0; i < 100 && !found; i++) {
+        const t = (await cdp.send('Target.getTargets').catch(() => null))?.targetInfos?.find((x) => x.url.endsWith('/popup.html')) ?? null;
+        if (t) { found = t; break; }
+        await sleep(50);
+      }
+    })();
+    await sleep(30);
+    await swk.evaluate(async () => { try { await chrome.action.openPopup(); } catch { /* acik/engelli */ } });
+    await Promise.race([poll, sleep(4000)]);
+    cdp.off('Target.targetCreated', onCreate);
+    if (found) return { target: found, gotCreate };
+    await sleep(400); // oda geri gelmeden yeniden deneme
+  }
+  return { target: null, gotCreate: false };
+};
+
 export async function openPopup(b, { settleMs = 900 } = {}) {
   const swk = await b.sw();
-  await swk.evaluate(async () => { try { await chrome.action.openPopup(); } catch { /* acik/engelli */ } });
   const cdp = await b.ctx.browser().newBrowserCDPSession();
-  let target = null;
-  for (let i = 0; i < 60 && !target; i++) {
-    target = (await cdp.send('Target.getTargets')).targetInfos.find((t) => t.url.endsWith('/popup.html')) ?? null;
-    if (!target) await sleep(100);
-  }
-  if (!target) throw new Error('popup hedefi bulunamadi');
+  const { target, gotCreate } = await findPopupTarget(cdp, swk);
+  if (!target) throw new Error(gotCreate ? 'popup hedefi acildigi goruldu ama aninda kapandi (odak kaybı)' : 'popup hedefi bulunamadi');
   const { sessionId } = await cdp.send('Target.attachToTarget', { targetId: target.targetId, flatten: false });
   const pending = new Map();
   let mid = 0;
@@ -125,6 +162,10 @@ export async function openPopup(b, { settleMs = 900 } = {}) {
     async done() {
       try { await globalThis.__covSnapshot?.(); } catch { /* kapsam kapali */ }
       try { await cdp.send('Target.detachFromTarget', { sessionId }); } catch { /* */ }
+    },
+    /** Popup hedefini CDP ile deterministik kapatir (odak kaybina bagli kapanma gecikirse bayat DOM'a baglanilmasini onler). */
+    async close() {
+      try { await cdp.send('Target.closeTarget', { targetId: target.targetId }); } catch { /* zaten kapali */ }
     },
   };
   return api;

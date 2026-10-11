@@ -88,6 +88,9 @@ try {
   check('kurulum_sonrasi_ana_parola_alanda_kalmaz', !(await page.content()).includes(MASTER));
 
   // ---------- Bos durum ----------
+  // 'Kilitle' butonu kabuk cizilir cizilmez gorunur; liste henuz yukleniyor olabilir. Assert'ten once
+  // listenin GERCEKTEN cizilmesini (ilk li: bos durum ya da ilk kayit) bekle — race kapatilir, bekletme uydurmasi yok.
+  await page.locator('#entry-list li').first().waitFor({ timeout: 15000 });
   check('bos_durum_metni', /Henüz kayıt yok/.test(await text()));
   await shot('02-bos-kasa');
 

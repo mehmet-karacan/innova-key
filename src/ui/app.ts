@@ -460,11 +460,14 @@ function refreshList(): void {
   count.textContent = S.entries.length === 0 ? '' : `${items.length} / ${S.entries.length} kayıt`;
   if (S.entries.length === 0) { list.append(h('li', { class: 'muted' }, 'Henüz kayıt yok. "Yeni Kayıt" ile ilk hesabınızı ekleyin.')); return; }
   if (items.length === 0) { list.append(h('li', { class: 'muted' }, 'Aramanızla eşleşen kayıt yok.')); return; }
+  // Buyuk kasa: satirlari DocumentFragment uzerinde kurup TEK kerede ekle (A148); her append layout flush tetiklemesin
+  const frag = document.createDocumentFragment();
   for (const e of items) {
     const b = h('button', { type: 'button', class: 'item', 'aria-current': S.selectedId === e.id ? 'true' : undefined }, avatar(e.title), h('span', { class: 'item-text' }, h('span', { translate: 'no' }, e.title), e.username ? h('small', { translate: 'no' }, e.username) : h('small', {}, '(kullanıcı adı yok)')));
     b.addEventListener('click', () => { S.selectedId = e.id; maskRevealed(); refreshList(); void refreshDetail(true); });
-    list.append(h('li', {}, b));
+    frag.append(h('li', {}, b));
   }
+  list.append(frag);
 }
 
 let detailSeq = 0;

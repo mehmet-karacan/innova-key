@@ -163,8 +163,8 @@ try {
   const ch = c3.candidates[0];
   check('A105_new_password_formu_CHANGE_acik_hedef', c3.candidates.length === 1 && ch?.mode === 'CHANGE' && ch.reason === 'NEW_PASSWORD_FORM', c3);
   check('A105_eski_parola_kendiliginden_ezilmez', (await msg('UI_ENTRY_REVEAL', { id: seeded.e2 })).password === NP2);
-  const dis = await msg('UI_CANDIDATE_DISMISS', { id: ch.id });
-  check('A106_vazgec_adayi_siler', dis.ok === true && (await cands(tq)).candidates.length === 0 && (await badge(tq)) === '');
+  const dis = ch ? await msg('UI_CANDIDATE_DISMISS', { id: ch.id }) : { ok: false, code: 'NO_CANDIDATE' };
+  check('A106_vazgec_adayi_siler', dis.ok === true && (await cands(tq)).candidates.length === 0 && (await badge(tq)) === '', dis);
   await q.close();
 
   // ---------- OTP / arama: yakalanmaz ----------

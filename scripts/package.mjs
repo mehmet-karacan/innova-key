@@ -9,7 +9,8 @@ const manifest = JSON.parse(readFileSync(`${dir}/manifest.json`, 'utf8'));
 const cm = contentManifest(dir);
 
 // Uretim paketinde bulunmamasi gerekenler (A146): kaynak harita, test, fixture, ozel anahtar, ortam dosyasi
-const FORBIDDEN = [/\.map$/, /(^|\/)tests?\//, /fixture/i, /\.pem$/, /\.key$/, /\.pfx$/, /\.env/, /(^|\/)node_modules\//, /\.ts$/, /probe\d*\.(js|html)$/, /\.md$/];
+// ISTISNA: THIRD_PARTY_NOTICES.md lisans bildirimidir; dagitim yukumlulugu olarak pakete girer (F15/PROD-065).
+const FORBIDDEN = [/\.map$/, /(^|\/)tests?\//, /fixture/i, /\.pem$/, /\.key$/, /\.pfx$/, /\.env/, /(^|\/)node_modules\//, /\.ts$/, /probe\d*\.(js|html)$/, /^(?!THIRD_PARTY_NOTICES\.md$).*\.md$/];
 const bad = cm.files.filter((f) => FORBIDDEN.some((re) => re.test(f.path)));
 if (bad.length) {
   console.error('package: paket icinde yasakli dosya:', bad.map((b) => b.path).join(', '));

@@ -48,14 +48,18 @@ try {
       await sleep(250);
     }
   };
-  // formu doldurup gonder; aday olusmazsa (yuk altinda icerik betigi gec hazir olabilir) en cok 3 kez yeniden dene
+  // formu doldurup gonder; aday olusmazsa (yuk altinda icerik betigi/gec SW tepkisi) yeniden dene.
+  // Deneme/bekleme bütcesi ortam duyarli: kapsam derlemesi (sourcemap + CDP profiler) SW'yi yavaslatir (PROD-052: retry sansar).
+  const E2E_SLOW = !!process.env['INNOVA_COVERAGE_DIR'];
+  const CAP_ATTEMPTS = E2E_SLOW ? 5 : 3;
+  const CAP_POLLS = E2E_SLOW ? 40 : 16;
   const submitCapture = async (pg, user, pass) => {
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < CAP_ATTEMPTS; attempt++) {
       await pg.fill('input[name="username"]', user);
       await pg.fill('input[name="password"]', pass);
       await pg.click('#go');
       const tid = await (await b.sw()).evaluate(async (u) => (await chrome.tabs.query({})).find((t) => (t.url ?? '').startsWith(u))?.id ?? null, new URL(pg.url()).origin);
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < CAP_POLLS; i++) {
         const r = tid === null ? null : await b.msg('UI_CANDIDATE_LIST', { tabId: tid });
         if (r?.ok && r.candidates.length > 0) return;
         await sleep(250);
@@ -63,6 +67,52 @@ try {
     }
   };
   const popupOn = async (p) => { await p.bringToFront(); await sleep(250); const pop = await openPopup(b); const status = await pop.ready(); return { pop, status }; };
+  // Render/store yarisi icin SEFFAF popup yeniden acma (PROD-052 retry sansar): kapsam/instrumented kosuda
+  // SW yavaslayip ilk render'in aday listesi okumasi store yazimina (veya sekme baglaminin oturmasina)
+  // ugrasabilir; panel "Bekleyen kayit onerisi yok" gosterirken probe store'da adayi DOGRULAMISTIR.
+  // Panel bos VE probe store'da aday gordugunde popup EN COK 1 kez yeniden acilir; assertion gevsetilmez
+  // (store'da da aday yoksa yeniden acma yok; kontrol icerigiyle FAIL kalir).
+  const popReady = async (cur, p, label = '') => {
+    const t = await cur.text();
+    if (!/Bekleyen kayıt önerisi yok/.test(t)) return { pop: cur, status: t };
+    const swk = await b.sw();
+    const tabs = await swk.evaluate(async () => (await chrome.tabs.query({})).map((x) => ({ id: x.id, url: x.url, active: x.active, windowId: x.windowId })));
+    const origin = new URL(p.url()).origin;
+    const tid = tabs.find((x) => (x.url ?? '').startsWith(origin))?.id ?? null;
+    const r = tid === null ? null : await b.msg('UI_CANDIDATE_LIST', { tabId: tid });
+    if (!r?.ok || r.candidates.length === 0) {
+      R.info[`popReady_${label}`] = { probeTabId: tid, candidates: r?.ok ? r.candidates.length : r?.code };
+      return { pop: cur, status: t };
+    }
+    // Probe store'da aday var ama panel bos: bayat render. Popup'ı deterministik yeniden ac:
+    // 1) kapsam anlik goruntusu + detach, 2) eski hedefi CDP ile KAPAT (odak-kaybi kapanmasi gecikse de bayat DOM'a baglanma yok),
+    // 3) sayfa odaga alinir, 4) yeni popup (taze render -> taze aday okumasi).
+    await cur.done();
+    await cur.close();
+    await p.bringToFront();
+    const cdp2 = await b.ctx.browser().newBrowserCDPSession();
+    for (let i = 0; i < 60; i++) {
+      const open = (await cdp2.send('Target.getTargets').catch(() => null))?.targetInfos?.some((x) => x.url.endsWith('/popup.html')) ?? false;
+      if (!open) break;
+      await sleep(50);
+    }
+    const q = await openPopup(b);
+    const qt = await q.ready();
+    const probe2 = tid === null ? null : await b.msg('UI_CANDIDATE_LIST', { tabId: tid });
+    const diag = await q.eval(`(() => {
+      const send = (type, payload) => Promise.resolve(chrome.runtime.sendMessage({ protocolVersion: 1, requestId: \`d\${Date.now()}\`, type, ...(payload ? { payload } : {}) })).catch((e) => ({ ok: false, code: String(e && e.message) }));
+      return (async () => {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        const info = tab ? await send('UI_SITE_INFO', { tabId: tab.id }) : null;
+        const cl = tab ? await send('UI_CANDIDATE_LIST', { tabId: tab.id }) : null;
+        return { activeTabId: tab ? tab.id : null, activeTabUrl: tab ? (tab.url || '') : '', siteInfoOk: info ? info.ok : null, siteInfoOrigin: info && info.ok ? info.origin : null, siteInfoCode: info && !info.ok ? info.code : null, clOk: cl ? cl.ok : null, clCode: cl && !cl.ok ? cl.code : null, clN: cl && cl.ok ? (cl.candidates || []).length : null, panelEmpty: document.body.innerText.includes('Bekleyen kayıt önerisi yok') };
+      })();
+    })()`);
+    diag.probeTabId = tid;
+    diag.probeCandidates = probe2?.ok ? probe2.candidates.length : probe2?.code;
+    R.info[`popReady_${label}`] = { ...diag, reopened: true };
+    return { pop: q, status: qt };
+  };
 
   // ---------- popup: belirsiz (iki hesap) ----------
   let p = await open('https://app.innova.com.tr/login');
@@ -85,13 +135,31 @@ try {
   // ---------- popup: guven ver + varsayilan ----------
   p = await open('https://solo.innova.com.tr/login');
   ({ pop, status } = await popupOn(p));
+  // store yazimi ile render yarisi: probe store'da aday gosteriyorsa ve panel bos ise popup yeniden acilir (seffaf)
+  ({ pop, status } = await popReady(pop, p, 'guven'));
   check('popup_tek_hesapta_guven_gerekir', /güven vermeniz gerekir/.test(status), status);
-  await pop.clickText('Bu Sitede Otomatik Doldurmaya Güven');
-  await sleep(1200);
+  const trustClicked = await pop.clickText('Bu Sitede Otomatik Doldurmaya Güven');
+  R.info.trustClick = trustClicked;
+  // trust onayi asenkron (send -> core kalici yazim -> re-render -> UI_SITE_STATUS): re-render biterken
+  // DOM henuz eski durumdayken okunur. Durumun DEGISMESINI sinirli surede BEKLE (sabit uyku degil;
+  // assertion degismez — trust kalici olmadiginda kontrol FAIL kalir).
+  let trustApplied = false;
+  for (let i = 0; i < 24 && !trustApplied; i++) {
+    const s = await pop.text();
+    trustApplied = !s.includes('Bu Sitede Otomatik Doldurmaya Güven') || /otomatik doldurulacak/.test(s);
+    if (!trustApplied) await sleep(250);
+  }
+  // re-render (trust -> render -> UI_SITE_STATUS -> liste) yavas SW'de gecikir: buton gorunene kadar SINIRLI bekle
+  // (sabit uyku degil; assertion degismez — buton hic gorunmezse kontrol FAIL kalir)
+  let defBtn = false;
+  for (let i = 0; i < 24 && !defBtn; i++) {
+    defBtn = (await pop.eval("(() => [...document.querySelectorAll('button')].some((x) => x.textContent.includes('Varsayılan Yap')))()")) === true;
+    if (!defBtn) await sleep(250);
+  }
   status = await pop.ready();
   txt = await pop.text();
   check('popup_guven_verildi_bildirimi_ve_otomatik_doldurulacak', /Güven verildi|otomatik doldurulacak/.test(txt), txt);
-  check('popup_varsayilan_yap_dugmesi_calisir', (await pop.clickText('Varsayılan Yap')) === true);
+  check('popup_varsayilan_yap_dugmesi_calisir', defBtn && (await pop.clickText('Varsayılan Yap')) === true);
   await sleep(1000);
   await pop.done();
   let filledSolo = '';
@@ -158,6 +226,7 @@ try {
   p = await open('https://solo.innova.com.tr/login');
   await submitCapture(p, 'yeni-kullanici', 'D-YENI-PAROLA-5');
   ({ pop, status } = await popupOn(p));
+  ({ pop, status } = await popReady(pop, p, 'a097-1'));
   txt = await pop.text();
   check('A097_popup_aday_karti_kaynak_origin_parola_gizli', /Bu hesap bilgisini kaydet/.test(txt) && txt.includes('https://solo.innova.com.tr') && txt.includes('Parola: gizli') && !txt.includes('D-YENI-PAROLA-5'), txt.slice(0, 400));
   check('A103_popup_basari_iddiasi_yok_uyari_var', /gerçekten giriş yapılıp yapılmadığını bilmiyoruz/.test(txt), txt);
@@ -166,17 +235,30 @@ try {
   await pop.clickText('Kaydet');
   await sleep(600);
   check('popup_secenek_secilmeden_kaydet_uyarir', /Önce bir seçenek belirleyin/.test(await pop.text()), await pop.text());
-  await pop.clickText('Vazgeç');
-  await sleep(1000);
-  check('A106_popup_vazgec_adayi_siler', /Bekleyen kayıt önerisi yok/.test(await pop.text()));
+  const vazgecti = await pop.clickText('Vazgeç');
+  // dismiss -> re-render yavas SW'de gecikir: panelin bos metnine dönusunu SINIRLI surede BEKLE
+  // (assertion degismez; aday store'da henuz silinmemisse kontrol FAIL kalir)
+  let a106 = false;
+  for (let i = 0; i < 24 && !a106; i++) {
+    a106 = vazgecti === true && /Bekleyen kayıt önerisi yok/.test(await pop.text());
+    if (!a106) await sleep(250);
+  }
+  check('A106_popup_vazgec_adayi_siler', a106);
   await pop.done();
   // tekrar yakala ve onayla (CREATE)
   await submitCapture(p, 'yeni-kullanici', 'D-YENI-PAROLA-5');
   ({ pop, status } = await popupOn(p));
+  ({ pop, status } = await popReady(pop, p, 'a097-2'));
   await pop.eval("(() => { const r = [...document.querySelectorAll('input[type=radio]')].find((x) => x.value === 'NEW'); if (r) r.checked = true; return !!r; })()");
   await pop.clickText('Kaydet');
-  await sleep(1500);
-  const afterCreate = (await b.msg('UI_ENTRY_LIST')).entries;
+  // Onay -> kasa yazimi asenkron; kapsam derlemesi (CDP profiler) SW'yi yavaslatir: sonucu SABIT uyku yerine
+  // sonuc-bazli sinirli poll ile bekle (assertion gevsetilmez; yalniz asenkron islem tamamlanir)
+  let afterCreate = [];
+  for (let i = 0; i < 20; i++) {
+    afterCreate = (await b.msg('UI_ENTRY_LIST')).entries ?? [];
+    if (afterCreate.some((e) => e.username === 'yeni-kullanici')) break;
+    await sleep(500);
+  }
   check('A097_popup_onayla_kayit_olustu', afterCreate.some((e) => e.username === 'yeni-kullanici'), afterCreate.map((e) => e.username));
   await pop.done();
   // mevcut hesap icin degisen parola (UPDATE)
@@ -184,12 +266,17 @@ try {
   await sleep(2500);
   await submitCapture(p, 'solo', 'D-DEGISEN-PAROLA-6');
   ({ pop, status } = await popupOn(p));
+  ({ pop, status } = await popReady(pop, p, 'a098'));
   txt = await pop.text();
   check('A098_popup_guncelleme_karti', /parolasını güncelle/.test(txt), txt.slice(0, 300));
   await pop.clickText('Parolayı Güncelle');
-  await sleep(1500);
+  // Onay -> kasa yazimi asenkron; sonucu sabit uyku degil sonuc-bazli sinirli poll ile bekle
   const soloId = (await b.msg('UI_ENTRY_LIST')).entries.find((e) => e.title === 'Solo').id;
-  const rv = await b.msg('UI_ENTRY_REVEAL', { id: soloId });
+  let rv = await b.msg('UI_ENTRY_REVEAL', { id: soloId });
+  for (let i = 0; i < 20 && !(rv.ok && rv.password === 'D-DEGISEN-PAROLA-6'); i++) {
+    await sleep(500);
+    rv = await b.msg('UI_ENTRY_REVEAL', { id: soloId });
+  }
   check('A098_popup_guncelleme_uygulandi', rv.ok && rv.password === 'D-DEGISEN-PAROLA-6', rv.code);
   await pop.done();
 

@@ -185,3 +185,48 @@ describe('F14/PROD-048/049/050/051: adversarial validator matrisi (fail-closed k
     expect(r.status).not.toBe(0);
   });
 });
+
+describe('handoff checkpoint dogrulayicisi (PROD gorev §8): AI/STATE.json fail-closed', () => {
+  vi.setConfig({ testTimeout: 60_000 });
+  const implDone = () => { const o: Record<string, string> = {}; for (let i = 0; i <= 10; i++) o[`P${String(i).padStart(2, '0')}`] = 'DONE'; return o; };
+  const goodState = (over: Record<string, unknown> = {}) => ({
+    schemaVersion: 1, taskId: 'TEST-GOREV-R1', checkpointId: 'R1-0001', previousCheckpointId: null,
+    phase: 'IMPLEMENTATION', releaseStatus: 'BLOCKED_INTERNAL', implementation: implDone(),
+    nextAction: { workPackage: 'P10', action: 'soyleme', then: 'sonra' }, secretsStoredInCheckpoint: false, ...over,
+  });
+  const runHandoff = (stateJson: string | null, taskMd = '**Görev kimliği:** TEST-GOREV-R1  \n') => {
+    const d = mkdtempSync(join(tmpdir(), 'innova-handoff-'));
+    if (stateJson !== null) writeFileSync(join(d, 'state.json'), stateJson);
+    writeFileSync(join(d, 'task.md'), taskMd);
+    const r = spawnSync(process.execPath, ['scripts/validate-handoff.mjs'], {
+      env: { ...process.env, INNOVA_HANDOFF_STATE: join(d, 'state.json'), INNOVA_HANDOFF_TASK: join(d, 'task.md') },
+      encoding: 'utf8', timeout: 60_000,
+    });
+    rmSync(d, { recursive: true, force: true });
+    return r;
+  };
+
+  it('gecerli STATE + eslesen gorev kimligi: PASS', () => {
+    expect(runHandoff(JSON.stringify(goodState())).status).toBe(0);
+  });
+  it('STATE.json eksik: nonzero', () => {
+    expect(runHandoff(null).status).not.toBe(0);
+  });
+  it('gecersiz JSON: nonzero', () => {
+    expect(runHandoff('{bozuk').status).not.toBe(0);
+  });
+  it('checkpointId / nextAction eksik: nonzero', () => {
+    expect(runHandoff(JSON.stringify(goodState({ checkpointId: '' }))).status).not.toBe(0);
+    expect(runHandoff(JSON.stringify(goodState({ nextAction: { workPackage: '', action: '' } }))).status).not.toBe(0);
+  });
+  it('gecersiz releaseStatus / P durumu: nonzero', () => {
+    expect(runHandoff(JSON.stringify(goodState({ releaseStatus: 'HATA' }))).status).not.toBe(0);
+    expect(runHandoff(JSON.stringify(goodState({ implementation: { ...implDone(), P03: 'BILINMEYEN' } }))).status).not.toBe(0);
+  });
+  it('gorev kimligi uyusmazligi: nonzero', () => {
+    expect(runHandoff(JSON.stringify(goodState()), '**Görev kimliği:** BASKA-GOREV  \n').status).not.toBe(0);
+  });
+  it('secretsStoredInCheckpoint true: nonzero (siral checkpoint\'e giremez)', () => {
+    expect(runHandoff(JSON.stringify(goodState({ secretsStoredInCheckpoint: true }))).status).not.toBe(0);
+  });
+});

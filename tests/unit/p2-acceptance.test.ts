@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { IDBFactory } from 'fake-indexeddb';
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { utf8 } from '../../src/vault/bytes';
 import { createVault, openWithDek, sealRevision } from '../../src/vault/crypto';
 import { parseEnvelope } from '../../src/vault/format';
@@ -38,6 +38,17 @@ describe('P02 kabul kaniti: kriptografik before/after snapshot hash + conflict s
       note: 'Sentetik test verisi; gercek kullanici kasasi degil. P02 kabul: PROD-012/013/014/019 test kanitlari.',
     };
     mkdirSync('artifacts/runs/p02-acceptance', { recursive: true });
-    writeFileSync('artifacts/runs/p02-acceptance/snapshot-hash.json', JSON.stringify(manifest, null, 2));
+    const out = 'artifacts/runs/p02-acceptance/snapshot-hash.json';
+    writeFileSync(out, JSON.stringify(manifest, null, 2));
+    // Kanit manifesti gecerli ve okunabilir: slot hash'leri 64-hex, before/after ayni slot kumesini icerir
+    const hex = /^[0-9a-f]{64}$/;
+    const b = manifest.snapshotHashes.before;
+    const a = manifest.snapshotHashes.after;
+    expect(Object.keys(b).length).toBeGreaterThan(0);
+    expect(Object.keys(a)).toEqual(Object.keys(b));
+    for (const m of [b, a]) for (const v of Object.values(m)) expect(hex.test(v as string)).toBe(true);
+    expect(hex.test(manifest.vaultContentHash)).toBe(true);
+    expect(existsSync(out)).toBe(true);
+    expect(JSON.parse(readFileSync(out, 'utf8'))).toEqual(manifest);
   });
 });
